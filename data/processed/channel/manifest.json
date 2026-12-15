@@ -1,0 +1,168 @@
+{
+  "script": "scripts/03_channel.py",
+  "created_utc": "2026-12-15T14:20:25Z",
+  "git_commit": "8478de70050e761cef62ebc1dbdea16aed77a999",
+  "inputs": [
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/config/channel.yaml",
+      "sha256": "5db5c767df26f68221cc2ed859e85147a950a9a0441d0c3ee6808a59b78d9cad"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/terrain/dem_smooth.tif",
+      "sha256": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/dir_n00e090/n20e105_dir.tif",
+      "sha256": "768a28ab854b0bdb0b3e1bae54f37fbdb165b017877cfab476e5d937f094b3af"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/hydro/E2_hydro_long.csv",
+      "sha256": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/upa_12.5.tif",
+      "sha256": "ab5d4b4b4ad22f5976ea986e11f59c6997f5a5b426cd199abcb837beb3f749d7"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/channel_mask_12.5.tif",
+      "sha256": "0c96b8a5cae2d7d80187cd69dd30c10101bbd8c3c51c13e9b653e188c1715c5e"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/centerline_12.5.tif",
+      "sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/width_12.5.tif",
+      "sha256": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/depth_12.5.tif",
+      "sha256": "0a5ecc7de6122bbf10ee4f5af6b7cdb57138a2cabea9e2e0f4f392998d9b27ac"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/corridor_12.5.tif",
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/dem_channel_12.5.tif",
+      "sha256": "04fe5e61e65cb043123b18d28284eac6b04ae4c308e87a1c1e31f62cde5f2c7d"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/channel_stats_12.5.json",
+      "sha256": "e26fbec9098c516d4bd1671f19c5e18bd02dd25e61ed4e5d66df55e8637d8998"
+    }
+  ],
+  "params": {
+    "resolution": 12.5,
+    "network": {
+      "upa_min_km2": 50,
+      "upa_main_km2": 200,
+      "centerline": {
+        "method": "D8 native 单元中心 + 每条链接按 20 m 加密连线，再落到 12.5 m 网格",
+        "link_step_m": 20,
+        "native_min_upa_km2": 50
+      }
+    },
+    "width": {
+      "guard_radius_m": 500.0,
+      "guard_upa_ratio": [
+        0.5,
+        2.0
+      ],
+      "guard_min_points": 2,
+      "fallback": {
+        "a": 2.5485,
+        "b": 0.5,
+        "source": "S3 wemp.py：n=1727，a=2.5477；bootstrap 5–95% a 约 ±4%"
+      },
+      "min_m": 30.0,
+      "max_m": 400.0,
+      "use_mask_width": false
+    },
+    "depth": {
+      "fit_windows_km": [
+        20
+      ],
+      "compare_windows_km": [
+        5,
+        10,
+        30,
+        40
+      ],
+      "n_manning": 0.035,
+      "side_wall_ratio": 0.35,
+      "bottom_width_ratio": 0.3,
+      "min_m": 1.0,
+      "max_m": 12.0,
+      "anchors": {
+        "80703400": {
+          "D_m": 8.081,
+          "upa_km2": 1880.4,
+          "note": "在妙"
+        },
+        "80703500": {
+          "D_m": 8.452,
+          "upa_km2": 3090.5,
+          "note": "那堪"
+        },
+        "80704000": {
+          "D_m": 6.648,
+          "upa_km2": 4280.5,
+          "note": "宁明"
+        }
+      },
+      "upa_power_extrapolation": 0.3
+    },
+    "burn": {
+      "taper_bottom_ratio": 0.15,
+      "only_channel_mask": false,
+      "max_depth_m": 12.0
+    },
+    "bankfull_gate": {
+      "tolerance": 0.5,
+      "stations": {
+        "80703400": {
+          "z_bankfull_m": 131.478,
+          "q_bankfull_m3s": 813,
+          "z_kink_boot_p5_p95": [
+            126.63,
+            131.92
+          ]
+        },
+        "80703500": {
+          "z_bankfull_m": 132.269,
+          "q_bankfull_m3s": 2079,
+          "z_kink_boot_p5_p95": [
+            126.38,
+            132.28
+          ]
+        },
+        "80704000": {
+          "z_bankfull_m": 113.514,
+          "q_bankfull_m3s": 531,
+          "z_kink_boot_p5_p95": [
+            111.62,
+            116.23
+          ]
+        }
+      },
+      "exempt": {
+        "80704100": {
+          "z_bankfull_m": 111.075,
+          "q_bankfull_m3s": 944,
+          "reason": "左江回水控制（DEM 20 km 坡降 0，S 不可识别）"
+        }
+      },
+      "n_channel": 0.035
+    }
+  },
+  "extra": {
+    "corridor_pixels": 436502,
+    "gate_pass": true,
+    "checks": {
+      "permanent_water_pct": 97.19
+    }
+  }
+}

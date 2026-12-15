@@ -17,6 +17,16 @@ STATION_META = {
     "80704400": ("那派", "明江", 107.70870, 22.053433),
     "80702800": ("平江", "明江", 107.99070, 21.984160),
     "807F6505": ("桐棉", "明江", 107.30550, 21.818890),
+    # 左江（宁明/县城下游汇入左江，E2 用于回水与 E1 边界核对）
+    "80702400": ("崇左", "左江", 107.333333, 22.416667),
+    "80702200": ("龙州", "左江", 106.866667, 22.350000),
+    "80702600": ("扶绥", "左江", 107.900000, 22.650000),
+}
+
+# 站点流域面积（km²，ST_STBPRP_B 的 DRNA 字段；空格缺失）
+DRAINAGE_AREA_KM2 = {
+    "80704000": 4281.0, "80702400": 26823.0, "80702600": 30942.0,
+    "80702200": 12465.0,
 }
 
 BAD_HOUR_STEP = 3.0   # 单步跳变阈值 m/h
@@ -69,7 +79,13 @@ def qc_station(g: pd.DataFrame) -> pd.DataFrame:
     """逐站质检：排序、缺测、恒值、跳变、插补。"""
     g = g.sort_values("time").drop_duplicates("time").reset_index(drop=True)
     full = pd.date_range(g["time"].min(), g["time"].max(), freq="h", tz=TZ)
+    # reindex 会新增缺测行，元数据列必须补齐，否则新的插补行 station_id 为空，
+    # 下游按站点筛选时会被丢掉（2026-12-15 发现：宁明 E2 的 8 个插补行因此从长表消失）。
+    meta = {c: g[c].dropna().iloc[0] for c in ("station_id", "name", "river", "lon", "lat")
+            if c in g.columns and g[c].notna().any()}
     g = g.set_index("time").reindex(full).rename_axis("time").reset_index()
+    for c, v in meta.items():
+        g[c] = g[c].fillna(v)
     g["qc_flag"] = ""
     g["interpolated"] = False
     # 恒值（Z 连续 6 h 以上不变）

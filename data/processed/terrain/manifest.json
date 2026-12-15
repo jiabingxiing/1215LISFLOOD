@@ -1,0 +1,52 @@
+{
+  "script": "scripts/02_dem.py",
+  "created_utc": "2026-12-15T14:10:49Z",
+  "git_commit": "cb056edd8285f84accc94b71eba3a297af56ee13",
+  "inputs": [
+    {
+      "path": "/data/xiongjiabing/Datasets/0101 五省区DEM/广西/广西.tif",
+      "sha256": "c621f4681a65cb2c288d769f8edff5463fa150062940fe71a19df27ee69aadbf"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/interim/glo30/Copernicus_DSM_COG_10_N21_00_E106_00_DEM.tif",
+      "sha256": "dbeb6ec0b5c0cef81232bfe79f7480fe5332294313ead4ef1762d17f189fb555"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/interim/glo30/Copernicus_DSM_COG_10_N21_00_E107_00_DEM.tif",
+      "sha256": "c73a8e5af9acb452280145a80e3f1a312dee5ff72068590c283d18deac442dd1"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/interim/glo30/Copernicus_DSM_COG_10_N22_00_E106_00_DEM.tif",
+      "sha256": "391f59daaaff4f79fa0ef797c8200f83357b83e707b0bdb89e08668964bd9ae7"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/interim/glo30/Copernicus_DSM_COG_10_N22_00_E107_00_DEM.tif",
+      "sha256": "e0d7ba86d419c6ae9e066015aa638013132d9ae9666f192912e3e56fc79c624f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/terrain/dem_smooth.tif",
+      "sha256": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/terrain/dem.asc",
+      "sha256": "3357cc6b82e7c6d1fde6100c3f4544466451e9ee7eb55fba47f642942a431df1"
+    }
+  ],
+  "params": {
+    "resolution": 12.5,
+    "smooth": {
+      "slope_threshold_m_per_px": 0.8,
+      "median_kernel": 3,
+      "protect_px": 8
+    },
+    "channel_upa_min_km2": 50
+  },
+  "extra": {
+    "bounds": {
+      "xmin": 695514.84375,
+      "ymax": 2485147.6201261147
+    }
+  }
+}

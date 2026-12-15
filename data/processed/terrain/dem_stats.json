@@ -1,0 +1,44 @@
+{
+  "shape": [
+    4300,
+    6720
+  ],
+  "resolution": 12.5,
+  "crs": "EPSG:32648",
+  "bounds": {
+    "xmin": 695514.84375,
+    "xmax": 779514.84375,
+    "ymin": 2431397.6201261147,
+    "ymax": 2485147.6201261147
+  },
+  "diff_main_minus_glo30": {
+    "n_pairs": 28895980,
+    "diff_mean": -24.72153663635254,
+    "diff_median": -24.831100463867188,
+    "diff_std": 6.73652982711792,
+    "diff_p01": -40.818782806396484,
+    "diff_p99": -0.12255218625068665,
+    "bias_median_m": -24.83111572265625,
+    "resid_pct": {
+      "0.1": -33.20444226074219,
+      "1": -15.987701416015625,
+      "5": -8.549972534179688,
+      "50": 0.0,
+      "95": 8.014862060546875,
+      "99": 24.704915313720676,
+      "99.9": 56.226470886231255
+    },
+    "resid_neg_gt20": 148842,
+    "resid_pos_gt20": 412645
+  },
+  "anomaly_pixels": 561487,
+  "valid_pixels": 28896000,
+  "nodata_value": -9999.0,
+  "anomaly_decision": "登记但不掩膜：异常为去偏后 |resid|>20 m 与 DEM 负值，与 GLO-30 的差含地形/地表类型系统差（WorldCover 类别中位差一致），掩膜会连片删除河槽两侧台地；已核对河槽走廊内仅 0.5% 像元为异常。",
+  "anomaly_method": "bias-corrected |resid|>20 m (PLAN 6.6); raw |diff|>20 also recorded",
+  "pits": 12741,
+  "pit_filled_cells": 392101,
+  "trim_rows": 4300,
+  "channel_pixels": 352377,
+  "main_dem_sha256": "c621f4681a65cb2c288d769f8edff5463fa150062940fe71a19df27ee69aadbf"
+}
