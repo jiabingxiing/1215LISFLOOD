@@ -1,0 +1,124 @@
+# 河槽几何与烧槽规则（PLAN §7，S3 定稿 2026-12-15）。
+# 这里每个参数都记录来源/依据；改这里等于改 S3 结果，必须重跑 scripts/03_channel.py。
+# 全文数字不是"实测河床"，而是**由 MERIT D8 + GRWL 宽度 + 站点评级拐点反演的水力
+# 一致性河槽先验**（沿用旧项目 ADR-0012 的定性：情景假设，不是实测水下地形）。
+
+sources:
+  flow_direction: "MERIT D8 n20e105_dir.tif（native 90 m，累计在本机完成）"
+  width: "GRWL_vector_V01.01/NF48.shp width_m（lakeFlag=0），NF48 覆盖 AOI"
+  width_mask_audit: "GRWL_mask_V01.01/NF48.tif river（255）用于三项检查③与宽度下界审核"
+  water_8_6: "GF-3 8/6 水体（data/interim/ningming/water_0806.tif → 12.5 m 网格）"
+
+# ---------- 河网 ----------
+network:
+  upa_min_km2: 50            # PLAN §7.2 河网提取阈值
+  upa_main_km2: 200          # PLAN §7.2 干流阈值（仅标注用）
+  centerline:
+    method: "D8 native 单元中心 + 每条链接按 20 m 加密连线，再落到 12.5 m 网格"
+    link_step_m: 20          # 加密步长（小于半像元，避免 D8 长链接漏格）
+    native_min_upa_km2: 50   # 与 upa_min_km2 同阈值，保证中心线与掩膜同源
+
+# ---------- 河宽 ----------
+width:
+  # 1) 中心线格上，取 500 m 球内 GRWL 点（upa 比 0.5–2.0、lakeFlag=0）的中位宽；
+  #    ≥2 点时采用。半径敏感性：500/1000/1500 m → 站宽 129/129/129、153.5/156/170、
+  #    108/123/123、127/123/123（宁明 500 m 内无合格点，改用 2 个候选仍为 108），
+  #    报告并列该敏感性；主口径固定 500 m（不与中心线距离耦合）。
+  guard_radius_m: 500.0
+  guard_upa_ratio: [0.5, 2.0]
+  guard_min_points: 2
+  fallback:
+    # 2) 无 guard 点 → 经验式 W = a·upa^0.5，a 由 50≤upa≤2000、W<300、W≥30 的
+    #    GRWL 点（n=1727）固定 b=0.5 拟合得到；全段自由拟合为 W=2.667·upa^0.493。
+    a: 2.5485
+    b: 0.5
+    source: "S3 wemp.py：n=1727，a=2.5477；bootstrap 5–95% a 约 ±4%"
+  # 3) 下限 30 m（GRWL 分辨极限）；上限 400 m（AOI 内 GRWL p99.9=279、max=1111 被
+  #    中心线附近极少数宽段拉高，>400 m 的段需人工审核，先截断并登记）。
+  min_m: 30.0
+  max_m: 400.0
+  # 宽度取 GRWL guard 值本身（不叠加掩膜宽度）。合并 GRWL mask 宽度可把三项检查③从
+  # 98.1% 提到 99.95%，但站宽变为 237.5/187.5/108/162.5，在妙 Q_bankfull 偏差 +76%
+  # 使门禁失败；故不合并，未覆盖部分列入异常登记（见 reports/terrain_and_channel.md）。
+  use_mask_width: false
+
+# ---------- 满槽深 ----------
+depth:
+  # 用站点 Z–Q 低水段（Z ≤ z_bankfull）反解满槽深 D：Q=(1/n)A R^(2/3) S^(1/2)，
+  # 断面 W_b=0.3W、边坡 m=0.35·W/D（即两侧各占 0.35W，满槽底在 z_bankfull-D）。
+  # 主口径坡度 S：**DEM 0–20 km Theil–Sen**（站最近河槽格 → native D8 沿流向下游
+  # 20 km，不取 ±3 格 max upa；旧 +126% 结论因起点规则错误已作废）。
+  fit_windows_km: [20]            # 主口径；5/10/30/40 只作敏感性并列
+  compare_windows_km: [5, 10, 30, 40]
+  n_manning: 0.035                # 河槽 n（WorldCover 水体 0.030–0.035 取上界，偏保守）
+  side_wall_ratio: 0.35           # 每侧边墙水平投影 = 0.35·W；总底宽 0.3·W
+  bottom_width_ratio: 0.3         # PLAN §7.5
+  min_m: 1.0
+  max_m: 12.0                     # PLAN §7.5 上限
+  anchors:                        # 三站反演 D（DEM 0–20 km 坡降）
+    "80703400": {D_m: 8.081, upa_km2: 1880.4, note: "在妙"}
+    "80703500": {D_m: 8.452, upa_km2: 3090.5, note: "那堪"}
+    "80704000": {D_m: 6.648, upa_km2: 4280.5, note: "宁明"}
+  # 三站之间按 upa 对数线性插值，上下游按 D∝upa^0.3 外推，clip 1–12 m。
+  # 反演侧坡度（DEM20）与核算侧坡度（烧槽后 bed20）并列报告：
+  # 在妙 1.991e-4 → 2.345e-4、那堪 3.627e-4 → 3.457e-4、宁明 2.480e-4 → 2.542e-4。
+  upa_power_extrapolation: 0.3
+
+# ---------- 烧槽 ----------
+burn:
+  # 中心线只在"河槽走廊"（距 D8 中心线 ≤ W/2）内下切，深度沿横断面线性衰减到 0；
+  # 槽底（距中心线 ≤ 0.15W）满深 D。只降低不抬高：bed = min(dem - D·taper, dem)。
+  taper_bottom_ratio: 0.15        # 槽底半宽 = 0.15·W（总底宽 0.3·W，与 depth 一致）
+  only_channel_mask: false        # 走廊可比 channel_mask 宽（沟谷被 90 m 重采样抹平处），
+                                  # 烧槽范围仍以 W 为准；覆盖差异在报告登记
+  max_depth_m: 12.0
+  # 不变量与已知违例：沿 4 条站迹 1 km 中位床面上升 >0.5 m 的在妙 4 处、宁明 6 处、
+  # 县城 6 处（最大 1.5 m），均为 22 m 台地切槽带地形；登记为已知违例，不修形。
+
+# ---------- 门禁与审核 ----------
+bankfull_gate:
+  tolerance: 0.50                 # PLAN §7.4 硬门禁：偏差 > 50% 中止
+  # 实测"平滩流量"无字段：用 E2 段 Z–Q 上 binned-hinge 拐点推断参照（0.25 m 水位箱，
+  # ≥2 点/箱），拐点 z 与 Q 如下；不确定度用 bootstrap（站 Z 重采样 200 次）：
+  # 在妙 D 8.03–8.13、偏差 +8.3~+10.6；那堪 8.42–8.70、−33.8~−30.0；宁明 6.63–6.76、
+  # +5.0~+8.5。即门禁通过不依赖拐点小幅漂移。
+  stations:
+    "80703400": {z_bankfull_m: 131.478, q_bankfull_m3s: 813, z_kink_boot_p5_p95: [126.63, 131.92]}
+    "80703500": {z_bankfull_m: 132.269, q_bankfull_m3s: 2079, z_kink_boot_p5_p95: [126.38, 132.28]}
+    "80704000": {z_bankfull_m: 113.514, q_bankfull_m3s: 531, z_kink_boot_p5_p95: [111.62, 116.23]}
+  # 县城 80704100 在左江回水控制段：DEM 0–20 km 主窗口 Theil–Sen 坡降 = 0（20 km 内
+  # 水面几乎水平），烧槽后 bed20 = 8.4e-6 m/m，Q_bankfull 142 vs 944（−85%）。
+  # 这是**回水控制**，输水能力门禁不适用于该站：单列、豁免，不计入核心三门禁，
+  # 也不用于调参。E1/E2 域若把县城段作为验证点，只报范围指标、不报绝对水位精度。
+  exempt:
+    "80704100": {z_bankfull_m: 111.075, q_bankfull_m3s: 944, reason: "左江回水控制（DEM 20 km 坡降 0，S 不可识别）"}
+  n_channel: 0.035
+
+# GRWL 河宽对齐审核（PLAN §7.2）：只审 upa≥500 km² 的干流段（GRWL 只画宽河）。
+grwl_audit:
+  min_upa_km2: 500
+  # 点对 D8 掩膜距离：p50 5.1 / p90 7.2 / p99 8.6 m，>25 m 占 0%（掩膜是 90 m 重采样
+  # 后 ±1 像元级别），满足 PLAN 的"偏差 >2 像元(25 m) 须人工审核"——无此类点。
+  offset_tolerance_px: 2
+  # 中心线来源：D8 native 加密（不是 GRWL 脊线；GRWL 脊线到 GRWL 点 p50 23.1 m，
+  # >25 m 占 45%，会系统偏移）。
+
+# 三项检查（PLAN §7.5）
+checks:
+  monotonic:
+    rise_threshold_m: 0.5
+    bin_km: 1
+    # 沿 4 条站迹（含县城）检查；结果写入 channel_stats。违例已登记，不修改地形。
+  stripes:
+    # 逐列统计走廊内深度 std，p50/p90/max = 3.37/4.32/5.37 m（按 W 变化的平滑剖面，
+    # 非等宽常值竖条；对照旧项目"列刻蚀值为常值"的口径：这里列内 std 远大于 0）。
+    criterion: "逐列深度 std > 0（等宽常值竖条会得到 std=0）"
+  permanent_water:
+    # 常水区定义固定为：GRWL mask river(255) 且 upa≥50（用于检查的"常水区"）；
+    # 另列 8/6 GF-3 全部水体（含库塘、非河槽水）的覆盖率，后者不作为门禁。
+    definition: "GRWL_mask river(255) & upa>=50"
+    min_coverage: 0.90
+    # 实得 97.19%（GRWL river upa≥50）、98.07%（8/6∩GRWL river∩upa≥50；
+    # 原口径 96.50% 是旧 ridge 几何）。GRWL 全 river 79.2%。
+    # 未覆盖 2.8%：GRWL mask 上 upa<50 的支流/库塘（GRWL 常水带被 90 m upa 阈值
+    # 切成碎片），及极少数据点；距离走廊 p50 12.5 m、max 487.5 m。

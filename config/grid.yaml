@@ -1,16 +1,23 @@
 # 计算网格（唯一来源）。
-# 投影 EPSG:32648 (UTM 48N)。域范围由 AOI(events.yaml) 投影并向外对齐到
-# 主 DEM 的 12.5 m 原生网格；脚本 02_dem.py 会核验并使 12.5/25/50 三层嵌套。
+# 域：AOI 经度 106.90–107.70E；纬度北界 22.45N；南界受主 DEM 有效范围约束
+# （广西.tif 在 21.97N 以南为 NoData，属越南一侧），取有数据区（约 21.98N）。
+# 每一事件的域在模型构建时再按上游边界收缩（E2 收到那堪上游 ~1 km，E1 收到
+# 宁明上游 ~1 km），见 config/sites.yaml 与 case.py。
 crs: EPSG:32648
-resolution: 12.5          # 原生网格
-anchor: native_dem         # 对齐方式：与主 DEM 像元边界对齐
+resolution: 12.5
 resolutions: [50, 25, 12.5]
 default_resolution: 50
 final_resolution: 12.5
 nodata_elevation: -9999
-# 平滑与伪洼地参数（S2）
+max_trim_blocks: 4
+# 平滑与伪洼地参数
 smooth:
-  slope_threshold_m_per_px: 0.6
+  slope_threshold_m_per_px: 0.8
   median_kernel: 3
-  buffer_from_channel_px: 2
-  max_fill_depth_m: 3.0
+  protect_px: 8
+channel:
+  upa_min_km2: 50
+  upa_main_km2: 200
+  min_width_m: 30
+  max_depth_m: 12
+  side_slope: 2.0

@@ -85,3 +85,35 @@ def resample_nearest(arr: np.ndarray, transform, out_shape, out_transform) -> np
     src_r = np.clip(src_r, 0, arr.shape[0] - 1)
     src_c = np.clip(src_c, 0, arr.shape[1] - 1)
     return arr[np.ix_(src_r, src_c)]
+
+
+def upa_native(cache: str, dirn_path: str):
+    """在 MERIT 原生 90 m 网格上累计汇水面积（结果缓存为 .npy）。
+
+    说明：直接把 D8 方向最近邻重采样到 12.5 m 会破坏拓扑（实测最大 upa 仅
+    86 km²，而原生网格 6xxx km²），因此先在原生网格累计，再把 upa 场重采样。
+    """
+    import os
+    import rasterio
+    if os.path.exists(cache):
+        return np.load(cache)
+    with rasterio.open(dirn_path) as ds:
+        dirn = ds.read(1)
+        tr = ds.transform
+    area = cell_area_km2_deg(dirn.shape, tr)
+    upa = d8_accumulate(dirn, area)
+    np.save(cache, upa)
+    return upa
+
+
+def resample_upa(upa: np.ndarray, src_transform, shape, dst_transform,
+                 resampling: str = "nearest") -> np.ndarray:
+    """把原生 upa 场重采样到目标网格。"""
+    from rasterio.warp import Resampling, reproject
+    dst = np.full(shape, 0.0, dtype=np.float32)
+    reproject(source=upa.astype(np.float32), destination=dst,
+              src_transform=src_transform, src_crs="EPSG:4326",
+              dst_transform=dst_transform, dst_crs="EPSG:32648",
+              resampling=Resampling.bilinear if resampling == "bilinear" else Resampling.nearest,
+              dst_nodata=0.0)
+    return dst
