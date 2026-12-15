@@ -1,0 +1,16 @@
+# 计算网格（唯一来源）。
+# 投影 EPSG:32648 (UTM 48N)。域范围由 AOI(events.yaml) 投影并向外对齐到
+# 主 DEM 的 12.5 m 原生网格；脚本 02_dem.py 会核验并使 12.5/25/50 三层嵌套。
+crs: EPSG:32648
+resolution: 12.5          # 原生网格
+anchor: native_dem         # 对齐方式：与主 DEM 像元边界对齐
+resolutions: [50, 25, 12.5]
+default_resolution: 50
+final_resolution: 12.5
+nodata_elevation: -9999
+# 平滑与伪洼地参数（S2）
+smooth:
+  slope_threshold_m_per_px: 0.6
+  median_kernel: 3
+  buffer_from_channel_px: 2
+  max_fill_depth_m: 3.0

@@ -1,0 +1,21 @@
+{
+  "script": "scripts/04_hydro.py",
+  "inputs": [
+    "/data/xiongjiabing/Datasets/洪涝相关数据/广西河道水情_20260703-20260710.xlsx",
+    "/data/xiongjiabing/Datasets/洪涝相关数据/2026年紫檀期间_广西站点逐小时河道水情.xlsx"
+  ],
+  "params": {
+    "max_gap_h": 2,
+    "jump_threshold_m_per_h": 3
+  },
+  "stations": [
+    "80702800",
+    "80703300",
+    "80703400",
+    "80703500",
+    "80704000",
+    "80704100",
+    "80704400",
+    "807F6505"
+  ]
+}

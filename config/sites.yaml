@@ -1,0 +1,26 @@
+# 站点角色：边界站与验证站互斥（PLAN §8）
+events:
+  E2:
+    boundary: 80703500          # 那堪 QVAR
+    validation_primary: 80704100  # 宁明县城
+    validation_secondary: 80704000 # 宁明
+    reference_only: [80703300, 80703400, 80704400, 80702800, 807F6505]
+  E1:
+    boundary: 80704000          # 方案 A：宁明
+    validation_primary: 80704100
+    validation_secondary: []
+    reference_only: [80704000]
+    gf3_extent: true
+# 板祝（派连河）站点仅有 shp 峰值，无法逐时；记录坐标用于峰值核对
+paizhu:
+  name: 板祝
+  lon: 107.0593
+  lat: 22.0931
+  peak_jul: 109.70
+  peak_aug: 123.66
+stations:
+  "80703300": {name: 上思, lon: 107.98331, lat: 22.14793, note: "Q 全缺"}
+  "80703400": {name: 在妙, lon: 107.67952, lat: 22.09619}
+  "80703500": {name: 那堪, lon: 107.60000, lat: 22.08333}
+  "80704000": {name: 宁明, lon: 107.20000, lat: 22.116667}
+  "80704100": {name: 宁明县城, lon: 107.07190, lat: 22.14030}
