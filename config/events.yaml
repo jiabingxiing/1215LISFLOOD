@@ -1,0 +1,15 @@
+# 事件窗口与 AOI（唯一参数来源；脚本不得硬编码）
+# 时间一律为 Asia/Shanghai 本地时间的日期边界；下载/检索时转为 UTC。
+aoi:
+  lon_min: 106.90
+  lon_max: 107.70
+  lat_min: 21.60
+  lat_max: 22.45
+
+imerg:
+  short_name: GPM_3IMERGHHL   # Late，滚动更新；Final(GPM_3IMERGHH) 止于 2025-09-30，不可用于 2026 年事件
+  version: "07"
+  # 含 spin-up 余量
+  windows:
+    E2: ["2026-07-01", "2026-07-13"]   # [起, 止)，含 7/1~7/12
+    E1: ["2026-08-18", "2026-08-29"]   # 含 8/18~8/28

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/imerg/
+data/raw/era5/
+logs/
+runs/*/*/res.*
+runs/*/*/*.wd
+runs/*/*/*.max
+runs/*/*/*.maxtm
+runs/*/*/*.inittm
+runs/*/*/*.totaltm
+*.hdf5
+*.HDF5
+models/lisflood-fp-8.3/

@@ -1,0 +1,15 @@
+[project]
+name = "lfp-mingjiang"
+version = "0.1.0"
+description = "明江（宁明）2026 年洪水 LISFLOOD-FP 8.3 GPU 二维水动力推演"
+requires-python = ">=3.11"
+dependencies = [
+    "earthaccess>=1.0",
+    "h5py>=3.10",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
