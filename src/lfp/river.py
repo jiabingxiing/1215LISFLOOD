@@ -60,7 +60,7 @@ def _d8_accumulate(dirn: np.ndarray, area_km2: np.ndarray) -> np.ndarray:
 
 
 def d8_accumulate(dirn: np.ndarray, area_km2: np.ndarray) -> np.ndarray:
-    """拓扑排序一次累计上游汇水面积（输入似元面积 km²）。"""
+    """拓扑排序一次累计上游汇水面积（输入像元面积 km²）。"""
     return _d8_accumulate(dirn.astype(np.uint8), area_km2.astype(np.float32))
 
 
@@ -71,3 +71,17 @@ def cell_area_km2_deg(shape, transform) -> np.ndarray:
     dlat = np.deg2rad(abs(transform.e))
     rows = (R * dlon * np.cos(np.deg2rad(lat)) * R * dlat).astype(np.float64)
     return np.repeat(rows[:, None], shape[1], axis=1)
+
+
+def resample_nearest(arr: np.ndarray, transform, out_shape, out_transform) -> np.ndarray:
+    """栅格最近邻重采样到目标网格（用坐标查询，避免引入 warp 依赖）。"""
+    ny, nx = out_shape
+    rows = np.arange(ny) + 0.5
+    cols = np.arange(nx) + 0.5
+    xs = out_transform.c + cols * out_transform.a
+    ys = out_transform.f + rows * out_transform.e
+    src_c = np.floor((xs - transform.c) / transform.a).astype(int)
+    src_r = np.floor((ys - transform.f) / transform.e).astype(int)
+    src_r = np.clip(src_r, 0, arr.shape[0] - 1)
+    src_c = np.clip(src_c, 0, arr.shape[1] - 1)
+    return arr[np.ix_(src_r, src_c)]

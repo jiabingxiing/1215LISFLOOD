@@ -13,3 +13,10 @@ runs/*/*/*.totaltm
 *.hdf5
 *.HDF5
 models/lisflood-fp-8.3/
+data/interim/glo30/
+data/interim/*.npy
+data/interim/*.tif
+data/processed/
+data/raw/
+models/lisflood-fp-8.3/build*/
+models/lisflood-fp-8.3/quick_test_work*/
