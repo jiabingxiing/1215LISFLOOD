@@ -1,0 +1,44 @@
+diff --git a/source/CMakeLists.txt b/source/CMakeLists.txt
+index 37a8151..7f27591 100644
+--- a/source/CMakeLists.txt
++++ b/source/CMakeLists.txt
+@@ -202,9 +202,12 @@ if (OpenMP_CXX_FOUND)
+ endif()
+ 
+ if (UNIX AND NOT APPLE)
+-	find_package(NUMA REQUIRED)
+-	target_include_directories(lisflood-base INTERFACE ${NUMA_INCLUDE_DIRS})
+-	target_link_libraries(lisflood-base INTERFACE ${NUMA_LIBRARIES})
++	find_package(NUMA QUIET)
++	if (NUMA_FOUND)
++		target_include_directories(lisflood-base INTERFACE ${NUMA_INCLUDE_DIRS})
++		target_link_libraries(lisflood-base INTERFACE ${NUMA_LIBRARIES})
++		target_compile_definitions(lisflood-base INTERFACE HAVE_NUMA=1)
++	endif()
+ endif()
+ 
+ if (_NETCDF)
+diff --git a/source/lisflood2/lisflood_processing.cpp b/source/lisflood2/lisflood_processing.cpp
+index cea67e7..09e9bf4 100644
+--- a/source/lisflood2/lisflood_processing.cpp
++++ b/source/lisflood2/lisflood_processing.cpp
+@@ -18,8 +18,10 @@ ITERATEQ and UPDATEH
+ 
+ #ifdef __unix__
+ #include <sched.h>
++#ifdef HAVE_NUMA
+ #include <numa.h>
+ #endif
++#endif
+ 
+ void CopyToSubSubGridFlowInfo(int grid_index, int grid_index_next, int flow_index, NUMERIC_TYPE g,
+ 	NUMERIC_TYPE grid_flow_distance, //grid_flow_distance is the distance between cell centres (meander coeffecient determines effective sg_flow_effective_distance)
+@@ -1726,7 +1728,7 @@ void Fast_MainInit(Fnames *Fnameptr, Files *Fptr, States *Statesptr, Pars *Parpt
+ 	}
+ 	if (verbose == ON) printf("OMP thread count: %d\n", thread_count);
+ 
+-#ifdef __unix__
++#ifdef HAVE_NUMA
+ 	int* numa_nodes = (int*)memory_allocate(sizeof(int)*thread_count);
+ #pragma omp parallel default(shared)
+ 	{

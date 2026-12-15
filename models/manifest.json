@@ -1,0 +1,13 @@
+{
+  "lisford_fp": {
+    "repo": "https://github.com/ihaseeburrehman/LISFLOOD-FP-8.3",
+    "commit": "5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1",
+    "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "config": "config.float.cmake",
+    "cuda_arch": "90",
+    "gpu_binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+    "cpu_binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+    "patches": ["0001-numa-optional.patch", "0002-acc-snapshot-wait.patch"],
+    "quick_test": "logs/s1_quick_test.log (QUICK TEST PASSED)"
+  }
+}
