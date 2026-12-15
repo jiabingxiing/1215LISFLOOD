@@ -392,6 +392,10 @@ def depth_field(upa, anchors: dict, exponent: float = 0.3, dmin: float = 1.0,
         t = ((np.log(upa[m]) - np.log(anchors[a][0]))
              / (np.log(anchors[b][0]) - np.log(anchors[a][0])))
         out[m] = np.exp(np.log(anchors[a][1]) + t * (np.log(anchors[b][1]) - np.log(anchors[a][1])))
+    # 中间锚点的 upa 恰好等于站点值时，上面的开区间不含该值（2026-12-15 发现：
+    # 那堪锚点格被赋 0 → clip 成 1.0 m）。锚点格必须直接赋反演值。
+    for k in keys:
+        out[upa == anchors[k][0]] = anchors[k][1]
     return np.clip(out, dmin, dmax)
 
 
