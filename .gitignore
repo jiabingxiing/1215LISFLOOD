@@ -20,3 +20,7 @@ data/processed/
 data/raw/
 models/lisflood-fp-8.3/build*/
 models/lisflood-fp-8.3/quick_test_work*/
+# S9 算例的大栅格（可由 09_case.py 重新生成，体积 10–30 MB/算例）
+runs/*/*/dem.asc
+runs/*/*/manning.asc
+runs/*/*/start.wd

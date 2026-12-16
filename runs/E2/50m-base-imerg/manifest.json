@@ -1,0 +1,140 @@
+{
+  "event": "E2",
+  "resolution_m": 50.0,
+  "tag": "base",
+  "rain_source": "imerg",
+  "grid": {
+    "ny": 1075,
+    "nx": 1485,
+    "trim_to_col": 1485
+  },
+  "sim_start": "2026-07-01 00:00:00+08:00",
+  "event_start": "2026-07-03 00:00:00+08:00",
+  "event_end": "2026-07-10 23:00:00+08:00",
+  "n_hours": 240,
+  "spinup_hours": 48,
+  "boundary_station": "80703500",
+  "validation_primary": "80704100",
+  "initial_condition": {
+    "n_wet": 14432,
+    "n_dry": 1581943,
+    "h_min": 0.5,
+    "h_median": 0.5,
+    "h_max": 1.800261378288269,
+    "frac": 0.5,
+    "method": "S3 设计断面深度 × frac（非干格起算）"
+  },
+  "bci": [
+    "P 769739.84 2444372.62 QVAR upstream",
+    "P 695539.84 2471072.62 QVAR zuojiang",
+    "N 743514.84 743614.84 FREE -1",
+    "N 744264.84 744364.84 FREE -1",
+    "N 744764.84 745914.84 FREE -1"
+  ],
+  "upstream": {
+    "station": "80703500",
+    "name": "那堪",
+    "cell": [
+      815,
+      1484
+    ],
+    "xy": [
+      769739.84,
+      2444372.62
+    ],
+    "upa_km2": 3087.4,
+    "q_max": 5760.0,
+    "kind": "QVAR(measured)",
+    "qvar_note": "PS_value = Q/dx"
+  },
+  "zuojiang": {
+    "station": "80702200",
+    "name": "龙州",
+    "cell": [
+      281,
+      0
+    ],
+    "xy": [
+      695539.84,
+      2471072.62
+    ],
+    "upa_km2": 13090.7,
+    "q_max": 1380.0,
+    "kind": "QVAR(measured)"
+  },
+  "outlets": [
+    {
+      "cols": [
+        960,
+        961
+      ],
+      "upa_km2": 27525.7
+    },
+    {
+      "cols": [
+        975,
+        976
+      ],
+      "upa_km2": 27543.6
+    },
+    {
+      "cols": [
+        985,
+        1007
+      ],
+      "upa_km2": 27545.9
+    }
+  ],
+  "north_closed_n": 19,
+  "side_borders": {
+    "south": "closed(dry)",
+    "east_except_inflow": "closed(dry)",
+    "note": "PLAN §12.3 禁止四边全 FREE"
+  },
+  "rain_domain": {
+    "n_lat": 6,
+    "n_lon": 9,
+    "lon_range": [
+      106.894,
+      107.621
+    ],
+    "lat_range": [
+      21.966,
+      22.461
+    ],
+    "full_aoi_total_mm": 247.1
+  },
+  "rain": {
+    "source": "imerg",
+    "kind": "net_scs",
+    "n_hours": 240,
+    "total_mm": 233.9,
+    "net_mm": 124.3,
+    "max_mm_h": 7.92,
+    "note": "recomputed over trimmed domain: 6x9 IMERG cells, lon 106.894-107.621, lat 21.966-22.461"
+  },
+  "params": {
+    "resroot": "res",
+    "dirroot": ".",
+    "DEMfile": "dem.asc",
+    "manningfile": "manning.asc",
+    "startfile": "start.wd",
+    "bcifile": "model.bci",
+    "bdyfile": "model.bdy",
+    "rainfall": "net_rain.rain",
+    "sim_time": "864000",
+    "initial_tstep": "5",
+    "cfl": "0.7",
+    "depththresh": "1e-3",
+    "massint": "60",
+    "saveint": "1800",
+    "maxint": "864000",
+    "nodata_elevation": "-9999.0",
+    "drain_nodata": null,
+    "ascii_out": null,
+    "output_precision": "3",
+    "acceleration": null,
+    "cuda": null,
+    "stagefile": "stage.stage"
+  }
+}
