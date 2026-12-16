@@ -86,6 +86,31 @@ def initial_depth_from_design(depth: np.ndarray, ch: np.ndarray,
     return h, stats
 
 
+def initial_depth_flat_wse(bed: np.ndarray, corridor: np.ndarray,
+                           wse_ref: np.ndarray, max_depth: float = 12.0):
+    """平水面初场：给每个走廊格 h = max(0, WSE_ref − bed)，漫滩干。
+
+    为什么不能用 `h = frac × burn`（S9 旧口径）：
+    `burn = dem0 − bed` 在横断面上从槽心到岸边递减，直接乘 frac 会让
+    **槽心水深大、岸边水深小**，于是水面高程 `bed + h` 在槽心最低、岸边最高
+    ——横断面水面**倒置**。第一步 dt=5 s 内水从岸边向槽心塌落，产生
+    38 m 涌高与 8.5×10⁶ m³ 虚假体积（smoke 实测），E_mass 直接超限。
+    正确做法：先在参考断面上定一个水平水面高程 `WSE_ref`，再 `h = WSE_ref − bed`。
+
+    wse_ref: 与 bed 同形的参考水面高程场（例如「最近中心线格 bed + frac·D」）。
+    """
+    h = np.clip(wse_ref - bed, 0.0, max_depth)
+    h = np.where(corridor, h, 0.0).astype(np.float32)
+    wet = h > 0.05
+    stats = dict(
+        n_wet=int(wet.sum()), n_dry=int((~wet).sum()),
+        h_min=float(h[wet].min()) if wet.any() else 0.0,
+        h_median=float(np.median(h[wet])) if wet.any() else 0.0,
+        h_max=float(h[wet].max()) if wet.any() else 0.0,
+        method="平水面初场：h = max(0, WSE_ref − bed)（走廊内），漫滩干")
+    return h, stats
+
+
 def steady_state_reached(series: np.ndarray, hours_per_step: float,
                          tol_m_per_day: float = 0.01) -> tuple[bool, dict]:
     """判定预热是否达到稳态：末段水位的日漂移 < tol。

@@ -84,6 +84,12 @@ initial:
   forbid_dry_start: true
 
 # 出口离验证区距离核算（旧项目教训：宁明 83% 从东缘排走）
+# 出口段 upa 阈值。北边界用 3000：明江汇入段 upa 6254（cols 2487–2493）必须开成
+# FREE，否则明江被北边界挡住（S11 实测：县城壅到 17 m、NSE_rise=−0.58、峰现晚 27 h）。
+# 东边界仍用 20000（那里还有支流/入流段，不能全开）。
+border_outlet_min_upa_km2: 20000
+border_outlet_min_upa_north_km2: 3000
+
 outlet_distance_check:
   # 实测：县城 35.4 km、宁明 37.3 km（沿行数×12.5 m 到北边界）
   min_km_from_validation: 50      # PLAN §12.2 建议值；实际 35–37 km，未达标但已登记

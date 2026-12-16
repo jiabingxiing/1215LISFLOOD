@@ -24,3 +24,21 @@ models/lisflood-fp-8.3/quick_test_work*/
 runs/*/*/dem.asc
 runs/*/*/manning.asc
 runs/*/*/start.wd
+
+# S11 求解器输出（体积大、可重跑；元数据 manifest/eval.json 仍入库）
+runs/*/*/*.Qx
+runs/*/*/*.Qy
+runs/*/*/run.log
+runs/*/*/res-*.wd
+runs/E2/50m-calib_*/
+runs/E2/50m-s11fine-*/
+runs/E2/50m-corr6-*/res-*
+runs/E2/50m-corr7-*/res-*
+runs/E2/50m-s11best-*/res-*
+runs/E2/50m-base-*/res-*
+runs/E2/*-spin/res-*
+runs/E2/*-spin/start.wd
+runs/E2/*-spin/start_steady.wd
+runs/E2/*-spin/dem.asc
+runs/E2/*-spin/manning.asc
+runs/E2/*-spin/run.log

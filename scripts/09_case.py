@@ -37,7 +37,9 @@ from rasterio.windows import Window
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from lfp.boundary import east_inflow_q, initial_depth_from_design, load_cfg
+from lfp.metrics import read_asc_plain
+from lfp.boundary import (east_inflow_q, initial_depth_flat_wse,
+                          initial_depth_from_design, load_cfg)
 from lfp.losses import green_ampt, scs_net_rain
 from lfp.case import validate_par, write_bdy, write_par
 from lfp.io import write_asc, write_json
@@ -84,8 +86,21 @@ def main() -> int:
     ap.add_argument("--source", default="imerg", choices=["imerg", "era5"])
     ap.add_argument("--rain", default="net_scs", choices=["rain_total", "net_scs", "net_ga"])
     ap.add_argument("--alpha", type=float, default=1.0, help="明江上游外推指数（仅在需要时）")
+    ap.add_argument("--kc", type=float, default=None, help="河槽糙率乘子（0.8–1.2），缺省读 config")
+    ap.add_argument("--kf", type=float, default=None, help="漫滩糙率乘子（0.8–1.2），缺省读 config")
+    ap.add_argument("--saveint", type=float, default=1800.0,
+                    help="快照间隔 s；率定可设很大（如 1e9）以不写 .wd 快照")
+    ap.add_argument("--qoutput", action="store_true", help="写 .Qx/.Qy（边界通量核算）")
+    ap.add_argument("--elevoff", action="store_true", help="不写 .elev 快照（省空间）")
     ap.add_argument("--sim-days", type=float, default=None)
     ap.add_argument("--no-write", action="store_true", help="只检查不落盘")
+    ap.add_argument("--nc", type=float, default=None,
+                    help="河槽 Manning n（PLAN §15：0.030/0.035/0.040/0.050）；缺省读 config")
+    ap.add_argument("--dscale", type=float, default=1.0,
+                    help="满槽深 D 整体缩放（PLAN §15：0.75/1.0/1.25）")
+    ap.add_argument("--start-wd", default=None,
+                    help="外部初始水深文件（PLAN §12.4 稳态预热末态 start_steady.wd）；"
+                         "缺省用平水面初场")
     args = ap.parse_args()
     ev, res, tag = args.event, args.res, args.tag
     f = int(round(res / 12.5))
@@ -100,8 +115,87 @@ def main() -> int:
         with rasterio.open(ROOT / p) as ds:
             return decimate(ds.read(1), f, how), ds.transform, ds.crs
     dem, tr12, crs = load("data/processed/channel/dem_channel_12.5.tif")
-    man, _, _ = load("data/processed/roughness/manning_12.5.tif", "max")
-    ch = decimate(rasterio.open(ROOT / "data/processed/channel/channel_mask_12.5.tif").read(1).astype(float), f, "max") > 0.5
+    # 糙率聚合（S11 预检修正）：**不能**对 12.5 m 的 n 取 max —— 实测那会把
+    # 51.6% 的河槽格赋成漫滩 n（max 会挑到同一 4×4 块里的林地/建成区）。
+    # 正确做法：在 12.5 m 上按分区施加 k_c/k_f，再按「河槽占比 ≥ 0.5 → 河槽 n，
+    # 否则漫滩面积均值」聚合到目标网格。
+    rcfg = yaml.safe_load(open(ROOT / "config/roughness.yaml", encoding="utf-8"))
+    kc = args.kc if args.kc is not None else float(rcfg.get("multipliers", {}).get("k_c", 1.0))
+    kf = args.kf if args.kf is not None else float(rcfg.get("multipliers", {}).get("k_f", 1.0))
+    assert 0.8 <= kc <= 1.2 and 0.8 <= kf <= 1.2, "PLAN §10.3：k_c/k_f 只允许 0.8–1.2"
+    # 烧槽走廊（12.5 m）→ 目标网格。**河槽/糙率/边界都按走廊判定**，不按
+    # channel_mask（upa≥50 的 MERIT 河网掩膜，90 m 重采样后比 GRWL 走廊窄）。
+    # S11 实测：按 channel_mask 的 `chfrac>=0.5` 判定，主河槽只有 62% 格拿到河槽 n，
+    # 沿程平均 n=0.0529（而非 0.035），且 4 邻域下河槽不连通（1739 个碎片），
+    # 洪水波传播比观测慢 ~1.5 倍（宁明峰现晚 12 h、县城晚 30 h）。
+    # 按走廊（corfrac>=0.25）判定：主河槽 100% 拿到河槽 n（平均 0.035），
+    # 4 邻域连通（9 个分量）。
+    dem0_12 = rasterio.open(ROOT / "data/processed/terrain/dem_smooth.tif").read(1)
+    bed12 = rasterio.open(ROOT / "data/processed/channel/dem_channel_12.5.tif").read(1)
+    cor12 = rasterio.open(ROOT / "data/processed/channel/corridor_12.5.tif").read(1).astype(bool)
+    burn12 = np.where(cor12, dem0_12 - bed12, 0.0).astype(np.float32)
+    if args.dscale != 1.0:
+        # PLAN §15：满槽深 D 整体缩放。只缩放**烧槽下切量**（burn），不缩放
+        # 未烧槽的天然 DEM；只降低不抬高（clip≥0）。
+        burn12 = np.clip(burn12 * float(args.dscale), 0.0, None).astype(np.float32)
+        bed12 = (dem0_12 - burn12).astype(np.float32)
+    burn = decimate(burn12, f, "mean")
+    corfrac = decimate(cor12.astype(float), f, "mean")
+    # 河床聚合（S11 预检修正）：50 m 网格对 12.5 m 取 16 子格**均值**会把河岸混进
+    # 河床——实测宁明站 50 m 床面 88.53 m，而 S3 烧槽床面 85.35 m（+3.2 m）、
+    # 在妙 +8 m。河槽变浅 → 输水能力下降 → 洪水波变慢（宁明峰现晚 10 h、
+    # 县城晚 27 h）、漫滩壅高。**河槽格改用「走廊内 12.5 m 子格最小值」**
+    # （保留深槽），漫滩格仍用均值。
+    ny12, nx12 = bed12.shape[0] // f, bed12.shape[1] // f
+    _c = cor12[:ny12 * f, :nx12 * f].reshape(ny12, f, nx12, f)
+    _b = bed12[:ny12 * f, :nx12 * f].reshape(ny12, f, nx12, f)
+    has_c = _c.any(axis=(1, 3))          # 只要 16 子格里有任一走廊格就算河槽格
+    bed_cmin = np.where(_c, _b, np.inf).min(axis=(1, 3))
+    bed_cmin = np.where(np.isfinite(bed_cmin), bed_cmin, dem)
+    dem_mean50 = dem.copy()
+    # 关键：**不能**用 corfrac>=0.25 判定「是否取深槽」。明江在县城以北很窄，
+    # 50 m 格走廊占比常 <0.25，用 0.25 会退回未烧槽 DEM（81–88 m），把 12.5 m
+    # 烧槽深槽（73.5 m）丢掉 → 明江被 8 m 门槛堵死（S11 corr5 实测：明江 t=144h
+    # 只在 (9,619) 有 0.5 m 水，北边界 621–622 全干）。改为「有任一走廊子格即取
+    # 走廊内最小床面」，保留烧槽深槽。
+    dem = np.where(has_c, bed_cmin, dem).astype(np.float32)
+    _bed_agg_note = dict(
+        method="50 m 格内有任一走廊（12.5 m）子格 → 取走廊内最小床面（保留烧槽深槽）；否则取 16 子格均值",
+        why="均值聚合把河岸混入河床：宁明 50m 床面 88.53 vs S3 烧槽床面 85.35（+3.2 m）、"
+            "在妙 +8 m；河槽变浅使洪水波传播偏慢、漫滩壅高",
+        station_bed_50m={"宁明": [round(float(dem[746, 628]), 2),
+                                round(float(dem_mean50[746, 628]), 2)],
+                         "县城": [round(float(dem[707, 364]), 2),
+                                round(float(dem_mean50[707, 364]), 2)]},
+        mean_50m_note="mean 版本仅作对照，不用于模型")
+    # 糙率/初场用走廊判定（ch_rough）；**边界段识别仍用 channel_mask**
+    # （ch = chfrac>=0.5）：upa 是 12.5 m 逐格值，走廊边缘的 upa 很低，用走廊
+    # 做边界会把「那堪上游」误选成 upa 921 的支流段（S11 实测），而正确段
+    # rows 815–816 的 upa=3087。
+    # 边界段识别用**走廊**掩膜（corfrac>=0.25）：channel_mask 的 `chfrac>=0.5`
+    # 在边界行会漏掉窄河道——实测明江出口实际在 50 m 列 621，但 chfrac>=0.5 在
+    # row 0 只认出 622–623，FREE 接不上湿河道（S11 实测：明江被挡住，县城壅到 17 m）。
+    # 走廊掩膜能捕获窄河段（row 0 得 621–622），且与糙率分区同源。
+    ch = corfrac >= 0.25
+    ch_rough = ch
+    n_fp12 = rasterio.open(ROOT / "data/processed/roughness/manning_floodplain_12.5.tif").read(1)
+    fp_valid = (n_fp12 > 0).astype(float)
+    fp_sum = decimate(np.where(n_fp12 > 0, n_fp12, 0.0), f, "mean")
+    fp_cnt = decimate(fp_valid, f, "mean")
+    fp_mean = np.where(fp_cnt > 1e-6, fp_sum / np.maximum(fp_cnt, 1e-6),
+                       float(rcfg.get("default_n", 0.05)))
+    ch_n = float(args.nc) if args.nc is not None else float(rcfg.get("channel_n", 0.035))
+    assert 0.020 <= ch_n <= 0.050, "PLAN §15：n_c 只允许 0.030–0.050（0.020–0.030 仅作越界诊断）"
+    man = np.where(ch_rough, ch_n * kc, fp_mean * kf).astype(np.float32)
+    man_note = dict(
+        method="12.5m 走廊（烧槽）占比≥0.25 → 河槽 n；否则漫滩面积均值；k_c/k_f 在 12.5m 施加",
+        channel_fraction_threshold=0.25, k_c=kc, k_f=kf,
+        channel_n=ch_n, channel_cells=int(ch_rough.sum()),
+        manning_mean_channel=round(float(man[ch_rough].mean()), 4),
+        manning_mean_floodplain=round(float(man[~ch_rough].mean()), 4),
+        why="对 12.5m n 取 max 会把 51.6% 河槽格赋成漫滩 n；按 channel_mask 的 "
+            "chfrac>=0.5 判定则只有 62% 主河槽拿到河槽 n（平均 0.0529），"
+            "且 4 邻域不连通（S11 实测）")
     depth = decimate(rasterio.open(ROOT / "data/processed/channel/depth_12.5.tif").read(1), f, "mean")
     width = decimate(rasterio.open(ROOT / "data/processed/channel/width_12.5.tif").read(1), f, "mean")
     upa_12_full = rasterio.open(ROOT / "data/processed/channel/upa_12.5.tif").read(1)
@@ -141,6 +235,7 @@ def main() -> int:
     win = Window(0, 0, c_cut, dem.shape[1])
     dem = dem[:, :c_cut]; man = man[:, :c_cut]; ch = ch[:, :c_cut]
     depth = depth[:, :c_cut]; width = width[:, :c_cut]; upa = upa[:, :c_cut]
+    burn = burn[:, :c_cut]; corfrac = corfrac[:, :c_cut]
     ny, nx = dem.shape
 
     # ---------- 上/下游与侧边界（按 upa 与边界配置） ----------
@@ -152,6 +247,10 @@ def main() -> int:
     bci_lines = []
     bdy_series = {}
     manifest_extra = {}
+    manifest_extra["bed_aggregation"] = _bed_agg_note
+    manifest_extra["calibration_params"] = dict(
+        n_c=ch_n, k_c=kc, k_f=kf, dscale=float(args.dscale),
+        rain_kind=args.rain, source=args.source)
 
     # (1) 主上游入流：裁剪后东边界上、与边界站 upa 最接近的那条通道段。
     #     不能取「upa 最大的段」：E1 裁剪到宁明后，东边界上同时有左江(upa 26789)
@@ -172,9 +271,13 @@ def main() -> int:
     seg_info = []
     for g in segs2:
         u_med = float(np.median([u_by_row[r] for r in g]))
+        u_max = float(np.max([u_by_row[r] for r in g]))
         seg_info.append(dict(rows=[int(g[0]), int(g[-1])],
                              upa_median=round(u_med, 1),
-                             dist=abs(u_med - st_upa)))
+                             upa_max=round(u_max, 1),
+                             dist=abs(u_max - st_upa)))
+    # 按**段内最大 upa** 与边界站 upa 的接近度选段（中位数对段长敏感：
+    # 走廊掩膜下明江段变成 rows 813–817、中位 upa 772，会误选 rows 966–967）。
     best = min(seg_info, key=lambda d: d["dist"])
     r_in = int((best["rows"][0] + best["rows"][1]) // 2)
     c_in = east_col
@@ -214,7 +317,14 @@ def main() -> int:
     #     优先北边界（左江干流，upa 27545）；若裁剪（如 E1 收到宁明）把主河切到
     #     东边界，则出口落在东边界（左江 upa 26789）——必须按实际 upa 判定，
     #     不能假定「出口永远在北边」。
+    # 出口段判定阈值。**不能只取 upa≥20000 的主干流**：config/boundary.yaml §north
+    # 明确写「cols 2487–2493（upa 6254）为明江汇入处，同属出流」。实测（corr 算例）
+    # 该段（50 m 列 621–622）没设 FREE，明江被北边界挡住 → 县城水位壅到 17 m
+    # （观测涨水仅 7.3 m）、峰现晚 27 h、NSE_rise=−0.58。所以：北边界**所有**
+    # 有河槽的段都应是出流（明江汇入左江后同属出流），不再按 upa 过滤；
+    # 东边界仍按 upa 过滤（那里还有支流/入流段，不能全开）。
     min_upa_out = float(bcfg.get("border_outlet_min_upa_km2", 20000.0))
+    min_upa_north = float(bcfg.get("border_outlet_min_upa_north_km2", 3000.0))
     out_segs = []
     # 北边界（横跨列）
     if ch[0, :].any():
@@ -228,7 +338,7 @@ def main() -> int:
         segs.append((cur[0], cur[-1]))
         for a, b in segs:
             u = float(np.max(upa[0, a:b + 1]))
-            if u >= min_upa_out:
+            if u >= min_upa_north:
                 out_segs.append(("north", a, b, u))
                 bci_lines.append(
                     f"N {tr.c + a * res:.2f} {tr.c + (b + 1) * res:.2f} FREE -1")
@@ -262,8 +372,49 @@ def main() -> int:
         south="closed(dry)", east_except_inflow="closed(dry)",
         note="PLAN §12.3 禁止四边全 FREE")
 
-    # ---------- 初始场（非干格） ----------
-    h0, init_stats = initial_depth_from_design(depth, ch, frac=0.5, h_min=0.5)
+    # ---------- 初始场（非干格，平水面）----------
+    # S8 写的「S3 设计断面深度 × 50%」若按格乘 burn（= dem0−bed）实现，会让横断面
+    # 水面**倒置**（槽心低、岸边高）：smoke 实测第一步就出现 38 m 涌高与 8.5e6 m³
+    # 虚假体积，E_mass 超限。修正：在最近中心线格上定参考水面
+    # WSE_ref = bed_cl + frac·D，再 h = clip(WSE_ref − bed, 0, D)（走廊内，漫滩干）
+    # → 横断面水面水平，且坑洼不超设计水深。frac 仍取 S8 的 0.5（半满槽）。
+    # **初始场必须与【模型实际河床】一致（50 m 走廊最小值床面）**：S11 corr4 实测
+    # 若仍用 12.5 m 河床算 h0，50 m 模型上水面不平，启动阶段多出 6.4 Mm³ 水体，
+    # E_mass 从 0.00029 恶化到 0.0052（超 1e-3 门槛）。改为在 50 m 网格上：
+    # 最近中心线格取 WSE_ref = bed50_cl + 0.5·D，h = clip(WSE_ref − bed50, 0, D)。
+    from scipy.ndimage import distance_transform_edt
+    cl12 = rasterio.open(ROOT / "data/processed/channel/centerline_12.5.tif").read(1).astype(bool)
+    cl50 = decimate(cl12.astype(np.float32), f, "mean")[:, :c_cut] > 0
+    _, ind50 = distance_transform_edt(~cl50, return_indices=True)
+    Dprop50 = depth[ind50[0], ind50[1]]
+    bed_cl50 = dem[ind50[0], ind50[1]]
+    wse_ref50 = (bed_cl50 + 0.5 * Dprop50).astype(np.float32)
+    h0 = np.clip(wse_ref50 - dem, 0.0, Dprop50).astype(np.float32)
+    h0 = np.where(ch, h0, 0.0)
+    h0 = np.where(np.isfinite(h0), h0, 0.0).astype(np.float32)
+    ic_source = "flat_wse_half_bankfull"
+    if args.start_wd:
+        # PLAN §12.4：用事件起点前 48 h 恒定低流量跑到水位漂移 < 0.01 m/日 的末态
+        # 作为 startfile。S11 实测 48 h 真实（被钳制）低流量**未达稳态**：县城
+        # 24 h 7.53 m → 120 h 8.56 m，基准偏低约 1–4 m，使「涨水」被高估
+        # （11.7 vs 观测 7.86 m）并推迟峰现。稳态预热由 scripts/09b_spinup.py 提供。
+        sw, _ = read_asc_plain(args.start_wd)
+        assert sw.shape == dem.shape, f"start-wd 形状 {sw.shape} != {dem.shape}"
+        h0 = np.where(np.isfinite(sw), sw, 0.0).astype(np.float32)
+        ic_source = f"steady_spinup:{Path(args.start_wd).name}"
+    wet0 = h0 > 0.05
+    init_stats = dict(
+        n_wet=int(wet0.sum()), n_dry=int((~wet0).sum()),
+        h_min=float(h0[wet0].min()) if wet0.any() else 0.0,
+        h_median=float(np.median(h0[wet0])) if wet0.any() else 0.0,
+        h_max=float(h0[wet0].max()) if wet0.any() else 0.0,
+        frac=0.5,
+        method=("平水面初场（50 m）：最近中心线格 WSE_ref = bed50_cl + 0.5·D，"
+                "h = clip(WSE_ref − bed50, 0, D)，走廊内，漫滩干")
+               if ic_source == "flat_wse_half_bankfull" else
+               "稳态预热末态（PLAN §12.4）：scripts/09b_spinup.py 恒定低流量"
+               "跑到漂移 < 0.01 m/日 的 res-*.wd",
+        source=ic_source)
     assert init_stats["n_wet"] > 0, "初始场全干，违反 PLAN §12.4"
 
     # ---------- 降雨：按【裁剪后实际域】重算面平均（PLAN §11.7）----------
@@ -329,17 +480,55 @@ def main() -> int:
         applied_note="线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
         max_mm_h=round(float(np.max(rain_total_series)), 2), note=rain_note)
 
-    # ---------- stagefile ----------
+    # ---------- stagefile：站点探针（S11 预检修正）----------
+    # 旧版直接用站址原始经纬度投影点写 stagefile。实测宁明 80704000 原始点距河槽
+    # 460 m（S3 `centerline_dist_m`），落在干滩上 → res.stage 恒为 0.0000。
+    # 修正（PLAN §16.3）：以「站最近中心线格」为中心取 ±2 格窗口，把窗口内每个格
+    # 都写成探针，后处理按「窗口内湿格最大水深」取值，**不取干格、不取远邻域**。
+    # 同时保留原始锚点探针作诊断对照（不作评分依据）。
     sec = sites["events"][ev].get("validation_secondary") or []
     if isinstance(sec, str):
         sec = [sec]
     stages = [val_primary] + list(sec)
+    cl_full12 = rasterio.open(ROOT / "data/processed/channel/centerline_12.5.tif").read(1).astype(bool)
+    probe_meta = []
     stage_lines = []
+    probes = []
     for sid in dict.fromkeys(stages):
         v = sites["stations"][sid]
         sx, sy = tf.transform(v["lon"], v["lat"])
-        if tr.c <= sx <= tr.c + nx * res and tr.f - ny * res <= sy <= tr.f:
-            stage_lines.append(f"{sx:.2f} {sy:.2f}")
+        if not (tr.c <= sx <= tr.c + nx * res and tr.f - ny * res <= sy <= tr.f):
+            continue
+        _, r12, c12, _, _ = nearest_centerline_cell(cl_full12, tr12, v["lon"], v["lat"])
+        r0, c0 = r12 // f, c12 // f
+        snap_d = float(np.hypot((tr.c + (c0 + 0.5) * res) - sx,
+                                (tr.f - (r0 + 0.5) * res) - sy))
+        rc0 = min(max(int((tr.f - sy) / res), 0), ny - 1)
+        cc0 = min(max(int((sx - tr.c) / res), 0), nx - 1)
+        idxs = []
+        for dr in range(-2, 3):
+            for dc in range(-2, 3):
+                rr, cc = r0 + dr, c0 + dc
+                if 0 <= rr < ny and 0 <= cc < nx:
+                    idxs.append(len(probes))
+                    probes.append(dict(kind="window", station=sid, row=int(rr), col=int(cc)))
+                    stage_lines.append(f"{tr.c + (cc + 0.5) * res:.2f} "
+                                       f"{tr.f - (rr + 0.5) * res:.2f}")
+        raw_idx = len(probes)
+        probes.append(dict(kind="raw_anchor", station=sid, row=rc0, col=cc0))
+        stage_lines.append(f"{sx:.2f} {sy:.2f}")
+        probe_meta.append(dict(
+            station=sid, name=v.get("name"), raw_xy=[round(sx, 2), round(sy, 2)],
+            raw_cell=[rc0, cc0],
+            center_cell=[int(r0), int(c0)], center_xy=[
+                round(tr.c + (c0 + 0.5) * res, 2), round(tr.f - (r0 + 0.5) * res, 2)],
+            snap_dist_m=round(snap_d, 1), window="±2 cells (5×5)",
+            window_probe_indices=idxs, raw_probe_index=raw_idx,
+            center_dem_m=round(float(dem[r0, c0]), 2)))
+    manifest_extra["probes"] = dict(
+        stations=probe_meta,
+        note="窗口探针=站最近中心线格±2 格（5×5）；raw_anchor 仅诊断，不评分；"
+             "取值=窗口内湿格(h>0.05m)最大水深（PLAN §16.3）")
 
     # ---------- 落盘 ----------
     d = ROOT / f"runs/{ev}/{res:g}m-{tag}-{args.source}"
@@ -365,15 +554,28 @@ def main() -> int:
     if stage_lines:
         (d / "stage.stage").write_text(
             f"{len(stage_lines)}\n" + "\n".join(stage_lines) + "\n", encoding="ascii")
+        write_json(d / "stage_probes.json", {
+            "probes": probes, "stations": probe_meta,
+            "note": "窗口探针=站最近中心线格±2 格（5×5）；raw_anchor 仅诊断，不评分；"
+                    "取值=窗口内湿格(h>0.05m)最大水深（PLAN §16.3）"})
 
+    # 初始步长：CUDA acc 的第一步用 `initial_tstep` 作为 max_dt（dt_field 初始为 0，
+    # 首步不检查 CFL）；若 h0 较大而 initial_tstep 过大，第一步不守恒（smoke 实测
+    # initial_tstep=5、h0 最大 5.8 m 时第一步多出 8.5e6 m³、E_mass 超限）。
+    # 这里按 CFL 从初始最大水深反算安全首步，并留 10% 余量。
+    cfl = 0.7
+    hmax0 = float(np.nanmax(h0))
+    dt0 = 0.9 * cfl * res / np.sqrt(9.81 * max(hmax0, 1e-3))
+    dt0 = float(np.clip(round(dt0, 2), 0.1, 5.0))
     p = {
         "resroot": "res", "dirroot": ".",
         "DEMfile": "dem.asc", "manningfile": "manning.asc",
         "startfile": "start.wd", "bcifile": "model.bci", "bdyfile": "model.bdy",
         "rainfall": "net_rain.rain",
         "sim_time": str(int(n_hours * 3600)),
-        "initial_tstep": "5", "cfl": "0.7",
-        "depththresh": "1e-3", "massint": "60", "saveint": "1800",
+        "initial_tstep": f"{dt0:g}", "cfl": f"{cfl:g}",
+        "depththresh": "1e-3", "massint": "60",
+        "saveint": f"{args.saveint:g}",
         "maxint": str(int(n_hours * 3600)), "nodata_elevation": str(nodata),
         "drain_nodata": None,   # read_empty_param: 必须裸写
         "ascii_out": None,
@@ -381,6 +583,10 @@ def main() -> int:
     }
     if stage_lines:
         p["stagefile"] = "stage.stage"
+    if args.qoutput:
+        p["qoutput"] = None
+    if args.elevoff:
+        p["elevoff"] = None
     # 布尔开关用 None 表示「写裸关键字」（pars.cpp 用 read_empty_param 读，
     # 带值会解析失败或行为未定义）。as cii_out / drain_nodata / acceleration / cuda
     # 全是 read_empty_param 型开关，必须保持 None。
@@ -397,6 +603,7 @@ def main() -> int:
         "boundary_station": bdy_sid, "validation_primary": val_primary,
         "initial_condition": init_stats,
         "bci": bci_lines,
+        "manning_aggregation": man_note,
         **manifest_extra,
         "params": p,
     })

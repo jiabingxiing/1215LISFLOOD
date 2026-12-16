@@ -1,0 +1,25 @@
+{
+ "hours": 144.0,
+ "bdy_const": {
+  "upstream": 4.12,
+  "zuojiang": 22.8
+ },
+ "drift": {
+  "80704100": {
+   "name": "宁明县城",
+   "h_start": 5.787,
+   "h_end": 5.792,
+   "drift_m_per_day": 0.0042
+  },
+  "80704000": {
+   "name": "宁明",
+   "h_start": 4.611,
+   "h_end": 4.612,
+   "drift_m_per_day": 0.0003
+  }
+ },
+ "steady": true,
+ "drift_tol_m_per_day": 0.01,
+ "source_snapshot": "res-0288.wd",
+ "note": "PLAN §12.4 恒定低流量稳态预热；末态 res-*.wd 作为事件算例 startfile"
+}
