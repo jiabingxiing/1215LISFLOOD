@@ -1,0 +1,529 @@
+{
+  "script": "scripts/05_datum.py",
+  "git_commit": "9a0677394ded22155dedb5727113a91e337fb696",
+  "method": "delta_low = Z_obs_low - z_bed_model - h_low(Manning 反解)",
+  "n_channel": 0.035,
+  "bottom_width_ratio": 0.3,
+  "side_wall_ratio": 0.35,
+  "resolution_m": 12.5,
+  "stations": [
+    {
+      "station_id": "80703400",
+      "name": "在妙",
+      "lon": 107.67952,
+      "lat": 22.09619,
+      "centerline_cell": [
+        3142,
+        6473
+      ],
+      "centerline_dist_m": 53.3,
+      "z_bed_model_m": 103.92,
+      "z_dem_at_cl_m": 112.0,
+      "depth_model_m": 8.081,
+      "width_model_m": 129.0,
+      "slope_burned_20km": 0.000218,
+      "slope_dem_20km": 0.000199,
+      "z_obs_low_m": 125.72,
+      "q_low_m3s": 59.9,
+      "h_low_m": 2.03,
+      "delta_low_m": 19.77,
+      "delta_bankfull_m": 19.48,
+      "delta_low_minus_bankfull_m": 0.3,
+      "n_low_used": 20,
+      "n_low_total": 20,
+      "delta_low_E1_m": null,
+      "boot_p5": 19.72,
+      "boot_p50": 19.77,
+      "boot_p95": 19.8,
+      "perturb": {
+        "S-20": 19.64,
+        "S+20": 19.87,
+        "D-10": 19.79,
+        "D+10": 19.76,
+        "W-10": 19.65,
+        "W+10": 19.88,
+        "n-0.005": 19.94,
+        "n+0.005": 19.62,
+        "qcut20": 19.62
+      },
+      "stage_drift": [
+        {
+          "z_med": 126.6,
+          "q_med": 133.0,
+          "n": 144,
+          "delta_med": 19.54
+        },
+        {
+          "z_med": 128.79,
+          "q_med": 408.0,
+          "n": 11,
+          "delta_med": 19.25
+        },
+        {
+          "z_med": 131.25,
+          "q_med": 878.0,
+          "n": 10,
+          "delta_med": 19.17
+        },
+        {
+          "z_med": 133.57,
+          "q_med": 1450.0,
+          "n": 10,
+          "delta_med": 19.31
+        },
+        {
+          "z_med": 136.22,
+          "q_med": 2320.0,
+          "n": 17,
+          "delta_med": 19.49
+        }
+      ],
+      "delta_at_highQ_m": 19.47,
+      "delta_drift_m": -0.3,
+      "geoid_N_m": -24.31,
+      "geoid_minus_N_m": 24.31,
+      "delta_minus_negN_m": -4.54,
+      "dem_minus_glo30_m": -14.5,
+      "glo30_at_cl_m": 126.5,
+      "z_low_minus_glo30_m": -0.78,
+      "legacy_delta_m": 16.72,
+      "source": "E2 低水段(Q≤P10, n=20/20) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80703400"
+    },
+    {
+      "station_id": "80703500",
+      "name": "那堪",
+      "lon": 107.6,
+      "lat": 22.08333,
+      "centerline_cell": [
+        3249,
+        5821
+      ],
+      "centerline_dist_m": 188.8,
+      "z_bed_model_m": 97.55,
+      "z_dem_at_cl_m": 106.0,
+      "depth_model_m": 8.452,
+      "width_model_m": 153.5,
+      "slope_burned_20km": 0.000346,
+      "slope_dem_20km": 0.000363,
+      "z_obs_low_m": 125.46,
+      "q_low_m3s": 56.8,
+      "h_low_m": 1.57,
+      "delta_low_m": 26.38,
+      "delta_bankfull_m": 26.27,
+      "delta_low_minus_bankfull_m": 0.11,
+      "n_low_used": 20,
+      "n_low_total": 20,
+      "delta_low_E1_m": null,
+      "boot_p5": 26.35,
+      "boot_p50": 26.38,
+      "boot_p95": 26.4,
+      "perturb": {
+        "S-20": 26.26,
+        "S+20": 26.46,
+        "D-10": 26.39,
+        "D+10": 26.37,
+        "W-10": 26.26,
+        "W+10": 26.46,
+        "n-0.005": 26.51,
+        "n+0.005": 26.24,
+        "qcut20": 26.35
+      },
+      "stage_drift": [
+        {
+          "z_med": 126.52,
+          "q_med": 170.0,
+          "n": 144,
+          "delta_med": 26.2
+        },
+        {
+          "z_med": 128.04,
+          "q_med": 716.0,
+          "n": 11,
+          "delta_med": 24.37
+        },
+        {
+          "z_med": 130.12,
+          "q_med": 1300.0,
+          "n": 9,
+          "delta_med": 24.17
+        },
+        {
+          "z_med": 132.18,
+          "q_med": 2180.0,
+          "n": 10,
+          "delta_med": 24.31
+        },
+        {
+          "z_med": 134.46,
+          "q_med": 4920.0,
+          "n": 18,
+          "delta_med": 21.76
+        }
+      ],
+      "delta_at_highQ_m": 21.81,
+      "delta_drift_m": -4.57,
+      "geoid_N_m": -24.49,
+      "geoid_minus_N_m": 24.49,
+      "delta_minus_negN_m": 1.89,
+      "dem_minus_glo30_m": -19.0,
+      "glo30_at_cl_m": 125.0,
+      "z_low_minus_glo30_m": 0.46,
+      "legacy_delta_m": 12.46,
+      "source": "E2 低水段(Q≤P10, n=20/20) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80703500"
+    },
+    {
+      "station_id": "80704000",
+      "name": "宁明",
+      "lon": 107.2,
+      "lat": 22.116667,
+      "centerline_cell": [
+        2984,
+        2514
+      ],
+      "centerline_dist_m": 460.0,
+      "z_bed_model_m": 85.35,
+      "z_dem_at_cl_m": 92.0,
+      "depth_model_m": 6.647,
+      "width_model_m": 108.0,
+      "slope_burned_20km": 0.000253,
+      "slope_dem_20km": 0.000248,
+      "z_obs_low_m": 110.32,
+      "q_low_m3s": 132.0,
+      "h_low_m": 3.23,
+      "delta_low_m": 21.73,
+      "delta_bankfull_m": 21.51,
+      "delta_low_minus_bankfull_m": 0.22,
+      "n_low_used": 22,
+      "n_low_total": 22,
+      "delta_low_E1_m": 21.49,
+      "boot_p5": 21.73,
+      "boot_p50": 21.73,
+      "boot_p95": 21.74,
+      "perturb": {
+        "S-20": 21.54,
+        "S+20": 21.89,
+        "D-10": 21.78,
+        "D+10": 21.69,
+        "W-10": 21.55,
+        "W+10": 21.89,
+        "n-0.005": 21.99,
+        "n+0.005": 21.5,
+        "qcut20": 21.71
+      },
+      "stage_drift": [
+        {
+          "z_med": 110.67,
+          "q_med": 177.0,
+          "n": 111,
+          "delta_med": 21.59
+        },
+        {
+          "z_med": 113.06,
+          "q_med": 514.0,
+          "n": 16,
+          "delta_med": 21.48
+        },
+        {
+          "z_med": 115.18,
+          "q_med": 1020.0,
+          "n": 11,
+          "delta_med": 21.26
+        },
+        {
+          "z_med": 117.17,
+          "q_med": 1790.0,
+          "n": 14,
+          "delta_med": 20.96
+        },
+        {
+          "z_med": 119.55,
+          "q_med": 2720.0,
+          "n": 39,
+          "delta_med": 20.9
+        }
+      ],
+      "delta_at_highQ_m": 18.61,
+      "delta_drift_m": -3.12,
+      "geoid_N_m": -25.68,
+      "geoid_minus_N_m": 25.68,
+      "delta_minus_negN_m": -3.95,
+      "dem_minus_glo30_m": -19.0,
+      "glo30_at_cl_m": 111.0,
+      "z_low_minus_glo30_m": -0.68,
+      "legacy_delta_m": 10.32,
+      "source": "E2 低水段(Q≤P10, n=22/22) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80704000"
+    },
+    {
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "lon": 107.0719,
+      "lat": 22.1403,
+      "centerline_cell": [
+        2830,
+        1457
+      ],
+      "centerline_dist_m": 66.7,
+      "z_bed_model_m": 75.61,
+      "z_dem_at_cl_m": 83.0,
+      "depth_model_m": 7.388,
+      "width_model_m": 127.0,
+      "slope_burned_20km": 1e-05,
+      "slope_dem_20km": 0.0,
+      "z_obs_low_m": 108.77,
+      "q_low_m3s": 176.5,
+      "h_low_m": null,
+      "delta_low_m": null,
+      "delta_bankfull_m": 28.08,
+      "delta_low_minus_bankfull_m": null,
+      "n_low_used": 0,
+      "n_low_total": 20,
+      "delta_low_E1_m": null,
+      "boot_p5": null,
+      "boot_p50": null,
+      "boot_p95": null,
+      "perturb": {
+        "S-20": null,
+        "S+20": null,
+        "D-10": null,
+        "D+10": 25.16,
+        "W-10": null,
+        "W+10": null,
+        "n-0.005": 25.87,
+        "n+0.005": null,
+        "qcut20": null
+      },
+      "stage_drift": [
+        {
+          "z_med": 109.12,
+          "q_med": 247.0,
+          "n": 112,
+          "delta_med": 24.32
+        },
+        {
+          "z_med": 110.87,
+          "q_med": 760.0,
+          "n": 17,
+          "delta_med": 19.52
+        },
+        {
+          "z_med": 112.76,
+          "q_med": 1490.0,
+          "n": 11,
+          "delta_med": 17.01
+        },
+        {
+          "z_med": 114.31,
+          "q_med": 2080.0,
+          "n": 14,
+          "delta_med": 15.17
+        },
+        {
+          "z_med": 116.23,
+          "q_med": 2885.0,
+          "n": 38,
+          "delta_med": 14.06
+        }
+      ],
+      "delta_at_highQ_m": 12.17,
+      "delta_drift_m": null,
+      "geoid_N_m": -26.06,
+      "geoid_minus_N_m": 26.06,
+      "delta_minus_negN_m": null,
+      "dem_minus_glo30_m": -25.5,
+      "glo30_at_cl_m": 108.5,
+      "z_low_minus_glo30_m": 0.27,
+      "legacy_delta_m": 23.77,
+      "source": "E2 低水段(Q≤P10, n=0/20) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80704100"
+    }
+  ],
+  "delta_band": {
+    "bootstrap_halfwidth_m": 0.03,
+    "parameter_halfwidth_m": 0.26,
+    "delta_drift_m_absmax": 4.57,
+    "delta_spread_between_stations_m": 6.61,
+    "bankfull_vs_low_absmax_m": 0.29,
+    "e1_e2_diff_m_absmax": 0.24,
+    "delta_minus_negN_absmax_m": 4.54,
+    "dem_minus_glo30_mean_m": -24.72
+  },
+  "reaches": [
+    {
+      "upstream": "80703400",
+      "downstream": "80703500",
+      "up_name": "在妙",
+      "down_name": "那堪",
+      "length_km": 17.4,
+      "dz_low_m": -0.26,
+      "S_water_low": 1.49e-05,
+      "dz_high_m": -1.91,
+      "S_water_high": 0.0001098,
+      "S_bed": 0.0002806,
+      "water_over_bed_low": 0.05,
+      "delta_diff_m": 6.61,
+      "fake_slope_from_delta": -0.0003789
+    },
+    {
+      "upstream": "80703500",
+      "downstream": "80704000",
+      "up_name": "那堪",
+      "down_name": "宁明",
+      "length_km": 78.2,
+      "dz_low_m": -13.86,
+      "S_water_low": 0.0001771,
+      "dz_high_m": -18.33,
+      "S_water_high": 0.0002343,
+      "S_bed": 0.0001217,
+      "water_over_bed_low": 1.46,
+      "delta_diff_m": -4.65,
+      "fake_slope_from_delta": 5.94e-05
+    },
+    {
+      "upstream": "80704000",
+      "downstream": "80704100",
+      "up_name": "宁明",
+      "down_name": "宁明县城",
+      "length_km": 27.3,
+      "dz_low_m": -1.74,
+      "S_water_low": 6.36e-05,
+      "dz_high_m": -5.58,
+      "S_water_high": 0.0002041,
+      "S_bed": 0.0003475,
+      "water_over_bed_low": 0.18,
+      "delta_diff_m": null,
+      "fake_slope_from_delta": null
+    }
+  ],
+  "datum_invariance": {
+    "constant_offset_m": 25.13,
+    "criterion": "Q_bankfull(z_bed+c) == Q_bankfull(z_bed) 对任意常数 c",
+    "check": {
+      "80703400": {
+        "q_off": 857.0,
+        "q_on": 857.0,
+        "diff": 0.0,
+        "bias_off_pct": 5.4,
+        "bias_on_pct": 5.4
+      },
+      "80703500": {
+        "q_off": 1388.0,
+        "q_on": 1388.0,
+        "diff": 0.0,
+        "bias_off_pct": -33.2,
+        "bias_on_pct": -33.2
+      },
+      "80704000": {
+        "q_off": 558.0,
+        "q_on": 558.0,
+        "diff": 0.0,
+        "bias_off_pct": 5.2,
+        "bias_on_pct": 5.2
+      }
+    },
+    "conclusion": "常数基准位移对门禁零影响；门禁失败只能由几何/坡度误差解释",
+    "station_residual_vs_geoid_m": {
+      "80703400": -4.54,
+      "80703500": 1.89,
+      "80704000": -3.95,
+      "80704100": NaN
+    },
+    "residual_spread_m": 6.43,
+    "residual_std_m": 3.55,
+    "dem_glo30_debiased_std_m": 6.5,
+    "note": "站点残差极差 6.43 m 与 DEM 去偏残差 std 6.5 m 同量级 → 无法把「Δ 的空间变化」与 DEM 误差分开，也就不能靠基准修正把门禁从 −33% 拉回 ±50% 以内（事实上常数位移下门禁完全不变）"
+  },
+  "station_metadata": {
+    "80703400": {
+      "datum_name": null,
+      "datum_known": false,
+      "in_ST_STBPRP_B": false,
+      "drainage_area_km2": null,
+      "dist_to_mouth_km": null,
+      "note": "该站号不在 ST_STBPRP_B（属性表 258 站），基面与流域面积均未知"
+    },
+    "80703500": {
+      "datum_name": null,
+      "datum_known": false,
+      "in_ST_STBPRP_B": false,
+      "drainage_area_km2": null,
+      "dist_to_mouth_km": null,
+      "note": "该站号不在 ST_STBPRP_B（属性表 258 站），基面与流域面积均未知"
+    },
+    "80704000": {
+      "datum_name": "85 国家高程",
+      "datum_known": true,
+      "in_ST_STBPRP_B": true,
+      "drainage_area_km2": 4281,
+      "dist_to_mouth_km": 90,
+      "note": "DTMNM/DRNA/DSTRVM 来自 ST_STBPRP_B；DTMEL 全库为 0，无「基面到高程基准」的转换量"
+    },
+    "80704100": {
+      "datum_name": null,
+      "datum_known": false,
+      "in_ST_STBPRP_B": false,
+      "drainage_area_km2": null,
+      "dist_to_mouth_km": null,
+      "note": "该站号不在 ST_STBPRP_B（属性表 258 站），基面与流域面积均未知"
+    }
+  },
+  "absolute_stage_reportable": false,
+  "absolute_stage_blockers": [
+    "Δ 随水位漂移达 4.57 m（断面几何/回水的结构性误差，非基准常数）",
+    "实测低水水面坡降与床面坡降在部分河段相差 5–19 倍，在妙/那堪/县城又不在 ST_STBPRP_B 属性表（基面未知）→ 跨站同一基准假设被观测否证",
+    "站间 Δ 极差 6.61 m，且不能沿河插值（伪坡降会超过真实坡降）"
+  ],
+  "slope_interpolation_test": {
+    "pass_": false,
+    "max_fake_slope": 0.0003789,
+    "criterion": "max|∂Δ/∂s| < 0.2 × min(S_bed)",
+    "conclusion": "Δ(x) 沿河插值会产生超过真实床面坡降 20% 的伪坡降 → Δ 只在比较阶段逐站使用，不烘进地形"
+  },
+  "comparison_modes": {
+    "off": {
+      "desc": "不复位：模型 WSE(DEM 基准) 直接与站基面 Z 比 —— 基准差 20–28 m，只用于展示基准误差的量级，不作任何精度结论"
+    },
+    "on": {
+      "desc": "逐站复位：Z_model + Δ_station 与 Z_obs 比（主口径）",
+      "delta_source": "config/datum.yaml stations[*].delta_m"
+    },
+    "terrain": "两种口径都不改地形；datum=on 只改比较时的加数"
+  },
+  "geoid": {
+    "file": "/data/xiongjiabing/Projects/1215LISFLOOD/data/raw/geoid/egm96_15.gtx",
+    "sha256": "c02a6eb70a7a78efebe5adf3ade626eb75390e170bb8b3f36136a2c28f5326a0",
+    "note": "EGM96 用于判断主 DEM 是否为椭球高；站点级残差 ±4 m → 未闭合"
+  },
+  "inputs": [
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/config/grid.yaml",
+      "sha256": "ea8d498e02a33e701b97b9e54ad2174046435c8aa22d5ae554013f06ef71846d"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/config/channel.yaml",
+      "sha256": "997db64b3bb963ba07ab1753e51b2a9ff990e0fdb4dd2e23e4a663c32b98491d"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/config/sites.yaml",
+      "sha256": "2ab97284afc9f9e5df91cb27f423c0e762919174aaf0f9a017a867a2b7ca6c64"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/channel/channel_stats_12.5.json",
+      "sha256": "594c9cbc359a9df22229263850f0636b67af766050e990957de068cadc7477d2"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/terrain/diff_main_minus_glo30.tif",
+      "sha256": "b223d3bc303b4575f9422b429cf704a6ccd0528a088cb3040a14635cf9e61be1"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/hydro/E2_hydro_long.csv",
+      "sha256": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/processed/hydro/E1_hydro_long.csv",
+      "sha256": "8be17406d2416d0ddb28c1e4a15fcebae4fb112251c59b6ea1f4a457662737a7"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/data/raw/geoid/egm96_15.gtx",
+      "sha256": "c02a6eb70a7a78efebe5adf3ade626eb75390e170bb8b3f36136a2c28f5326a0"
+    }
+  ]
+}

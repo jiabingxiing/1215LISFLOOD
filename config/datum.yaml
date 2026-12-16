@@ -1,0 +1,63 @@
+# 垂向基准偏移（S5 诊断；E2 低水段率定，E1 只读不改）
+#
+# 定义：Z_obs(站基面) = WSE_model(DEM 基准) + delta
+#       delta 把模型水面换算到该站的基面，只在【比较阶段】逐站使用。
+# 方法：delta_low = Z_obs_low − z_bed_model − h_low，h_low 由实测 Q 在
+#       S3 的断面几何（W/D/S/n=0.035/梯形）上 Manning 反解。旧口径令 h=0，
+#       会把 delta 低估 7–14 m（见 legacy_delta_m，仅存档不用于计算）。
+#
+# 【不得沿河插值】在妙→那堪 17.4 km 上 delta 差 6.6 m，线性插值产生的伪坡降
+# 3.8e-4 大于真实床面坡降 2.8e-4（会反向）。因此不生成 delta(x) 栅格，
+# 地形一律用 S3 原样 dem_channel_12.5.tif。
+#
+# 【绝对水位不可报】delta 随水位漂移、参数不确定度、跨站实测水面坡降与床面
+# 坡降矛盾（在妙→那堪平 19 倍）、在妙/那堪/县城不在 ST_STBPRP_B（基面未知）。
+# 只报相对指标（NSE_rise、RMSE_rise、峰现时差、范围指标）。
+method: Z_obs_low_minus_bed_minus_h_low
+frozen_after_event: E2
+absolute_stage_reportable: false
+apply_to_terrain: false
+stations:
+  "80703400":
+    name: 在妙
+    delta_m: 19.77
+    delta_bankfull_m: 19.48
+    legacy_delta_m: 16.72
+    uncertainty_m: 0.26
+    bootstrap_p5_p95: [19.72, 19.8]
+    stage_drift_m: -0.3
+    delta_from_E1_m: null
+    source: "E2 低水段(Q≤P10, n=20/20) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80703400"
+  "80703500":
+    name: 那堪
+    delta_m: 26.38
+    delta_bankfull_m: 26.27
+    legacy_delta_m: 12.46
+    uncertainty_m: 0.26
+    bootstrap_p5_p95: [26.35, 26.4]
+    stage_drift_m: -4.57
+    delta_from_E1_m: null
+    source: "E2 低水段(Q≤P10, n=20/20) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80703500"
+  "80704000":
+    name: 宁明
+    delta_m: 21.73
+    delta_bankfull_m: 21.51
+    legacy_delta_m: 10.32
+    uncertainty_m: 0.26
+    bootstrap_p5_p95: [21.73, 21.74]
+    stage_drift_m: -3.12
+    delta_from_E1_m: 21.49
+    source: "E2 低水段(Q≤P10, n=22/22) Z median − 烧槽床面(DEM−D @最近中心线格) − Manning 反解 h_low；80704000"
+exempt:
+  "80704100":
+    name: 宁明县城
+    delta_m: null
+    delta_bankfull_m: 28.08
+    reason: "S≈1e-5（左江回水、DEM 20 km 坡降近 0），低水 Manning 反演不可识别；县城只报范围指标、不报绝对水位"
+comparison_modes:
+  off:
+    desc: 不复位，展示基准差量级，不作精度结论
+  on:
+    desc: 逐站 Z_model + delta_station 与 Z_obs 比（主口径）
+    exempt_station: "80704100 用 delta_bankfull_m，且只报范围指标"
+terrain: data/processed/channel/dem_channel_12.5.tif   # 两种口径都不改地形
