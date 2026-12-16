@@ -1,0 +1,49 @@
+{
+ "script": "src/lfp/boundary.py + config/boundary.yaml",
+ "topology": {
+  "ming_jiang": "east inflow upa1270 -> 在妙1880 -> 那堪3091 -> 宁明4280 -> 县城6088 -> north",
+  "zuo_jiang": "west inflow upa13091 (龙州) -> north -> merges with 明江 -> north outflow upa27545"
+ },
+ "borders": {
+  "west": {
+   "role": "inflow",
+   "upa_max_km2": 13091
+  },
+  "east": {
+   "role": "inflow",
+   "upa_max_km2": 1270
+  },
+  "north": {
+   "role": "outlet",
+   "upa_max_km2": 27545
+  },
+  "south": {
+   "role": "closed",
+   "upa_max_km2": 858.7
+  },
+  "east_rest": {
+   "role": "closed",
+   "upa_max_km2": 591
+  }
+ },
+ "outlet_distance_km": {
+  "80704100": 35.4,
+  "80704000": 37.3,
+  "80702200": 0.1
+ },
+ "east_inflow_extrapolation": {
+  "method": "Q_east = Q_在妙 * (1270/1880)^alpha",
+  "alpha": [
+   1.0,
+   0.7
+  ],
+  "is_observation": false
+ },
+ "free_bc": "FREE -1",
+ "initial": "48h steady spinup, fallback design_depth_half (must register)",
+ "known_gaps": [
+  "明江上游无实测站（外推）",
+  "出口距验证站35-37km未达50km建议",
+  "各边界排水比例待S10/S11实测"
+ ]
+}

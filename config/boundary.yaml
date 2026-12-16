@@ -1,0 +1,92 @@
+# S8 边界与初始条件（由 `upa` 拓扑判定，不靠猜测）
+#
+# 域内水系结构（S3 的 upa 场 + MERIT D8 下游追踪确定）：
+#
+#   明江：自东边界流入（upa 1270）→ 在妙(1880) → 那堪(3091) → 宁明(4280)
+#         → 县城(6088) → 向北汇入左江
+#   左江：自西边界流入（upa 13091，龙州站就在边界内侧 0.1 km）
+#         → 向北与明江汇合 → 北边界流出（upa 27545）
+#
+# 关键修正（相对旧版 09_case.py）：
+#   旧版只把"那堪站附近"当上游注入口，但真正明江上游在东边界，那堪在其下游 44 km
+#   —— 等于丢掉那堪以上 1270 km² 的产流区，并让那堪断面以上无水可来。
+#
+# 边界角色：
+borders:
+  west:
+    role: inflow
+    edge_col: 0
+    cells_rows: [1124, 1131]        # 连续 8 格（rows 1124–1131）
+    upa_km2: 13091
+    station: "80702200"             # 龙州，DRNA 12465 km²，站距边界 0.1 km
+    station_name: 龙州
+    river: 左江
+    q_source: 实测 80702200 流量（QVAR）
+    note: 龙州站与边界几乎重合，是该边界唯一有实测流量的站
+  east:
+    role: inflow
+    edge_col: 6719
+    cells_rows: [3474, 3518]        # 连续段（upa 1269–1270，实测）
+    upa_km2: 1270
+    station: null                   # 上游无实测站
+    station_name: null
+    river: 明江
+    q_source: 见 east_inflow_method
+    note: 明江上游无可用实测流量站，这是本算例最大的边界不确定性
+  north:
+    role: outlet
+    edge_row: 0
+    segments_cols: [[3942, 4031], [3901, 3907], [3840, 3845]]   # 左江干流，upa 27526–27545
+    upa_km2: 27545
+    bc: "FREE -1"
+    note: 汇合后的左江干流出流；另有 cols 2487–2493（upa 6254）为明江汇入处，同属出流
+  south:
+    role: closed
+    edge_row: 4299
+    upa_max_km2: 858.7
+    bc: dry_cell                  # 分水岭侧，干格闭合
+  east_rest:
+    role: closed
+    desc: 东边界除入流段(rows 3474–3518)外均闭合
+    rows_except: [3474, 3518]
+    upa_max_km2: 591
+
+# 明江上游（东边界）无实测站的处理——本算例的关键假定
+east_inflow_method:
+  primary: area_scaling
+  desc: >-
+    用最近的实测站（在妙 80703400，upa 1880 km²）按下游/上游面积比换算到
+    upa 1270 km²：Q_east = Q_在妙 × (1270/1880)^α。α 取 1.0（线性，保守上界）
+    与 0.7（流量-面积经验指数）两档，作为边界不确定性带成员。
+  q_station: "80703400"
+  q_station_upa_km2: 1880.0
+  target_upa_km2: 1270.0
+  alpha: [1.0, 0.7]
+  caveat: >-
+    这是**外推**，不是观测。明江上游 1270 km² 大部分在域外且无雨量/流量资料，
+    E2/E1 两个事件的真实来水可能明显不同。S11/S12 必须把该外推列为
+    误差来源之一，不得声称上游边界已由实测约束。
+
+# FREE 出口坡度：取该段床面坡度（S3 slopes_burned_20km）
+free_slope:
+  method: bed_slope_at_outlet
+  fallback: -1                    # FREE -1 = 按局部水面坡度（LISFLOOD 语义）
+  note: "旧版写 `FREE` 缺参数，LISFLOOD 会按缺省处理；必须显式 `FREE -1` 或给坡度值"
+
+# 初始条件（PLAN §12.4：禁止干网格起算）
+initial:
+  method: steady_spinup
+  spinup_hours: 48
+  spinup_bc: constant_low_flow        # 用事件前 48 h 恒定低流量跑到稳态
+  steady_criterion_m_per_day: 0.01    # 水位漂移 < 0.01 m/日
+  fallback_method: design_depth_half  # 预热不收敛时：河槽给 S3 断面深度的 50%
+  fallback_must_register: true        # 退化必须登记，不静默
+  forbid_dry_start: true
+
+# 出口离验证区距离核算（旧项目教训：宁明 83% 从东缘排走）
+outlet_distance_check:
+  # 实测：县城 35.4 km、宁明 37.3 km（沿行数×12.5 m 到北边界）
+  min_km_from_validation: 50      # PLAN §12.2 建议值；实际 35–37 km，未达标但已登记
+  measured_km: {validation_primary_80704100: 35.4, validation_80704000: 37.3}
+  metric: fraction_of_inflow_volume_exiting_at_each_boundary
+  abort_if_outlet_fraction_gt: 0.6    # 若 >60% 水量从"非设计出口"排走则中止
