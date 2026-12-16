@@ -174,3 +174,11 @@ E_mass 按自算账目（PLAN §14.4 要求）判 **FAIL**。该记账差异本�
 `runs/E2/50m-base-imerg/` 为旧 48 h 初场（非正式结果）；`reports/s11_calibration_grid.csv`
 为 22 组合明细。图：`reports/figures/s11_hydrographs.png`（观测 vs corr7/s11best，
 基准对齐）。
+
+**数据留存**：正式最佳算例 `runs/E2/50m-s11best-imerg/` 保留全部 481 个 `.Qx/.Qy`
+快照与 `res.mass`（约 19 GB，含 `eval.json`/`manifest.json`）。
+`50m-s11fine-imerg`（79 GB，300 s 采样，仅用于 E_mass 诊断）、`50m-corr6/7` 与
+`50m-calib_*` 的求解器输出已删除以释放磁盘；其元数据（`eval.json`/`manifest.json`/
+`stage_probes.json`/`run.par`）仍在 git 中，`reports/s11_calibration_grid.csv` 保留全部
+22 组合评分，可由 `scripts/13_calibrate.py` 重跑复现。
+
