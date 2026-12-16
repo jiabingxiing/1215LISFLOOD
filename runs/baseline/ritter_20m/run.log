@@ -1,0 +1,102 @@
+***************************
+ LISFLOOD-FP 8.3
+CUDA supported
+Rectangular channels only.
+_CALCULATE_Q_MODE 1.
+***************************
+
+Loading parameters... 'run.par'
+DEMfile = dem.dem
+resroot = res
+dirroot = .
+initial_tstep = 5.000
+cfl = 0.700
+cfl changed to 0.700000 
+massint = 60.000
+nodata_elevation = -9999.000
+DEM elevation set to -9999.000000 for nodata values
+drain_nodata
+Water will be removed from DEM NODATA cells
+acceleration
+
+Using acceleration formulation for floodplain flow
+cuda
+GPU enabled
+ascii_out
+Using ascii raster output
+output_precision = 4
+Output precision changed to 4
+fpfric = 0.000
+initial_tstep = 0.500
+startfile = start.wd
+sim_time = 20.000
+saveint = 20.000
+maxint = 20.000
+Output and reset max at maxint interval
+output_precision = 5
+Output precision changed to 5
+Reading parameters done.
+
+Reading command line.
+Reading command line done.
+
+
+Start Date: 16/12/2026 
+Start Time: 11:18:29 
+
+Loading DEM20x4
+BL corner	(0.000000,0.000000)
+NODATA_value	-9999.000000
+Done.
+
+Using CUDA device: 0	UUID: GPU-7c76b7eb-8038-e42a-663c-b02aef943f86
+Loading DEM
+Loading startfile
+No bcifile used
+No bdyfile used
+Done.
+
+t=0.000000	dt=0.500000
+Writing snapshot at t=0.500000
+t=0.500000	dt=0.500000
+t=1.000000	dt=0.500000
+t=1.500000	dt=0.500000
+t=2.000000	dt=0.500000
+t=2.500000	dt=0.500000
+t=3.000000	dt=0.500000
+t=3.500000	dt=0.500000
+t=4.000000	dt=0.500000
+t=4.500000	dt=0.500000
+t=5.000000	dt=0.500000
+t=5.500000	dt=0.500000
+t=6.000000	dt=0.500000
+t=6.500000	dt=0.500000
+t=7.000000	dt=0.500000
+t=7.500000	dt=0.500000
+t=8.000000	dt=0.500000
+t=8.500000	dt=0.500000
+t=9.000000	dt=0.500000
+t=9.500000	dt=0.500000
+t=10.000000	dt=0.500000
+t=10.500000	dt=0.500000
+t=11.000000	dt=0.500000
+t=11.500000	dt=0.500000
+t=12.000000	dt=0.500000
+t=12.500000	dt=0.500000
+t=13.000000	dt=0.500000
+t=13.500000	dt=0.500000
+t=14.000000	dt=0.500000
+t=14.500000	dt=0.500000
+t=15.000000	dt=0.500000
+t=15.500000	dt=0.500000
+t=16.000000	dt=0.500000
+t=16.500000	dt=0.500000
+t=17.000000	dt=0.500000
+t=17.500000	dt=0.500000
+t=18.000000	dt=0.500000
+t=18.500000	dt=0.500000
+t=19.000000	dt=0.500000
+t=19.500000	dt=0.500000
+Writing snapshot at t=20.000000
+loop time 0.000000
+Writing max files

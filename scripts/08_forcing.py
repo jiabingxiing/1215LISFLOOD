@@ -28,13 +28,20 @@ SPIN_DAYS = {"E2": 2, "E1": 2}   # 事件前 48 h 预热
 def write_rain(path, series, header):
     """写 LISFLOOD .rain：注释行 + 点数/单位行 + `值<TAB>时间`。
 
-    单位必须是 mm/h（input.cpp:2157-2159 的 LoadRain 会除以 1000*3600 转 m/s）。
+    单位 mm/h（input.cpp:2157-2159 LoadRain 除以 1000*3600、CUDA acc
+    Rainfall_uniform.h 同样 /3600000）。
+
+    **末端约定（S10 实测，reports/solver_findings_s10.md）**：CUDA acc 只在
+    `[t_first, t_last]` 施加降雨，`t_last` 之后为 0；单点文件 = 零降雨。
+    故这里在 t = N 追加一个末端点（值=末时刻值），使 [0, N] 全时段有雨；
+    否则最后一个小时会静默无雨。
     """
     with open(path, "w", encoding="ascii") as f:
         f.write(header + "\n")
-        f.write(f"{len(series)} hours\n")
+        f.write(f"{len(series) + 1} hours\n")
         for h, v in enumerate(series):
             f.write(f"{float(v):.4f}\t{h}\n")
+        f.write(f"{float(series[-1]):.4f}\t{len(series)}\n")
 
 
 def main() -> int:

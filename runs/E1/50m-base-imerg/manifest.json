@@ -141,6 +141,8 @@
     "n_hours": 217,
     "total_mm": 794.9,
     "net_mm": 651.5,
+    "applied_net_mm": 652.24,
+    "applied_note": "线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
     "max_mm_h": 34.82,
     "note": "recomputed over trimmed domain: 6x5 IMERG cells, lon 106.894-107.220, lat 21.972-22.461"
   },

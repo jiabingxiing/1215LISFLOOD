@@ -1,0 +1,183 @@
+{
+  "static_lake": {
+    "rc": 0,
+    "wall_s": 1.1,
+    "n_snapshots": 2,
+    "n_rows_mass": 61,
+    "max_abs_drift_m": 0.0,
+    "mean_drift_m": 0.0,
+    "h_min": 1.0,
+    "h_max": 1.0,
+    "has_nan": false,
+    "verror_first_row": -4000000.0,
+    "verror_first_row_note": "vol1 未初始化导致的启动瞬态：Verror[0] = -Vol；第 2 行起为真实质量误差",
+    "verror_max_abs": 0.0,
+    "verror_last": 0.0,
+    "vol_last": 4000000.0,
+    "qin_max": 0.0,
+    "qout_max": 0.0,
+    "pass": true
+  },
+  "closed_rain": {
+    "rc": 0,
+    "wall_s": 1.1,
+    "domain_area_m2": 4000000.0,
+    "rain_mm_h": 3.6,
+    "hours": 1,
+    "rain_total_mm": 3.6,
+    "h_mean_m": 0.0036,
+    "h_max": 0.0036,
+    "vol_from_wd_m3": 14400.0,
+    "vol_expected_m3": 14400.0,
+    "vol_ratio": 1.0,
+    "rel_err": 0.0,
+    "has_nan": false,
+    "vol_mass_last": 14400.0,
+    "self_emass": 0.0,
+    "verror_last_raw": -240.0,
+    "raw_emass": 0.016666666666666666,
+    "pass": true
+  },
+  "manning_channel": {
+    "rc": 0,
+    "wall_s": 10.1,
+    "S": 0.001,
+    "n": 0.05,
+    "q_unit_m2_s": 0.5,
+    "Q_total_m3_s": 500.0,
+    "width_m": 1000.0,
+    "h_normal_analytic_m": 0.8685,
+    "n_snapshots": 6,
+    "h_measured_m": 0.8685,
+    "rel_err": 0.0,
+    "h_std_mid": 0.0,
+    "has_nan": false,
+    "pass": true
+  },
+  "qvar_units": {
+    "rc": 0,
+    "wall_s": 1.1,
+    "qvar_value": 10.0,
+    "dx_m": 50.0,
+    "domain_area_m2": 1000000.0,
+    "vol_from_wd_m3": 2300001.2499999995,
+    "vol_mass_last": 2300000.0,
+    "qin_last": 500.0,
+    "initial_vol_m3": 500000.0,
+    "injected_vol_m3": 1800000.0,
+    "vol_if_total_m3": 36000.0,
+    "vol_if_unit_m3": 1800000.0,
+    "ratio_to_total": 50.0,
+    "ratio_to_unit": 1.0,
+    "conclusion": "PS_value = Q/dx（value×dx = 总流量）；注入量 = value×dx×t",
+    "pass": true
+  },
+  "dry_wet_front": {
+    "rc": 0,
+    "wall_s": 1.0,
+    "n_snapshots": 6,
+    "wet_cells_by_snapshot": [
+      220,
+      340,
+      400,
+      460,
+      500,
+      540
+    ],
+    "all_finite": true,
+    "all_nonneg": true,
+    "monotone_wet": true,
+    "pass": true
+  },
+  "cpu_vs_gpu": {
+    "gpu": {
+      "rc": 0,
+      "wall_s": 1.0,
+      "h_mean": 0.5000001666666667,
+      "h_max": 0.87844
+    },
+    "cpu": {
+      "rc": 0,
+      "wall_s": 7.7,
+      "h_mean": 0.5,
+      "h_max": 0.87844
+    },
+    "max_abs_diff_m": 1.0000000000065512e-05,
+    "mean_abs_diff_m": 4.999999999995749e-07,
+    "pass": true
+  },
+  "outlet_flux": {
+    "rc": 0,
+    "wall_s": 1.1,
+    "S": 0.0003,
+    "n_qx_cols": 61,
+    "q_out_from_qx_m3_s": 346.38,
+    "dvdt_m3_s": -346.667,
+    "rel_err": 0.0008,
+    "mass_qout_column": 0.0,
+    "mass_qout_note": "CUDA acc 的 res.mass Qout 不含侧边界通量（实测恒 0）",
+    "pass": true
+  },
+  "ritter_dambreak": {
+    "cases": [
+      {
+        "res_m": 20.0,
+        "nx": 20,
+        "rc": 0,
+        "wall_s": 1.0,
+        "initial_dt_s": 0.5,
+        "t_snap_s": 20.0,
+        "l1_m": 0.07168,
+        "l1_norm": 0.14346,
+        "has_nan": false,
+        "wet_cells": 13,
+        "ana_wet_cells": 16,
+        "h_max": 1.0
+      },
+      {
+        "res_m": 10.0,
+        "nx": 40,
+        "rc": 0,
+        "wall_s": 1.0,
+        "initial_dt_s": 0.5,
+        "t_snap_s": 20.0,
+        "l1_m": 0.0673,
+        "l1_norm": 0.13461,
+        "has_nan": false,
+        "wet_cells": 26,
+        "ana_wet_cells": 32,
+        "h_max": 1.0
+      },
+      {
+        "res_m": 5.0,
+        "nx": 80,
+        "rc": 0,
+        "wall_s": 1.1,
+        "initial_dt_s": 0.5,
+        "t_snap_s": 20.0,
+        "l1_m": 0.06641,
+        "l1_norm": 0.1328,
+        "has_nan": false,
+        "wet_cells": 50,
+        "ana_wet_cells": 64,
+        "h_max": 1.0
+      }
+    ],
+    "l1_by_res": [
+      [
+        20.0,
+        0.07168
+      ],
+      [
+        10.0,
+        0.0673
+      ],
+      [
+        5.0,
+        0.06641
+      ]
+    ],
+    "monotone_convergence": true,
+    "pass": true
+  }
+}

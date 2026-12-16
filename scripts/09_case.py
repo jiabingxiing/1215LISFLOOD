@@ -315,10 +315,18 @@ def main() -> int:
         rain_series = scs_net_rain(rain_total_series, cn=65.0)
     else:
         rain_series = green_ampt(rain_total_series)
+    # 模型实际施加量：文件末点追加为 (t=N, 值=末时刻值) 后，按线性插值在
+    # [0,N] 上积分 = 0.5*v0 + v1 + ... + v_{N-2} + 1.5*v_{N-1}
+    # （即各小时梯形平均；与逐时求和相差 0.5*(v_last - v0)）。
+    def _applied(v):
+        v = np.asarray(v, dtype=float)
+        return 0.5 * v[0] + float(v[1:-1].sum()) + 1.5 * float(v[-1])
     manifest_extra["rain"] = dict(
         source=args.source, kind=args.rain, n_hours=n_hours,
         total_mm=round(float(np.sum(rain_total_series)), 1),
         net_mm=round(float(np.sum(rain_series)), 1),
+        applied_net_mm=round(_applied(rain_series), 2),
+        applied_note="线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
         max_mm_h=round(float(np.max(rain_total_series)), 2), note=rain_note)
 
     # ---------- stagefile ----------
@@ -346,11 +354,14 @@ def main() -> int:
     write_asc(d / "start.wd", h0, tr.c, yll, res, nodata=nodata, precision=3)
     write_bdy(d / "model.bdy", bdy_series)
     (d / "model.bci").write_text("\n".join(bci_lines) + "\n", encoding="ascii")
+    # 末端约定（S10 实测）：CUDA acc 降雨只在 [t0, t_last] 施加，t_last 之后为 0，
+    # 故在 t = n_hours 追加末端点（值=末时刻值），保证最后一小时仍有雨。
     with open(d / "net_rain.rain", "w", encoding="ascii") as fh:
         fh.write(f"# net rainfall mm/h, source={args.source}, kind={args.rain}, {ev}\n")
-        fh.write(f"{len(rain_series)} hours\n")
+        fh.write(f"{len(rain_series) + 1} hours\n")
         for i, v in enumerate(rain_series):
             fh.write(f"{v:.4f}\t{i}\n")
+        fh.write(f"{rain_series[-1]:.4f}\t{len(rain_series)}\n")
     if stage_lines:
         (d / "stage.stage").write_text(
             f"{len(stage_lines)}\n" + "\n".join(stage_lines) + "\n", encoding="ascii")

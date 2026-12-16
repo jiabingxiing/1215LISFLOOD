@@ -1,0 +1,14 @@
+{
+  "all_pass": true,
+  "cases": {
+    "static_lake": true,
+    "closed_rain": true,
+    "manning_channel": true,
+    "qvar_units": true,
+    "dry_wet_front": true,
+    "cpu_vs_gpu": true,
+    "outlet_flux": true,
+    "ritter_dambreak": true
+  },
+  "note": "S10 门禁；未通过不得进入 S11 真实事件率定（PLAN §20）"
+}

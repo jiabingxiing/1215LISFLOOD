@@ -516,6 +516,20 @@ cuda
 | 单点 QVAR 注入 | 体积闭合反推 QVAR 单位（单宽 vs 总流量） |
 | 干湿锋面推进 | 无负水深、无 NaN、湿格单调扩展 |
 
+**S10 补充（2026-12-16 实测后加入，均已实现于 `scripts/10_benchmarks.py`）**：
+
+| 算例 | 判据 | 动机 |
+|---|---|---|
+| CPU vs GPU 同算例 | 末态 max abs diff < 1e-2 m | `cuda` 关键字切换到独立 CUDA acc 求解器，需确认与 OpenMP 路径一致 |
+| 出口通量核对（`qoutput` .Qx vs −dV/dt） | 相对误差 < 5% | CUDA acc 的 `res.mass` `Qout` **不含侧边界通量**（实测恒 0），真实算例的边界通量核对必须从 `.Qx/.Qy` 自算 |
+
+**S10 实测得到的实现约定（详见 `reports/solver_findings_s10.md`）**：
+1. `.rain` 雨率在时间点间线性插值，**只在 `[t_first, t_last]` 施加，之后为 0**；
+   单点文件 = 零降雨 → `.rain` 末点必须 ≥ 模拟结束时刻（`08_forcing.py`/`09_case.py` 已追加末端点）。
+2. 边界时间序列（QVAR/HVAR，`linear_interpolate`）在 `t≥t_last` **保持末值**（钳制），与降雨不同。
+3. 侧边界 `QVAR value` 是**单宽流量 m²/s**（每格注入 value×dx）；点源 `P` 的 QVAR 是 `value = Q/dx`。
+4. `E_mass` 与"从出口直接排走比例"用自算账目：`VolIn + RainVol − VolOut(Qx) − ΔVol`，不读 `.mass` 的 `Qout`。
+
 ---
 
 ## 15. S11：E2 率定（2026-07）

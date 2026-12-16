@@ -31,6 +31,53 @@
     "N 744264.84 744364.84 FREE -1",
     "N 744764.84 745914.84 FREE -1"
   ],
+  "upstream_segments": [
+    {
+      "rows": [
+        98,
+        99
+      ],
+      "upa_median": 367.0,
+      "dist": 2723.505828857422
+    },
+    {
+      "rows": [
+        362,
+        371
+      ],
+      "upa_median": 28.7,
+      "dist": 3061.797384262085
+    },
+    {
+      "rows": [
+        814,
+        816
+      ],
+      "upa_median": 1543.7,
+      "dist": 1546.7821044921875
+    },
+    {
+      "rows": [
+        966,
+        967
+      ],
+      "upa_median": 920.6,
+      "dist": 2169.8739624023438
+    },
+    {
+      "rows": [
+        975,
+        982
+      ],
+      "upa_median": 683.5,
+      "dist": 2406.986053466797
+    }
+  ],
+  "boundary_station_upa_km2": 3090.5,
+  "upstream_selected_rows": [
+    814,
+    816
+  ],
   "upstream": {
     "station": "80703500",
     "name": "那堪",
@@ -64,28 +111,30 @@
   },
   "outlets": [
     {
-      "cols": [
+      "edge": "north",
+      "span": [
         960,
         961
       ],
       "upa_km2": 27525.7
     },
     {
-      "cols": [
+      "edge": "north",
+      "span": [
         975,
         976
       ],
       "upa_km2": 27543.6
     },
     {
-      "cols": [
+      "edge": "north",
+      "span": [
         985,
         1007
       ],
       "upa_km2": 27545.9
     }
   ],
-  "north_closed_n": 19,
   "side_borders": {
     "south": "closed(dry)",
     "east_except_inflow": "closed(dry)",
@@ -110,6 +159,8 @@
     "n_hours": 240,
     "total_mm": 233.9,
     "net_mm": 124.3,
+    "applied_net_mm": 124.28,
+    "applied_note": "线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
     "max_mm_h": 7.92,
     "note": "recomputed over trimmed domain: 6x9 IMERG cells, lon 106.894-107.621, lat 21.966-22.461"
   },

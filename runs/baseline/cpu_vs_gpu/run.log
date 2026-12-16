@@ -1,0 +1,67 @@
+***************************
+ LISFLOOD-FP 8.3
+Rectangular channels only.
+_CALCULATE_Q_MODE 1.
+***************************
+
+Loading parameters... 'run.par'
+DEMfile = dem.dem
+resroot = res
+dirroot = .
+initial_tstep = 5.000
+cfl = 0.700
+cfl changed to 0.700000 
+massint = 60.000
+nodata_elevation = -9999.000
+DEM elevation set to -9999.000000 for nodata values
+drain_nodata
+Water will be removed from DEM NODATA cells
+acceleration
+
+Using acceleration formulation for floodplain flow
+ascii_out
+Using ascii raster output
+output_precision = 4
+Output precision changed to 4
+fpfric = 0.050
+startfile = start.wd
+sim_time = 1200.000
+saveint = 1200.000
+maxint = 1200.000
+Output and reset max at maxint interval
+output_precision = 5
+Output precision changed to 5
+Reading parameters done.
+
+Reading command line.
+Reading command line done.
+
+
+Start Date: 16/12/2026 
+Start Time: 11:18:20 
+
+Loading DEM60x30
+BL corner	(0.000000,0.000000)
+NODATA_value	-9999.000000
+Done.
+
+Loading startfile Done.
+
+No bcifile used
+No bdyfile used
+Done.
+
+Porosity off
+
+Starting time steps: acceleration mode
+
+loop time 7.000000
+Finished.
+
+
+Finish Date: 16/12/2026 
+Finish Time: 11:18:27 
+
+
+  Total computation time: 0.12 mins
+

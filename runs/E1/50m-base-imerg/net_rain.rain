@@ -1,5 +1,5 @@
 # net rainfall mm/h, source=imerg, kind=net_scs, E1
-217 hours
+218 hours
 0.0000	0
 0.0000	1
 0.0000	2
@@ -217,3 +217,4 @@
 0.0667	214
 1.0875	215
 1.4669	216
+1.4669	217

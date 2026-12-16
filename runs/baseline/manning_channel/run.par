@@ -1,0 +1,21 @@
+# S10 benchmark case
+DEMfile	dem.dem
+resroot	res
+dirroot	.
+initial_tstep	5
+cfl	0.7
+massint	60
+nodata_elevation	-9999.0
+drain_nodata
+acceleration
+cuda
+ascii_out
+output_precision	4
+fpfric	0.05
+startfile	start.wd
+bcifile	model.bci
+bdyfile	model.bdy
+sim_time	360000
+saveint	72000
+maxint	360000
+output_precision	5
