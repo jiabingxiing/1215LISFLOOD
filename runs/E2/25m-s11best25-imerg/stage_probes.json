@@ -1,0 +1,421 @@
+{
+  "probes": [
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1413,
+      "col": 726
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1413,
+      "col": 727
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1413,
+      "col": 728
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1413,
+      "col": 729
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1413,
+      "col": 730
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1414,
+      "col": 726
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1414,
+      "col": 727
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1414,
+      "col": 728
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1414,
+      "col": 729
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1414,
+      "col": 730
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1415,
+      "col": 726
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1415,
+      "col": 727
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1415,
+      "col": 728
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1415,
+      "col": 729
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1415,
+      "col": 730
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1416,
+      "col": 726
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1416,
+      "col": 727
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1416,
+      "col": 728
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1416,
+      "col": 729
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1416,
+      "col": 730
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1417,
+      "col": 726
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1417,
+      "col": 727
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1417,
+      "col": 728
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1417,
+      "col": 729
+    },
+    {
+      "kind": "window",
+      "station": "80704100",
+      "row": 1417,
+      "col": 730
+    },
+    {
+      "kind": "raw_anchor",
+      "station": "80704100",
+      "row": 1413,
+      "col": 726
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1490,
+      "col": 1255
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1490,
+      "col": 1256
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1490,
+      "col": 1257
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1490,
+      "col": 1258
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1490,
+      "col": 1259
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1491,
+      "col": 1255
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1491,
+      "col": 1256
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1491,
+      "col": 1257
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1491,
+      "col": 1258
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1491,
+      "col": 1259
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1492,
+      "col": 1255
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1492,
+      "col": 1256
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1492,
+      "col": 1257
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1492,
+      "col": 1258
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1492,
+      "col": 1259
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1493,
+      "col": 1255
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1493,
+      "col": 1256
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1493,
+      "col": 1257
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1493,
+      "col": 1258
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1493,
+      "col": 1259
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1494,
+      "col": 1255
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1494,
+      "col": 1256
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1494,
+      "col": 1257
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1494,
+      "col": 1258
+    },
+    {
+      "kind": "window",
+      "station": "80704000",
+      "row": 1494,
+      "col": 1259
+    },
+    {
+      "kind": "raw_anchor",
+      "station": "80704000",
+      "row": 1510,
+      "col": 1257
+    }
+  ],
+  "stations": [
+    {
+      "station": "80704100",
+      "name": "宁明县城",
+      "raw_xy": [
+        713685.84,
+        2449812.87
+      ],
+      "raw_cell": [
+        1413,
+        726
+      ],
+      "center_cell": [
+        1415,
+        728
+      ],
+      "center_xy": [
+        713727.34,
+        2449760.12
+      ],
+      "snap_dist_m": 67.1,
+      "window": "±2 cells (5×5)",
+      "window_probe_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "raw_probe_index": 25,
+      "center_dem_m": 77.46
+    },
+    {
+      "station": "80704000",
+      "name": "宁明",
+      "raw_xy": [
+        726939.88,
+        2447381.36
+      ],
+      "raw_cell": [
+        1510,
+        1257
+      ],
+      "center_cell": [
+        1492,
+        1257
+      ],
+      "center_xy": [
+        726952.34,
+        2447835.12
+      ],
+      "snap_dist_m": 453.9,
+      "window": "±2 cells (5×5)",
+      "window_probe_indices": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "raw_probe_index": 51,
+      "center_dem_m": 87.01
+    }
+  ],
+  "note": "窗口探针=站最近中心线格±2 格（5×5）；raw_anchor 仅诊断，不评分；取值=窗口内湿格(h>0.05m)最大水深（PLAN §16.3）"
+}
