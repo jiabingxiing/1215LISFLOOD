@@ -1,0 +1,95 @@
+{
+ "script": "scripts/07_imerg.py + 07_era5.py + 08_forcing.py",
+ "unit_test": {
+  "file": "",
+  "expected": "mm/h",
+  "method": "closed_rain 闭域算例体积核对",
+  "rows": [
+   {
+    "t_s": 5,
+    "vol_m3": 20.0,
+    "pred_m3": 20.0,
+    "ratio": 1.0
+   }
+  ],
+  "verdict": "比值精确 1.0000 → mm/h 确认",
+  "verror_caveat": "res.mass 的 Verror 列对降雨算例不可用：RainTotalLoss 是深度(m)，vol2 是体积(m3)；自行核算 E_mass=1.26e-16"
+ },
+ "events": {
+  "E2": {
+   "obs_net_runoff_mm": 136.5,
+   "cn_scs": 65.0,
+   "sources": {
+    "imerg": {
+     "total_mm": 247.2,
+     "net_scs_mm": 135.5,
+     "net_ga_mm": 60.8,
+     "max_hourly_mm_h": 9.4,
+     "scs_vs_obs_ratio": 0.99
+    },
+    "era5": {
+     "total_mm": 164.8,
+     "net_scs_mm": 68.9,
+     "net_ga_mm": 10.1,
+     "max_hourly_mm_h": 4.45,
+     "scs_vs_obs_ratio": 0.5
+    }
+   }
+  },
+  "E1": {
+   "obs_net_runoff_mm": 470.5,
+   "cn_scs": 65.0,
+   "sources": {
+    "imerg": {
+     "total_mm": 781.8,
+     "net_scs_mm": 638.6,
+     "net_ga_mm": 469.5,
+     "max_hourly_mm_h": 28.25,
+     "scs_vs_obs_ratio": 1.36
+    },
+    "era5": {
+     "total_mm": 377.4,
+     "net_scs_mm": 251.7,
+     "net_ga_mm": 98.9,
+     "max_hourly_mm_h": 9.44,
+     "scs_vs_obs_ratio": 0.53
+    }
+   }
+  }
+ },
+ "aoi_alignment": {
+  "dem_extent_deg": [
+   106.894,
+   21.965,
+   107.716,
+   22.461
+  ],
+  "old_lat_min": 21.6,
+  "fixed": true,
+  "era5_points_outside_before": 4
+ },
+ "imerg_timezone_fix": {
+  "issue": "按UTC解释本地日期，缺本地00:00-08:00共16片",
+  "fixed": true,
+  "slices_added_per_event": 16,
+  "e2_total_before_mm": 231.1,
+  "e2_total_after_mm": 247.2
+ },
+ "primary_config": {
+  "source": "IMERG Late V07C",
+  "loss": "SCS-CN",
+  "cn": 65.0,
+  "basis": "E2 标定：135.5 vs 观测 136.5 mm（差0.7%）"
+ },
+ "runoff_coefficients": {
+  "E2": {
+   "imerg": 0.55,
+   "era5": 0.83
+  },
+  "E1": {
+   "imerg": 0.6,
+   "era5": 1.25
+  },
+  "verdict": "ERA5 在 E1 给出 RC>1（物理不可能）→ IMERG 为基线得到独立支持"
+ }
+}

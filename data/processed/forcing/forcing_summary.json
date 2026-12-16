@@ -1,0 +1,42 @@
+{
+  "E2": {
+    "obs_net_runoff_mm": 136.5,
+    "cn_scs": 65.0,
+    "sources": {
+      "imerg": {
+        "total_mm": 247.2,
+        "net_scs_mm": 135.5,
+        "net_ga_mm": 60.8,
+        "max_hourly_mm_h": 9.4,
+        "scs_vs_obs_ratio": 0.99
+      },
+      "era5": {
+        "total_mm": 164.8,
+        "net_scs_mm": 68.9,
+        "net_ga_mm": 10.1,
+        "max_hourly_mm_h": 4.45,
+        "scs_vs_obs_ratio": 0.5
+      }
+    }
+  },
+  "E1": {
+    "obs_net_runoff_mm": 470.5,
+    "cn_scs": 65.0,
+    "sources": {
+      "imerg": {
+        "total_mm": 781.8,
+        "net_scs_mm": 638.6,
+        "net_ga_mm": 469.5,
+        "max_hourly_mm_h": 28.25,
+        "scs_vs_obs_ratio": 1.36
+      },
+      "era5": {
+        "total_mm": 377.4,
+        "net_scs_mm": 251.7,
+        "net_ga_mm": 98.9,
+        "max_hourly_mm_h": 9.44,
+        "scs_vs_obs_ratio": 0.53
+      }
+    }
+  }
+}

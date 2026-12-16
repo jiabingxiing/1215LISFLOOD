@@ -50,7 +50,8 @@ def main() -> int:
             # 文件名: 3B-HHR-L.MS.MRG.3IMERG.YYYYMMDD-SHHMMSS-EHHMMSS.nnnn.V07C.HDF5
             parts = f.name.split(".")
             try:
-                stamp = datetime.strptime(parts[4] + parts[5][:6], "%Y%m%d%H%M%S")
+                datepart, tpart = parts[4].split("-")[0], parts[4].split("-")[1]
+                stamp = datetime.strptime(f"{datepart}{tpart[1:7]}", "%Y%m%d%H%M%S")
             except Exception:
                 bad.append(f.name)
                 continue
