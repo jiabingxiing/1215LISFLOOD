@@ -1,0 +1,110 @@
+{
+  "class_n": {
+    "10": 0.1,
+    "20": 0.08,
+    "30": 0.035,
+    "40": 0.05,
+    "50": 0.15,
+    "60": 0.025,
+    "70": 0.03,
+    "80": 0.03,
+    "90": 0.07,
+    "95": 0.13,
+    "100": 0.07
+  },
+  "class_name": {
+    "10": "tree",
+    "20": "shrub",
+    "30": "grass",
+    "40": "crop",
+    "50": "built",
+    "60": "bare",
+    "70": "snow",
+    "80": "water",
+    "90": "wetland",
+    "95": "mangrove",
+    "100": "moss"
+  },
+  "default_n": 0.05,
+  "channel_n": 0.035,
+  "multipliers": {
+    "k_c": 1.0,
+    "k_f": 1.0
+  },
+  "counts": {
+    "10": 18201216,
+    "20": 59,
+    "30": 2186594,
+    "40": 7276498,
+    "50": 557872,
+    "60": 212662,
+    "80": 461099
+  },
+  "pct_of_aoi": {
+    "tree": 62.99,
+    "crop": 25.18,
+    "grass": 7.57,
+    "built": 1.93,
+    "water": 1.6,
+    "bare": 0.74,
+    "shrub": 0.0
+  },
+  "pct_within_500m_of_channel": {
+    "water": 50.17,
+    "tree": 27.32,
+    "crop": 19.08,
+    "grass": 1.55,
+    "bare": 1.46,
+    "built": 0.42
+  },
+  "n_stats_prior": {
+    "min": 0.02500000037252903,
+    "max": 0.15000000596046448,
+    "mean": 0.0818,
+    "median": 0.1,
+    "p10": 0.05,
+    "p90": 0.1
+  },
+  "n_stats_applied": {
+    "min": 0.02500000037252903,
+    "max": 0.15000000596046448,
+    "mean": 0.0815,
+    "median": 0.1
+  },
+  "unknown_pixels": 0,
+  "unknown_pct": 0.0,
+  "channel_cells": 352377,
+  "source": "WorldCover 2021 N21E105/N21E108，最近邻重投影到 12.5 m UTM48N",
+  "provenance": {
+    "mapping_basis": "PLAN §10.1 先验区间中值 + 旧项目 ADR-0005 一致",
+    "prior_not_calibrated": true,
+    "correction": "旧版脚本 tree=0.035/built=0.13/bare=0.030/water=0.035 偏离 PLAN §10.1，已修正为 0.100/0.150/0.025/0.030"
+  },
+  "grid_checks": {
+    "manning_12.5.tif": {
+      "shape_equal": true,
+      "transform_equal": true,
+      "crs_equal": true
+    },
+    "worldcover_12.5.tif": {
+      "shape_equal": true,
+      "transform_equal": true,
+      "crs_equal": true
+    },
+    "dem": {
+      "shape": [
+        4300,
+        6720
+      ],
+      "transform": [
+        12.5,
+        0.0,
+        695514.84375,
+        0.0,
+        -12.5,
+        2485147.6201261147
+      ]
+    },
+    "all_pass": true
+  }
+}

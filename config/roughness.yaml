@@ -1,0 +1,48 @@
+# S6 糙率配置（PLAN §10）
+#
+# 先验：WorldCover 2021 → Manning n，取 PLAN §10.1 先验区间中值，与旧项目
+# ADR-0005（scripts/stage3/make_roughness.py）一致。**先验值，不是率定值。**
+#
+# 率定期只允许两个全局乘子，范围 0.8–1.2（PLAN §10.3）；不逐格调参。
+# 反模式（PLAN §10.4）：把 n 当万用拟合参数；把深槽 + 低 n 当"调好"。
+
+mapping_basis: PLAN §10.1 先验区间中值 + ADR-0005
+prior_not_calibrated: true
+
+class_n:
+  10: 0.100    # tree cover      PLAN 0.080–0.120
+  20: 0.080    # shrubland       PLAN 0.040–0.060 取上界（同 ADR-0005）
+  30: 0.035    # grassland       PLAN 0.040–0.060 取下界（同 ADR-0005）
+  40: 0.050    # cropland        PLAN 0.035–0.050 取上界
+  50: 0.150    # built-up        PLAN 0.100–0.150 取上界（ADR-0005 高糙率/障碍近似）
+  60: 0.025    # bare/sparse     PLAN 0.025–0.035 取下界
+  70: 0.030    # snow/ice        AOI 内不存在
+  80: 0.030    # permanent water PLAN 0.030–0.035 取下界
+  90: 0.070    # herb. wetland
+  95: 0.130    # mangroves       AOI 内不存在
+  100: 0.070   # moss/lichen     AOI 内不存在
+
+default_n: 0.050        # 未知类/NoData：登记比例，不静默套用
+channel_n: 0.035        # = channel.yaml depth.n_manning（S3 河槽 n）
+channel_from_mask: true # 河槽用 channel_n，漫滩用分类 n
+
+# 率定乘子（S11 最多各调一档；S12 冻结）
+multipliers:
+  k_c: 1.0    # 河槽，允许 0.8–1.2
+  k_f: 1.0    # 漫滩，允许 0.8–1.2
+
+bands:                  # 敏感性扫描档（S13）
+  k_c: [0.8, 1.0, 1.2]
+  k_f: [0.8, 1.0, 1.2]
+
+outputs:
+  prior: data/processed/roughness/manning_12.5.tif
+  channel_only: data/processed/roughness/manning_channel_12.5.tif
+  floodplain_only: data/processed/roughness/manning_floodplain_12.5.tif
+  arc_ascii: data/processed/roughness/manning.asc
+  stats: data/processed/roughness/manning_stats.json
+
+notes: |
+  旧版 06_manning.py 把 tree(10)=0.035、built(50)=0.13、bare(60)=0.030、
+  water(80)=0.035，全部偏离 PLAN §10.1；tree 占 AOI 63%、占河道 500 m 内 48%，
+  当光滑草地处理会系统性低估漫滩阻力，使洪水传播偏快、淹没范围偏大。已修正。
