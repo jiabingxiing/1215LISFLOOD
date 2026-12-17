@@ -42,3 +42,10 @@ runs/E2/*-spin/start_steady.wd
 runs/E2/*-spin/dem.asc
 runs/E2/*-spin/manning.asc
 runs/E2/*-spin/run.log
+# S11 幅度/糙率诊断算例的求解器输出（104 MB/算例；元数据入库）
+runs/E2/50m-nc0*/res-*
+runs/E2/50m-nc0*/run.log
+runs/E2/50m-kf1*/res-*
+runs/E2/50m-kf1*/run.log
+runs/E2/50m-d1*/res-*
+runs/E2/50m-d1*/run.log
