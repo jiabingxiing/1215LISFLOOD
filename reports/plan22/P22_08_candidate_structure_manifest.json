@@ -1,0 +1,17 @@
+{
+  "plan_id": "PLAN22_S11_1",
+  "experiment_id": "E08",
+  "status": "blocked",
+  "reason": "P22-03 mass_gate_blocked（E_mass>1e-3）且 E04/E05 未选出可解释的双站改善候选；E07-B 未执行、E07-C blocked_datum。",
+  "components": {
+    "corridor": "未选定（E04-B 仅改善宁明、县城恶化；E04-C 两站均未同时改善）",
+    "bed_profile": "未选定（E05-C 仅宁明单站改善，县城不改善/略差）",
+    "tributary": "data_limited（无逐时观测）",
+    "outlet": "E07-A 当前域/出口；E07-B 未执行；E07-C blocked_datum"
+  },
+  "gates": {
+    "e_mass_pass": false,
+    "s11_pass": false
+  },
+  "hashes": {}
+}

@@ -1,0 +1,5 @@
+station_id,name,series,n_matched,nse_rise_legacy,rmse_rise_legacy,peak_timing_legacy_h,nse_rise_explicit,rmse_rise_explicit,nse_rise_pure_rise,rmse_rise_pure_rise,n_pure_rise,sim_peak_t_h,obs_peak_t_h,sim_peak_m,obs_peak_m,sim_base_m,obs_base_m,sim_rise_m,obs_rise_m,base_time_h
+80704100,宁明县城,legacy_depth,192,0.87,1.0103,8.05,0.87,1.0103,0.9174,0.8446,97,152.05,144.0,14.802,116.57,5.35,109.24,9.451,7.33,48
+80704100,宁明县城,wse,192,0.865,1.0294,8.0,0.865,1.0294,0.9169,0.8472,97,152.0,144.0,91.268,116.57,81.812,109.24,9.457,7.33,48
+80704000,宁明,legacy_depth,191,0.8755,1.2348,1.47,0.8755,1.2348,0.9344,0.9716,89,138.47,137.0,12.384,120.03,4.233,110.69,8.149,9.34,48
+80704000,宁明,wse,191,0.8856,1.1837,1.37,0.8856,1.1837,0.9419,0.9146,89,138.37,137.0,97.491,120.03,89.26,110.69,8.229,9.34,48

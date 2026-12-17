@@ -1,0 +1,25 @@
+# PLAN22 P22-06：派连河及局地产流/支流输入诊断（E06）
+plan_id: PLAN22_S11_1
+experiment_id: E06
+parent_baseline_run: runs/E2/50m-s11best-imerg
+diagnostic_only: true
+status: data_limited
+reason: >-
+  E2 逐时观测中无板祝/派连河实测流量或水位序列（板祝仅有 shp 峰值 109.70 m，无法
+  逐时约束）；data/processed/hydro/E2_hydro_long.csv 仅有明江干流与左江站点。
+  无逐时支流强迫来源，不能构造有物理上下界的 E06-B 支流入流情景。
+conclusions:
+  - 派连河支流输入不可辨识，暂不率定。
+  - 不以任意支流流量调整干流 D/n 去拟合板祝峰值。
+  - 在报告中登记为“数据受限，不能归因”。
+scenarios:
+  E06-A: {name: current_configuration, use: baseline_reference, run: false}
+  E06-B: {name: bounded_tributary_scenario, use: only_with_traceable_data, run: false}
+allowed_next_steps:
+  - 若未来获得派连河实测 Q(t)/Z(t) 或可追溯水文估计，再按 S10 同类的单位与体积闭合测试生成支流 QVAR。
+  - 本计划不添加任何无依据支流流量。
+outputs_expected:
+  - reports/plan22/P22_06_tributary_forcing_inventory.csv
+  - reports/plan22/P22_06_subcatchment_rainfall.csv
+  - reports/plan22/P22_06_tributary_scenarios.csv
+  - reports/plan22/P22_06_decision.md

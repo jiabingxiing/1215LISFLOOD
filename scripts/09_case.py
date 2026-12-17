@@ -101,6 +101,24 @@ def main() -> int:
     ap.add_argument("--start-wd", default=None,
                     help="外部初始水深文件（PLAN §12.4 稳态预热末态 start_steady.wd）；"
                          "缺省用平水面初场")
+    ap.add_argument("--corridor-tif", default=None,
+                    help="PLAN22 实验：覆盖 12.5 m 走廊掩膜（GeoTIFF，bool 0/1）")
+    ap.add_argument("--bed-tif", default=None,
+                    help="PLAN22 实验：覆盖 12.5 m 烧槽后床面（GeoTIFF，float32）")
+    ap.add_argument("--out-dir", default=None,
+                    help="PLAN22 实验：显式指定 run 目录（相对仓库根或绝对路径）")
+    ap.add_argument("--plan22-exp", default=None, help="PLAN22 experiment_id（如 E04-A）")
+    ap.add_argument("--plan22-variant", default=None, help="PLAN22 variant_id")
+    ap.add_argument("--diagnostic-only", action="store_true",
+                    help="PLAN22：标记 diagnostic_only（质量门未通过时的结构试验）")
+    ap.add_argument("--unique-change", default=None,
+                    help="PLAN22：唯一改变因素（写入 manifest）")
+    ap.add_argument("--bed-agg", default="baseline",
+                    choices=["baseline", "corridor_mean"],
+                    help="PLAN22 E04-C：50 m 河槽床面聚合方式（baseline=走廊最小床面；"
+                         "corridor_mean=走廊内 12.5 m 子格均值）")
+    ap.add_argument("--corfrac-threshold", type=float, default=0.25,
+                    help="PLAN22 E04-C：50 m 河槽格判定走廊占比阈值")
     args = ap.parse_args()
     ev, res, tag = args.event, args.res, args.tag
     f = int(round(res / 12.5))
@@ -133,10 +151,30 @@ def main() -> int:
     dem0_12 = rasterio.open(ROOT / "data/processed/terrain/dem_smooth.tif").read(1)
     bed12 = rasterio.open(ROOT / "data/processed/channel/dem_channel_12.5.tif").read(1)
     cor12 = rasterio.open(ROOT / "data/processed/channel/corridor_12.5.tif").read(1).astype(bool)
+    geom_override = {}
+    if args.corridor_tif:
+        _p = Path(args.corridor_tif)
+        if not _p.is_absolute():
+            _p = ROOT / _p
+        with rasterio.open(_p) as _ds:
+            _c = _ds.read(1).astype(bool)
+        assert _c.shape == cor12.shape, f"corridor-tif 形状 {_c.shape} != {cor12.shape}"
+        cor12 = _c
+        geom_override["corridor_tif"] = str(_p.relative_to(ROOT))
+    if args.bed_tif:
+        _p = Path(args.bed_tif)
+        if not _p.is_absolute():
+            _p = ROOT / _p
+        with rasterio.open(_p) as _ds:
+            _b = _ds.read(1).astype(np.float32)
+        assert _b.shape == bed12.shape, f"bed-tif 形状 {_b.shape} != {bed12.shape}"
+        bed12 = _b
+        geom_override["bed_tif"] = str(_p.relative_to(ROOT))
     burn12 = np.where(cor12, dem0_12 - bed12, 0.0).astype(np.float32)
     if args.dscale != 1.0:
         # PLAN §15：满槽深 D 整体缩放。只缩放**烧槽下切量**（burn），不缩放
-        # 未烧槽的天然 DEM；只降低不抬高（clip≥0）。
+        # 未烧槽的天然 DEM；只降低不抬高（clip≥0）。bed-tif 提供的是未缩放的
+        # 几何床面，这里统一施加 dscale，保证 E04-A 逐位复现基线。
         burn12 = np.clip(burn12 * float(args.dscale), 0.0, None).astype(np.float32)
         bed12 = (dem0_12 - burn12).astype(np.float32)
     burn = decimate(burn12, f, "mean")
@@ -149,25 +187,39 @@ def main() -> int:
     ny12, nx12 = bed12.shape[0] // f, bed12.shape[1] // f
     _c = cor12[:ny12 * f, :nx12 * f].reshape(ny12, f, nx12, f)
     _b = bed12[:ny12 * f, :nx12 * f].reshape(ny12, f, nx12, f)
-    has_c = _c.any(axis=(1, 3))          # 只要 16 子格里有任一走廊格就算河槽格
-    bed_cmin = np.where(_c, _b, np.inf).min(axis=(1, 3))
-    bed_cmin = np.where(np.isfinite(bed_cmin), bed_cmin, dem)
     dem_mean50 = dem.copy()
+    if args.bed_agg == "corridor_mean":
+        # PLAN22 E04-C：河槽格判定 corfrac>=阈值；河槽床面取走廊内 12.5 m 子格均值
+        # （不再取走廊最小床面），漫滩格仍取 16 子格均值。
+        has_c = corfrac >= float(args.corfrac_threshold)
+        _nsub = np.maximum(_c.sum(axis=(1, 3)), 1)
+        bed_cmean = np.where(_c, _b, 0.0).sum(axis=(1, 3)) / _nsub
+        bed_cmin = bed_cmean
+        dem = np.where(has_c, bed_cmean, dem).astype(np.float32)
+        _bed_agg_note = dict(
+            method="PLAN22 E04-C：corfrac>=阈值 → 河槽格，床面取走廊内 12.5 m 子格均值；否则 16 子格均值",
+            channel_fraction_threshold=float(args.corfrac_threshold),
+            mean_50m_note="corridor_mean 变体，仅 PLAN22 结构试验使用")
+    else:
+        has_c = _c.any(axis=(1, 3))          # 只要 16 子格里有任一走廊格就算河槽格
+        bed_cmin = np.where(_c, _b, np.inf).min(axis=(1, 3))
+        bed_cmin = np.where(np.isfinite(bed_cmin), bed_cmin, dem)
     # 关键：**不能**用 corfrac>=0.25 判定「是否取深槽」。明江在县城以北很窄，
     # 50 m 格走廊占比常 <0.25，用 0.25 会退回未烧槽 DEM（81–88 m），把 12.5 m
     # 烧槽深槽（73.5 m）丢掉 → 明江被 8 m 门槛堵死（S11 corr5 实测：明江 t=144h
     # 只在 (9,619) 有 0.5 m 水，北边界 621–622 全干）。改为「有任一走廊子格即取
     # 走廊内最小床面」，保留烧槽深槽。
     dem = np.where(has_c, bed_cmin, dem).astype(np.float32)
-    _bed_agg_note = dict(
-        method="50 m 格内有任一走廊（12.5 m）子格 → 取走廊内最小床面（保留烧槽深槽）；否则取 16 子格均值",
-        why="均值聚合把河岸混入河床：宁明 50m 床面 88.53 vs S3 烧槽床面 85.35（+3.2 m）、"
-            "在妙 +8 m；河槽变浅使洪水波传播偏慢、漫滩壅高",
-        station_bed_50m={"宁明": [round(float(dem[746, 628]), 2),
-                                round(float(dem_mean50[746, 628]), 2)],
-                         "县城": [round(float(dem[707, 364]), 2),
-                                round(float(dem_mean50[707, 364]), 2)]},
-        mean_50m_note="mean 版本仅作对照，不用于模型")
+    if args.bed_agg != "corridor_mean":
+        _bed_agg_note = dict(
+            method="50 m 格内有任一走廊（12.5 m）子格 → 取走廊内最小床面（保留烧槽深槽）；否则取 16 子格均值",
+            why="均值聚合把河岸混入河床：宁明 50m 床面 88.53 vs S3 烧槽床面 85.35（+3.2 m）、"
+                "在妙 +8 m；河槽变浅使洪水波传播偏慢、漫滩壅高",
+            station_bed_50m={"宁明": [round(float(dem[746, 628]), 2),
+                                    round(float(dem_mean50[746, 628]), 2)],
+                             "县城": [round(float(dem[707, 364]), 2),
+                                    round(float(dem_mean50[707, 364]), 2)]},
+            mean_50m_note="mean 版本仅作对照，不用于模型")
     # 糙率/初场用走廊判定（ch_rough）；**边界段识别仍用 channel_mask**
     # （ch = chfrac>=0.5）：upa 是 12.5 m 逐格值，走廊边缘的 upa 很低，用走廊
     # 做边界会把「那堪上游」误选成 upa 921 的支流段（S11 实测），而正确段
@@ -531,7 +583,12 @@ def main() -> int:
              "取值=窗口内湿格(h>0.05m)最大水深（PLAN §16.3）")
 
     # ---------- 落盘 ----------
-    d = ROOT / f"runs/{ev}/{res:g}m-{tag}-{args.source}"
+    if args.out_dir:
+        d = Path(args.out_dir)
+        if not d.is_absolute():
+            d = ROOT / d
+    else:
+        d = ROOT / f"runs/{ev}/{res:g}m-{tag}-{args.source}"
     if (d / "res.mass").exists() and not args.no_write:
         print("已有 res.mass，拒绝覆盖：", d)
         return 2
@@ -605,6 +662,13 @@ def main() -> int:
         "bci": bci_lines,
         "manning_aggregation": man_note,
         **manifest_extra,
+        "plan22": {
+            "experiment_id": args.plan22_exp,
+            "variant_id": args.plan22_variant,
+            "diagnostic_only": bool(args.diagnostic_only),
+            "unique_change": args.unique_change,
+            "geometry_override": geom_override,
+        } if (args.plan22_exp or args.diagnostic_only) else None,
         "params": p,
     })
     print(f"{d}\n  grid {ny}x{nx} @ {res} m, trim col {c_cut}, sim {n_hours} h")

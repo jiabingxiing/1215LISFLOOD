@@ -1,0 +1,11 @@
+{
+  "variant": "E04-A",
+  "unique_change": "none（基线复现）",
+  "corridor_cells": 436502,
+  "corridor_km2": 68.2,
+  "burn_Mm3": 347.16,
+  "connectivity": {
+    "n_components": 11,
+    "largest": 406370
+  }
+}

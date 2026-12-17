@@ -1,0 +1,3 @@
+exp,variant,run,diagnostic_only,unique_change,station,station_name,nse_rise,rmse_rise_m,peak_timing_h,sim_peak_t_h,obs_peak_t_h,sim_rise_m,obs_rise_m,emass,emass_str,d_nse,d_rmse,d_lag,gates
+E04,E04-C,runs/E2/PLAN22/P22_E04_C_bed_corridor_mean,True,50 m 河槽格 corfrac>=0.25；床面取走廊内12.5 m子格均值,80704100,宁明县城,0.6923,1.5543,15.87,159.87,144.0,8.444,7.33,,—,-0.1777,0.544,7.82,"{""nse_rise"": false, ""rmse_rise_m"": false, ""peak_timing_h"": false, ""emass"": false}"
+E04,E04-C,runs/E2/PLAN22/P22_E04_C_bed_corridor_mean,True,50 m 河槽格 corfrac>=0.25；床面取走廊内12.5 m子格均值,80704000,宁明,0.8587,1.3158,4.0,141.0,137.0,7.248,9.34,,—,-0.0168,0.081,2.53,"{""nse_rise"": true, ""rmse_rise_m"": false, ""peak_timing_h"": false, ""emass"": false}"

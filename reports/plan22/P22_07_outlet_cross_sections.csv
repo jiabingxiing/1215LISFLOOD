@@ -1,0 +1,3 @@
+variant,station,chainage_km,section_width_m,status
+E07-A,80704100,123.0,300,reference
+E07-B,80704100,123.0,300,not_run

@@ -1,0 +1,87 @@
+{
+  "run": "runs/E2/PLAN22/P22_E04_C_bed_corridor_mean",
+  "experiment_id": "E04",
+  "variant_id": "E04-C",
+  "diagnostic_only": true,
+  "unique_change": "50 m 河槽格 corfrac>=0.25；床面取走廊内12.5 m子格均值",
+  "grid": {
+    "ny": 1075,
+    "nx": 1485,
+    "trim_to_col": 1485
+  },
+  "resolution_m": 50.0,
+  "params": {
+    "resroot": "res",
+    "dirroot": ".",
+    "DEMfile": "dem.asc",
+    "manningfile": "manning.asc",
+    "startfile": "start.wd",
+    "bcifile": "model.bci",
+    "bdyfile": "model.bdy",
+    "rainfall": "net_rain.rain",
+    "sim_time": "864000",
+    "initial_tstep": "1.8",
+    "cfl": "0.7",
+    "depththresh": "1e-3",
+    "massint": "60",
+    "saveint": "1800",
+    "maxint": "864000",
+    "nodata_elevation": "-9999.0",
+    "drain_nodata": null,
+    "ascii_out": null,
+    "output_precision": "3",
+    "acceleration": null,
+    "cuda": null,
+    "stagefile": "stage.stage",
+    "elevoff": null
+  },
+  "stations": {
+    "80704100": {
+      "status": "evaluated",
+      "n_matched": 192,
+      "base": "t=48.0h",
+      "sim_base_m": 7.253,
+      "obs_base_m": 109.24,
+      "nse_rise": 0.6923,
+      "rmse_rise_m": 1.5543,
+      "peak_timing_h": 15.87,
+      "sim_peak_m": 15.696,
+      "obs_peak_m": 116.57,
+      "sim_peak_t_h": 159.87,
+      "obs_peak_t_h": 144.0,
+      "sim_rise_m": 8.444,
+      "obs_rise_m": 7.33,
+      "gate": {
+        "nse_rise": false,
+        "rmse_rise_m": false,
+        "peak_timing_h": false
+      },
+      "name": "宁明县城"
+    },
+    "80704000": {
+      "status": "evaluated",
+      "n_matched": 191,
+      "base": "t=48.0h",
+      "sim_base_m": 4.737,
+      "obs_base_m": 110.69,
+      "nse_rise": 0.8587,
+      "rmse_rise_m": 1.3158,
+      "peak_timing_h": 4.0,
+      "sim_peak_m": 11.985,
+      "obs_peak_m": 120.03,
+      "sim_peak_t_h": 141.0,
+      "obs_peak_t_h": 137.0,
+      "sim_rise_m": 7.248,
+      "obs_rise_m": 9.34,
+      "gate": {
+        "nse_rise": true,
+        "rmse_rise_m": false,
+        "peak_timing_h": false
+      },
+      "name": "宁明"
+    }
+  },
+  "emass": null,
+  "emass_note": "no qoutput in this run (diagnostic_only)",
+  "solver_returncode": 0
+}

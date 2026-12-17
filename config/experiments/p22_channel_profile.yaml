@@ -1,0 +1,32 @@
+# PLAN22 P22-05：分段河床纵向曲线与 D 不确定性试验（E05）
+#
+# 先决条件：P22-02/P22-03 已完成。质量门未通过（mass_gate_blocked），
+# 本阶段全部标记 diagnostic_only，不得冻结为候选。
+plan_id: PLAN22_S11_1
+experiment_id: E05
+parent_baseline_run: runs/E2/50m-s11best-imerg
+diagnostic_only: true
+reaches:
+  R1: {start_km: 17.50, end_km: 95.67, note: "那堪—宁明"}
+  R2: {start_km: 95.67, end_km: 123.01, note: "宁明—县城"}
+  R3: {start_km: 123.01, end_km: 268.0, note: "县城—下游"}
+taper_km: 5.0
+prior_D_m:
+  R2_start_Ningming: 6.65    # channel.yaml anchors 80704000 D=6.648
+  R2_end_Ningcheng: 7.39     # 县城插值 D=7.39
+  R2_mid: 6.98
+uncertainty:
+  method: "S3 站点反演 D 区间（bootstrap p5-p95：宁明 6.63–6.76；那堪 8.42–8.70）+ "
+          "廊道段 D 由 upa 对数线性插值；R2 端点 6.65/7.39"
+  bounds_m: [5.0, 9.0]
+  source: "channel_stats_12.5.json + reports/terrain_and_channel.md §8.4"
+variants:
+  E05-A: {change: none, note: "原全局 D 基线（同 E04 选定走廊）"}
+  E05-B: {change: "R2 及过渡段 D 统一取先验中值 7.0 m（端点 5 km 余弦过渡）"}
+  E05-C:
+    change: "仅 R2 段 D 缩放 0.75 / 1.0 / 1.25（物理先验区间）"
+    levels: {R2_Dlow: 0.75, R2_Dmid: 1.0, R2_Dhigh: 1.25}
+  E05-D: {change: "条件项：仅当 E05-C 显示 R1/R3 异常时执行", enabled: false}
+hydro_diagnostics_outputs:
+  - "沿程虚拟断面：A、P、R、Q、V、Froude、水面/床面高程、洪峰到达时间、峰值流量、局部蓄水量"
+  - "河道—漫滩水量交换、断面前后流量差与局地净雨/支流贡献"

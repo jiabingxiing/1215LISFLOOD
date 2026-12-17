@@ -1,0 +1,31 @@
+# PLAN22 P22-07：下游出口、计算域与边界条件试验（E07）
+plan_id: PLAN22_S11_1
+experiment_id: E07
+parent_baseline_run: runs/E2/50m-s11best-imerg
+diagnostic_only: true
+variants:
+  E07-A:
+    domain: current
+    outlet: current
+    bc: current (north FREE -1)
+    unique_change: none
+  E07-B:
+    domain: extend_downstream_5km
+    outlet: extended_north
+    bc: FREE -1
+    unique_change: domain bbox extension (5 km downstream) with identical grid origin/resolution
+    status: requires_case_builder_extension
+  E07-C:
+    domain: extend_to_zuojiang_confluence_region
+    outlet: extended_north
+    bc: HVAR 80702400
+    status: blocked_datum
+    reason: >-
+      崇左 80702400 水位序列存在但站点基面与模型 DEM 垂向基准差 17–30 m（S5/S11
+      已登记），且站点距模型河道约 1 km；基准未闭合前不得使用 HVAR。
+events:
+  E07-A: {station: 80704100, expected_effect: reference}
+notes:
+  - 5 km 为第一轮域延伸试验尺度，不是固定要求。
+  - 侧边界保持分水岭闭合（南/东除入流），不改成四边 FREE。
+  - 域延伸若需要新增 DEM/降雨，必须保持同一栅格原点、分辨率与网格对齐。

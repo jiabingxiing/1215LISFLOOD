@@ -1,0 +1,6 @@
+/data/xiongjiabing/Projects/1215LISFLOOD/runs/E2/PLAN22/P22_E05_C_R2_Dhigh/input
+  grid 1075x1485 @ 50.0 m, trim col 1485, sim 240 h
+  upstream: st 80703500 cell (815, 1484) upa 3087 Qmax 5760
+  outlets: [{'edge': 'north', 'span': [621, 622], 'upa_km2': 6254.0}, {'edge': 'north', 'span': [958, 962], 'upa_km2': 27525.7}, {'edge': 'north', 'span': [973, 979], 'upa_km2': 27543.6}, {'edge': 'north', 'span': [983, 1006], 'upa_km2': 27545.9}]
+  rain imerg/net_scs: 124.3 mm
+  init: 22086 wet cells, h_med 3.65 m

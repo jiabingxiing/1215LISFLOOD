@@ -1,0 +1,3 @@
+exp,variant,run,diagnostic_only,unique_change,station,station_name,nse_rise,rmse_rise_m,peak_timing_h,sim_peak_t_h,obs_peak_t_h,sim_rise_m,obs_rise_m,emass,emass_str,d_nse,d_rmse,d_lag,gates
+E04,E04-A,runs/E2/PLAN22/P22_E04_A_baseline_repro,True,none（基线复现）,80704100,宁明县城,0.87,1.0103,8.05,152.05,144.0,9.451,7.33,,—,0.0,0.0,0.0,"{""nse_rise"": true, ""rmse_rise_m"": false, ""peak_timing_h"": false, ""emass"": false}"
+E04,E04-A,runs/E2/PLAN22/P22_E04_A_baseline_repro,True,none（基线复现）,80704000,宁明,0.8755,1.2348,1.47,138.47,137.0,8.149,9.34,,—,0.0,0.0,0.0,"{""nse_rise"": true, ""rmse_rise_m"": false, ""peak_timing_h"": true, ""emass"": false}"

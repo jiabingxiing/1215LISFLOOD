@@ -1,0 +1,39 @@
+{
+  "plan_id": "PLAN22_S11_1",
+  "event": "E2",
+  "baseline_run": "runs/E2/50m-s11best-imerg",
+  "gates": {
+    "emass": 0.001,
+    "nse_rise": 0.7,
+    "rmse_rise_m": 0.3,
+    "peak_timing_h": 3.0
+  },
+  "e_mass": 0.002465,
+  "e_mass_pass": false,
+  "stations": [
+    {
+      "station": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.87,
+      "rmse_rise_m": 1.0103,
+      "peak_timing_h": 8.05,
+      "nse_pass": true,
+      "rmse_pass": false,
+      "peak_pass": false
+    },
+    {
+      "station": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.8755,
+      "rmse_rise_m": 1.2348,
+      "peak_timing_h": 1.47,
+      "nse_pass": true,
+      "rmse_pass": false,
+      "peak_pass": true
+    }
+  ],
+  "pass_flag": false,
+  "s11_pass": false,
+  "decision": "S11 未通过：E_mass 超限、两站 RMSE_rise 与峰现时差未达门限；不放宽阈值、不进入 S12/E1。",
+  "allow_s12": false
+}

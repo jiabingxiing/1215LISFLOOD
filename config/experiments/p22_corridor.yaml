@@ -1,0 +1,45 @@
+# PLAN22 P22-04：河槽走廊掩膜与烧蚀栅格化试验（E04）
+#
+# 只改变河槽横向范围/边缘过渡栅格化，不改变河床纵向控制曲线（D/W 先验）、
+# 糙率、强迫、边界与网格。所有方案标记 diagnostic_only（P22-03 质量门未通过）。
+plan_id: PLAN22_S11_1
+experiment_id: E04
+parent_baseline_run: runs/E2/50m-s11best-imerg
+grid_resolution_m: 50.0
+diagnostic_only: true
+fixed:
+  solver: models/lisflood-fp-8.3/build/lisflood
+  cfl: 0.7
+  depththresh: 0.001
+  rain_kind: net_scs
+  source: imerg
+  nc: 0.030
+  kf: 0.8
+  dscale: 0.75
+  saveint_s: 1800
+  start_wd: runs/E2/s11best-spin-spin/start_steady.wd
+variants:
+  E04-A:
+    name: baseline_reproduction
+    unique_change: none (复现基线)
+    corridor_tif: null
+    bed_tif: null
+    bed_agg: baseline
+  E04-B:
+    name: centerline_grwl_supported_corridor
+    unique_change: >-
+      12.5 m 走廊掩膜：仅保留 GRWL 常水带 ∪ 中心线膨胀 1 格支撑的走廊格，
+      并做 1 次 3x3 闭运算桥接断槽（仍限制在原始走廊内）；被移除的走廊格
+      恢复为原始 DEM（不再下切）。中心线吸附/河宽/床面纵向曲线保持不变。
+    corridor_tif: data/interim/plan22/E04/B/corridor_12.5.tif
+    bed_tif: data/interim/plan22/E04/B/dem_channel_12.5.tif
+    bed_agg: baseline
+  E04-C:
+    name: corridor_mean_bank_transition
+    unique_change: >-
+      50 m 栅格化：河槽格判定 corfrac>=0.25；河槽格床面取走廊内 12.5 m 烧槽
+      子格均值（不再取走廊最小床面）；漫滩格仍取 16 子格均值。12.5 m 掩膜与
+      纵向床面不变。
+    corridor_tif: null
+    bed_tif: null
+    bed_agg: corridor_mean

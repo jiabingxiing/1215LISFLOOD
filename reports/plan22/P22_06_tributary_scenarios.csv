@@ -1,0 +1,3 @@
+experiment_id,scenario,status,run,note
+E06-A,current_configuration,baseline_reference,False,基线参照，不另跑
+E06-B,bounded_tributary_inflow,data_limited,False,派连河/板祝无逐时实测，无法构造有来源的上下界，禁止拟合板祝

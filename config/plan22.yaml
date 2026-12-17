@@ -1,0 +1,49 @@
+plan_id: PLAN22_S11_1
+parent_plan: PLAN.md
+mode: diagnostic_then_recalibration
+calibration_event: E2
+blind_validation_event: E1
+allow_e1_execution: false
+allow_threshold_change: false
+allow_overwrite: false
+
+baseline:
+  run_id: 50m-s11best-imerg
+  run_dir: runs/E2/50m-s11best-imerg
+  manifest: reports/plan22/P22_00_baseline_manifest.json
+  metrics_source: baseline_metrics
+  solver_binary_sha256: e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16
+  snapshot_dir: runs/ningming/E2/PLAN22_BASELINE_50m-s11best-imerg
+
+runtime:
+  solver: lisflood_fp_8_3
+  solver_binary: models/lisflood-fp-8.3/build/lisflood
+  gpu_selection: runtime_checked_free_gpu
+  parallel_runs: 1
+  grid_resolution_m: 50.0
+  grid_origin: inherit_from_baseline
+  initial_tstep_s: 1.8
+  cfl: 0.7
+  depththresh_m: 0.001
+  saveint_s: 3600
+  massint_s: 60
+
+hard_gates:
+  e_mass_max: 0.001
+  nse_rise_min: 0.70
+  rmse_rise_max_m: 0.30
+  peak_lag_abs_max_h: 3.0
+  nan_count: 0
+  negative_depth_count: 0
+
+recalibration:
+  freeze_geometry_until_p22_08: true
+  freeze_roughness_class_map: true
+  tune_channel_and_floodplain_n_separately: true
+  max_free_parameters_at_once: 1
+
+experiments:
+  corridor: config/experiments/p22_corridor.yaml
+  channel_profile: config/experiments/p22_channel_profile.yaml
+  tributary: config/experiments/p22_tributary.yaml
+  outlet: config/experiments/p22_outlet.yaml

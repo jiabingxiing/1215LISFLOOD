@@ -1,0 +1,4 @@
+variant,status,note
+E07-A,evaluated,current domain/outlet reference
+E07-B,not_run,域下游延伸 5 km 需要 case builder 扩展；本轮 GPU 驱动故障窗口后未执行
+E07-C,blocked_datum,HVAR 需崇左 80702400 基准闭合；当前差 17–30 m，禁止运行

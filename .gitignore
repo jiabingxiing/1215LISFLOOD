@@ -49,3 +49,31 @@ runs/E2/50m-kf1*/res-*
 runs/E2/50m-kf1*/run.log
 runs/E2/50m-d1*/res-*
 runs/E2/50m-d1*/run.log
+
+# PLAN22：结构试验求解器输出（体积大、可重跑；eval/manifest/status 元数据入库）
+runs/E2/PLAN22/**/res-*
+runs/E2/PLAN22/**/res.mass
+runs/E2/PLAN22/**/res.stage
+runs/E2/PLAN22/**/run.log
+runs/E2/PLAN22/**/stdout.log
+runs/E2/PLAN22/**/stderr.log
+runs/E2/PLAN22/**/dem.asc
+runs/E2/PLAN22/**/manning.asc
+runs/E2/PLAN22/**/start.wd
+runs/E2/PLAN22/**/stage.stage
+runs/E2/PLAN22/**/net_rain.rain
+runs/E2/PLAN22/**/model.bdy
+data/interim/plan22/**/*.tif
+# 基线只读快照里的大栅格可由 baseline 重新生成
+runs/ningming/E2/PLAN22_BASELINE_*/dem.asc
+runs/ningming/E2/PLAN22_BASELINE_*/manning.asc
+runs/ningming/E2/PLAN22_BASELINE_*/start.wd
+runs/ningming/E2/PLAN22_BASELINE_*/res.mass
+runs/ningming/E2/PLAN22_BASELINE_*/res.stage
+runs/ningming/E2/PLAN22_BASELINE_*/run.log
+runs/E2/PLAN22/**/res.max
+runs/E2/PLAN22/**/res.maxtm
+runs/E2/PLAN22/**/res.inittm
+runs/E2/PLAN22/**/res.totaltm
+runs/E2/PLAN22/**/res-*.max
+runs/E2/PLAN22/**/start_steady.wd

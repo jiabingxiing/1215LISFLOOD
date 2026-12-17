@@ -1,0 +1,9 @@
+{
+  "variant": "E05-R2_mid",
+  "reach": "R2 宁明—县城 95.67–123.01 km",
+  "D_level_vs_prior": 1.0,
+  "ratio_vs_baseline_R2": 1.3333333333333333,
+  "taper_km": 5.0,
+  "burn_Mm3": 264.64,
+  "note": "R1/R3 保持基线 dscale 0.75；仅 R2 段 D 取满先验的 level 倍，端点 5 km 余弦过渡"
+}

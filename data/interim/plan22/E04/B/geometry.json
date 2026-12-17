@@ -1,0 +1,14 @@
+{
+  "variant": "E04-B",
+  "unique_change": "GRWL∪中心线膨胀1格支撑走廊 + 1 次闭运算桥接；移除格恢复 DEM",
+  "corridor_cells": 357972,
+  "corridor_km2": 55.93,
+  "removed_vs_baseline_cells": 78530,
+  "burn_Mm3": 312.85,
+  "connectivity": {
+    "n_components": 13,
+    "largest": 331967
+  },
+  "grwl_support_cells": 357682,
+  "centerline_dilation": 1
+}

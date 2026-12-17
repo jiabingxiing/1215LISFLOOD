@@ -1,0 +1,5 @@
+run,station_id,peak_depth_m,t_90pct_h,t_peak_h
+baseline,80704100,14.8,130.27,152.05
+baseline,80704000,12.38,122.8,138.47
+P22_E05_A_baseline,80704100,14.8,130.27,152.05
+P22_E05_A_baseline,80704000,12.38,122.8,138.47

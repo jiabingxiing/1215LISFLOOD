@@ -1,0 +1,7 @@
+{
+  "variant": "E04-C",
+  "unique_change": "50 m 河槽格判定 corfrac>=0.25；河槽床面取走廊内 12.5 m 子格均值",
+  "corridor_cells": 436502,
+  "bed_agg": "corridor_mean",
+  "threshold": 0.25
+}
