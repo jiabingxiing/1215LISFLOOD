@@ -83,3 +83,12 @@
 - 补齐跨 solver 单位归一（R08）与 FV1 独立质量账本（如仍考虑 FV1）；
 - 获得评级曲线/测验资料后再做 QVAR 不确定性；
 - P23-09 已完成 +5 km 扩展并表明出口位置不是误差主因；后续若继续，应针对站点水位误差与外部/内部账本缺口，而非再加长域。
+
+## 8. 报告模板（§18）对照索引
+
+- 12 项必需元素及各自落点见 `P23_10_final_adjudication.json` 的 `report_template_compliance`。
+- 状态/输入哈希：各报告首部 + 运行 manifest + `P23_00_input_hashes.sha256`；
+- 代码改动：P23-01/P23-08/P23-09 报告、`models/patches/plan23/`、git 提交；
+- 运行配置/命令：`plan23_run_manifest.json` 的 `params`/`command`/`cwd`/`stdout`/`stderr`；
+- 产物/定量结果：P23-00..09 报告表格与同名 JSON/CSV；
+- 与预期差异/根因/停止条件/下一步：P23-04 §保留意见、P23-05 §5/§8、P23-09 §8/§10、本报告 §3/§7；机器可读结果：`reports/plan23/P23_*.json`。

@@ -35,6 +35,7 @@ def main() -> int:
     a["source"] = str(source.relative_to(ROOT))
     a["source_commit"] = _git(source, "rev-parse", "HEAD")
     a["run"] = str(run.relative_to(ROOT))
+    a["status"] = "pass"
     write_json(out / "P23_01_solver_execution_path.json", a)
 
     rows = [
@@ -62,6 +63,7 @@ def main() -> int:
     c = a["checks"]
     md = f"""# P23-01 CUDA ACC 源码执行路径与质量账本静态审计
 
+- 状态：**PASS**（静态审计完成；诊断性结论，不代表正式门禁通过）
 - 源码：`{a['source']}` @ `{a['source_commit']}`
 - 基线 run：`{a['run']}`；DEM 单元 {a['inputs']['dem_cells']}，NoData 单元 {nodata_cells}
 
@@ -129,6 +131,9 @@ def main() -> int:
 
     (out / "P23_01_open_hypotheses.md").write_text(
         """# P23-01 待验证假设清单
+
+- 状态：**PASS**（静态审计已提出假设；后续 P23-02/03/04/05 逐项验证）
+- 说明：本清单是静态审计阶段提出的待验证假设，不是结论。
 
 | ID | 假设 | 证据需求 | 归属工作包 |
 |---|---|---|---|

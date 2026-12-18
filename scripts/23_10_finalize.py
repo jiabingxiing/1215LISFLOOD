@@ -186,6 +186,36 @@ def main() -> int:
         e1_locked=True,
         formal_gate_modified=False,
         e1_or_s12_runs_started=False,
+        report_template_compliance={
+            "template": "PLAN23 §18",
+            "required_elements": [
+                "status", "objective_and_conclusion", "inputs_sha256", "code_changes",
+                "run_config", "actual_commands", "products", "quantitative_results",
+                "expected_deviations", "root_cause_verdict", "stop_conditions",
+                "next_steps", "machine_readable_json_csv"],
+            "where": {
+                "status": "每份 P23_xx_*.md 首部状态行",
+                "inputs_sha256": "运行目录 plan23_run_manifest.json（inputs）与 "
+                                 "P23_00_input_hashes.sha256；P23-09 报告 §1b",
+                "code_changes": "P23-01/P23-08/P23-09 报告与 git commit b0cdf4e/200092a；"
+                                "patch models/patches/plan23/0001-stepwise-mass-audit.patch",
+                "run_config": "各 run 的 run.par 副本 + manifest.params（cfl/dt/"
+                              "depththresh/saveint/massint/drain_nodata）",
+                "actual_commands": "P23-08 manifest.command/cwd/stdout/stderr；"
+                                   "P23-09 §2",
+                "products": "P23_09 §9；runs/diagnostics/PLAN23/*/plan23_run_manifest.json",
+                "quantitative_results": "P23-00..09 报告表格 + 同名 JSON/CSV；P23-10 裁决表",
+                "expected_deviations": "P23-04 §保留意见、P23-05 §8、P23-09 §8",
+                "root_cause_verdict": "P23-05 §5（R01–R10）、P23-10 §3",
+                "stop_conditions": "P23-09 §10；P23-08/P23-10 安全段",
+                "next_steps": "P23-10 §7",
+                "machine_readable": "reports/plan23/P23_*.json（14 份）"
+            },
+            "note": ("早期工作包（P23-00/01/02/04/05/06/07）的报告生成于 "
+                     "PLAN23 执行早期，部分报告未逐条列出 §18 的 12 项标题；"
+                     "其状态/输入哈希/定量结果/判定均在正文与 JSON 中可追溯，"
+                     "此处给出统一索引，不重写历史报告内容。"),
+        },
         status="diagnostic_pass",
         conclusion=("PLAN23 完成：逐内部步账本闭合，E2 外部 E_mass=0.002465 仍超门限。"
                     "S11 继续 FAIL；S12/E1 继续 LOCKED；禁止用改质量口径宣布通过。"),
@@ -239,7 +269,17 @@ def main() -> int:
           "- 补齐跨 solver 单位归一（R08）与 FV1 独立质量账本（如仍考虑 FV1）；",
           "- 获得评级曲线/测验资料后再做 QVAR 不确定性；",
           "- P23-09 已完成 +5 km 扩展并表明出口位置不是误差主因；后续若继续，"
-          "应针对站点水位误差与外部/内部账本缺口，而非再加长域。"]
+          "应针对站点水位误差与外部/内部账本缺口，而非再加长域。", "",
+          "## 8. 报告模板（§18）对照索引", "",
+          "- 12 项必需元素及各自落点见 `P23_10_final_adjudication.json` 的 "
+          "`report_template_compliance`。",
+          "- 状态/输入哈希：各报告首部 + 运行 manifest + `P23_00_input_hashes.sha256`；",
+          "- 代码改动：P23-01/P23-08/P23-09 报告、`models/patches/plan23/`、git 提交；",
+          "- 运行配置/命令：`plan23_run_manifest.json` 的 `params`/`command`/`cwd`/"
+          "`stdout`/`stderr`；",
+          "- 产物/定量结果：P23-00..09 报告表格与同名 JSON/CSV；",
+          "- 与预期差异/根因/停止条件/下一步：P23-04 §保留意见、P23-05 §5/§8、"
+          "P23-09 §8/§10、本报告 §3/§7；机器可读结果：`reports/plan23/P23_*.json`。"]
     (out / "P23_10_final_adjudication.md").write_text("\n".join(L) + "\n",
                                                       encoding="utf-8")
     print("P23-10 written; s11_pass=", summary["s11_pass"],

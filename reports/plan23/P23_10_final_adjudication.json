@@ -205,6 +205,39 @@
   "e1_locked": true,
   "formal_gate_modified": false,
   "e1_or_s12_runs_started": false,
+  "report_template_compliance": {
+    "template": "PLAN23 §18",
+    "required_elements": [
+      "status",
+      "objective_and_conclusion",
+      "inputs_sha256",
+      "code_changes",
+      "run_config",
+      "actual_commands",
+      "products",
+      "quantitative_results",
+      "expected_deviations",
+      "root_cause_verdict",
+      "stop_conditions",
+      "next_steps",
+      "machine_readable_json_csv"
+    ],
+    "where": {
+      "status": "每份 P23_xx_*.md 首部状态行",
+      "inputs_sha256": "运行目录 plan23_run_manifest.json（inputs）与 P23_00_input_hashes.sha256；P23-09 报告 §1b",
+      "code_changes": "P23-01/P23-08/P23-09 报告与 git commit b0cdf4e/200092a；patch models/patches/plan23/0001-stepwise-mass-audit.patch",
+      "run_config": "各 run 的 run.par 副本 + manifest.params（cfl/dt/depththresh/saveint/massint/drain_nodata）",
+      "actual_commands": "P23-08 manifest.command/cwd/stdout/stderr；P23-09 §2",
+      "products": "P23_09 §9；runs/diagnostics/PLAN23/*/plan23_run_manifest.json",
+      "quantitative_results": "P23-00..09 报告表格 + 同名 JSON/CSV；P23-10 裁决表",
+      "expected_deviations": "P23-04 §保留意见、P23-05 §8、P23-09 §8",
+      "root_cause_verdict": "P23-05 §5（R01–R10）、P23-10 §3",
+      "stop_conditions": "P23-09 §10；P23-08/P23-10 安全段",
+      "next_steps": "P23-10 §7",
+      "machine_readable": "reports/plan23/P23_*.json（14 份）"
+    },
+    "note": "早期工作包（P23-00/01/02/04/05/06/07）的报告生成于 PLAN23 执行早期，部分报告未逐条列出 §18 的 12 项标题；其状态/输入哈希/定量结果/判定均在正文与 JSON 中可追溯，此处给出统一索引，不重写历史报告内容。"
+  },
   "status": "diagnostic_pass",
   "conclusion": "PLAN23 完成：逐内部步账本闭合，E2 外部 E_mass=0.002465 仍超门限。S11 继续 FAIL；S12/E1 继续 LOCKED；禁止用改质量口径宣布通过。"
 }

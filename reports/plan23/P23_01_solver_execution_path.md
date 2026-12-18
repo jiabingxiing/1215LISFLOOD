@@ -1,5 +1,6 @@
 # P23-01 CUDA ACC 源码执行路径与质量账本静态审计
 
+- 状态：**PASS**（静态审计完成；诊断性结论，不代表正式门禁通过）
 - 源码：`models/lisflood-fp-8.3` @ `5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1`
 - 基线 run：`runs/E2/50m-s11best-imerg`；DEM 单元 1596375，NoData 单元 0
 

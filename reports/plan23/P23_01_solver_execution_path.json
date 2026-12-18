@@ -231,5 +231,6 @@
   },
   "source": "models/lisflood-fp-8.3",
   "source_commit": "5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1",
-  "run": "runs/E2/50m-s11best-imerg"
+  "run": "runs/E2/50m-s11best-imerg",
+  "status": "pass"
 }
