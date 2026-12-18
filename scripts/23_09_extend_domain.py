@@ -223,7 +223,11 @@ def main() -> int:
           "- 结论：原始 DEM/MERIT/WorldCover/GRWL 与 IMERG 全球原始网格都覆盖 "
           "22.45–22.51°N；旧 AOI 配置与 interim 网格是唯一缺口，已用 CLI 覆盖"
           "在独立目录重建（未改 config、未改原 processed/interim）。", "",
-          "## 2. 构建步骤与实际命令", "",
+          "## 1b. 输入 SHA256", "",
+          "| 输入 | SHA256 |", "|---|---|"]
+    for _k, _v in summary["hashes"].items():
+        L.append(f"| {_k} | `{_v}` |")
+    L += ["", "## 2. 构建步骤与实际命令", "",
           "- DEM：`scripts/02_dem.py --utm-bbox <xll> <yll> <right> <top> "
           "--out data/processed/plan23_ext/terrain --skip-glo`",
           "- 河槽：`scripts/03_channel.py --terrain-dir data/processed/plan23_ext/terrain "
@@ -302,7 +306,14 @@ def main() -> int:
     L += ["", "## 9. 产物", ""]
     for k, v in art["paths"].items():
         L.append(f"- {k}: `{v}`")
-    L += ["", "## 10. 代码改动", "",
+    L += ["", "## 10. 停止条件与下一步", "",
+          "- 未触发数据缺失停止条件（原始源全覆盖；旧 AOI/processed 用 CLI 覆盖"
+          "在独立目录重建，未改正式配置）。",
+          "- 未做 HVAR：出口控制水位/垂向基准不可信，触发 §13.3 的 HVAR 前置条件。",
+          "- 下一步（只列允许项）：若继续，应按 §13.3 用证据决定是否加长延伸；"
+          "优先转向站点水位幅度误差（P23-06）与外部/内部账本缺口（P23-05/P23-10），"
+          "而不是机械固定 5 km。", "",
+          "## 11. 代码改动", "",
           "- `scripts/02_dem.py`：新增 `--utm-bbox`（显式 UTM 窗口，保持原生对齐）。",
           "- `scripts/03_channel.py`：新增 `--terrain-dir`/`--out-dir`。",
           "- `scripts/06_manning.py`：新增 `--channel-dir`/`--out-dir`。",

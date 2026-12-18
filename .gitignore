@@ -105,3 +105,8 @@ models/lisflood-fp-8.3-p23/
 models/build-plan23-*/
 # PLAN23 扩展栅格的中间产物（大体积；可由 02/03/06/07 重建）
 data/interim/plan23_ext/imerg/*.npy
+# 测试夹具：短时/合成账本保留在仓库（完整 240 h 账本仍忽略）
+!runs/diagnostics/PLAN23/P23_E2AUDIT_short6h/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/P23_E2AUDIT_short6h_p6/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/M*/input_cuda_acc_audit/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/smoke_*/plan23_mass_steps.csv

@@ -22,6 +22,26 @@
 - 阻塞源：无；需重算但已重建：['processed_dem', 'imerg_E2_grid', 'config_aoi']。
 - 结论：原始 DEM/MERIT/WorldCover/GRWL 与 IMERG 全球原始网格都覆盖 22.45–22.51°N；旧 AOI 配置与 interim 网格是唯一缺口，已用 CLI 覆盖在独立目录重建（未改 config、未改原 processed/interim）。
 
+## 1b. 输入 SHA256
+
+| 输入 | SHA256 |
+|---|---|
+| ext_dem | `4e076e30d0d47382964203e17d786ce01d9c655122235ebf73b01b5e8862c426` |
+| ext_bed | `3facaff4ebe3ead3c5185eee5234116a8121eb70936c49c76b2ebb2469c91c5c` |
+| ext_manning | `f26571700dc77c53ce70f64895989c14a2c322c342f93162f66e7c8d8173fea2` |
+| ext_rain | `5cbfedd73a81d5251c142da984eed57c3257a4af365fbac8305ef8656c07806a` |
+| outa_dem | `38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806` |
+| outb_dem | `9dbdd4990695b9445f759a28b69721cafb6a43c5fa836870923bc3b3deb48fff` |
+| outa_bdy | `a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0` |
+| outb_bdy | `a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0` |
+| outa_rain | `6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341` |
+| outb_rain | `b9fdf2dff8b8049ac8ac17676a8b07d03951d82c032fb09057d27e8b247dca98` |
+| outa_start | `99baac81a6f52feeb0b78095d31f36231f6d57a287fcdf41ba0f76c1c4440739` |
+| outb_start | `17cf07c1b6983a04e3a403e4b43a5a26bae072da5c55f8ae55a273d7b85dff5a` |
+| outa_bci | `d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4` |
+| outb_bci | `c3ee5fc76bf5372a39e36f02f7ca425c1d03b3ed4332a40e8d64142bc18611e9` |
+| outbr_rain | `6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341` |
+
 ## 2. 构建步骤与实际命令
 
 - DEM：`scripts/02_dem.py --utm-bbox <xll> <yll> <right> <top> --out data/processed/plan23_ext/terrain --skip-glo`
@@ -102,7 +122,13 @@
 - run_outa: `runs/diagnostics/PLAN23/P23_OUTA_cuda_acc_e076598c_20261218121500`
 - run_outbr: `runs/diagnostics/PLAN23/P23_OUTBR_cuda_acc_e076598c_20261218130000`
 
-## 10. 代码改动
+## 10. 停止条件与下一步
+
+- 未触发数据缺失停止条件（原始源全覆盖；旧 AOI/processed 用 CLI 覆盖在独立目录重建，未改正式配置）。
+- 未做 HVAR：出口控制水位/垂向基准不可信，触发 §13.3 的 HVAR 前置条件。
+- 下一步（只列允许项）：若继续，应按 §13.3 用证据决定是否加长延伸；优先转向站点水位幅度误差（P23-06）与外部/内部账本缺口（P23-05/P23-10），而不是机械固定 5 km。
+
+## 11. 代码改动
 
 - `scripts/02_dem.py`：新增 `--utm-bbox`（显式 UTM 窗口，保持原生对齐）。
 - `scripts/03_channel.py`：新增 `--terrain-dir`/`--out-dir`。
