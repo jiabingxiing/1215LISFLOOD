@@ -1,0 +1,330 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-06",
+  "mode": "diagnostic_only",
+  "inputs": {
+    "E2_xlsx": {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/广西河道水情_20260703-20260710.xlsx",
+      "sha256": "e226d6ecc46081e491e39e343083f8ffe3779250b618731b534d5b550da2336b"
+    },
+    "E1_xlsx": {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/2026年紫檀期间_广西站点逐小时河道水情.xlsx",
+      "sha256": "6f01eb47697dc6cfacc6efb80e6db4bb3aa5af1c3e76ffae8a5c739b9c8bd444"
+    },
+    "processed": {
+      "path": "data/processed/hydro/E2_hydro_long.csv",
+      "sha256": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2"
+    },
+    "baseline_run": "runs/E2/50m-s11best-imerg"
+  },
+  "lineage": [
+    {
+      "station_id": "80704000",
+      "E2": {
+        "n_rows": 183,
+        "t_start": "2026-07-03 01:00:00",
+        "t_end": "2026-07-10 23:00:00",
+        "has_Z": true
+      },
+      "E1": {
+        "n_rows": 277,
+        "t_start": "2026-08-20 00:00:00",
+        "t_end": "2026-08-31 23:00:00",
+        "has_Z": true
+      },
+      "processed": {
+        "n_rows": 191,
+        "t_start": "2026-07-03 01:00:00+08:00",
+        "t_end": "2026-07-10 23:00:00+08:00",
+        "n_interpolated": 8,
+        "n_qc_missing": 0,
+        "n_qc_interpolated": 8,
+        "n_qc_jump": 0,
+        "n_qc_constant": 0,
+        "interpolated_times": [
+          "2026-07-04 00:00:00+08:00",
+          "2026-07-04 01:00:00+08:00",
+          "2026-07-04 08:00:00+08:00",
+          "2026-07-05 16:00:00+08:00",
+          "2026-07-08 22:00:00+08:00",
+          "2026-07-10 19:00:00+08:00",
+          "2026-07-10 21:00:00+08:00",
+          "2026-07-10 22:00:00+08:00"
+        ]
+      }
+    },
+    {
+      "station_id": "80704100",
+      "E2": {
+        "n_rows": 192,
+        "t_start": "2026-07-03 00:00:00",
+        "t_end": "2026-07-10 23:00:00",
+        "has_Z": true
+      },
+      "E1": {
+        "n_rows": 0,
+        "t_start": null,
+        "t_end": null,
+        "has_Z": false
+      },
+      "processed": {
+        "n_rows": 192,
+        "t_start": "2026-07-03 00:00:00+08:00",
+        "t_end": "2026-07-10 23:00:00+08:00",
+        "n_interpolated": 0,
+        "n_qc_missing": 0,
+        "n_qc_interpolated": 0,
+        "n_qc_jump": 0,
+        "n_qc_constant": 0,
+        "interpolated_times": []
+      }
+    },
+    {
+      "station_id": "80703500",
+      "E2": {
+        "n_rows": 192,
+        "t_start": "2026-07-03 00:00:00",
+        "t_end": "2026-07-10 23:00:00",
+        "has_Z": true
+      },
+      "E1": {
+        "n_rows": 0,
+        "t_start": null,
+        "t_end": null,
+        "has_Z": false
+      },
+      "processed": {
+        "n_rows": 192,
+        "t_start": "2026-07-03 00:00:00+08:00",
+        "t_end": "2026-07-10 23:00:00+08:00",
+        "n_interpolated": 0,
+        "n_qc_missing": 0,
+        "n_qc_interpolated": 0,
+        "n_qc_jump": 0,
+        "n_qc_constant": 4,
+        "interpolated_times": []
+      }
+    },
+    {
+      "station_id": "80702200",
+      "E2": {
+        "n_rows": 192,
+        "t_start": "2026-07-03 00:00:00",
+        "t_end": "2026-07-10 23:00:00",
+        "has_Z": true
+      },
+      "E1": {
+        "n_rows": 288,
+        "t_start": "2026-08-20 00:00:00",
+        "t_end": "2026-08-31 23:00:00",
+        "has_Z": true
+      },
+      "processed": {
+        "n_rows": 192,
+        "t_start": "2026-07-03 00:00:00+08:00",
+        "t_end": "2026-07-10 23:00:00+08:00",
+        "n_interpolated": 0,
+        "n_qc_missing": 0,
+        "n_qc_interpolated": 0,
+        "n_qc_jump": 0,
+        "n_qc_constant": 0,
+        "interpolated_times": []
+      }
+    }
+  ],
+  "water_level_qc": [
+    {
+      "station_id": "80704000",
+      "raw_rows": 183,
+      "full_hours": 191,
+      "gap_spans": [
+        {
+          "start": "2026-07-04 00:00:00+08:00",
+          "end": "2026-07-04 01:00:00+08:00",
+          "n_hours": 2
+        },
+        {
+          "start": "2026-07-04 08:00:00+08:00",
+          "end": "2026-07-04 08:00:00+08:00",
+          "n_hours": 1
+        },
+        {
+          "start": "2026-07-05 16:00:00+08:00",
+          "end": "2026-07-05 16:00:00+08:00",
+          "n_hours": 1
+        },
+        {
+          "start": "2026-07-08 22:00:00+08:00",
+          "end": "2026-07-08 22:00:00+08:00",
+          "n_hours": 1
+        },
+        {
+          "start": "2026-07-10 19:00:00+08:00",
+          "end": "2026-07-10 19:00:00+08:00",
+          "n_hours": 1
+        },
+        {
+          "start": "2026-07-10 21:00:00+08:00",
+          "end": "2026-07-10 22:00:00+08:00",
+          "n_hours": 2
+        }
+      ],
+      "gap_hours": 8,
+      "peak_obs_m": 120.03,
+      "peak_time": "2026-07-06 17:00:00+08:00",
+      "gap_within_12h_of_peak": false,
+      "peak_plateau_005": {
+        "start_h": 86.0,
+        "end_h": 91.0,
+        "width_h": 5.0,
+        "peak": 120.03,
+        "t_peak_idx": 88.0
+      }
+    },
+    {
+      "station_id": "80704100",
+      "raw_rows": 192,
+      "full_hours": 192,
+      "gap_spans": [],
+      "gap_hours": 0,
+      "peak_obs_m": 116.57,
+      "peak_time": "2026-07-07 00:00:00+08:00",
+      "gap_within_12h_of_peak": false,
+      "peak_plateau_005": {
+        "start_h": 94.0,
+        "end_h": 101.0,
+        "width_h": 7.0,
+        "peak": 116.57,
+        "t_peak_idx": 96.0
+      }
+    }
+  ],
+  "rating_curve": {
+    "status": "blocked_data",
+    "qvar_type": "unknown_not_rating_curve_confirmed",
+    "evidence": "原始工作簿仅含 时间/水位_m/流量_m3_s 等列；无评级曲线表、无水位-流量测验点、无版本/适用区间记录；测流方法列全为 '1'，未提供换算关系。",
+    "available_columns_E2": [
+      "站码",
+      "站名",
+      "站型代码",
+      "站型名称",
+      "河流名称",
+      "时间",
+      "水位_m",
+      "流量_m3_s",
+      "断面过水面积_m2",
+      "断面平均流速_m_s",
+      "断面最大流速_m_s"
+    ],
+    "cannot_report": [
+      "rating curve version",
+      "valid stage range",
+      "extrapolation at peak",
+      "hysteresis branch",
+      "uncertainty band"
+    ],
+    "decision": "按 PLAN23 §10.3/§10.8：不编造评级曲线与误差范围；QVAR 不确定性情景标记 blocked_data，不生成 ±10% 情景。"
+  },
+  "forcing_uncertainty": {
+    "status": "blocked_data",
+    "qvar_uncertainty": "blocked_no_rating_curve_or_measurement_error",
+    "rain_uncertainty": "仅有 IMERG V07C 单源完整序列；ERA5 为另一源但为不同产品而非同一产品误差界；无独立雨量站资料对照。",
+    "scenarios_generated": [],
+    "decision": "不得以 QVAR±10% 或雨量±x% 作为合理不确定带；仅登记来源与缺口，等待主管部门资料。"
+  },
+  "forcing": {
+    "rain_file": "net_rain.rain",
+    "rain_file_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "rain_head": [
+      "# net rainfall mm/h, source=imerg, kind=net_scs, E2",
+      "241 hours",
+      "0.0000\t0"
+    ],
+    "rain_source": "imerg",
+    "rain_domain": {
+      "n_lat": 6,
+      "n_lon": 9,
+      "lon_range": [
+        106.894,
+        107.621
+      ],
+      "lat_range": [
+        21.966,
+        22.461
+      ],
+      "full_aoi_total_mm": 247.1
+    },
+    "imerg_meta": {
+      "event": "E2",
+      "source": "GPM IMERG Late Run V07C 3B-HHR-L",
+      "window_local": [
+        "2026-07-01 00:00",
+        "2026-07-13 00:00"
+      ],
+      "window_utc": [
+        "2026-06-30 16:00:00+00:00",
+        "2026-07-12 16:00:00+00:00"
+      ],
+      "timezone": "Asia/Shanghai",
+      "n_files_used": 576,
+      "n_halfhour": 576,
+      "n_hours": 288,
+      "halfhour_completeness": {
+        "n_hours_with_2": 288,
+        "n_hours": 288,
+        "n_hours_with_1": 0
+      },
+      "bbox_wgs84": {
+        "lon_min": 106.893574825253,
+        "lon_max": 107.71585516245402,
+        "lat_min": 21.96476570815713,
+        "lat_max": 22.46148830603695
+      },
+      "lat_range": [
+        21.94999885559082,
+        22.44999885559082
+      ],
+      "lon_range": [
+        106.8499984741211,
+        107.75
+      ],
+      "shape": [
+        576,
+        6,
+        10
+      ],
+      "nlat": 6,
+      "nlon": 10,
+      "fill_pixels_set_to_zero": 0,
+      "total_mm_area_mean": 247.18,
+      "max_hourly_mm_h": 9.4,
+      "max_grid_hourly_mm_h": 37.69,
+      "unit": "IMERG precipitation = mm per 30-min; 2 slices summed -> mm/h",
+      "rain_file_unit": "mm/h（input.cpp:2157-2159 除以 1000*3600 转 m/s）",
+      "inputs_sha256": {
+        "3B-HHR-L.MS.MRG.3IMERG.20260630-S160000-E162959.0960.V07C.HDF5": "34b15e516cdc5ad123dd3445544bb70adff5b5d13526c731e10c4a0c5ffdd6d5",
+        "3B-HHR-L.MS.MRG.3IMERG.20260630-S163000-E165959.0990.V07C.HDF5": "41669674da33f2ad23b8c5ef2181655ff6f5878fb08e502a7e76ab106949d4e4",
+        "3B-HHR-L.MS.MRG.3IMERG.20260630-S170000-E172959.1020.V07C.HDF5": "1ac292a43c5e8cc67f5642618cebcbff3b882713cb167aba9b5835bc11c4f822"
+      },
+      "inputs_note": "仅列前 3 个文件的 sha256；共 593 个文件，完整清单见 data/raw/imerg/E2/manifest.json"
+    },
+    "bdy_file": "model.bdy",
+    "bdy_sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "bdy_blocks": [
+      "# boundary time series generated by src/lfp/case.py",
+      "upstream",
+      "zuojiang"
+    ],
+    "qvar_upstream": "station 80703500 那堪 (measurement method=1)",
+    "qvar_zuojiang": "station 80702200 龙州 (measurement method=1)",
+    "timezone": "Asia/Shanghai; IMERG UTC→local; Excel naive→local",
+    "spinup_hours": 48.0
+  },
+  "status": "diagnostic_pass",
+  "caveats": [
+    "绝对水位误差不可报告：站点零点与模型 DEM 垂向基准未闭合（P22 已登记 17–30 m 基准差）。",
+    "80704000 宁明：原始 183 行，处理表 191 行（8 个 ≤2 h 缺口线性插补，标记 interpolated）；80704100 宁明县城：无缺测/无插补。",
+    "QVAR 的评级曲线/测验点/版本不可得 → blocked_data，不生成 ±10% 等不确定带。",
+    "IMERG 单源完整；无独立雨量站资料，不生成雨量误差情景。"
+  ]
+}

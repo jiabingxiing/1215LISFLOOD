@@ -1,0 +1,56 @@
+# GPU build
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=90
+CMAKE_CUDA_COMPILER:STRING=/usr/bin/nvcc
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++-12
+OpenMP_CXX_FLAGS:STRING=-fopenmp
+OpenMP_CXX_LIB_NAMES:STRING=gomp;pthread
+_CONFIG:FILEPATH=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/config.float.cmake
+CMAKE_GENERATOR:INTERNAL=Unix Makefiles
+CMAKE_HOME_DIRECTORY:INTERNAL=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/source
+//Details about finding OpenMP_CXX
+FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_CXX:INTERNAL=[-fopenmp][/usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so][/usr/lib/x86_64-linux-gnu/libpthread.a][v4.5()]
+//ADVANCED property for variable: OpenMP_CXX_FLAGS
+OpenMP_CXX_FLAGS-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: OpenMP_CXX_LIB_NAMES
+OpenMP_CXX_LIB_NAMES-ADVANCED:INTERNAL=1
+OpenMP_CXX_SPEC_DATE:INTERNAL=201511
+
+# CPU build
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_COMPILER:UNINITIALIZED=OFF
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++-12
+OpenMP_CXX_FLAGS:STRING=-fopenmp
+OpenMP_CXX_LIB_NAMES:STRING=gomp;pthread
+_CONFIG:FILEPATH=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/config.float.cmake
+CMAKE_GENERATOR:INTERNAL=Unix Makefiles
+CMAKE_HOME_DIRECTORY:INTERNAL=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/source
+//Details about finding OpenMP_CXX
+FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_CXX:INTERNAL=[-fopenmp][/usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so][/usr/lib/x86_64-linux-gnu/libpthread.a][v4.5()]
+//ADVANCED property for variable: OpenMP_CXX_FLAGS
+OpenMP_CXX_FLAGS-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: OpenMP_CXX_LIB_NAMES
+OpenMP_CXX_LIB_NAMES-ADVANCED:INTERNAL=1
+OpenMP_CXX_SPEC_DATE:INTERNAL=201511
+
+# config.float.cmake
+set(_NETCDF 1)
+add_compile_definitions(_NUMERIC_MODE=0)
+add_compile_definitions(_ONLY_RECT=1)
+add_compile_definitions(_PROFILE_MODE=0)
+add_compile_definitions(_DISABLE_WET_DRY=0)
+add_compile_definitions(_CALCULATE_Q_MODE=1)
+add_compile_definitions(_SGM_BY_BLOCKS=0)
+add_compile_definitions(_BALANCE_TYPE=0)
+
+
+# source/config.default.cmake
+set(_NETCDF 1)
+add_compile_definitions(_NUMERIC_MODE=1)
+add_compile_definitions(_ONLY_RECT=1)
+add_compile_definitions(_PROFILE_MODE=0)
+add_compile_definitions(_DISABLE_WET_DRY=0)
+add_compile_definitions(_CALCULATE_Q_MODE=1)
+add_compile_definitions(_SGM_BY_BLOCKS=0)
+add_compile_definitions(_BALANCE_TYPE=0)
+

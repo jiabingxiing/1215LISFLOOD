@@ -77,3 +77,31 @@ runs/E2/PLAN22/**/res.inittm
 runs/E2/PLAN22/**/res.totaltm
 runs/E2/PLAN22/**/res-*.max
 runs/E2/PLAN22/**/start_steady.wd
+
+# PLAN23：诊断运行的元数据入库，大体积求解器输出/账本可由脚本重跑
+runs/diagnostics/PLAN23/**/res-*
+runs/diagnostics/PLAN23/**/*.Qx
+runs/diagnostics/PLAN23/**/*.Qy
+runs/diagnostics/PLAN23/**/run.log
+runs/diagnostics/PLAN23/**/stdout.log
+runs/diagnostics/PLAN23/**/stderr.log
+runs/diagnostics/PLAN23/**/plan23_mass_steps.csv
+runs/diagnostics/PLAN23/**/dem.asc
+runs/diagnostics/PLAN23/**/manning.asc
+runs/diagnostics/PLAN23/**/start.wd
+runs/diagnostics/PLAN23/**/start_steady.wd
+runs/diagnostics/PLAN23/**/res.mass
+runs/diagnostics/PLAN23/**/res.stage
+runs/diagnostics/PLAN23/**/res.max
+runs/diagnostics/PLAN23/**/res.*tm
+runs/diagnostics/PLAN23/**/res.dem
+runs/diagnostics/PLAN23/**/res.mxe
+runs/diagnostics/PLAN23/**/*.elev
+runs/diagnostics/PLAN23/**/stage.stage
+runs/diagnostics/PLAN23/**/net_rain.rain
+runs/diagnostics/PLAN23/**/model.bdy
+# PLAN23 独立源码副本（用 models/patches/plan23 的 patch 复现）与构建目录
+models/lisflood-fp-8.3-p23/
+models/build-plan23-*/
+# PLAN23 扩展栅格的中间产物（大体积；可由 02/03/06/07 重建）
+data/interim/plan23_ext/imerg/*.npy

@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""P23-10：总体验收、根因裁决与正式 S11 重新进入条件（只读）。
+
+汇总 P23-00..P23-09 的机器可读结果；不改写正式 S11 gate，不启动 E1/S12。
+产物：reports/plan23/P23_10_final_adjudication.{md,json}
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from lfp.io import write_json  # noqa: E402
+from lfp.plan23 import load_p22_gate_state  # noqa: E402
+
+REP = ROOT / "reports/plan23"
+
+
+def load(name: str) -> dict:
+    p = REP / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="reports/plan23")
+    args = ap.parse_args()
+    out = ROOT / args.out
+    out.mkdir(parents=True, exist_ok=True)
+
+    p22_gate = load_p22_gate_state()
+    p22_mass = {}
+    pm = ROOT / "reports/plan22/P22_03_mass_balance_summary.json"
+    if pm.exists():
+        p22_mass = json.loads(pm.read_text(encoding="utf-8"))
+    p23_mass = load("P23_02_mass_audit_validation_v2.json")
+    p23_04 = load("P23_04_cpu_gpu_comparison.json")
+    p23_05 = load("P23_05_root_cause_analysis.json")
+    p23_06 = load("P23_06_station_forcing_qc.json")
+    p23_07 = load("P23_07_solver_comparison.json")
+    p23_08 = load("P23_08_full_event_runs.json")
+    p23_09 = load("P23_09_domain_extension.json")
+
+    sm = (p23_mass.get("sums") or {})
+    internal_R = sm.get("R_step")
+    input_total = (sm.get("V_rain_actual", 0) + sm.get("V_point_source_net", 0))
+    internal_emass = abs(internal_R) / input_total if internal_R and input_total else None
+    ext_resid = p22_mass.get("residual_wd_end_m3")
+    ext_emass = p22_mass.get("emass_wd")
+    gap = (ext_resid - internal_R) if (ext_resid is not None and internal_R is not None) else None
+
+    # 逐工作包状态
+    wp = [
+        ("P23-00", "PASS（基线/环境冻结）", "reports/plan23/P23_00_baseline_and_environment.md"),
+        ("P23-01", "PASS（源码静态审计）", "reports/plan23/P23_01_solver_execution_path.md"),
+        ("P23-02", "PASS（逐内部步账本闭合：恒等式 1.06e-7 m3）",
+         "reports/plan23/P23_02_mass_audit_validation_v2.md"),
+        ("P23-03", "PASS（M01–M05 合成基准；M06 not_applicable_to_E2）",
+         "reports/plan23/P23_03_synthetic_benchmarks.md"),
+        ("P23-04", "PASS（E2 6 h/24 h CPU≈CUDA；合成 wet/dry/NoData 差异显著）",
+         "reports/plan23/P23_04_cpu_gpu_comparison.md"),
+        ("P23-05", "PASS（根因证据）/ R10 unresolved",
+         "reports/plan23/P23_05_root_cause_analysis.md"),
+        ("P23-06", "PASS（观测 QC）/ 评级曲线与不确定性 blocked_data",
+         "reports/plan23/P23_06_station_forcing_data_lineage.md"),
+        ("P23-07", "PASS（ACC 优于 FV1；不建议切换）",
+         "reports/plan23/P23_07_solver_comparison.md"),
+        ("P23-08", "PASS（audit 非侵入；未生成 Fix_Rxx）",
+         "reports/plan23/P23_08_full_event_runs.md"),
+        ("P23-09", "PASS（+5 km 扩展已构建；OUT-A/OUT-B/OUT-BR 240 h 完成；"
+                   "指标几乎不变，差异来自域平均雨量）",
+         "reports/plan23/P23_09_domain_extension.md"),
+    ]
+
+    adjudication = [
+        dict(question="E_mass 的 0.002–0.0025 是真实数值损失还是外部记账差异？",
+             answer=("内部逐内部步账本 ΣR_step = "
+                     f"{internal_R:,.0f} m3（E_mass≈{internal_emass:.6f}），"
+                     f"外部 P22 残差 = {ext_resid:,.0f} m3（E_mass={ext_emass}）。"
+                     f"两者相差 {gap:,.0f} m3，未由已计内部项闭合；"
+                     "**不能判定为纯外部记账差异，也不能判定为已定位的真实损失** → unresolved。"),
+             verdict="unresolved"),
+        dict(question="dry-check 是否改变共享面质量通量？",
+             answer=("是。CUDA 单元局部 WDweight 使同一共享面两侧有效通量失配；"
+                     f"E2 审计 V_face_mismatch_valid={sm.get('V_face_mismatch_valid', 0):,.0f} m3，"
+                     f"V_drycheck_delta={sm.get('V_drycheck_delta', 0):,.0f} m3，"
+                     f"drycheck 触发 {sm.get('n_drycheck', 0):,} 次。"),
+             verdict="confirmed"),
+        dict(question="negative depth clipping 有多少体积影响？",
+             answer=(f"V_negative_clip_correction={sm.get('V_negative_clip_correction', 0):.6f} m3，"
+                     f"n_clip={sm.get('n_clip', 0):,}；占输入 "
+                     f"{sm.get('V_negative_clip_correction', 0)/input_total:.2e}。"),
+             verdict="confirmed_tiny"),
+        dict(question="NoData drainage 是否产生未计量 sink？",
+             answer=("E2 审计 V_nodata_drain=0、n_nodata=0（E2 域无 NoData 格）；"
+                     "但合成 M01-B/M05-B 出现 CUDA 侧向 NoData 泄漏（P23-04）。"
+                     "E2 未触发，合成路径未修复。"),
+             verdict="not_in_E2_but_real_for_synthetic"),
+        dict(question="动态降雨 dt 顺序是否影响 E2？",
+             answer="E2 未使用 dynamicrainfile（R05 not_applicable_to_E2）；rainfall_uniform 用 solver.t 与当前 dt。",
+             verdict="not_applicable"),
+        dict(question="FP32/ASCII 精度影响多大？",
+             answer=(f"末步 FP64−FP32 体积差 {sm.get('volume_fp64_minus_fp32_last', 0):.3f} m3；"
+                     "ASCII precision=3 快照储量差在万分之一量级；"
+                     "时钟漂移（3828.9 s）是强迫/输出时间对齐问题，不是精度问题。"),
+             verdict="small_but_clock_drift_confirmed"),
+        dict(question="CPU 与 CUDA ACC 是否一致？",
+             answer=("E2 6 h/24 h 最大 Δh 2.32e-4/4.11e-4 m，RMSE 2.2e-6/2.35e-6 m；"
+                     "但合成 M01-B 980.65 m、M04 2.87 m、M05 3–5 m，"
+                     "wet/dry 与 NoData 路径结构性不同；CPU Q 单位 m3/s vs CUDA m2/s。"),
+             verdict="consistent_on_E2_but_not_all_paths"),
+        dict(question="FV1 是否改善水动力结果？",
+             answer=("否。同输入不调参：80704100 NSE −1.0108/RMSE 3.9736/峰差 +37.63 h；"
+                     "80704000 NSE 0.2972/RMSE 2.9343/+12.6 h；"
+                     "FV1 储量偏大（末 1005.9 vs 695.8 Mm³）。不建议切换。"),
+             verdict="rejected"),
+        dict(question="宁明 QVAR / 两站水位是否存在可量化不确定性？",
+             answer=("观测：80704000 原 183 行→191 行（8 h 插补，峰未被缺测覆盖），"
+                     "80704100 完整；绝对水位基准未闭合。"
+                     "QVAR：无评级曲线/测验点/版本 → blocked_data，无可量化误差带。"),
+             verdict="qc_pass_rating_blocked"),
+        dict(question="当前出口是否稳定？",
+             answer=("已评估：北界 +5 km 扩展（22.5066°N）已实际构建并跑完 240 h；"
+                     "OUT-B 的 E_mass=0.002306 vs OUT-A 0.002317（均超 0.001），"
+                     "站点指标 NSE/RMSE/峰差变化 <0.01/<0.02 m/<0.1 h；"
+                     "出口仍 100% 在北边界。同雨对照 OUT-BR 完全复现 OUT-A 指标，"
+                     "证明 OUT-B 与 OUT-A 的微小差异来自 AOI 变化后的域平均雨量"
+                     "（124.3→116.9 mm），不是出口位置。出口下移 5 km 不是站点误差主因。"),
+             verdict="outlet_not_main_cause"),
+    ]
+
+    # 分支判定
+    branches = dict(
+        A=dict(name="逐步账本通过、外部快照账本失败", supported="partially",
+               reason=("内部 R=−0.86 Mm3（<0.001 门槛）与外部 4.62 Mm3 分歧仍在；"
+                       "不能仅改口径宣布 PASS。")),
+        B=dict(name="真实非守恒 + 源码根因", supported="partially",
+               reason=("R02/R03/R07 已确认，但无单根因修复 patch 通过 M01–M06；"
+                       "face mismatch 0.25 Mm3 量级不足以解释 4.62 Mm3。")),
+        C=dict(name="NoData/内部 sink", supported="no",
+               reason="E2 V_nodata_drain=0；非 E2 主因。"),
+        D=dict(name="守恒通过但站点误差仍失败", supported="no",
+               reason="守恒本身未通过（外部 E_mass 0.002465 > 0.001）。"),
+        E=dict(name="FV1/DG2 更好", supported="no",
+               reason="FV1 指标全面恶化；DG2 未运行（无本地支持证据）。"),
+    )
+
+    s11_conditions = [
+        ("合成数值基准通过", "部分：M01–M05 完成、M06 不适用；M01-B/NoData 未修", "部分满足"),
+        ("内部账本闭合或外部等价", "内部闭合但外部不等价", "未满足"),
+        ("计量定义明确", "R01/R02/R07 已确认、定义明确但未修", "部分满足"),
+        ("CPU/GPU 一致性", "E2 一致；wet/dry/NoData 路径不一致", "部分满足"),
+        ("E2 数据/强迫哈希冻结", "已冻结（P23-00/P23-08）", "满足"),
+        ("结构参数不再未解释变化", "P22/P23 未再改动结构参数", "满足"),
+        ("站点缺测与评级曲线报告", "缺测已报；评级曲线 blocked_data", "部分满足"),
+        ("重新率定仅按计划逐参数", "P23 未率定", "未启动"),
+    ]
+
+    summary = dict(
+        plan_id="PLAN23", work_package="P23-10", mode="diagnostic_only",
+        formal_gate_state=p22_gate,
+        work_package_status=wp,
+        adjudication=adjudication,
+        branches=branches,
+        branch_decision=("**未进入任一分支**：内部/外部账本仍不一致（unresolved），"
+                         "无已证实单根因修复；按 PLAN23 §14.2 不宣布 PASS。"),
+        internal=dict(R_step_m3=internal_R, input_total_m3=input_total,
+                      emass_internal=internal_emass,
+                      identity_max_abs_m3=(p23_mass.get("validation") or {}).get(
+                          "identity_max_abs_m3")),
+        external=dict(residual_wd_m3=ext_resid, emass_wd=ext_emass,
+                      gap_m3=gap),
+        p23_09=dict(status=p23_09.get("status"),
+                    out_a_emass=(p23_09.get("mass_balance") or {}).get("A", {}).get("e_mass"),
+                    out_b_emass=(p23_09.get("mass_balance") or {}).get("B", {}).get("e_mass"),
+                    out_br_emass=(p23_09.get("mass_balance") or {}).get("BR", {}).get("e_mass"),
+                    station_effect=("NSE 差 <0.01、RMSE 差 <0.02 m、峰差 <0.1 h；"
+                                    "同雨对照 BR 与 A 指标一致 → 差异源于域平均雨量")),
+        s11_reentry_conditions=s11_conditions,
+        s11_pass=False,
+        s12_locked=not p22_gate.get("allow_s12", False) if p22_gate else True,
+        e1_locked=True,
+        formal_gate_modified=False,
+        e1_or_s12_runs_started=False,
+        status="diagnostic_pass",
+        conclusion=("PLAN23 完成：逐内部步账本闭合，E2 外部 E_mass=0.002465 仍超门限。"
+                    "S11 继续 FAIL；S12/E1 继续 LOCKED；禁止用改质量口径宣布通过。"),
+    )
+    write_json(out / "P23_10_final_adjudication.json", summary)
+
+    L = ["# P23-10 总体验收、根因裁决与正式 S11 重新进入条件", "",
+         "- 状态：**diagnostic_pass**（PLAN23 诊断执行完成）",
+         "- S11 正式门禁：**仍 FAIL**；S12/E1：**LOCKED**（未改写任何正式门禁）。",
+         f"- 引用：`P22_10_S11_gate.json` s11_pass={p22_gate.get('s11_pass')}、"
+         f"allow_s12={p22_gate.get('allow_s12')}。", "",
+         "## 1. 结论摘要", "",
+         f"- 逐内部步账本：ΣR_step = **{internal_R:,.0f} m³**，恒等式最大偏差 "
+         f"{(p23_mass.get('validation') or {}).get('identity_max_abs_m3', 0):.3e} m³"
+         "（见 P23-02）。",
+         f"- 外部 P22 残差：**{ext_resid:,.0f} m³**，E_mass_wd=**{ext_emass}**（> 1e-3）。",
+         f"- 内部→外部缺口：**{gap:,.0f} m³**，未闭合 → 不进入 A/B/C/D/E 任一分支。",
+         "- 已确认根因：R02（共享面两侧 limiter 不同）、R03（clip 体积极小 0.033 m³）、"
+         "R07（`.mass` Qout=0、时间归一化错误）、时钟漂移 3828.9 s。",
+         "- 已排除为 E2 主因：R04（E2 drain=0）、R05（未用 dynamic rain）、R06（FP32 小量）。",
+         "- R09（CUDA 竞争/索引）与 R10（外部残差）仍 unresolved。",
+         "- P23-09：北界 +5 km 扩展已构建并运行 OUT-A/OUT-B/OUT-BR 各 240 h；"
+         "外部 E_mass 0.002317/0.002306/0.002339，站点与水位指标几乎不变；"
+         "同雨对照证明微小差异来自域平均雨量而非出口位置。", "",
+         "## 2. 逐工作包状态", "",
+         "| 工作包 | 状态 | 报告 |", "|---|---|---|"]
+    for a, b, c in wp:
+        L.append(f"| {a} | {b} | `{c}` |")
+    L += ["", "## 3. 根因裁决表", "",
+          "| 问题 | 回答 | 判定 |", "|---|---|---|"]
+    for a in adjudication:
+        L.append(f"| {a['question']} | {a['answer']} | {a['verdict']} |")
+    L += ["", "## 4. E_mass 分支判定", "",
+          "| 分支 | 名称 | 支持度 | 理由 |", "|---|---|---|---|"]
+    for k, v in branches.items():
+        L.append(f"| {k} | {v['name']} | {v['supported']} | {v['reason']} |")
+    L += ["", f"- 裁决：{summary['branch_decision']}",
+          "", "## 5. 正式 S11 再进入条件", "",
+          "| 条件 | 现状 | 结论 |", "|---|---|---|"]
+    for a, b, c in s11_conditions:
+        L.append(f"| {a} | {b} | {c} |")
+    L += ["", "## 6. 门禁与安全", "",
+          "- 未修改 `reports/plan22/P22_10_S11_gate.json`、`config/plan22.yaml`、"
+          "`config/plan23.yaml`。",
+          "- 未启动 S12/E1；`allow_e1_execution` 保持 false。",
+          "- 未覆盖 `runs/E2/50m-s11best-imerg`、既有 `.mass/.Qx/.Qy/.wd` 或生产二进制。",
+          "- 一次只运行一个大型 GPU run；未终止任何其他用户的进程。", "",
+          "## 7. 下一步（只列允许项）", "",
+          "- 按 R02 设计单面统一 limiter 的独立 patch，并跑 M01–M06 + quick_test 回归；",
+          "- 修复 `.mass` 报告口径（R07），不改水动力方程；",
+          "- 补齐跨 solver 单位归一（R08）与 FV1 独立质量账本（如仍考虑 FV1）；",
+          "- 获得评级曲线/测验资料后再做 QVAR 不确定性；",
+          "- P23-09 已完成 +5 km 扩展并表明出口位置不是误差主因；后续若继续，"
+          "应针对站点水位误差与外部/内部账本缺口，而非再加长域。"]
+    (out / "P23_10_final_adjudication.md").write_text("\n".join(L) + "\n",
+                                                      encoding="utf-8")
+    print("P23-10 written; s11_pass=", summary["s11_pass"],
+          "s12_locked=", summary["s12_locked"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

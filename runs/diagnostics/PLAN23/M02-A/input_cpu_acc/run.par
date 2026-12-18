@@ -1,0 +1,17 @@
+# PLAN23 synthetic case
+DEMfile	dem.dem
+resroot	res
+dirroot	.
+initial_tstep	5
+cfl	0.7
+massint	60
+nodata_elevation	-9999.0
+drain_nodata
+acceleration
+ascii_out
+output_precision	5
+sim_time	3600
+saveint	3600
+maxint	3600
+startfile	start.wd
+rainfall	rain.rain

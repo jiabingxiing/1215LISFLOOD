@@ -1,0 +1,7 @@
+plan_id: PLAN23
+work_package: P23-04
+mode: diagnostic_only
+cpu_binary: models/build-plan23-cpu-acc/lisflood
+cuda_binary: models/build-plan23-cuda-acc-audit/lisflood
+cases: [C04-01, C04-02, C04-03, C04-04, C04-05, C04-06]
+inputs: [M01-A, M02-A, M02-B, M03-A, M03-B, M04-A, M04-B, M05-A, M05-B, E2]

@@ -1,0 +1,277 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-08",
+  "mode": "diagnostic_only",
+  "runs": [
+    {
+      "run_id": "P23_E2AUDIT_full240h_v2",
+      "solver": "cuda_acc_audit",
+      "exit_code": null,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "0efa279d4fd74b1a98757c49ab2d7bcf84165b8f88b8361329b7dcb9f792cfd1",
+      "manifest": "P23_E2AUDIT_full240h_v2"
+    },
+    {
+      "run_id": "P23_E2AUDIT_full240h",
+      "solver": "cuda_acc_audit",
+      "exit_code": null,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "0efa279d4fd74b1a98757c49ab2d7bcf84165b8f88b8361329b7dcb9f792cfd1",
+      "manifest": "P23_E2AUDIT_full240h"
+    },
+    {
+      "run_id": "P23_E2AUDIT_short6h",
+      "solver": "cuda_acc_audit",
+      "exit_code": null,
+      "n_wd_snapshots": 13,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "0efa279d4fd74b1a98757c49ab2d7bcf84165b8f88b8361329b7dcb9f792cfd1",
+      "manifest": "P23_E2AUDIT_short6h"
+    },
+    {
+      "run_id": "P23_E2AUDIT_short6h_p6",
+      "solver": "cuda_acc_audit",
+      "exit_code": null,
+      "n_wd_snapshots": 13,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "0efa279d4fd74b1a98757c49ab2d7bcf84165b8f88b8361329b7dcb9f792cfd1",
+      "manifest": "P23_E2AUDIT_short6h_p6"
+    },
+    {
+      "run_id": "P23_C04E2_cpu_acc_2e5f0ba_20261218T083000",
+      "solver": "cpu_acc",
+      "exit_code": 255,
+      "n_wd_snapshots": 0,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true
+      },
+      "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+      "manifest": "P23_C04E2_cpu_acc_2e5f0ba_20261218T083000"
+    },
+    {
+      "run_id": "P23_C04E2_cpu_acc_2e5f0ba_20261218T083400",
+      "solver": "cpu_acc",
+      "exit_code": 0,
+      "n_wd_snapshots": 13,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+      "manifest": "P23_C04E2_cpu_acc_2e5f0ba_20261218T083400"
+    },
+    {
+      "run_id": "P23_C04E2_cpu_acc_2e5f0ba_20261218T083500",
+      "solver": "cpu_acc",
+      "exit_code": 143,
+      "n_wd_snapshots": 4,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+      "manifest": "P23_C04E2_cpu_acc_2e5f0ba_20261218T083500"
+    },
+    {
+      "run_id": "P23_C04E2_cpu_acc_2e5f0ba_20261218T104500",
+      "solver": "cpu_acc",
+      "exit_code": 0,
+      "n_wd_snapshots": 49,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+      "manifest": "P23_C04E2_cpu_acc_2e5f0ba_20261218T104500"
+    },
+    {
+      "run_id": "P23_C04E2_cuda_acc_0efa279d_20261218105000",
+      "solver": "cuda_acc_audit",
+      "exit_code": 0,
+      "n_wd_snapshots": 49,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "0efa279d4fd74b1a98757c49ab2d7bcf84165b8f88b8361329b7dcb9f792cfd1",
+      "manifest": "P23_C04E2_cuda_acc_0efa279d_20261218105000"
+    },
+    {
+      "run_id": "P23_S07E2_fv1_5d9b579e_20261218T084500",
+      "solver": "cuda_fv1",
+      "exit_code": 0,
+      "n_wd_snapshots": 13,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "manifest": "P23_S07E2_fv1_5d9b579e_20261218T084500"
+    },
+    {
+      "run_id": "P23_S07E2_fv1_5d9b579e_20261218T084800_full",
+      "solver": "cuda_fv1",
+      "exit_code": 0,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "manifest": "P23_S07E2_fv1_5d9b579e_20261218T084800_full"
+    },
+    {
+      "run_id": "P23_OUTA_cuda_acc_e076598c_20261218121500",
+      "solver": "cuda_acc",
+      "exit_code": 0,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": false,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "manifest": "P23_OUTA_cuda_acc_e076598c_20261218121500"
+    },
+    {
+      "run_id": "P23_OUTB_cuda_acc_e076598c_20261218121500",
+      "solver": "cuda_acc",
+      "exit_code": 0,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": false,
+        "manning.asc": false,
+        "start.wd": false,
+        "model.bci": false,
+        "model.bdy": true,
+        "net_rain.rain": false,
+        "stage.stage": true
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "manifest": "P23_OUTB_cuda_acc_e076598c_20261218121500"
+    },
+    {
+      "run_id": "P23_OUTBR_cuda_acc_e076598c_20261218130000",
+      "solver": "cuda_acc",
+      "exit_code": 0,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": false,
+      "inputs_identical": {
+        "dem.asc": false,
+        "manning.asc": false,
+        "start.wd": false,
+        "model.bci": false,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "manifest": "P23_OUTBR_cuda_acc_e076598c_20261218130000"
+    }
+  ],
+  "audit_vs_baseline_identical": {
+    "res-0000.wd": true,
+    "res-0001.wd": true,
+    "res-0100.wd": true,
+    "res-0240.wd": true,
+    "res-0300.wd": true,
+    "res-0480.wd": true
+  },
+  "all_core_inputs_identical_all_runs": true,
+  "_input_identity_note": "仅对输入设计为基线的运行计算；P23_OUTA/P23_OUTB 是 P23-09 扩展域算例，其 dem/manning/startfile 有意不同，不参与该布尔量。",
+  "candidates": {
+    "E2_ACC_ORIGINAL_DIAGNOSTIC": "runs/E2/50m-s11best-imerg（原二进制基线，未重跑）",
+    "E2_ACC_AUDIT_ONLY": "P23_E2AUDIT_full240h_v2（与基线相同输入，逐字节快照一致）",
+    "E2_FV1_DIAGNOSTIC": "P23_S07E2_fv1_5d9b579e_20261218T084800_full",
+    "E2_ACC_FIX_Rxx": "未执行——P23-05 未给出通过 M01–M06 的单根因修复 patch",
+    "E2_ACC_OUT_B": "P23_OUTB_cuda_acc_e076598c_20261218121500（P23-09 扩展域；诊断对照，不作为候选）"
+  },
+  "status": "diagnostic_pass",
+  "conclusion": "E2_ACC_AUDIT_ONLY 与 P22 基线 6 个键快照逐字节一致，确认仅 instrument 不改变结果；FV1 同输入对照已跑完。未生成 Fix_Rxx 运行（没有已证实的单根因修复）。"
+}

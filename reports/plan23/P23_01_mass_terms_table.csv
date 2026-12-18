@@ -1,0 +1,13 @@
+term,source_location,formula,sign,note
+"V_rain_uniform_actual","source/cuda/acc/cuda_acc_solver.cu:update_uniform_rain_func","H += rain/dt? no: H += rain_rate*dt (m/s * s = m)","+","rain_rate 已为 m/s"
+"V_rain_dynamic_actual","source/cuda/cuda_rain.cu:updateACC","未启用（无动态降雨）","+","E2 不适用"
+"V_point_source_net","source/cuda/cuda_boundary.cu:update_point_sources_Q","value*dx*dt = Q*dt","+","点源 QVAR/HVAR"
+"V_external_boundary_net","source/cuda/acc/cuda_acc_simulate.cu:update_ghost_cells","由 Qx/Qy 边界通量体现，未进 MassStats","-/+","外部账本用 .Qx/.Qy"
+"V_nodata_drain","source/cuda/cuda_boundary.cu:drain_nodata_waterACC","-Hold*dx*dy","sink","E2 NoData=0"
+"V_drycheck_delta","source/cuda/cuda_boundary.cu:update_H","sum(dV_limited-dV_raw)","+/-","局部缩放不写回"
+"V_negative_clip_correction","source/cuda/cuda_boundary.cu:update_H","H<0 → 0","+","R03"
+"V_internal_divergence_sum","source/cuda/cuda_boundary.cu:update_H","sum(dt*(qx0-qx1+qy0-qy1))","+","有效通量"
+"V_internal_face_mismatch","source/cuda/cuda_boundary.cu:update_H","两侧 WDweight 不同","+/-","R02"
+"V_massstats_in/out","source/cuda/cuda_stats.cu:accumulate_mass","MassStats.in/out * dt","+","点源与 NoData"
+"Qerror/Verror","source/cuda/stats.cpp:Stats::write / cuda_stats.cu:create_entry","net_source_flux - volume_change","+/-","累计时间被 2×dt 归一化"
+"Qout(.mass)","source/cuda/stats.cpp:Stats::write","硬编码 0","n/a","不可用"

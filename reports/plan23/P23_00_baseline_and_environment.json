@@ -1,0 +1,143 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-00",
+  "status": "pass",
+  "created": "2026-12-17T22:32:55+08:00",
+  "repo": {
+    "root": "/data/xiongjiabing/Projects/1215LISFLOOD",
+    "git": {
+      "toplevel": "/data/xiongjiabing/Projects/1215LISFLOOD",
+      "commit": "2e5f0ba767af7563974e43a03d466fcef8d5b376",
+      "branch": "master",
+      "remote": "git@github.com-1215lisflood:jiabingxiing/1215LISFLOOD.git",
+      "status_porcelain": [
+        "?? PLAN23.md",
+        "?? reports/plan23/",
+        "?? scripts/23_00_preflight.py"
+      ],
+      "diff_stat": "",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "baseline": {
+    "run": "runs/E2/50m-s11best-imerg",
+    "manifest": "reports/plan22/P22_00_baseline_manifest.json",
+    "n_recorded_hashes": 39,
+    "n_verified": 39,
+    "mismatches": [],
+    "missing": [],
+    "provenance_changed": [
+      {
+        "path": "scripts/09_case.py",
+        "recorded": "5160b65969064611c22b0d89d6880300dcb8df2c3d3b0051136d0145ebae5ccb",
+        "actual": "238d561e1c44bbf6b766a20cefa79ec0218c6cb0e75a924ed34c402c043e8e89",
+        "core": false,
+        "reason": "P22 执行期间对 09_case.py 增补 PLAN22 几何覆盖/PLAN22 元数据参数；不影响已冻结基线 run 的输入文件；P22-00 冻结早于该扩展"
+      }
+    ],
+    "core_all_match": true
+  },
+  "solver": {
+    "source_dir": "models/lisflood-fp-8.3",
+    "source_git": {
+      "toplevel": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3",
+      "commit": "5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1",
+      "branch": "main",
+      "remote": "https://github.com/ihaseeburrehman/LISFLOOD-FP-8.3.git",
+      "status_porcelain": [
+        "M source/CMakeLists.txt",
+        " M source/cuda/acc/cuda_acc_simulate.cu",
+        " M source/lisflood2/lisflood_processing.cpp",
+        "?? build-cpu.log",
+        "?? build.log",
+        "?? build2.log"
+      ],
+      "diff_stat": "source/CMakeLists.txt                    | 9 ++++++---\n source/cuda/acc/cuda_acc_simulate.cu     | 2 +-\n source/lisflood2/lisflood_processing.cpp | 4 +++-\n 3 files changed, 10 insertions(+), 5 deletions(-)",
+      "diff_sha256": "e5f222e7cf4c121ee0d68e2c22dc1622bf69e18cbafd083b25f64833e79bb882"
+    },
+    "binary_gpu": {
+      "path": "models/lisflood-fp-8.3/build/lisflood",
+      "sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "matches_p22": true
+    },
+    "binary_cpu": {
+      "path": "models/lisflood-fp-8.3/build-cpu/lisflood",
+      "sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab"
+    },
+    "cmake_excerpt_gpu": [
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=90",
+      "CMAKE_CUDA_COMPILER:STRING=/usr/bin/nvcc",
+      "CMAKE_CXX_COMPILER:STRING=/usr/bin/g++-12",
+      "OpenMP_CXX_FLAGS:STRING=-fopenmp",
+      "OpenMP_CXX_LIB_NAMES:STRING=gomp;pthread",
+      "_CONFIG:FILEPATH=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/config.float.cmake",
+      "CMAKE_GENERATOR:INTERNAL=Unix Makefiles",
+      "CMAKE_HOME_DIRECTORY:INTERNAL=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/source",
+      "//Details about finding OpenMP_CXX",
+      "FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_CXX:INTERNAL=[-fopenmp][/usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so][/usr/lib/x86_64-linux-gnu/libpthread.a][v4.5()]",
+      "//ADVANCED property for variable: OpenMP_CXX_FLAGS",
+      "OpenMP_CXX_FLAGS-ADVANCED:INTERNAL=1",
+      "//ADVANCED property for variable: OpenMP_CXX_LIB_NAMES",
+      "OpenMP_CXX_LIB_NAMES-ADVANCED:INTERNAL=1",
+      "OpenMP_CXX_SPEC_DATE:INTERNAL=201511"
+    ],
+    "cmake_excerpt_cpu": [
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "CMAKE_CUDA_COMPILER:UNINITIALIZED=OFF",
+      "CMAKE_CXX_COMPILER:STRING=/usr/bin/g++-12",
+      "OpenMP_CXX_FLAGS:STRING=-fopenmp",
+      "OpenMP_CXX_LIB_NAMES:STRING=gomp;pthread",
+      "_CONFIG:FILEPATH=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/config.float.cmake",
+      "CMAKE_GENERATOR:INTERNAL=Unix Makefiles",
+      "CMAKE_HOME_DIRECTORY:INTERNAL=/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/source",
+      "//Details about finding OpenMP_CXX",
+      "FIND_PACKAGE_MESSAGE_DETAILS_OpenMP_CXX:INTERNAL=[-fopenmp][/usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so][/usr/lib/x86_64-linux-gnu/libpthread.a][v4.5()]",
+      "//ADVANCED property for variable: OpenMP_CXX_FLAGS",
+      "OpenMP_CXX_FLAGS-ADVANCED:INTERNAL=1",
+      "//ADVANCED property for variable: OpenMP_CXX_LIB_NAMES",
+      "OpenMP_CXX_LIB_NAMES-ADVANCED:INTERNAL=1",
+      "OpenMP_CXX_SPEC_DATE:INTERNAL=201511"
+    ],
+    "config_float_cmake": "set(_NETCDF 1)\nadd_compile_definitions(_NUMERIC_MODE=0)\nadd_compile_definitions(_ONLY_RECT=1)\nadd_compile_definitions(_PROFILE_MODE=0)\nadd_compile_definitions(_DISABLE_WET_DRY=0)\nadd_compile_definitions(_CALCULATE_Q_MODE=1)\nadd_compile_definitions(_SGM_BY_BLOCKS=0)\nadd_compile_definitions(_BALANCE_TYPE=0)\n",
+    "config_default_cmake": "set(_NETCDF 1)\nadd_compile_definitions(_NUMERIC_MODE=1)\nadd_compile_definitions(_ONLY_RECT=1)\nadd_compile_definitions(_PROFILE_MODE=0)\nadd_compile_definitions(_DISABLE_WET_DRY=0)\nadd_compile_definitions(_CALCULATE_Q_MODE=1)\nadd_compile_definitions(_SGM_BY_BLOCKS=0)\nadd_compile_definitions(_BALANCE_TYPE=0)\n",
+    "numeric_type": "float (config.float.cmake _NUMERIC_MODE=0, 构建时覆盖 default 的 1)",
+    "local_modifications": [
+      "source/CMakeLists.txt (NUMA optional)",
+      "source/cuda/acc/cuda_acc_simulate.cu (snapshot.wait)",
+      "source/lisflood2/lisflood_processing.cpp (HAVE_NUMA guard)"
+    ]
+  },
+  "environment": {
+    "python": "3.12.3",
+    "python_executable": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Fri_Jan__6_16:45:21_PST_2023\nCuda compilation tools, release 12.0, V12.0.140\nBuild cuda_12.0.r12.0/compiler.32267302_0",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "gpp": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "node": null,
+    "hostname": "ubuntu-pro5000",
+    "uname": "Linux 7.0.0-31-generic x86_64",
+    "cuda_visible_devices": null
+  },
+  "gpu": {
+    "returncode": 0,
+    "gpus": [
+      "0, NVIDIA RTX PRO 5000 72GB Blackwell, 71440 MiB, 73415 MiB, 89 %, 620.73.04",
+      "1, NVIDIA RTX PRO 5000 72GB Blackwell, 67734 MiB, 73415 MiB, 91 %, 620.73.04",
+      "2, NVIDIA RTX PRO 5000 72GB Blackwell, 122 MiB, 73415 MiB, 0 %, 620.73.04",
+      "3, NVIDIA RTX PRO 5000 72GB Blackwell, 18 MiB, 73415 MiB, 0 %, 620.73.04"
+    ],
+    "error": "",
+    "raw_sha256": "d1a3e2255010203e5f592782423fda02c8e15daac27f74fde2e67cf19080ac4b"
+  },
+  "locks": {
+    "plan22_allow_e1_execution": false,
+    "plan22_allow_threshold_change": false,
+    "plan22_allow_overwrite": false,
+    "s11_gate_pass": false,
+    "s11_gate_s11_pass": false,
+    "s12_executed": false
+  },
+  "blockers": [],
+  "note": "P23 将在独立 worktree / 副本中开发 instrumentation；生产二进制不覆盖。本机 cmake 可用路径: /data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/gpu/build/conda-env/bin/cmake"
+}

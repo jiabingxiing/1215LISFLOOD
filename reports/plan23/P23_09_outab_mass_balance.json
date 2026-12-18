@@ -1,0 +1,170 @@
+{
+  "A": {
+    "e_mass": 0.0023166761007810802,
+    "dv": 483339927.4999999,
+    "inputs": {
+      "qin": 1498088228.3,
+      "rain": 496001703.9089062,
+      "total": 1994089932.2089062
+    },
+    "outputs": {
+      "total": 1506130344.2201498,
+      "by_edge": {
+        "north": 1506130344.2201498,
+        "south": 0.0,
+        "west": -0.0,
+        "east": 0.0
+      }
+    },
+    "residual": -4619660.488756537,
+    "v0": 212533875.0,
+    "v_end": 695873802.4999999,
+    "snapshots": 481,
+    "stations": {
+      "80704100": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.35,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.87,
+        "rmse_rise_m": 1.0103,
+        "peak_timing_h": 7.95,
+        "sim_peak_m": 14.802,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 151.95,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.452,
+        "obs_rise_m": 7.33
+      },
+      "80704000": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 4.233,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8755,
+        "rmse_rise_m": 1.2348,
+        "peak_timing_h": 1.52,
+        "sim_peak_m": 12.384,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 138.52,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 8.149,
+        "obs_rise_m": 9.34
+      }
+    }
+  },
+  "B": {
+    "e_mass": 0.002306066359758233,
+    "dv": 494926104.9999999,
+    "inputs": {
+      "qin": 1498088228.3,
+      "rain": 509801012.1535547,
+      "total": 2007889240.4535546
+    },
+    "outputs": {
+      "total": 1508332809.6220243,
+      "by_edge": {
+        "north": 1508332809.6220243,
+        "south": 0.0,
+        "west": -0.0,
+        "east": 0.0
+      }
+    },
+    "residual": -4630325.831530452,
+    "v0": 236261417.5,
+    "v_end": 731187522.4999999,
+    "snapshots": 481,
+    "stations": {
+      "80704100": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.35,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.8734,
+        "rmse_rise_m": 0.9969,
+        "peak_timing_h": 8.02,
+        "sim_peak_m": 14.774,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 152.02,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.424,
+        "obs_rise_m": 7.33
+      },
+      "80704000": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 4.233,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8727,
+        "rmse_rise_m": 1.249,
+        "peak_timing_h": 1.52,
+        "sim_peak_m": 12.367,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 138.52,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 8.133,
+        "obs_rise_m": 9.34
+      }
+    }
+  },
+  "BR": {
+    "e_mass": 0.002339440849783382,
+    "dv": 521748625.0,
+    "inputs": {
+      "qin": 1498088228.3,
+      "rain": 542141397.2957813,
+      "total": 2040229625.5957813
+    },
+    "outputs": {
+      "total": 1513708004.0667243,
+      "by_edge": {
+        "north": 1513708004.0667243,
+        "south": 0.0,
+        "west": -0.0,
+        "east": 0.0
+      }
+    },
+    "residual": -4772996.529057026,
+    "v0": 236261417.5,
+    "v_end": 758010042.5,
+    "snapshots": 481,
+    "stations": {
+      "80704100": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.35,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.87,
+        "rmse_rise_m": 1.0103,
+        "peak_timing_h": 7.97,
+        "sim_peak_m": 14.802,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 151.97,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.452,
+        "obs_rise_m": 7.33
+      },
+      "80704000": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 4.233,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8755,
+        "rmse_rise_m": 1.2348,
+        "peak_timing_h": 1.53,
+        "sim_peak_m": 12.384,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 138.53,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 8.149,
+        "obs_rise_m": 9.34
+      }
+    }
+  }
+}

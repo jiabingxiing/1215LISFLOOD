@@ -68,8 +68,9 @@ def station_series(ev: str, sid: str, start: pd.Timestamp, end: pd.Timestamp,
     return v.to_numpy(dtype=float)
 
 
-def read_rain_source(ev: str, source: str, kind: str, n_hours: int) -> np.ndarray:
-    fn = ROOT / f"data/processed/forcing/{ev}_{source}_{kind}.rain"
+def read_rain_source(ev: str, source: str, kind: str, n_hours: int,
+                     forcing_dir: str = "data/processed/forcing") -> np.ndarray:
+    fn = ROOT / forcing_dir / f"{ev}_{source}_{kind}.rain"
     assert fn.exists(), f"缺少 {fn}"
     lines = fn.read_text().splitlines()
     n = int(lines[1].split()[0])
@@ -109,6 +110,16 @@ def main() -> int:
                     help="PLAN22 实验：显式指定 run 目录（相对仓库根或绝对路径）")
     ap.add_argument("--plan22-exp", default=None, help="PLAN22 experiment_id（如 E04-A）")
     ap.add_argument("--plan22-variant", default=None, help="PLAN22 variant_id")
+    ap.add_argument("--terrain-dir", default="data/processed/terrain",
+                    help="PLAN23 P23-09：独立扩展构建的 terrain 目录")
+    ap.add_argument("--channel-dir", default="data/processed/channel",
+                    help="PLAN23 P23-09：独立扩展构建的 channel 目录")
+    ap.add_argument("--roughness-dir", default="data/processed/roughness",
+                    help="PLAN23 P23-09：独立扩展构建的 roughness 目录")
+    ap.add_argument("--forcing-dir", default="data/processed/forcing",
+                    help="PLAN23 P23-09：独立扩展构建的 forcing 目录")
+    ap.add_argument("--imerg-interim-dir", default="data/interim/imerg",
+                    help="PLAN23 P23-09：独立扩展构建的 IMERG 中间目录")
     ap.add_argument("--diagnostic-only", action="store_true",
                     help="PLAN22：标记 diagnostic_only（质量门未通过时的结构试验）")
     ap.add_argument("--unique-change", default=None,
@@ -122,6 +133,11 @@ def main() -> int:
     args = ap.parse_args()
     ev, res, tag = args.event, args.res, args.tag
     f = int(round(res / 12.5))
+    terrain_dir = Path(args.terrain_dir)
+    channel_dir = Path(args.channel_dir)
+    roughness_dir = Path(args.roughness_dir)
+    forcing_dir = Path(args.forcing_dir)
+    imerg_interim_dir = Path(args.imerg_interim_dir)
 
     grid = yaml.safe_load(open(ROOT / "config/grid.yaml", encoding="utf-8"))
     sites = yaml.safe_load(open(ROOT / "config/sites.yaml", encoding="utf-8"))
@@ -132,7 +148,7 @@ def main() -> int:
     def load(p, how="mean"):
         with rasterio.open(ROOT / p) as ds:
             return decimate(ds.read(1), f, how), ds.transform, ds.crs
-    dem, tr12, crs = load("data/processed/channel/dem_channel_12.5.tif")
+    dem, tr12, crs = load(channel_dir / "dem_channel_12.5.tif")
     # 糙率聚合（S11 预检修正）：**不能**对 12.5 m 的 n 取 max —— 实测那会把
     # 51.6% 的河槽格赋成漫滩 n（max 会挑到同一 4×4 块里的林地/建成区）。
     # 正确做法：在 12.5 m 上按分区施加 k_c/k_f，再按「河槽占比 ≥ 0.5 → 河槽 n，
@@ -148,9 +164,9 @@ def main() -> int:
     # 洪水波传播比观测慢 ~1.5 倍（宁明峰现晚 12 h、县城晚 30 h）。
     # 按走廊（corfrac>=0.25）判定：主河槽 100% 拿到河槽 n（平均 0.035），
     # 4 邻域连通（9 个分量）。
-    dem0_12 = rasterio.open(ROOT / "data/processed/terrain/dem_smooth.tif").read(1)
-    bed12 = rasterio.open(ROOT / "data/processed/channel/dem_channel_12.5.tif").read(1)
-    cor12 = rasterio.open(ROOT / "data/processed/channel/corridor_12.5.tif").read(1).astype(bool)
+    dem0_12 = rasterio.open(ROOT / terrain_dir / "dem_smooth.tif").read(1)
+    bed12 = rasterio.open(ROOT / channel_dir / "dem_channel_12.5.tif").read(1)
+    cor12 = rasterio.open(ROOT / channel_dir / "corridor_12.5.tif").read(1).astype(bool)
     geom_override = {}
     if args.corridor_tif:
         _p = Path(args.corridor_tif)
@@ -230,7 +246,7 @@ def main() -> int:
     # 走廊掩膜能捕获窄河段（row 0 得 621–622），且与糙率分区同源。
     ch = corfrac >= 0.25
     ch_rough = ch
-    n_fp12 = rasterio.open(ROOT / "data/processed/roughness/manning_floodplain_12.5.tif").read(1)
+    n_fp12 = rasterio.open(ROOT / roughness_dir / "manning_floodplain_12.5.tif").read(1)
     fp_valid = (n_fp12 > 0).astype(float)
     fp_sum = decimate(np.where(n_fp12 > 0, n_fp12, 0.0), f, "mean")
     fp_cnt = decimate(fp_valid, f, "mean")
@@ -248,9 +264,9 @@ def main() -> int:
         why="对 12.5m n 取 max 会把 51.6% 河槽格赋成漫滩 n；按 channel_mask 的 "
             "chfrac>=0.5 判定则只有 62% 主河槽拿到河槽 n（平均 0.0529），"
             "且 4 邻域不连通（S11 实测）")
-    depth = decimate(rasterio.open(ROOT / "data/processed/channel/depth_12.5.tif").read(1), f, "mean")
-    width = decimate(rasterio.open(ROOT / "data/processed/channel/width_12.5.tif").read(1), f, "mean")
-    upa_12_full = rasterio.open(ROOT / "data/processed/channel/upa_12.5.tif").read(1)
+    depth = decimate(rasterio.open(ROOT / channel_dir / "depth_12.5.tif").read(1), f, "mean")
+    width = decimate(rasterio.open(ROOT / channel_dir / "width_12.5.tif").read(1), f, "mean")
+    upa_12_full = rasterio.open(ROOT / channel_dir / "upa_12.5.tif").read(1)
     upa = decimate(upa_12_full, f, "mean")
     tr = rasterio.transform.from_origin(tr12.c, tr12.f, res, res)
 
@@ -272,7 +288,7 @@ def main() -> int:
     val_primary = sites["events"][ev]["validation_primary"]
 
     # ---------- 域裁剪：上游收到边界站上游 ~1–2 km ----------
-    cl_full = rasterio.open(ROOT / "data/processed/channel/centerline_12.5.tif").read(1).astype(bool)
+    cl_full = rasterio.open(ROOT / channel_dir / "centerline_12.5.tif").read(1).astype(bool)
     st = sites["stations"][bdy_sid]
     tf = Transformer.from_crs(4326, 32648, always_xy=True)
     bx, by = tf.transform(st["lon"], st["lat"])
@@ -435,7 +451,7 @@ def main() -> int:
     # E_mass 从 0.00029 恶化到 0.0052（超 1e-3 门槛）。改为在 50 m 网格上：
     # 最近中心线格取 WSE_ref = bed50_cl + 0.5·D，h = clip(WSE_ref − bed50, 0, D)。
     from scipy.ndimage import distance_transform_edt
-    cl12 = rasterio.open(ROOT / "data/processed/channel/centerline_12.5.tif").read(1).astype(bool)
+    cl12 = rasterio.open(ROOT / channel_dir / "centerline_12.5.tif").read(1).astype(bool)
     cl50 = decimate(cl12.astype(np.float32), f, "mean")[:, :c_cut] > 0
     _, ind50 = distance_transform_edt(~cl50, return_indices=True)
     Dprop50 = depth[ind50[0], ind50[1]]
@@ -475,11 +491,12 @@ def main() -> int:
     # 这里按裁剪后域的经纬度范围重新挑选 IMERG 格点并加权重算。
     # 先用【总降雨】做域内重算，再施加损失模型；不能直接对 net_*.rain 重算面平均
     # （那等于对"已扣损的降雨"再做加权，物理上无意义，且会与 full-AOI 不一致）。
-    rain_total_series = read_rain_source(ev, args.source, "rain_total", n_hours)
+    rain_total_series = read_rain_source(ev, args.source, "rain_total", n_hours,
+                                         str(forcing_dir))
     rain_note = "file area-mean over full AOI（未重算）"
-    grid_h = ROOT / f"data/processed/forcing/{ev}_{args.source}_grid_hourly_mm_h.npy"
+    grid_h = ROOT / forcing_dir / f"{ev}_{args.source}_grid_hourly_mm_h.npy"
     if args.source == "imerg" and grid_h.exists():
-        meta = json.loads((ROOT / f"data/interim/imerg/{ev}_aoi_meta.json").read_text())
+        meta = json.loads((ROOT / imerg_interim_dir / f"{ev}_aoi_meta.json").read_text())
         lat_c = np.linspace(*meta["lat_range"], meta["nlat"])
         lon_c = np.linspace(*meta["lon_range"], meta["nlon"])
         # 裁剪后域的经纬度范围（用域四角反算，取外包）
@@ -542,7 +559,7 @@ def main() -> int:
     if isinstance(sec, str):
         sec = [sec]
     stages = [val_primary] + list(sec)
-    cl_full12 = rasterio.open(ROOT / "data/processed/channel/centerline_12.5.tif").read(1).astype(bool)
+    cl_full12 = rasterio.open(ROOT / channel_dir / "centerline_12.5.tif").read(1).astype(bool)
     probe_meta = []
     stage_lines = []
     probes = []
@@ -661,6 +678,14 @@ def main() -> int:
         "initial_condition": init_stats,
         "bci": bci_lines,
         "manning_aggregation": man_note,
+        "plan23_extension": {
+            "terrain_dir": str(terrain_dir), "channel_dir": str(channel_dir),
+            "roughness_dir": str(roughness_dir), "forcing_dir": str(forcing_dir),
+            "imerg_interim_dir": str(imerg_interim_dir),
+            "extent": {"ny": int(ny), "nx": int(nx), "res": res,
+                       "xll": float(tr.c), "yll": float(tr.f - ny * res),
+                       "top": float(tr.f)},
+        },
         **manifest_extra,
         "plan22": {
             "experiment_id": args.plan22_exp,

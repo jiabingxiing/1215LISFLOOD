@@ -1,0 +1,782 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-05",
+  "mode": "diagnostic_only",
+  "run": "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v2",
+  "csv_sha256": "17c30708876e370acc318ae325145ee6cf35c4858ec383637c6d1bb7804f3c3c",
+  "sums": {
+    "dV_valid_storage": 483041575.54731464,
+    "V_rain_actual": 492632001.83121574,
+    "V_point_source_net": 1490560405.4274328,
+    "V_external_boundary_net_valid": -1499579778.011664,
+    "V_valid_to_nodata_net": 0.0,
+    "V_drycheck_delta": 289026.4340513904,
+    "V_negative_clip_correction": 0.03317778774070354,
+    "V_face_mismatch_all": 249705.0693094927,
+    "V_face_mismatch_valid": 249705.0693094927,
+    "R_step": -860080.1666960579,
+    "V_nodata_drain": 0.0,
+    "R_cumulative_last": -860080.166696,
+    "n_drycheck": 557572,
+    "n_drycheck_valid": 557572,
+    "n_clip": 110873,
+    "n_clip_valid": 110873,
+    "n_valid": 1596375,
+    "n_nodata": 0,
+    "V_all_fp64_last": 695566593.009,
+    "V_all_fp32_last": 695566594.875,
+    "volume_fp64_minus_fp32_last": -1.86576712132,
+    "max_abs_R_step": 15.8491631229
+  },
+  "relative_to_input": {
+    "dry_check": 0.00014573796924268655,
+    "clip": 1.6729485056149918e-11,
+    "face_mismatch": 0.00012591066222094815,
+    "internal_R": -0.00043368468109705
+  },
+  "clock_drift": {
+    "key": "R_time_clock_float32_accumulation",
+    "solver_t_last_s": 863998.438,
+    "dt_sum_s": 860171.37610635,
+    "iterations": 477873,
+    "nominal_dt_s": 1.79999995,
+    "nominal_time_s": 860171.37610635,
+    "drift_s": 3828.8618935999693,
+    "drift_fraction_of_sim_time": 0.004431553117592557,
+    "physical_time_vs_forced_time_s": 3828.623893650016,
+    "evidence": "solver.t 为 NUMERIC_TYPE(float)，逐步 += cuda::dt（float）；477873 步 × 1.79999995 s 的物理时间累计只有 860171.38 s，而 solver 时钟走到 864000.24 s，多出 3828.86 s。强迫/输出用 solver.t 采样，于是物理时间轴被拉长/错位。"
+  },
+  "correlations": {
+    "V_rain_actual": 0.15276200427580686,
+    "V_point_source_net": 0.10909841780074161,
+    "V_external_boundary_net_valid": 0.21841553834079844,
+    "V_face_mismatch_valid": 0.053309378002143804,
+    "V_drycheck_delta": 0.052816087004930255,
+    "V_negative_clip_correction": 0.06835223416218687,
+    "n_drycheck": 0.06369238150291971,
+    "n_clip": 0.06938293036201412
+  },
+  "daily": [
+    {
+      "day": 0,
+      "R_step": 3.4145765475680054,
+      "n_drycheck": 0,
+      "V_drycheck_delta": 7.38964445118798e-13,
+      "V_face_mismatch_valid": 0.0,
+      "V_rain_actual": 4797.381093828287,
+      "V_point_source_net": 116318624.5262804,
+      "V_external_boundary_net_valid": -115949630.51761189,
+      "V_negative_clip_correction": 0.0
+    },
+    {
+      "day": 1,
+      "R_step": -3731.842613546695,
+      "n_drycheck": 0,
+      "V_drycheck_delta": 1.8917489796954101e-10,
+      "V_face_mismatch_valid": 0.0,
+      "V_rain_actual": 280461.8570498257,
+      "V_point_source_net": 116495488.93126339,
+      "V_external_boundary_net_valid": -116775786.19561253,
+      "V_negative_clip_correction": 0.0
+    },
+    {
+      "day": 2,
+      "R_step": -45309.73711236875,
+      "n_drycheck": 3928,
+      "V_drycheck_delta": 2101.002244589273,
+      "V_face_mismatch_valid": 1820.0260671256651,
+      "V_rain_actual": 5575658.0644212505,
+      "V_point_source_net": 109246992.44212067,
+      "V_external_boundary_net_valid": -114492253.29429615,
+      "V_negative_clip_correction": 0.00014144461601959401
+    },
+    {
+      "day": 3,
+      "R_step": -94480.90927270382,
+      "n_drycheck": 41798,
+      "V_drycheck_delta": 21572.006739972974,
+      "V_face_mismatch_valid": 18620.40639116003,
+      "V_rain_actual": 25070202.669370044,
+      "V_point_source_net": 101918738.06463164,
+      "V_external_boundary_net_valid": -103008281.22586286,
+      "V_negative_clip_correction": 0.002424931153653577
+    },
+    {
+      "day": 4,
+      "R_step": -1219.8480761832948,
+      "n_drycheck": 214090,
+      "V_drycheck_delta": 111834.62708151282,
+      "V_face_mismatch_valid": 96662.57938631465,
+      "V_rain_actual": 220311399.19405803,
+      "V_point_source_net": 334843882.36284363,
+      "V_external_boundary_net_valid": -103173373.67694223,
+      "V_negative_clip_correction": 0.012873497325924698
+    },
+    {
+      "day": 5,
+      "R_step": -122622.48558793688,
+      "n_drycheck": 86244,
+      "V_drycheck_delta": 44659.17156374385,
+      "V_face_mismatch_valid": 38549.66627313859,
+      "V_rain_actual": 68968062.7453636,
+      "V_point_source_net": 269432680.0828085,
+      "V_external_boundary_net_valid": -149685287.58499965,
+      "V_negative_clip_correction": 0.0051717509748402096
+    },
+    {
+      "day": 6,
+      "R_step": -97460.82025889393,
+      "n_drycheck": 32783,
+      "V_drycheck_delta": 16665.639987111226,
+      "V_face_mismatch_valid": 14413.926044428465,
+      "V_rain_actual": 19621282.20165764,
+      "V_point_source_net": 124421938.9926157,
+      "V_external_boundary_net_valid": -279253366.17672354,
+      "V_negative_clip_correction": 0.001967712771146473
+    },
+    {
+      "day": 7,
+      "R_step": -194437.96451614267,
+      "n_drycheck": 42223,
+      "V_drycheck_delta": 21492.810662985114,
+      "V_face_mismatch_valid": 18589.915484988738,
+      "V_rain_actual": 24054244.74055959,
+      "V_point_source_net": 99100487.8472435,
+      "V_external_boundary_net_valid": -250021921.69251984,
+      "V_negative_clip_correction": 0.0025270855985565534
+    },
+    {
+      "day": 8,
+      "R_step": -134095.55731195537,
+      "n_drycheck": 95066,
+      "V_drycheck_delta": 49398.267654061165,
+      "V_face_mismatch_valid": 42634.575158505206,
+      "V_rain_actual": 104853845.08180574,
+      "V_point_source_net": 104371689.70977731,
+      "V_external_boundary_net_valid": -140948892.62925327,
+      "V_negative_clip_correction": 0.005610345397142503
+    },
+    {
+      "day": 9,
+      "R_step": -166724.416522874,
+      "n_drycheck": 41440,
+      "V_drycheck_delta": 21302.908117413765,
+      "V_face_mismatch_valid": 18413.974503831356,
+      "V_rain_actual": 23892047.895836234,
+      "V_point_source_net": 114409882.46784796,
+      "V_external_boundary_net_valid": -126270985.01784174,
+      "V_negative_clip_correction": 0.002461019903419927
+    }
+  ],
+  "external_vs_internal": {
+    "p22_input_total_m3": 1994089932.2089062,
+    "p22_residual_wd_m3": -4617612.944509983,
+    "p22_emass_wd": 0.002315649294410173,
+    "audit_rain_m3": 492632001.83121574,
+    "audit_point_m3": 1490560405.4274328,
+    "audit_external_boundary_m3": -1499579778.011664,
+    "p22_rain_m3": 496001703.9089062,
+    "p22_point_m3": 1498088228.3,
+    "p22_external_boundary_m3": 1506200454.2643962
+  },
+  "differences": {
+    "rain_audit_minus_p22": -3369702.077690482,
+    "point_audit_minus_p22": -7527822.872567177,
+    "boundary_audit_net_plus_p22_outflow": 6620676.252732277
+  },
+  "p22_summary": {
+    "run": "runs/E2/50m-s11best-imerg",
+    "event": "E2",
+    "resolution_m": 50.0,
+    "n_snapshots": 481,
+    "t_end_h": 240.0,
+    "storage": {
+      "v0_wd": 212527419.99999997,
+      "v1_wd": 695799285.0,
+      "v0_mass": 212530000.0,
+      "v1_mass": 695570000.0,
+      "dv_wd": 483271865.0,
+      "dv_mass": 483040000.0,
+      "max_abs_wd_minus_mass_m3": 1750604.95783934,
+      "note": "wd 为逐快照水深积分；mass 为 res.mass 的 V 在快照时刻线性插值"
+    },
+    "inputs": {
+      "qin": 1498088228.3,
+      "rain": 496001703.9089062,
+      "total": 1994089932.2089062
+    },
+    "outputs": {
+      "total": 1506200454.2643962,
+      "by_edge": {
+        "north": 1506200454.2643962,
+        "south": 0.0,
+        "west": -0.0,
+        "east": 0.0
+      }
+    },
+    "output_shares": {
+      "north": 1.0,
+      "south": 0.0,
+      "west": -0.0,
+      "east": 0.0
+    },
+    "design_edges": [
+      "north"
+    ],
+    "non_design_outlet_share": 0.0,
+    "emass_wd": 0.002315649294410173,
+    "emass_mass": 0.0024319253942263717,
+    "emass_pass": false,
+    "residual_wd_end_m3": -4617612.944509983,
+    "residual_mass_end_m3": -4849477.944509983,
+    "residual_cubic_spline_end_m3": -4287926.35363245,
+    "residual_min_m3": -5610078.568185091,
+    "residual_max_m3": 804346.1168374717,
+    "time_integration": "梯形法，按真实快照时间戳（非等间隔也用实际 dt）",
+    "units": {
+      "qvar_point": ".bdy value=Q/dx，体积=∫value·dx·dt",
+      "rain": "mm/h，体积=∫rate·area/1000/3600·dt",
+      "qx": "m²/s 单宽，乘 dx 得 m³/s；正=西→东",
+      "qy": "m²/s 单宽，乘 dx 得 m³/s；正=北→南",
+      "boundary_flux": "外法向正=流出"
+    },
+    "qin_source": ".bdy 点源（upstream、zuojiang）",
+    "qout_source": ".Qx/.Qy 四周外边界通量（独立于 res.mass 的 Qout）",
+    "highfreq_600s": {
+      "dir": "runs/E2/PLAN22/P22_E03_highfreq_600s",
+      "saveint_s": 600,
+      "n_snapshots": 1441,
+      "emass": 0.0020949312648559917,
+      "residual_end_m3": -4177486.4195184708,
+      "residual_first_snapshot_m3": -244278.83483765647,
+      "t_first_snapshot_s": 601.197998,
+      "residual_trajectory": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          -0.234
+        ],
+        [
+          10.0,
+          -0.235
+        ],
+        [
+          15.0,
+          -0.236
+        ],
+        [
+          20.0,
+          -0.234
+        ],
+        [
+          25.0,
+          -0.233
+        ],
+        [
+          30.0,
+          -0.237
+        ],
+        [
+          35.0,
+          -0.236
+        ],
+        [
+          40.0,
+          -0.24
+        ],
+        [
+          45.0,
+          -0.244
+        ],
+        [
+          50.0,
+          -0.241
+        ],
+        [
+          55.0,
+          -0.238
+        ],
+        [
+          60.0,
+          -0.251
+        ],
+        [
+          65.0,
+          -0.262
+        ],
+        [
+          70.0,
+          -0.275
+        ],
+        [
+          75.0,
+          -0.284
+        ],
+        [
+          80.0,
+          -0.322
+        ],
+        [
+          85.0,
+          -0.345
+        ],
+        [
+          90.0,
+          -0.405
+        ],
+        [
+          95.0,
+          -0.468
+        ],
+        [
+          100.0,
+          -0.803
+        ],
+        [
+          105.0,
+          -1.194
+        ],
+        [
+          110.0,
+          -1.919
+        ],
+        [
+          115.0,
+          -2.652
+        ],
+        [
+          120.0,
+          -3.567
+        ],
+        [
+          125.0,
+          -4.11
+        ],
+        [
+          130.0,
+          -4.557
+        ],
+        [
+          135.0,
+          -4.941
+        ],
+        [
+          140.0,
+          -5.003
+        ],
+        [
+          145.0,
+          -4.936
+        ],
+        [
+          150.0,
+          -4.774
+        ],
+        [
+          155.0,
+          -4.547
+        ],
+        [
+          160.0,
+          -4.391
+        ],
+        [
+          165.0,
+          -4.231
+        ],
+        [
+          170.0,
+          -4.009
+        ],
+        [
+          175.0,
+          -3.831
+        ],
+        [
+          180.0,
+          -3.634
+        ],
+        [
+          185.0,
+          -3.505
+        ],
+        [
+          190.0,
+          -3.421
+        ],
+        [
+          195.0,
+          -3.367
+        ],
+        [
+          200.0,
+          -3.367
+        ],
+        [
+          205.0,
+          -3.421
+        ],
+        [
+          210.0,
+          -3.866
+        ],
+        [
+          215.0,
+          -3.935
+        ],
+        [
+          220.0,
+          -4.002
+        ],
+        [
+          225.0,
+          -4.052
+        ],
+        [
+          230.0,
+          -4.094
+        ],
+        [
+          235.0,
+          -4.171
+        ],
+        [
+          240.0,
+          -4.177
+        ]
+      ],
+      "note": "同输入、同 solver、同 CFL，仅 saveint 改变；用于定位残差时间结构"
+    },
+    "highfreq_300s": {
+      "dir": "runs/E2/PLAN22/P22_E03_highfreq_300s",
+      "saveint_s": 300,
+      "n_snapshots": 2881,
+      "emass": 0.0020320752576353813,
+      "residual_end_m3": -4052145.736053467,
+      "residual_first_snapshot_m3": -102996.77271786582,
+      "t_first_snapshot_s": 300.600006,
+      "residual_trajectory": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          -0.108
+        ],
+        [
+          10.0,
+          -0.109
+        ],
+        [
+          15.0,
+          -0.111
+        ],
+        [
+          20.0,
+          -0.109
+        ],
+        [
+          25.0,
+          -0.108
+        ],
+        [
+          30.0,
+          -0.112
+        ],
+        [
+          35.0,
+          -0.11
+        ],
+        [
+          40.0,
+          -0.114
+        ],
+        [
+          45.0,
+          -0.119
+        ],
+        [
+          50.0,
+          -0.115
+        ],
+        [
+          55.0,
+          -0.112
+        ],
+        [
+          60.0,
+          -0.125
+        ],
+        [
+          65.0,
+          -0.136
+        ],
+        [
+          70.0,
+          -0.15
+        ],
+        [
+          75.0,
+          -0.158
+        ],
+        [
+          80.0,
+          -0.196
+        ],
+        [
+          85.0,
+          -0.219
+        ],
+        [
+          90.0,
+          -0.28
+        ],
+        [
+          95.0,
+          -0.342
+        ],
+        [
+          100.0,
+          -0.677
+        ],
+        [
+          105.0,
+          -1.069
+        ],
+        [
+          110.0,
+          -1.793
+        ],
+        [
+          115.0,
+          -2.527
+        ],
+        [
+          120.0,
+          -3.442
+        ],
+        [
+          125.0,
+          -3.985
+        ],
+        [
+          130.0,
+          -4.433
+        ],
+        [
+          135.0,
+          -4.817
+        ],
+        [
+          140.0,
+          -4.879
+        ],
+        [
+          145.0,
+          -4.812
+        ],
+        [
+          150.0,
+          -4.649
+        ],
+        [
+          155.0,
+          -4.422
+        ],
+        [
+          160.0,
+          -4.266
+        ],
+        [
+          165.0,
+          -4.106
+        ],
+        [
+          170.0,
+          -3.884
+        ],
+        [
+          175.0,
+          -3.706
+        ],
+        [
+          180.0,
+          -3.509
+        ],
+        [
+          185.0,
+          -3.379
+        ],
+        [
+          190.0,
+          -3.296
+        ],
+        [
+          195.0,
+          -3.242
+        ],
+        [
+          200.0,
+          -3.241
+        ],
+        [
+          205.0,
+          -3.296
+        ],
+        [
+          210.0,
+          -3.74
+        ],
+        [
+          215.0,
+          -3.81
+        ],
+        [
+          220.0,
+          -3.877
+        ],
+        [
+          225.0,
+          -3.927
+        ],
+        [
+          230.0,
+          -3.969
+        ],
+        [
+          235.0,
+          -4.046
+        ],
+        [
+          240.0,
+          -4.052
+        ]
+      ],
+      "note": "同输入、同 solver、同 CFL，仅 saveint 改变；用于定位残差时间结构"
+    }
+  },
+  "audit_validation": {
+    "validation": {
+      "n_steps": 477873,
+      "iteration_monotonic": true,
+      "time_monotonic": true,
+      "dt_positive": true,
+      "t0_first": 0.0,
+      "t0_last": 863998.438,
+      "dt_min": 1.79999995,
+      "dt_max": 1.79999995,
+      "identity_max_abs_m3": 1.0559089513861863e-07,
+      "r_step_sum_m3": -860080.1666960579,
+      "r_cumulative_last_m3": -860080.166696,
+      "r_identity_finite": true
+    },
+    "sums": {
+      "dV_valid_storage": 483041575.54731464,
+      "V_rain_actual": 492632001.83121574,
+      "V_point_source_net": 1490560405.4274328,
+      "V_external_boundary_net_valid": -1499579778.011664,
+      "V_valid_to_nodata_net": 0.0,
+      "V_drycheck_delta": 289026.4340513904,
+      "V_negative_clip_correction": 0.03317778774070354,
+      "V_face_mismatch_all": 249705.0693094927,
+      "V_face_mismatch_valid": 249705.0693094927,
+      "R_step": -860080.1666960579,
+      "V_nodata_drain": 0.0,
+      "R_cumulative_last": -860080.166696,
+      "n_drycheck": 557572,
+      "n_drycheck_valid": 557572,
+      "n_clip": 110873,
+      "n_clip_valid": 110873,
+      "n_valid": 1596375,
+      "n_nodata": 0,
+      "V_all_fp64_last": 695566593.009,
+      "V_all_fp32_last": 695566594.875,
+      "volume_fp64_minus_fp32_last": -1.86576712132,
+      "max_abs_R_step": 15.8491631229
+    },
+    "status": "diagnostic_pass"
+  },
+  "causes": [
+    {
+      "id": "R01",
+      "mechanism": "外部快照 Q 未反映 dry-check 有效通量",
+      "verdict": "confirmed_for_audit_definition",
+      "evidence": "审计 V_face_mismatch_valid=249705.069 m3 （占输入 1.26e-04）；外部快照账本读的是原始 Q，未含 limiter 有效通量。",
+      "action": "诊断账本需读取有效通量；不改输入参数；未做正式修复。"
+    },
+    {
+      "id": "R02",
+      "mechanism": "dry-check 共享面两侧 limiter 系数不同（CUDA cell-local WDweight）",
+      "verdict": "confirmed",
+      "evidence": "源码 cuda_boundary.cu::update_H 只对单元局部 qxptr/qyptr 缩放，不写回共享 Q；audit face_kernel 两侧使用各自 cell_w。E2 审计 V_drycheck_delta=289026.434 m3。",
+      "action": "建议单面统一 limiter；本轮不修改物理更新（需独立 patch+回归）。"
+    },
+    {
+      "id": "R03",
+      "mechanism": "negative depth clipping 的体积修正",
+      "verdict": "confirmed_but_tiny",
+      "evidence": "V_negative_clip_correction=0.033178 m3 （占输入 1.67e-11），n_clip=110873。",
+      "action": "单独统计，不忽略；影响可忽略但需保留。"
+    },
+    {
+      "id": "R04",
+      "mechanism": "NoData drainage 计入 sink",
+      "verdict": "confirmed_generic_but_not_E2",
+      "evidence": "E2 审计 V_nodata_drain=0、n_nodata=0；但合成 M01-B/M05-B 触发 NoData 泄漏（P23-04）。",
+      "action": "E2 路径无 sink；合成/M01-B 的 NoData 几何泄漏单独登记。"
+    },
+    {
+      "id": "R05",
+      "mechanism": "dynamic-rain 使用错误 dt",
+      "verdict": "not_applicable_to_E2",
+      "evidence": "E2 无 dynamicrainfile；rainfall_uniform 用 solver.t 与当前 dt。"
+    },
+    {
+      "id": "R06",
+      "mechanism": "FP32 reduction / ASCII 精度",
+      "verdict": "confirmed_small",
+      "evidence": "审计 V_all_fp64_last − V_all_fp32_last = -1.866 m3（末步）；ASCII precision=3 的快照储量与 FP64 有万分之一量级差，不是 4.6 Mm3 残差主因。",
+      "action": "质量审计用 FP64；正式输出精度不改。"
+    },
+    {
+      "id": "R07",
+      "mechanism": ".mass 统计的时间归一化/初始储量口径错误",
+      "verdict": "confirmed",
+      "evidence": "stats.cpp Qout 恒 0；accumulate_mass 每步调用两次使 cumulative_time 双倍累加，Qerror 用累计时间归一化；ACC Qerror 末值 747.86。FV1 同样每步两次。",
+      "action": "仅报告口径；不据此改正式门禁。"
+    },
+    {
+      "id": "R08",
+      "mechanism": "Python 外部账本缺项/重复计量",
+      "verdict": "partially_confirmed",
+      "evidence": "CPU Q 输出单位 m3/s 与 CUDA m2/s 不同（P23-04）；P22 外部账本用 .Qx/.Qy 面通量、对 CUDA 正确，但对 CPU 需 /dx。另有 P22 逐时外推 vs 审计逐内部步积分的口径差。",
+      "action": "P23-04 已登记；外部账本在跨 solver 时必须做单位归一。"
+    },
+    {
+      "id": "R09",
+      "mechanism": "CUDA 并行竞争/同步或索引错误",
+      "verdict": "unresolved",
+      "evidence": "E2 CPU/CUDA 6 h 最大 Δh=2.28e-4 m，无 CUDA 专有质量误差证据；但 M01-B （NoData 洞）CUDA 980.65 m vs CPU 0、M04 2.87 m，说明 CUDA 的 wet/dry+NoData 路径与 CPU 结构性不同；未做 compute-sanitizer，不能判定为竞争错误。",
+      "action": "优先按 R02 的单面 limiter 继续定位；非本轮修复范围。"
+    },
+    {
+      "id": "R10",
+      "mechanism": "当前数据/源项不闭合",
+      "verdict": "unresolved",
+      "evidence": "审计内部恒等式闭合到 1.056e-07 m3，但外部 P22 残差 4.6 Mm3 未由任何已计量内部项解释；雨量/点源审计实际量与 P22 积分差见 diffs；时钟漂移 3829 s 只改变强迫采样时刻，物理时间重算反而更差。",
+      "action": "不得把剩余残差转嫁给观测误差；S11 仍 FAIL。"
+    }
+  ],
+  "status": "diagnostic_pass",
+  "conclusions": [
+    "内部逐内部步账本闭合：ΣR_step = -0.860 Mm3，恒等式最大偏差 1.06e-7 m3。",
+    "已确认的数值修正项：face mismatch 249705 m3、drycheck delta 289026 m3、negative clip 0.033 m3；相对外部残差 4.6 Mm3 均为小量。",
+    "时钟漂移 3829 s 是真实的强迫/输出时间对齐缺陷，但不能解释 P22 的 E_mass：用物理时间重算外部账本得到更差残差。",
+    "剩余 4.6 Mm3 外部残差未闭合，R10 仍 unresolved；不能宣布 E_mass PASS。",
+    "R01/R02/R03/R07 已由源码与审计确认；R04 对 E2 为无触发；R05 不适用；R06 小量；R09 unresolved（CUDA wet/dry/NoData 路径与 CPU 不同）。"
+  ]
+}

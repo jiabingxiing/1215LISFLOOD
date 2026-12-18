@@ -86,10 +86,20 @@ def imerg_index(lat: np.ndarray, lon: np.ndarray, bbox: dict):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--event", default="both", choices=["E2", "E1", "both"])
+    ap.add_argument("--bbox", nargs=4, type=float, default=None,
+                    metavar=("LON_MIN", "LAT_MIN", "LON_MAX", "LAT_MAX"),
+                    help="PLAN23 P23-09：显式 AOI bbox（度）；缺省从 processed DEM 反算。")
+    ap.add_argument("--out-dir", default="data/processed/forcing",
+                    help="PLAN23 P23-09：强迫输出目录（独立扩展构建）")
+    ap.add_argument("--interim-dir", default="data/interim/imerg",
+                    help="PLAN23 P23-09：IMERG 裁切中间目录（独立扩展构建）")
     args = ap.parse_args()
 
     grid = yaml.safe_load(open(ROOT / "config/grid.yaml", encoding="utf-8"))
     bbox = grid["aoi_wgs84"] if "aoi_wgs84" in grid else None
+    if args.bbox is not None:
+        bbox = dict(lon_min=args.bbox[0], lat_min=args.bbox[1],
+                    lon_max=args.bbox[2], lat_max=args.bbox[3])
     if bbox is None:
         # grid.yaml 未显式给 bbox 时由 DEM 反算（权威来源）
         import rasterio
@@ -97,9 +107,9 @@ def main() -> int:
         with rasterio.open(ROOT / "data/processed/terrain/dem_smooth.tif") as ds:
             w, s, e, n = transform_bounds(ds.crs, "EPSG:4326", *ds.bounds)
         bbox = dict(lon_min=w, lon_max=e, lat_min=s, lat_max=n)
-    im_dir = ROOT / "data/interim/imerg"
+    im_dir = ROOT / args.interim_dir
     im_dir.mkdir(parents=True, exist_ok=True)
-    out = ROOT / "data/processed/forcing"
+    out = ROOT / args.out_dir
     out.mkdir(parents=True, exist_ok=True)
 
     events = ["E2", "E1"] if args.event == "both" else [args.event]

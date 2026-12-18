@@ -1,0 +1,687 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-09",
+  "mode": "diagnostic_only",
+  "extension": {
+    "direction": "north",
+    "km": 5.0,
+    "res": 50.0,
+    "rows_added": 100,
+    "baseline_top_y": 2485147.6201261147,
+    "new_top_y": 2490147.6201261147,
+    "rows_shift": 100,
+    "xll": 695514.84375,
+    "yll": 2431397.6201261147,
+    "nrows_baseline": 1075,
+    "nrows_new": 1175,
+    "rule": "新行只加在北侧；原域像元行列号不变（新行号 = 旧行号 + rows），不做重采样/半格平移。"
+  },
+  "coverage": {
+    "spec": {
+      "direction": "north",
+      "km": 5.0,
+      "res": 50.0,
+      "rows_added": 100,
+      "baseline_top_y": 2485147.6201261147,
+      "new_top_y": 2490147.6201261147,
+      "rows_shift": 100,
+      "xll": 695514.84375,
+      "yll": 2431397.6201261147,
+      "nrows_baseline": 1075,
+      "nrows_new": 1175,
+      "rule": "新行只加在北侧；原域像元行列号不变（新行号 = 旧行号 + rows），不做重采样/半格平移。"
+    },
+    "required_lat": [
+      21.96629448418768,
+      22.50663349065511
+    ],
+    "sources": {
+      "main_dem_raw": {
+        "path": "/data/xiongjiabing/Datasets/0101 五省区DEM/广西/广西.tif",
+        "available": true,
+        "lat_max": 26.51338185224184,
+        "covers": true,
+        "note": "原始 DEM（可覆盖，需重跑预处理）",
+        "bounds": [
+          444002.34375,
+          2317060.1201261147,
+          1216927.34375,
+          2932547.6201261147
+        ],
+        "kind": "raw"
+      },
+      "processed_dem": {
+        "path": "data/processed/terrain/dem_smooth.tif",
+        "available": true,
+        "lat_max": 22.46148830603695,
+        "covers": false,
+        "note": "现有 processed 仅到 22.4615°N；已在 data/processed/plan23_ext 独立重建",
+        "kind": "processed"
+      },
+      "extended_dem": {
+        "path": "data/processed/plan23_ext/terrain/dem_smooth.tif",
+        "available": true,
+        "lat_max": 22.50663349065511,
+        "covers": true,
+        "note": "扩展分支重建的 processed DEM（独立目录，未覆写原 processed）",
+        "kind": "processed"
+      },
+      "merit_d8": {
+        "path": "/data/xiongjiabing/Datasets/洪涝相关数据/dir_n00e090/n20e105_dir.tif",
+        "available": true,
+        "lat_max": 24.999583333333334,
+        "covers": true,
+        "note": "MERIT D8 方向与 upa",
+        "kind": "raw"
+      },
+      "worldcover": {
+        "path": "['/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E105.tif', '/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E108.tif']",
+        "available": true,
+        "lat_max": 24.0,
+        "covers": true,
+        "note": "WorldCover 2021 瓦片（N21E105 覆盖 21–24N）",
+        "kind": "raw"
+      },
+      "grwl": {
+        "path": "/data/xiongjiabing/Datasets/洪涝相关数据/GRWL_vector_V01.01/NF48.shp",
+        "available": true,
+        "lat_max": 23.9999,
+        "covers": true,
+        "note": "GRWL 矢量/掩膜（NF48，约 20–24N）",
+        "kind": "raw"
+      },
+      "imerg_raw": {
+        "path": "data/raw/imerg/E2",
+        "available": true,
+        "lat_max": 89.94999694824219,
+        "covers": true,
+        "note": "原始 IMERG 全球网格（N=593 文件，Grid/lat 到 89.94999694824219°N），按新 bbox 可重新裁切",
+        "kind": "raw"
+      },
+      "imerg_E2_grid": {
+        "path": "data/interim/imerg/E2_aoi_meta.json",
+        "available": true,
+        "lat_max": 22.44999885559082,
+        "covers": false,
+        "note": "旧 AOI 的 IMERG 网格 lat_range=[21.94999885559082, 22.44999885559082]，仅到 22.4500°N；扩展分支已重裁到 22.55°N",
+        "lat_range": [
+          21.94999885559082,
+          22.44999885559082
+        ],
+        "lon_range": [
+          106.8499984741211,
+          107.75
+        ],
+        "nlat": 6,
+        "nlon": 10,
+        "kind": "processed"
+      },
+      "config_aoi": {
+        "path": "config/events.yaml",
+        "available": true,
+        "lat_max": 22.45,
+        "covers": false,
+        "note": "config/events.yaml 的 AOI 北界仍是 22.45°N；扩展分支用显式 --bbox/--utm-bbox，未改正式配置",
+        "kind": "config"
+      }
+    },
+    "blocking": [],
+    "rebuildable": [
+      "processed_dem",
+      "imerg_E2_grid",
+      "config_aoi"
+    ],
+    "extended_artifacts": {
+      "paths": {
+        "terrain": "data/processed/plan23_ext/terrain",
+        "channel": "data/processed/plan23_ext/channel",
+        "roughness": "data/processed/plan23_ext/roughness",
+        "forcing": "data/processed/plan23_ext/forcing",
+        "imerg": "data/interim/plan23_ext/imerg",
+        "case_outb": "runs/diagnostics/PLAN23/OUT-B/case_run",
+        "case_outa": "runs/diagnostics/PLAN23/OUT-A/case_run",
+        "run_outb": "runs/diagnostics/PLAN23/P23_OUTB_cuda_acc_e076598c_20261218121500",
+        "run_outa": "runs/diagnostics/PLAN23/P23_OUTA_cuda_acc_e076598c_20261218121500",
+        "run_outbr": "runs/diagnostics/PLAN23/P23_OUTBR_cuda_acc_e076598c_20261218130000"
+      },
+      "present": {
+        "terrain": true,
+        "channel": true,
+        "roughness": true,
+        "forcing": true,
+        "imerg": true,
+        "case_outb": true,
+        "case_outa": true,
+        "run_outb": true,
+        "run_outa": true,
+        "run_outbr": true
+      },
+      "all_present": true,
+      "both_runs_present": true,
+      "rain_control_present": true
+    },
+    "status": "built"
+  },
+  "artifacts": {
+    "paths": {
+      "terrain": "data/processed/plan23_ext/terrain",
+      "channel": "data/processed/plan23_ext/channel",
+      "roughness": "data/processed/plan23_ext/roughness",
+      "forcing": "data/processed/plan23_ext/forcing",
+      "imerg": "data/interim/plan23_ext/imerg",
+      "case_outb": "runs/diagnostics/PLAN23/OUT-B/case_run",
+      "case_outa": "runs/diagnostics/PLAN23/OUT-A/case_run",
+      "run_outb": "runs/diagnostics/PLAN23/P23_OUTB_cuda_acc_e076598c_20261218121500",
+      "run_outa": "runs/diagnostics/PLAN23/P23_OUTA_cuda_acc_e076598c_20261218121500",
+      "run_outbr": "runs/diagnostics/PLAN23/P23_OUTBR_cuda_acc_e076598c_20261218130000"
+    },
+    "present": {
+      "terrain": true,
+      "channel": true,
+      "roughness": true,
+      "forcing": true,
+      "imerg": true,
+      "case_outb": true,
+      "case_outa": true,
+      "run_outb": true,
+      "run_outa": true,
+      "run_outbr": true
+    },
+    "all_present": true,
+    "both_runs_present": true,
+    "rain_control_present": true
+  },
+  "domain_extent": {
+    "out_a": "runs/diagnostics/PLAN23/OUT-A/case_run (1075×1485 @ 50 m)",
+    "out_b": "runs/diagnostics/PLAN23/OUT-B/case_run (1175×1485 @ 50 m)",
+    "added_rows": 100,
+    "overlap_rule": "B 的第 100–1174 行 == A 的第 0–1074 行；原域像元行列号整体 +100，无重采样"
+  },
+  "station_metrics": {
+    "A": {
+      "80704100": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.35,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.87,
+        "rmse_rise_m": 1.0103,
+        "peak_timing_h": 7.95,
+        "sim_peak_m": 14.802,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 151.95,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.452,
+        "obs_rise_m": 7.33
+      },
+      "80704000": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 4.233,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8755,
+        "rmse_rise_m": 1.2348,
+        "peak_timing_h": 1.52,
+        "sim_peak_m": 12.384,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 138.52,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 8.149,
+        "obs_rise_m": 9.34
+      }
+    },
+    "B": {
+      "80704100": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.35,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.8734,
+        "rmse_rise_m": 0.9969,
+        "peak_timing_h": 8.02,
+        "sim_peak_m": 14.774,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 152.02,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.424,
+        "obs_rise_m": 7.33
+      },
+      "80704000": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 4.233,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8727,
+        "rmse_rise_m": 1.249,
+        "peak_timing_h": 1.52,
+        "sim_peak_m": 12.367,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 138.52,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 8.133,
+        "obs_rise_m": 9.34
+      }
+    },
+    "BR": {
+      "80704100": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.35,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.87,
+        "rmse_rise_m": 1.0103,
+        "peak_timing_h": 7.97,
+        "sim_peak_m": 14.802,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 151.97,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.452,
+        "obs_rise_m": 7.33
+      },
+      "80704000": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 4.233,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8755,
+        "rmse_rise_m": 1.2348,
+        "peak_timing_h": 1.53,
+        "sim_peak_m": 12.384,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 138.53,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 8.149,
+        "obs_rise_m": 9.34
+      }
+    }
+  },
+  "mass_balance": {
+    "A": {
+      "e_mass": 0.0023166761007810802,
+      "dv": 483339927.4999999,
+      "inputs": {
+        "qin": 1498088228.3,
+        "rain": 496001703.9089062,
+        "total": 1994089932.2089062
+      },
+      "outputs": {
+        "total": 1506130344.2201498,
+        "by_edge": {
+          "north": 1506130344.2201498,
+          "south": 0.0,
+          "west": -0.0,
+          "east": 0.0
+        }
+      },
+      "residual": -4619660.488756537,
+      "v0": 212533875.0,
+      "v_end": 695873802.4999999,
+      "snapshots": 481,
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.87,
+          "rmse_rise_m": 1.0103,
+          "peak_timing_h": 7.95,
+          "sim_peak_m": 14.802,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 151.95,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.452,
+          "obs_rise_m": 7.33
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8755,
+          "rmse_rise_m": 1.2348,
+          "peak_timing_h": 1.52,
+          "sim_peak_m": 12.384,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 138.52,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.149,
+          "obs_rise_m": 9.34
+        }
+      }
+    },
+    "B": {
+      "e_mass": 0.002306066359758233,
+      "dv": 494926104.9999999,
+      "inputs": {
+        "qin": 1498088228.3,
+        "rain": 509801012.1535547,
+        "total": 2007889240.4535546
+      },
+      "outputs": {
+        "total": 1508332809.6220243,
+        "by_edge": {
+          "north": 1508332809.6220243,
+          "south": 0.0,
+          "west": -0.0,
+          "east": 0.0
+        }
+      },
+      "residual": -4630325.831530452,
+      "v0": 236261417.5,
+      "v_end": 731187522.4999999,
+      "snapshots": 481,
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.8734,
+          "rmse_rise_m": 0.9969,
+          "peak_timing_h": 8.02,
+          "sim_peak_m": 14.774,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 152.02,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.424,
+          "obs_rise_m": 7.33
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8727,
+          "rmse_rise_m": 1.249,
+          "peak_timing_h": 1.52,
+          "sim_peak_m": 12.367,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 138.52,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.133,
+          "obs_rise_m": 9.34
+        }
+      }
+    },
+    "BR": {
+      "e_mass": 0.002339440849783382,
+      "dv": 521748625.0,
+      "inputs": {
+        "qin": 1498088228.3,
+        "rain": 542141397.2957813,
+        "total": 2040229625.5957813
+      },
+      "outputs": {
+        "total": 1513708004.0667243,
+        "by_edge": {
+          "north": 1513708004.0667243,
+          "south": 0.0,
+          "west": -0.0,
+          "east": 0.0
+        }
+      },
+      "residual": -4772996.529057026,
+      "v0": 236261417.5,
+      "v_end": 758010042.5,
+      "snapshots": 481,
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.87,
+          "rmse_rise_m": 1.0103,
+          "peak_timing_h": 7.97,
+          "sim_peak_m": 14.802,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 151.97,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.452,
+          "obs_rise_m": 7.33
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8755,
+          "rmse_rise_m": 1.2348,
+          "peak_timing_h": 1.53,
+          "sim_peak_m": 12.384,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 138.53,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.149,
+          "obs_rise_m": 9.34
+        }
+      }
+    }
+  },
+  "original_domain_depth_diff": [
+    {
+      "snapshot": 0,
+      "t_h": 0.5,
+      "n_diff_cells": 2924,
+      "max_abs_m": 9.377,
+      "rmse_m": 0.07939964163847676,
+      "band_rows": [
+        0.3275311709705678,
+        0.0316472136828489,
+        9.52808412434925e-06
+      ]
+    },
+    {
+      "snapshot": 30,
+      "t_h": 15.5,
+      "n_diff_cells": 2929,
+      "max_abs_m": 9.398,
+      "rmse_m": 0.0796306980388779,
+      "band_rows": [
+        0.32849723532157304,
+        0.03171567627543577,
+        9.208615711229784e-06
+      ]
+    },
+    {
+      "snapshot": 240,
+      "t_h": 120.5,
+      "n_diff_cells": 229871,
+      "max_abs_m": 9.048,
+      "rmse_m": 0.07796977331039504,
+      "band_rows": [
+        0.3155669208011641,
+        0.033071419891296784,
+        0.01670744697394191
+      ]
+    },
+    {
+      "snapshot": 300,
+      "t_h": 150.5,
+      "n_diff_cells": 142257,
+      "max_abs_m": 12.541,
+      "rmse_m": 0.1287507652753989,
+      "band_rows": [
+        0.5008948148283086,
+        0.07950410099899594,
+        0.03023789354041245
+      ]
+    },
+    {
+      "snapshot": 480,
+      "t_h": 240.5,
+      "n_diff_cells": 161133,
+      "max_abs_m": 9.749,
+      "rmse_m": 0.12606952207993413,
+      "band_rows": [
+        0.49477552947564135,
+        0.0559681722252752,
+        0.044427900983882246
+      ]
+    }
+  ],
+  "outlet_share": {
+    "B": {
+      "north": 1.0,
+      "south": 0.0,
+      "west": 0.0,
+      "east": 0.0
+    },
+    "A": {
+      "north": 1.0,
+      "south": 0.0,
+      "west": 0.0,
+      "east": 0.0
+    }
+  },
+  "control_run": {
+    "run_id": "P23_OUTBR_cuda_acc_e076598c_20261218130000",
+    "design": "扩展域几何 + OUT-B 的 dem/manning/startfile/bci/bdy，但 net_rain.rain 用 OUT-A 的 124.28 mm 序列；用于把“出口位置”与“AOI 变化导致的域平均雨量差”分离",
+    "result": "同雨条件下 BR 的站点指标与 OUT-A 几乎完全相同（NSE 0.8700/0.8755、RMSE 1.0103/1.2348 m、峰差 7.97/1.53 h）；而 OUT-B（扩展雨）的 NSE 0.8734、RMSE 0.9969 m。说明 A/B 的指标小差异来自域平均雨量改变，不是出口位置。"
+  },
+  "constructions": {
+    "dem": "data/processed/plan23_ext/terrain（02_dem.py --utm-bbox）",
+    "channel": "data/processed/plan23_ext/channel（03_channel.py 新目录）",
+    "roughness": "data/processed/plan23_ext/roughness（06_manning.py 新目录）",
+    "forcing": "data/processed/plan23_ext/forcing（07_imerg.py --bbox、08_forcing.py --forcing-dir）",
+    "spinup": "OUT-A/OUT-B 各 144 h 恒定低流量预热，漂移 0.0039/0.0 m/日，start_steady.wd 各自独立",
+    "start_steady_note": "OUT-B 的预热末态与 OUT-A 不同（新域 +5 km 使回水/流量分配改变）；两者都用相同 bdy 常量与 0 雨"
+  },
+  "hashes": {
+    "ext_dem": "4e076e30d0d47382964203e17d786ce01d9c655122235ebf73b01b5e8862c426",
+    "ext_bed": "3facaff4ebe3ead3c5185eee5234116a8121eb70936c49c76b2ebb2469c91c5c",
+    "ext_manning": "f26571700dc77c53ce70f64895989c14a2c322c342f93162f66e7c8d8173fea2",
+    "ext_rain": "5cbfedd73a81d5251c142da984eed57c3257a4af365fbac8305ef8656c07806a",
+    "outa_dem": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "outb_dem": "9dbdd4990695b9445f759a28b69721cafb6a43c5fa836870923bc3b3deb48fff",
+    "outa_bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "outb_bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "outa_rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "outb_rain": "b9fdf2dff8b8049ac8ac17676a8b07d03951d82c032fb09057d27e8b247dca98",
+    "outa_start": "99baac81a6f52feeb0b78095d31f36231f6d57a287fcdf41ba0f76c1c4440739",
+    "outb_start": "17cf07c1b6983a04e3a403e4b43a5a26bae072da5c55f8ae55a273d7b85dff5a",
+    "outa_bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "outb_bci": "c3ee5fc76bf5372a39e36f02f7ca425c1d03b3ed4332a40e8d64142bc18611e9",
+    "outbr_rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341"
+  },
+  "control_design": {
+    "BR_inherits_from_B": [
+      "dem.asc",
+      "manning.asc",
+      "start.wd",
+      "model.bci",
+      "model.bdy",
+      "run.par",
+      "stage.stage",
+      "stage_probes.json"
+    ],
+    "BR_rain_identical_to_A": true,
+    "BR_dem_identical_to_B": true
+  },
+  "forcing_consistency": {
+    "qvar_bdy_identical": true,
+    "rain_A": {
+      "source": "imerg",
+      "kind": "net_scs",
+      "n_hours": 240,
+      "total_mm": 233.9,
+      "net_mm": 124.3,
+      "applied_net_mm": 124.28,
+      "applied_note": "线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
+      "max_mm_h": 7.92,
+      "note": "recomputed over trimmed domain: 6x9 IMERG cells, lon 106.894-107.621, lat 21.966-22.461"
+    },
+    "rain_B": {
+      "source": "imerg",
+      "kind": "net_scs",
+      "n_hours": 240,
+      "total_mm": 225.0,
+      "net_mm": 116.9,
+      "applied_net_mm": 116.87,
+      "applied_note": "线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
+      "max_mm_h": 7.96,
+      "note": "recomputed over trimmed domain: 7x8 IMERG cells, lon 106.894-107.622, lat 21.966-22.507"
+    },
+    "rain_domain_A": {
+      "n_lat": 6,
+      "n_lon": 9,
+      "lon_range": [
+        106.894,
+        107.621
+      ],
+      "lat_range": [
+        21.966,
+        22.461
+      ],
+      "full_aoi_total_mm": 247.1
+    },
+    "rain_domain_B": {
+      "n_lat": 7,
+      "n_lon": 8,
+      "lon_range": [
+        106.894,
+        107.622
+      ],
+      "lat_range": [
+        21.966,
+        22.507
+      ],
+      "full_aoi_total_mm": 237.5
+    },
+    "startfile_A": {
+      "n_wet": 22124,
+      "n_dry": 1574251,
+      "h_min": 0.050999999046325684,
+      "h_median": 3.6465001106262207,
+      "h_max": 31.375999450683594,
+      "frac": 0.5,
+      "method": "稳态预热末态（PLAN §12.4）：scripts/09b_spinup.py 恒定低流量跑到漂移 < 0.01 m/日 的 res-*.wd",
+      "source": "steady_spinup:start_steady.wd"
+    },
+    "startfile_B": {
+      "n_wet": 24116,
+      "n_dry": 1720759,
+      "h_min": 0.050999999046325684,
+      "h_median": 3.694999933242798,
+      "h_max": 31.375999450683594,
+      "frac": 0.5,
+      "method": "稳态预热末态（PLAN §12.4）：scripts/09b_spinup.py 恒定低流量跑到漂移 < 0.01 m/日 的 res-*.wd",
+      "source": "steady_spinup:start_steady.wd"
+    },
+    "timeout_note": "bdy（QVAR）逐字节相同；净雨因 AOI 北扩后重新做面积加权域平均（A 6×9 格 124.3 mm，B 7×8 格 116.9 mm），故 A/B 除域几何外还差 7.4 mm 净雨，已作为混杂因素登记；两者都是各自域的“正确覆盖”，不是为凑指标改雨。"
+  },
+  "status": "diagnostic_pass",
+  "verdict": {
+    "outlet_stability": "扩展 5 km 后，出口仍全部在北边界（OUT-A/OUT-B 的 Qout 份额 north=1.0, south/west/east=0）；新域在北侧又出现 6 段出口（明江等），但西/东侧仍为 0 出流。",
+    "station_effect": "把出口下移 5 km 对县城/宁明水位影响很小：NSE/RMSE/峰现时差变化见 station_metrics（与基线差 0.003 量级），故当前出口几何不是站点误差的主因。原域内水深 RMSE 差 0.08–0.13 m（集中在北侧 0–60 行），最大 9.4–12.5 m 为个别河槽格的局部回水差异。同雨对照 OUT-BR 复现 OUT-A 指标，确认差异由域平均雨量而非出口位置造成。",
+    "mass": "OUT-B 的外部 E_mass 0.002306 vs OUT-A 0.002317、OUT-BR 0.002339，三者均超 0.001 门限且量级相同；扩展没有改善质量门。"
+  },
+  "limitations": [
+    "扩展只做北界 +5 km（100×50 m 行）；未评估更下游或支流延伸。",
+    "OUT-A/OUT-B 的初始条件来自各自 144 h 预热，不是同一 startfile；对照中这引入约 0.08 m 的原域初始水深差（北侧 0–60 行最大 9.4 m）。",
+    "A/B 的净雨序列也不同（A 124.3 mm、B 116.9 mm，AOI 北扩后域平均改变 7.4 mm）；因此 A/B 差异包含“域几何 + 雨量域平均”两种因素，不能全部归因于出口位置。为此跑了同雨对照 OUT-BR（扩展几何 + OUT-A 雨），其指标与 OUT-A 一致，支持“差异来自雨量域平均”的判断。",
+    "未做 HVAR（出口控制水位/垂向基准仍不可信）；未改正式 config/processed。",
+    "扩展路径未修改 config/events.yaml 的 AOI；脚本通过 --bbox/--utm-bbox 与独立目录实现。"
+  ],
+  "safety": {
+    "overwrote_processed": false,
+    "overwrote_formal_gate": false,
+    "overwrote_runs": false,
+    "ran_outb": true,
+    "ran_hvar": false,
+    "one_gpu_at_a_time": true
+  }
+}

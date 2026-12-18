@@ -43,15 +43,20 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", type=float, default=None)
+    ap.add_argument("--terrain-dir", default="data/processed/terrain",
+                    help="PLAN23 P23-09：独立扩展构建的 terrain 目录")
+    ap.add_argument("--out-dir", default="data/processed/channel",
+                    help="PLAN23 P23-09：独立扩展构建的 channel 输出目录")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config/channel.yaml", encoding="utf-8"))
     grid = yaml.safe_load(open(ROOT / "config/grid.yaml", encoding="utf-8"))
     sites = yaml.safe_load(open(ROOT / "config/sites.yaml", encoding="utf-8"))
     res = args.res or grid["resolution"]
-    out = ROOT / "data/processed/channel"
+    out = ROOT / args.out_dir
     out.mkdir(parents=True, exist_ok=True)
+    terrain = ROOT / args.terrain_dir
 
-    with rasterio.open(ROOT / "data/processed/terrain/dem_smooth.tif") as ds:
+    with rasterio.open(terrain / "dem_smooth.tif") as ds:
         dem = ds.read(1)
         tr = ds.transform
         crs = ds.crs
@@ -400,7 +405,7 @@ def main() -> int:
                out / f"dem_channel_{res:g}.tif", out / f"channel_stats_{res:g}.json"]
     write_json(out / "manifest.json", new_manifest(
         "scripts/03_channel.py",
-        [ROOT / "config/channel.yaml", ROOT / "data/processed/terrain/dem_smooth.tif",
+        [ROOT / "config/channel.yaml", terrain / "dem_smooth.tif",
          MERIT_DIR, ROOT / "data/processed/hydro/E2_hydro_long.csv"],
         outputs,
         params={"resolution": res, "network": cfg["network"], "width": cfg["width"],

@@ -8,6 +8,7 @@ m/s → 需要把 mm/h 除以 3.6e6。本脚本输出 mm/h，并由 case.py 写�
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -45,13 +46,21 @@ def write_rain(path, series, header):
 
 
 def main() -> int:
-    out = ROOT / "data/processed/forcing"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--forcing-dir", default="data/processed/forcing")
+    ap.add_argument("--out-dir", default=None)
+    ap.add_argument("--event", default="both", choices=["E2", "E1", "both"],
+                    help="PLAN23 P23-09：仅处理一个事件（扩展分支只需 E2）")
+    args = ap.parse_args()
+    out = ROOT / args.forcing_dir
+    out2 = ROOT / args.out_dir if args.out_dir else out
     out.mkdir(parents=True, exist_ok=True)
     # 观测净径流深度（由 E2/E1 实测流量过程线积分得到，见 reports/rainfall.md）
     OBS_NET = {"E2": 136.5, "E1": 470.5}
     CN_BY_EVENT = {"E2": 65.0, "E1": 65.0}   # E2 标定；E1 冻结沿用
     summary = {}
-    for ev in ("E2", "E1"):
+    events = ["E2", "E1"] if args.event == "both" else [args.event]
+    for ev in events:
         sources = {}
         # ---- 源 1：IMERG Late（基线）----
         fi = out / f"{ev}_imerg.rain"
@@ -74,7 +83,7 @@ def main() -> int:
                 "net_ga": green_ampt(p),
             }
             for name, net in nets.items():
-                fn = out / f"{ev}_{src}_{name}.rain"
+                fn = out2 / f"{ev}_{src}_{name}.rain"
                 write_rain(fn, net,
                            f"# rainfall (mm/h) area-mean AOI, source={src.upper()}, "
                            f"loss={name}, {ev}")

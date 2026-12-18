@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import rasterio
 import yaml
+from rasterio.windows import Window
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from lfp.dem import (MAIN_DEM, anomaly_clusters, clip_main_dem, detect_local_pits,
@@ -30,6 +31,10 @@ def main() -> int:
     ap.add_argument("--res", type=float, default=None)
     ap.add_argument("--out", default="data/processed/terrain")
     ap.add_argument("--skip-glo", action="store_true", help="跳过 GLO-30 交叉核对层")
+    ap.add_argument("--utm-bbox", nargs=4, type=float, default=None,
+                    metavar=("LEFT", "BOTTOM", "RIGHT", "TOP"),
+                    help="PLAN23 P23-09：显式 UTM 窗口（left bottom right top，米），"
+                         "用于域扩展的独立构建；缺省用 config/events.yaml 的 AOI。")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config/events.yaml", encoding="utf-8"))
     grid = yaml.safe_load(open(ROOT / "config/grid.yaml", encoding="utf-8"))
@@ -39,7 +44,23 @@ def main() -> int:
     crs = grid["crs"]
 
     print("主 DEM sha256 =", sha256(MAIN_DEM))
-    arr, transform, nodata = clip_main_dem(cfg["aoi"], crs, res)
+    if args.utm_bbox:
+        left, bottom, right, top = args.utm_bbox
+        with rasterio.open(MAIN_DEM) as ds:
+            t = ds.transform
+            win = Window.from_slices(
+                (int(round((t.f - top) / res)), int(round((t.f - bottom) / res))),
+                (int(round((left - t.c) / res)), int(round((right - t.c) / res))))
+            arr = ds.read(1, window=win)
+            nodata = ds.nodata
+            transform = rasterio.windows.transform(win, t)
+        assert abs(transform.c - left) < 1e-6 and abs(transform.f - top) < 1e-6, \
+            f"UTM 窗口与 DEM 原生网格不对齐：{transform}"
+        assert abs(transform.c + transform.a * arr.shape[1] - right) < 1e-6 and \
+            abs(transform.f + transform.e * arr.shape[0] - bottom) < 1e-6, \
+            f"UTM 窗口右/下界不对齐：{transform}"
+    else:
+        arr, transform, nodata = clip_main_dem(cfg["aoi"], crs, res)
     print("裁切结果:", arr.shape, arr.dtype, "nodata", nodata)
     dem, nrows = trim_to_valid_block(arr.astype(np.float32), nodata, multiple=4)
     ncols = dem.shape[1] // 4 * 4
@@ -125,6 +146,7 @@ def main() -> int:
         "shape": list(dem.shape), "resolution": res, "crs": crs,
         "bounds": {"xmin": float(transform.c), "xmax": float(transform.c + ncols * res),
                    "ymin": float(transform.f - dem.shape[0] * res), "ymax": float(transform.f)},
+        "utm_bbox_override": args.utm_bbox,
         "diff_main_minus_glo30": stats,
         "anomaly_pixels": int(anomalies.sum()), "valid_pixels": int(valid.sum()),
         "nodata_value": nodata_out,

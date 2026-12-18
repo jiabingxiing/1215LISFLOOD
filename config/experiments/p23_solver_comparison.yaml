@@ -1,0 +1,10 @@
+plan_id: PLAN23
+work_package: P23-07
+mode: diagnostic_only
+solvers: [acc, fv1]
+optional_solvers: [fv2, dg2]
+fixed: [DEM, manning, startfile, bci, bdy, rain, sim_time, initial_tstep, cfl,
+        depththresh, drain_nodata, saveint, voutput, output_precision]
+no_independent_calibration: true
+short_window_h: 144
+full_window_h: 240

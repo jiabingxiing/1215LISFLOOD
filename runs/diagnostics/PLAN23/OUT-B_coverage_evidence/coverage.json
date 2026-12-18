@@ -1,0 +1,93 @@
+{
+  "spec": {
+    "direction": "north",
+    "km": 5.0,
+    "res": 50.0,
+    "rows_added": 100,
+    "baseline_top_y": 2485147.6201261147,
+    "new_top_y": 2490147.6201261147,
+    "rows_shift": 100,
+    "xll": 695514.84375,
+    "yll": 2431397.6201261147,
+    "nrows_baseline": 1075,
+    "nrows_new": 1175,
+    "rule": "新行只加在北侧；原域像元行列号不变（新行号 = 旧行号 + rows），不做重采样/半格平移。"
+  },
+  "required_lat": [
+    21.96629448418768,
+    22.50663349065511
+  ],
+  "sources": {
+    "main_dem_raw": {
+      "path": "/data/xiongjiabing/Datasets/0101 五省区DEM/广西/广西.tif",
+      "available": true,
+      "lat_max": 26.51338185224184,
+      "covers": true,
+      "note": "原始 DEM（需重新裁剪/平滑）",
+      "bounds": [
+        444002.34375,
+        2317060.1201261147,
+        1216927.34375,
+        2932547.6201261147
+      ]
+    },
+    "processed_dem": {
+      "path": "data/processed/terrain/dem_smooth.tif",
+      "available": true,
+      "lat_max": 22.46148830603695,
+      "covers": false,
+      "note": "已处理栅格当前北界；扩展必须整体重算，不能只拼贴新行"
+    },
+    "merit_d8": {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/dir_n00e090/n20e105_dir.tif",
+      "available": true,
+      "lat_max": 24.999583333333334,
+      "covers": true,
+      "note": "MERIT D8 方向与 upa"
+    },
+    "worldcover": {
+      "path": "['/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E105.tif', '/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E108.tif']",
+      "available": true,
+      "lat_max": 24.0,
+      "covers": true,
+      "note": "WorldCover 2021 瓦片（N21E105 覆盖 21–24N）"
+    },
+    "grwl": {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/GRWL_vector_V01.01/NF48.shp",
+      "available": true,
+      "lat_max": 23.9999,
+      "covers": true,
+      "note": "GRWL 矢量/掩膜（NF48，约 20–24N）"
+    },
+    "imerg_E2_grid": {
+      "path": "data/interim/imerg/E2_aoi_meta.json",
+      "available": true,
+      "lat_max": 22.44999885559082,
+      "covers": false,
+      "note": "IMERG AOI 网格 lat_range=[21.94999885559082, 22.44999885559082]，仅覆盖到 22.4500°N",
+      "lat_range": [
+        21.94999885559082,
+        22.44999885559082
+      ],
+      "lon_range": [
+        106.8499984741211,
+        107.75
+      ],
+      "nlat": 6,
+      "nlon": 10
+    },
+    "config_aoi": {
+      "path": "config/events.yaml",
+      "available": true,
+      "lat_max": 22.45,
+      "covers": false,
+      "note": "config/events.yaml 的 AOI 北界；扩展需同步提高（会改变 IMERG 抽取窗口）"
+    }
+  },
+  "blocking": [
+    "processed_dem",
+    "imerg_E2_grid",
+    "config_aoi"
+  ],
+  "status": "blocked_data"
+}

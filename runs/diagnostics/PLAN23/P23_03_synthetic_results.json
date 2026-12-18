@@ -1,0 +1,212 @@
+{
+  "results": [
+    {
+      "case": "M01-A",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.52,
+      "audit_csv": "runs/diagnostics/PLAN23/M01-A/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M01-A",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 34.75
+    },
+    {
+      "case": "M01-B",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 49.13,
+      "audit_csv": "runs/diagnostics/PLAN23/M01-B/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M01-B",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 50.05
+    },
+    {
+      "case": "M01-C",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 5.76,
+      "audit_csv": "runs/diagnostics/PLAN23/M01-C/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M01-C",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 18.67
+    },
+    {
+      "case": "M02-A",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.44,
+      "audit_csv": "runs/diagnostics/PLAN23/M02-A/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M02-A",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 2.47
+    },
+    {
+      "case": "M02-B",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.43,
+      "audit_csv": "runs/diagnostics/PLAN23/M02-B/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M02-B",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 8.52
+    },
+    {
+      "case": "M02-C",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 12.65,
+      "audit_csv": "runs/diagnostics/PLAN23/M02-C/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M02-C",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 4.08
+    },
+    {
+      "case": "M03-A",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.43,
+      "audit_csv": "runs/diagnostics/PLAN23/M03-A/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M03-A",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 23.52
+    },
+    {
+      "case": "M03-B",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.37,
+      "audit_csv": "runs/diagnostics/PLAN23/M03-B/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M03-B",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 0.37
+    },
+    {
+      "case": "M03-C",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.38,
+      "audit_csv": "runs/diagnostics/PLAN23/M03-C/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M03-C",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 16.03
+    },
+    {
+      "case": "M03-D",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.31,
+      "audit_csv": "runs/diagnostics/PLAN23/M03-D/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M03-D",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 8.36
+    },
+    {
+      "case": "M04-A",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 4.69,
+      "audit_csv": "runs/diagnostics/PLAN23/M04-A/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M04-A",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 26.79
+    },
+    {
+      "case": "M04-B",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 4.86,
+      "audit_csv": "runs/diagnostics/PLAN23/M04-B/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M04-B",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 9.22
+    },
+    {
+      "case": "M04-C",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 4.86,
+      "audit_csv": "runs/diagnostics/PLAN23/M04-C/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M04-C",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 11.15
+    },
+    {
+      "case": "M04-D",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 4.9,
+      "audit_csv": "runs/diagnostics/PLAN23/M04-D/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M04-D",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 9.5
+    },
+    {
+      "case": "M05-A",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 7.09,
+      "audit_csv": "runs/diagnostics/PLAN23/M05-A/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M05-A",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 21.24
+    },
+    {
+      "case": "M05-B",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 7.38,
+      "audit_csv": "runs/diagnostics/PLAN23/M05-B/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M05-B",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 25.35
+    }
+  ]
+}

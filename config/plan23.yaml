@@ -1,0 +1,55 @@
+plan_id: PLAN23
+parent_plan: [PLAN.md, PLAN22_S11_1.md]
+mode: diagnostic_only
+allow_threshold_change: false
+allow_formal_s11_promotion: false
+allow_e1_execution: false
+allow_s12_execution: false
+allow_overwrite: false
+
+baseline:
+  run_id: 50m-s11best-imerg
+  run_dir: runs/E2/50m-s11best-imerg
+  manifest: reports/plan22/P22_00_baseline_manifest.json
+  gate_json: reports/plan22/P22_10_S11_gate.json
+  require_hash_match: true
+
+runtime:
+  parallel_gpu_runs: 1
+  gpu_selection: runtime_checked_free_gpu
+  preserve_original_solver_binary: true
+  diagnostic_output_every_internal_step: true
+
+experiments:
+  source_audit: true
+  stepwise_mass_audit: true
+  synthetic_M01_M05: true
+  dynamic_rain_M06: auto_if_active
+  cpu_gpu_compare: true
+  solver_compare: [acc, fv1]
+  optional_solver_compare: [fv2, dg2]
+  station_forcing_qc: true
+  downstream_domain_extension: true
+
+solver:
+  source_dir: models/lisflood-fp-8.3
+  p23_source_copy: models/lisflood-fp-8.3-p23
+  gpu_binary: models/lisflood-fp-8.3/build/lisflood
+  cpu_binary: models/lisflood-fp-8.3/build-cpu/lisflood
+  gpu_binary_sha256: e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16
+  numeric_type: float
+  audit_build_dir: models/build-plan23-cuda-acc-audit
+  audit_binary_name: lisflood-plan23-audit
+  cpu_audit_build_dir: models/build-plan23-cpu-acc
+
+paths:
+  reports: reports/plan23
+  runs: runs/diagnostics/PLAN23
+  patches: models/patches/plan23
+  gas: null
+
+gates:
+  e_mass: 1e-3
+  nse_rise: 0.70
+  rmse_rise_m: 0.30
+  peak_timing_h: 3.0

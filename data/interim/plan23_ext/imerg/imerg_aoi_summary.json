@@ -1,0 +1,56 @@
+{
+  "E2": {
+    "event": "E2",
+    "source": "GPM IMERG Late Run V07C 3B-HHR-L",
+    "window_local": [
+      "2026-07-01 00:00",
+      "2026-07-13 00:00"
+    ],
+    "window_utc": [
+      "2026-06-30 16:00:00+00:00",
+      "2026-07-12 16:00:00+00:00"
+    ],
+    "timezone": "Asia/Shanghai",
+    "n_files_used": 576,
+    "n_halfhour": 576,
+    "n_hours": 288,
+    "halfhour_completeness": {
+      "n_hours_with_2": 288,
+      "n_hours": 288,
+      "n_hours_with_1": 0
+    },
+    "bbox_wgs84": {
+      "lon_min": 106.9,
+      "lat_min": 21.96,
+      "lon_max": 107.7,
+      "lat_max": 22.51
+    },
+    "lat_range": [
+      21.94999885559082,
+      22.549999237060547
+    ],
+    "lon_range": [
+      106.94999694824219,
+      107.75
+    ],
+    "shape": [
+      576,
+      7,
+      9
+    ],
+    "nlat": 7,
+    "nlon": 9,
+    "fill_pixels_set_to_zero": 0,
+    "total_mm_area_mean": 237.59,
+    "max_hourly_mm_h": 9.46,
+    "max_grid_hourly_mm_h": 37.69,
+    "unit": "IMERG precipitation = mm per 30-min; 2 slices summed -> mm/h",
+    "rain_file_unit": "mm/h（input.cpp:2157-2159 除以 1000*3600 转 m/s）",
+    "inputs_sha256": {
+      "3B-HHR-L.MS.MRG.3IMERG.20260630-S160000-E162959.0960.V07C.HDF5": "34b15e516cdc5ad123dd3445544bb70adff5b5d13526c731e10c4a0c5ffdd6d5",
+      "3B-HHR-L.MS.MRG.3IMERG.20260630-S163000-E165959.0990.V07C.HDF5": "41669674da33f2ad23b8c5ef2181655ff6f5878fb08e502a7e76ab106949d4e4",
+      "3B-HHR-L.MS.MRG.3IMERG.20260630-S170000-E172959.1020.V07C.HDF5": "1ac292a43c5e8cc67f5642618cebcbff3b882713cb167aba9b5835bc11c4f822"
+    },
+    "inputs_note": "仅列前 3 个文件的 sha256；共 593 个文件，完整清单见 data/raw/imerg/E2/manifest.json"
+  }
+}

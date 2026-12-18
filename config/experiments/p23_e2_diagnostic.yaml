@@ -1,0 +1,10 @@
+plan_id: PLAN23
+work_package: P23-08
+mode: diagnostic_only
+baseline: runs/E2/50m-s11best-imerg
+candidates:
+  - E2_ACC_ORIGINAL_DIAGNOSTIC
+  - E2_ACC_AUDIT_ONLY
+  - E2_FV1_DIAGNOSTIC
+inputs_fixed_by_hash: true
+full_window_h: 240

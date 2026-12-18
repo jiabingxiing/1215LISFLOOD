@@ -1,0 +1,755 @@
+diff --git a/source/CMakeLists.txt b/source/CMakeLists.txt
+index 7f27591..7328150 100644
+--- a/source/CMakeLists.txt
++++ b/source/CMakeLists.txt
+@@ -89,6 +89,7 @@ if (CMAKE_CUDA_COMPILER)
+ 		cuda/cuda_snapshot.cu
+ 		cuda/cuda_solver.cu
+ 		cuda/cuda_stats.cu
++		cuda/plan23_audit.cu
+ 		cuda/cuda_unifiedallocator.cu
+ 		cuda/cuda_util.cu
+ 		cuda/ghostraster.cpp
+diff --git a/source/cuda/acc/cuda_acc_simulate.cu b/source/cuda/acc/cuda_acc_simulate.cu
+index 34228a9..853d846 100644
+--- a/source/cuda/acc/cuda_acc_simulate.cu
++++ b/source/cuda/acc/cuda_acc_simulate.cu
+@@ -15,6 +15,9 @@
+ #include <ctime>
+ #include "stats.h"
+ #include "../../rain/Rainfall_uniform.h"
++#ifdef PLAN23_MASS_AUDIT
++#include "../plan23_audit.cuh"
++#endif
+ 
+ //#include "../acc_nugrid/CHECK_CUDA_ERROR.cuh" // use for debug
+ 
+@@ -172,11 +175,29 @@ void lis::cuda::acc::Simulation::run
+ 
+ 	Flow& d_U = solve->d_U(); 
+ 
++#ifdef PLAN23_MASS_AUDIT
++	const char* p23dir = getenv("PLAN23_AUDIT_DIR");
++	if (p23dir != nullptr)
++	{
++		lis::cuda::plan23::init_host(p23dir, verbose,
++			geometry.xsz, geometry.ysz, geometry.dx, geometry.dy,
++			(double)pars.nodata_elevation);
++	}
++#endif
++
+ 	time_t loop_start;                                                          
+ 	time(&loop_start);
+ 
+ 	while (solver.t < solver.Sim_Time) 
+ 	{		
++#ifdef PLAN23_MASS_AUDIT
++		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++		{
++			lis::cuda::plan23::set_dt((double)cuda::dt);
++			lis::cuda::plan23::begin_step(d_U.H, d_DEM, geometry.xsz,
++				geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++		}
++#endif
+ 		
+ 		if (rain.enabled())
+ 		{
+@@ -189,6 +210,11 @@ void lis::cuda::acc::Simulation::run
+ 
+ 		dynamic_dt.update_dt_ACC(); 
+ 
++#ifdef PLAN23_MASS_AUDIT
++		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++			lis::cuda::plan23::set_dt((double)cuda::dt);
++#endif
++
+ 		solve->FloodplainQ();
+ 
+ 		cuda::Boundary::update_time_series(solver.t); 
+@@ -201,6 +227,11 @@ void lis::cuda::acc::Simulation::run
+ 			cuda::Boundary::drain_nodata_waterACC(d_U.H, d_DEM,
+ 					stats_collector.instantaneous_mass(), grid_size); 
+ 		}
++#ifdef PLAN23_MASS_AUDIT
++		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++			lis::cuda::plan23::capture_after_drain(d_U.H, d_DEM, geometry.xsz,
++				geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++#endif
+ 
+ 		if (states.rainfall == ON) {
+ 
+@@ -216,6 +247,18 @@ void lis::cuda::acc::Simulation::run
+ 		cuda::Boundary::update_H(d_U.H, d_DEM, d_U.Qx, d_U.Qy, 
+ 				stats_collector.instantaneous_mass(), grid_size, states.drychecking);
+ 
++#ifdef PLAN23_MASS_AUDIT
++		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++			lis::cuda::plan23::record_step((int)solver.itCount, solver.t,
++				(double)cuda::dt, "acc", "float", states.drychecking,
++				pars.drain_nodata, "uniform",
++				(double)rainfall_uniform.value,
++				stats_collector.instantaneous_mass(),
++				geometry.xsz, geometry.ysz,
++				(double)pars.nodata_elevation, geometry.dx, geometry.dy,
++				d_U.H, d_DEM);
++#endif
++
+ 		stats_collector.accumulate_mass();
+ 	
+ 
+@@ -316,6 +359,11 @@ void lis::cuda::acc::Simulation::run
+ 
+ 	}
+ 
++#ifdef PLAN23_MASS_AUDIT
++	if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++		lis::cuda::plan23::finish_host(verbose);
++#endif
++
+ 	time_t loop_end;
+ 	time(&loop_end);
+ 	NUMERIC_TYPE seconds = difftime(loop_end, loop_start);
+diff --git a/source/cuda/cuda_boundary.cu b/source/cuda/cuda_boundary.cu
+index 323bfe3..10a2c08 100644
+--- a/source/cuda/cuda_boundary.cu
++++ b/source/cuda/cuda_boundary.cu
+@@ -1,5 +1,9 @@
+ #include "cuda_atomic.cuh"
+ #include "cuda_boundary.cuh"
++#ifdef PLAN23_MASS_AUDIT
++#include "plan23_audit.cuh"
++#include <cstdlib>
++#endif
+ #include "cuda_solver.cuh"
+ #include "cuda_util.cuh"
+ 
+@@ -677,6 +681,13 @@ void lis::cuda::Boundary::update_H
+ )
+ {
+ 	cuda::update_point_sources_Q << <1, CUDA_BLOCK_SIZE >> > (H, mass_stats);
++#ifdef PLAN23_MASS_AUDIT
++	if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++	{
++		cuda::sync();
++		lis::cuda::plan23::assess_current(H, DEM, Qx, Qy, drycheck);
++	}
++#endif
+ 	cuda::update_H << <grid_size, cuda::block_size >> > (H, Qx, Qy, drycheck);
+ 	cuda::update_point_sources_H << <1, CUDA_BLOCK_SIZE >> > (H, DEM, mass_stats);
+ }								  
+diff --git a/source/cuda/plan23_audit.cu b/source/cuda/plan23_audit.cu
+new file mode 100644
+index 0000000..d5e5266
+--- /dev/null
++++ b/source/cuda/plan23_audit.cu
+@@ -0,0 +1,518 @@
++#include "plan23_audit.cuh"
++#include "cuda_solver.cuh"
++#include "cuda_util.cuh"
++#include <cstdio>
++#include <cstring>
++#include <cmath>
++#include <algorithm>
++#include <string>
++
++namespace lis {
++namespace cuda {
++namespace plan23 {
++
++static Accum* g_host = nullptr;
++static FILE* g_csv = nullptr;
++static int g_verbose = 0;
++static long long g_nsteps = 0;
++static double g_min_dt = 1e30, g_max_dt = 0.0, g_max_r = 0.0;
++static double g_cum_r_valid = 0.0, g_cum_r_all = 0.0;
++static double g_before_valid = 0.0, g_before_nodata = 0.0;
++static double g_after_drain_nodata = 0.0;
++static int g_xsz = 0, g_ysz = 0;
++static double g_nodata = 0.0, g_dx = 0.0, g_dy = 0.0, g_dt = 0.0, g_dt_old = 0.0;
++
++__device__ __forceinline__ double warp_sum(double v)
++{
++    for (int o = 16; o > 0; o >>= 1) v += __shfl_down_sync(0xffffffffu, v, o);
++    return v;
++}
++__device__ __forceinline__ unsigned long long warp_sum_u64(unsigned long long v)
++{
++    for (int o = 16; o > 0; o >>= 1) v += __shfl_down_sync(0xffffffffu, v, o);
++    return v;
++}
++
++__global__ void vol_kernel(const NUMERIC_TYPE* __restrict__ H,
++                           const NUMERIC_TYPE* __restrict__ DEM,
++                           int total, double nodata, double cell_area, Accum* accum)
++{
++    double vv = 0.0, vn = 0.0;
++    float vf = 0.0f;
++    long long gtid = (long long)blockIdx.x * blockDim.x + threadIdx.x;
++    long long stride = (long long)gridDim.x * blockDim.x;
++    for (long long p = gtid; p < total; p += stride)
++    {
++        double h = (double)H[p];
++        double z = (double)DEM[p];
++        vf += (float)H[p];
++        if (fabs(z - nodata) < 1e-6) vn += h; else vv += h;
++    }
++    __shared__ double shv[8], shn[8];
++    __shared__ float shf[8];
++    int lane = threadIdx.x & 31, warp = threadIdx.x >> 5;
++    int nwarp = (blockDim.x + 31) / 32;
++    for (int o = 16; o > 0; o >>= 1)
++    {
++        vv += __shfl_down_sync(0xffffffffu, vv, o);
++        vn += __shfl_down_sync(0xffffffffu, vn, o);
++        vf += __shfl_down_sync(0xffffffffu, vf, o);
++    }
++    if (lane == 0) { shv[warp] = vv; shn[warp] = vn; shf[warp] = vf; }
++    __syncthreads();
++    if (threadIdx.x == 0)
++    {
++        double sv = 0.0, sn = 0.0;
++        float sf = 0.0f;
++        for (int w = 0; w < nwarp; w++) { sv += shv[w]; sn += shn[w]; sf += shf[w]; }
++        atomicAdd(&accum->vol_valid, sv * cell_area);
++        atomicAdd(&accum->vol_nodata, sn * cell_area);
++        atomicAdd(&accum->vol_all_f32, (double)(sf * (float)cell_area));
++    }
++}
++
++__device__ __forceinline__ double cell_w(const NUMERIC_TYPE* H,
++                                         const NUMERIC_TYPE* Qx,
++                                         const NUMERIC_TYPE* Qy,
++                                         int i, int j, int xsz,
++                                         double dt, int drycheck, double dx,
++                                         bool* dry_flag)
++{
++    NUMERIC_TYPE qx0 = Qx[j * (xsz + 1) + i];
++    NUMERIC_TYPE qx1 = Qx[j * (xsz + 1) + i + 1];
++    NUMERIC_TYPE qy0 = Qy[j * (xsz + 1) + i];
++    NUMERIC_TYPE qy1 = Qy[(j + 1) * (xsz + 1) + i];
++    NUMERIC_TYPE h0 = H[j * xsz + i];
++    NUMERIC_TYPE dV = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
++    NUMERIC_TYPE cv = (NUMERIC_TYPE)(h0 * dx * dx);
++    if (drycheck && (cv + dV < C(0.0)))
++    {
++        if (dry_flag) *dry_flag = true;
++        return (double)(-cv / dV);
++    }
++    if (dry_flag) *dry_flag = false;
++    return 1.0;
++}
++
++__global__ void assess_kernel(const NUMERIC_TYPE* __restrict__ H,
++                              const NUMERIC_TYPE* __restrict__ DEM,
++                              const NUMERIC_TYPE* __restrict__ Qx,
++                              const NUMERIC_TYPE* __restrict__ Qy,
++                              int xsz, int ysz, double nodata, double dt, int drycheck,
++                              double dx, double dy, Accum* accum)
++{
++    double a[12];
++    unsigned long long c[6];
++    for (int k = 0; k < 12; k++) a[k] = 0.0;
++    for (int k = 0; k < 6; k++) c[k] = 0;
++    double cell_area = dx * dy;
++    int total = xsz * ysz;
++    long long gtid = (long long)blockIdx.x * blockDim.x + threadIdx.x;
++    long long stride = (long long)gridDim.x * blockDim.x;
++    for (long long p = gtid; p < total; p += stride)
++    {
++        int i = (int)(p % xsz);
++        int j = (int)(p / xsz);
++        double z = (double)DEM[j * xsz + i];
++        bool valid = (fabs(z - nodata) >= 1e-6);
++        NUMERIC_TYPE qx0 = Qx[j * (xsz + 1) + i];
++        NUMERIC_TYPE qx1 = Qx[j * (xsz + 1) + i + 1];
++        NUMERIC_TYPE qy0 = Qy[j * (xsz + 1) + i];
++        NUMERIC_TYPE qy1 = Qy[(j + 1) * (xsz + 1) + i];
++        NUMERIC_TYPE h0 = H[j * xsz + i];
++        NUMERIC_TYPE dV_raw = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
++        NUMERIC_TYPE cv = (NUMERIC_TYPE)(h0 * dx * dx);
++        // Raw (pre-limiter) external boundary and valid->NoData face fluxes.
++        // These must use the unmodified Q arrays; the limiter scaling below is
++        // a numerical correction recorded separately in V_drycheck_delta.
++        double ext = 0.0;
++        if (i == 0) ext += (double)qx0;
++        if (i == xsz - 1) ext -= (double)qx1;
++        if (j == 0) ext += (double)qy0;
++        if (j == ysz - 1) ext -= (double)qy1;
++        double ton = 0.0;
++        if (valid)
++        {
++            if (i > 0 && fabs((double)DEM[j * xsz + i - 1] - nodata) < 1e-6)
++                ton += -(double)qx0;
++            if (i < xsz - 1 && fabs((double)DEM[j * xsz + i + 1] - nodata) < 1e-6)
++                ton += (double)qx1;
++            if (j > 0 && fabs((double)DEM[(j - 1) * xsz + i] - nodata) < 1e-6)
++                ton += -(double)qy0;
++            if (j < ysz - 1 && fabs((double)DEM[(j + 1) * xsz + i] - nodata) < 1e-6)
++                ton += (double)qy1;
++        }
++        NUMERIC_TYPE dV_lim = dV_raw;
++        bool dry = false;
++        if (drycheck && (cv + dV_raw < C(0.0)))
++        {
++            dry = true;
++            NUMERIC_TYPE w = -cv / dV_raw;
++            if (qx0 < C(0.0)) qx0 *= w;
++            if (qx1 > C(0.0)) qx1 *= w;
++            if (qy0 < C(0.0)) qy0 *= w;
++            if (qy1 > C(0.0)) qy1 *= w;
++            dV_lim = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
++        }
++        NUMERIC_TYPE h_after = h0 + dV_lim / (NUMERIC_TYPE)(dx * dx);
++        double clip = 0.0;
++        bool clipped = false;
++        if (h_after < C(0.0)) { clipped = true; clip = (double)(-h_after) * cell_area; }
++        // shared-face mismatch (each cell checks its east and south face once)
++        double mis_all = 0.0, mis_valid = 0.0;
++        if (i < xsz - 1)
++        {
++            double zr = (double)DEM[j * xsz + i + 1];
++            bool vr = fabs(zr - nodata) >= 1e-6;
++            if (valid || vr)
++            {
++                double q = (double)qx1;
++                bool dummy1, dummy2;
++                double wl = dry ? (double)(-1.0) : 1.0; // placeholder overwritten below
++                // recompute weights for both adjacent cells in a consistent way
++                double w1 = cell_w(H, Qx, Qy, i, j, xsz, dt, drycheck, dx, &dummy1);
++                double w2 = cell_w(H, Qx, Qy, i + 1, j, xsz, dt, drycheck, dx, &dummy2);
++                double eff_l = (q > 0.0) ? q * w1 : q;
++                double eff_r = (q < 0.0) ? q * w2 : q;
++                double m = dt * (eff_r - eff_l);
++                mis_all += m;
++                if (valid && vr) mis_valid += m;
++            }
++        }
++        if (j < ysz - 1)
++        {
++            double zb = (double)DEM[(j + 1) * xsz + i];
++            bool vb = fabs(zb - nodata) >= 1e-6;
++            if (valid || vb)
++            {
++                double q = (double)qy1;
++                bool dummy1, dummy2;
++                double w1 = cell_w(H, Qx, Qy, i, j, xsz, dt, drycheck, dx, &dummy1);
++                double w2 = cell_w(H, Qx, Qy, i, j + 1, xsz, dt, drycheck, dx, &dummy2);
++                double eff_t = (q > 0.0) ? q * w1 : q;
++                double eff_b = (q < 0.0) ? q * w2 : q;
++                // top cell sees qy1 (south face, outflow if q>0); bottom sees qy0 (north, inflow if q>0)
++                double m = dt * (eff_b - eff_t);
++                mis_all += m;
++                if (valid && vb) mis_valid += m;
++            }
++        }
++        a[10] += mis_all;
++        a[11] += mis_valid;
++        a[0] += (double)dV_raw;
++        a[1] += (double)dV_lim;
++        a[2] += clip;
++        a[3] += ext;
++        if (valid)
++        {
++            a[4] += (double)dV_raw;
++            a[5] += (double)dV_lim;
++            a[6] += clip;
++            a[7] += ext;
++            a[8] += ton;
++        }
++        if (dry) { c[0]++; if (valid) c[1]++; }
++        if (clipped) { c[2]++; if (valid) c[3]++; }
++        if (valid) c[4]++; else c[5]++;
++    }
++    __shared__ double sh[8][12];
++    __shared__ unsigned long long shc[8][6];
++    int lane = threadIdx.x & 31, warp = threadIdx.x >> 5;
++    int nwarp = (blockDim.x + 31) / 32;
++    for (int k = 0; k < 12; k++) a[k] = warp_sum(a[k]);
++    for (int k = 0; k < 6; k++) c[k] = warp_sum_u64(c[k]);
++    if (lane == 0)
++    {
++        for (int k = 0; k < 12; k++) sh[warp][k] = a[k];
++        for (int k = 0; k < 6; k++) shc[warp][k] = c[k];
++    }
++    __syncthreads();
++    if (threadIdx.x == 0)
++    {
++        for (int w = 1; w < nwarp; w++)
++        {
++            for (int k = 0; k < 12; k++) sh[0][k] += sh[w][k];
++            for (int k = 0; k < 6; k++) shc[0][k] += shc[w][k];
++        }
++        atomicAdd(&accum->dV_raw_all, sh[0][0]);
++        atomicAdd(&accum->dV_lim_all, sh[0][1]);
++        atomicAdd(&accum->clip_all, sh[0][2]);
++        atomicAdd(&accum->ext_raw_all, sh[0][3] * dt);
++        atomicAdd(&accum->dV_raw_valid, sh[0][4]);
++        atomicAdd(&accum->dV_lim_valid, sh[0][5]);
++        atomicAdd(&accum->clip_valid, sh[0][6]);
++        atomicAdd(&accum->ext_raw_valid, sh[0][7] * dt);
++        atomicAdd(&accum->to_nodata_raw, sh[0][8] * dt);
++        atomicAdd(&accum->face_mismatch, sh[0][10]);
++        atomicAdd(&accum->face_mismatch_valid, sh[0][11]);
++        atomicAdd(&accum->n_dry_all, shc[0][0]);
++        atomicAdd(&accum->n_dry_valid, shc[0][1]);
++        atomicAdd(&accum->n_clip_all, shc[0][2]);
++        atomicAdd(&accum->n_clip_valid, shc[0][3]);
++        atomicAdd(&accum->n_valid, shc[0][4]);
++        atomicAdd(&accum->n_nodata, shc[0][5]);
++    }
++}
++
++__device__ __forceinline__ double dry_weight(const NUMERIC_TYPE* H,
++                                             const NUMERIC_TYPE* Qx,
++                                             const NUMERIC_TYPE* Qy,
++                                             int i, int j, int xsz,
++                                             double dt, int drycheck, double dx)
++{
++    NUMERIC_TYPE qx0 = Qx[j * (xsz + 1) + i];
++    NUMERIC_TYPE qx1 = Qx[j * (xsz + 1) + i + 1];
++    NUMERIC_TYPE qy0 = Qy[j * (xsz + 1) + i];
++    NUMERIC_TYPE qy1 = Qy[(j + 1) * (xsz + 1) + i];
++    NUMERIC_TYPE h0 = H[j * xsz + i];
++    NUMERIC_TYPE dV = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
++    NUMERIC_TYPE cv = (NUMERIC_TYPE)(h0 * dx * dx);
++    if (drycheck && (cv + dV < C(0.0))) return (double)(-cv / dV);
++    return 1.0;
++}
++
++__global__ void face_kernel(const NUMERIC_TYPE* __restrict__ H,
++                            const NUMERIC_TYPE* __restrict__ DEM,
++                            const NUMERIC_TYPE* __restrict__ Qx,
++                            const NUMERIC_TYPE* __restrict__ Qy,
++                            int xsz, int ysz, double nodata, double dt, int drycheck,
++                            double dx, double dy, Accum* accum)
++{
++    double local = 0.0, localv = 0.0;
++    long long nx = (long long)(xsz - 1) * ysz;
++    long long ny = (long long)(ysz - 1) * xsz;
++    long long gtid = (long long)blockIdx.x * blockDim.x + threadIdx.x;
++    long long stride = (long long)gridDim.x * blockDim.x;
++    for (long long t = gtid; t < nx + ny; t += stride)
++    {
++        if (t < nx)
++        {
++            int i = (int)(t % (xsz - 1));
++            int j = (int)(t / (xsz - 1));
++            if (fabs((double)DEM[j * xsz + i] - nodata) < 1e-6 &&
++                fabs((double)DEM[j * xsz + i + 1] - nodata) < 1e-6) continue;
++            double q = (double)Qx[j * (xsz + 1) + i + 1];
++            double wl = dry_weight(H, Qx, Qy, i, j, xsz, dt, drycheck, dx);
++            double wr = dry_weight(H, Qx, Qy, i + 1, j, xsz, dt, drycheck, dx);
++            double eff_l = (q > 0.0) ? q * wl : q;
++            double eff_r = (q < 0.0) ? q * wr : q;
++            local += dt * (eff_r - eff_l);
++            if (fabs((double)DEM[j * xsz + i] - nodata) >= 1e-6 &&
++                fabs((double)DEM[j * xsz + i + 1] - nodata) >= 1e-6)
++                localv += dt * (eff_r - eff_l);
++        }
++        else
++        {
++            long long t2 = t - nx;
++            int i = (int)(t2 % xsz);
++            int j = (int)(t2 / xsz);
++            if (fabs((double)DEM[j * xsz + i] - nodata) < 1e-6 &&
++                fabs((double)DEM[(j + 1) * xsz + i] - nodata) < 1e-6) continue;
++            double q = (double)Qy[(j + 1) * (xsz + 1) + i];
++            double wt = dry_weight(H, Qx, Qy, i, j, xsz, dt, drycheck, dx);
++            double wb = dry_weight(H, Qx, Qy, i, j + 1, xsz, dt, drycheck, dx);
++            double eff_t = (q > 0.0) ? q * wt : q;
++            double eff_b = (q < 0.0) ? q * wb : q;
++            local += dt * (eff_t - eff_b) * -1.0;
++            if (fabs((double)DEM[j * xsz + i] - nodata) >= 1e-6 &&
++                fabs((double)DEM[(j + 1) * xsz + i] - nodata) >= 1e-6)
++                localv += dt * (eff_t - eff_b) * -1.0;
++        }
++    }
++    __shared__ double sh[8], shv[8];
++    int lane = threadIdx.x & 31, warp = threadIdx.x >> 5;
++    int nwarp = (blockDim.x + 31) / 32;
++    local = warp_sum(local);
++    localv = warp_sum(localv);
++    if (lane == 0) { sh[warp] = local; shv[warp] = localv; }
++    __syncthreads();
++    if (threadIdx.x == 0)
++    {
++        double s = 0.0, sv = 0.0;
++        for (int w = 0; w < nwarp; w++) { s += sh[w]; sv += shv[w]; }
++        atomicAdd(&accum->face_mismatch, s);
++        atomicAdd(&accum->face_mismatch_valid, sv);
++    }
++}
++
++void init_host(const char* outdir, int verbose, int xsz, int ysz,
++               double dx, double dy, double nodata)
++{
++    (void)xsz; (void)ysz; (void)dx; (void)dy; (void)nodata;
++    g_verbose = verbose;
++    g_xsz = xsz; g_ysz = ysz; g_nodata = nodata; g_dx = dx; g_dy = dy;
++    if (g_host == nullptr) cudaMallocManaged((void**)&g_host, sizeof(Accum));
++    memset(g_host, 0, sizeof(Accum));
++    std::string csvp = std::string(outdir ? outdir : ".") + "/plan23_mass_steps.csv";
++    g_csv = fopen(csvp.c_str(), "w");
++    if (!g_csv) fprintf(stderr, "PLAN23 audit: cannot open %s\n", csvp.c_str());
++    else
++    {
++        fprintf(g_csv,
++            "iteration,t0_s,dt_old_s,dt_used_s,t1_s,solver,precision,drychecking,drain_nodata,rain_mode,"
++            "V_valid_before,V_valid_after,dV_valid_storage,V_nodata_before,V_nodata_after,"
++            "V_rain_actual,V_point_source_net,V_external_boundary_net_valid,V_nodata_drain,"
++            "V_valid_to_nodata_net,V_drycheck_delta,V_negative_clip_correction,"
++            "V_face_mismatch_all,V_face_mismatch_valid,R_step,R_cumulative,"
++            "V_drycheck_delta_all,V_negative_clip_correction_all,V_external_boundary_net_all,"
++            "R_step_all,R_cumulative_all,n_drycheck,n_drycheck_valid,n_clip,n_clip_valid,"
++            "n_valid,n_nodata,V_all_fp64,V_all_fp32,volume_fp64_minus_fp32\n");
++    }
++    g_nsteps = 0;
++    g_min_dt = 1e30; g_max_dt = 0.0; g_max_r = 0.0;
++    g_cum_r_valid = 0.0; g_cum_r_all = 0.0;
++    g_before_valid = 0.0; g_before_nodata = 0.0;
++    g_after_drain_nodata = 0.0;
++    if (verbose) printf("PLAN23 audit: writing %s\n", csvp.c_str());
++}
++
++void finish_host(int verbose)
++{
++    if (g_csv)
++    {
++        fprintf(stderr,
++                "PLAN23_AUDIT_SUMMARY steps=%lld min_dt=%.12g max_dt=%.12g "
++                "cum_R_valid_m3=%.12g cum_R_all_m3=%.12g max_abs_R_step=%.12g\n",
++                g_nsteps, g_min_dt, g_max_dt, g_cum_r_valid, g_cum_r_all, g_max_r);
++        fclose(g_csv);
++        g_csv = nullptr;
++    }
++    if (verbose) printf("PLAN23 audit: finished %lld steps\n", g_nsteps);
++}
++
++static void run_vol(const void* H, const void* DEM, int xsz, int ysz,
++                    double nodata, double dx, double dy)
++{
++    g_host->vol_valid = 0.0;
++    g_host->vol_nodata = 0.0;
++    g_host->vol_all_f32 = 0.0;
++    cuda::sync();
++    vol_kernel<<<256, 256>>>((const NUMERIC_TYPE*)H, (const NUMERIC_TYPE*)DEM,
++                             xsz * ysz, nodata, dx * dy, g_host);
++    cuda::sync();
++}
++
++void set_dt(double dt) { g_dt = dt; }
++
++void begin_step(const void* H, const void* DEM, int xsz, int ysz,
++                double nodata, double dx, double dy)
++{
++    g_xsz = xsz; g_ysz = ysz; g_nodata = nodata; g_dx = dx; g_dy = dy;
++    if (g_host == nullptr) return;
++    memset(g_host, 0, sizeof(Accum));
++    g_dt_old = g_dt;
++    g_dt_old = g_dt;
++    if (g_nsteps == 0)
++    {
++        // first step: compute initial volumes. Later steps reuse the after-volume
++        // of the previous step (H is unchanged between record and next begin_step).
++        run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++        g_before_valid = g_host->vol_valid;
++        g_before_nodata = g_host->vol_nodata;
++        memset(g_host, 0, sizeof(Accum));
++    }
++}
++
++void capture_after_drain(const void* H, const void* DEM, int xsz, int ysz,
++                         double nodata, double dx, double dy)
++{
++    if (g_host == nullptr) return;
++    g_host->vol_valid = 0.0;
++    g_host->vol_nodata = 0.0;
++    g_host->vol_all_f32 = 0.0;
++    cuda::sync();
++    vol_kernel<<<256, 256>>>((const NUMERIC_TYPE*)H, (const NUMERIC_TYPE*)DEM,
++                             xsz * ysz, nodata, dx * dy, g_host);
++    cuda::sync();
++    g_after_drain_nodata = g_host->vol_nodata;
++    g_host->vol_valid = 0.0;
++    g_host->vol_nodata = 0.0;
++    g_host->vol_all_f32 = 0.0;
++}
++
++void assess_step(const void* H, const void* DEM, const void* Qx, const void* Qy,
++                 int xsz, int ysz, double nodata, double dx, double dy,
++                 double dt, int drycheck)
++{
++    if (g_host == nullptr) return;
++    assess_kernel<<<256, 256>>>((const NUMERIC_TYPE*)H, (const NUMERIC_TYPE*)DEM,
++                                (const NUMERIC_TYPE*)Qx, (const NUMERIC_TYPE*)Qy,
++                                xsz, ysz, nodata, dt, drycheck, dx, dy, g_host);
++    cuda::sync();
++}
++
++void record_step(int iteration, double t0, double dt_used,
++                 const char* solver, const char* precision,
++                 int drycheck, int drain_nodata, const char* rain_mode,
++                 double rain_rate_m_s, const MassStats* instant_dev,
++                 int xsz, int ysz, double nodata, double dx, double dy,
++                 const void* H, const void* DEM)
++{
++    if (g_host == nullptr) return;
++    run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++    double v_after = g_host->vol_valid;
++    double vn_after = g_host->vol_nodata;
++    double vf_after = g_host->vol_all_f32;
++    double v_before = g_before_valid;
++    double vn_before = g_before_nodata;
++    Accum s = *g_host;
++    double rain_vol = rain_rate_m_s * dt_used * (double)s.n_valid * dx * dy;
++    double point_vol = 0.0;
++    if (instant_dev != nullptr)
++    {
++        MassStats ms;
++        cudaMemcpy(&ms, instant_dev, sizeof(MassStats), cudaMemcpyDeviceToHost);
++        point_vol = ((double)ms.in - (double)ms.out) * dt_used;
++    }
++    double drain_vol = drain_nodata ? std::max(0.0, g_before_nodata - g_after_drain_nodata) : 0.0;
++    double dV_valid = v_after - v_before;
++    double dV_all = (v_after + vn_after) - (v_before + vn_before);
++    double delta_valid = s.dV_lim_valid - s.dV_raw_valid;
++    double delta_all = s.dV_lim_all - s.dV_raw_all;
++    double r_valid = dV_valid - rain_vol - point_vol - s.ext_raw_valid
++                     + s.to_nodata_raw - delta_valid - s.clip_valid;
++    double r_all = dV_all - rain_vol - point_vol - s.ext_raw_all
++                   + drain_vol - delta_all - s.clip_all;
++    g_before_valid = v_after;
++    g_before_nodata = vn_after;
++    g_cum_r_valid += r_valid;
++    g_cum_r_all += r_all;
++    g_nsteps++;
++    g_min_dt = std::min(g_min_dt, dt_used);
++    g_max_dt = std::max(g_max_dt, dt_used);
++    g_max_r = std::max(g_max_r, fabs(r_valid));
++    if (g_csv)
++    {
++        fprintf(g_csv,
++            "%d,%.9g,%.9g,%.9g,%.9g,%s,%s,%d,%d,%s,"
++            "%.12g,%.12g,%.12g,%.12g,%.12g,"
++            "%.12g,%.12g,%.12g,%.12g,"
++            "%.12g,%.12g,%.12g,"
++            "%.12g,%.12g,%.12g,%.12g,"
++            "%.12g,%.12g,%.12g,"
++            "%.12g,%.12g,%llu,%llu,%llu,%llu,%llu,%llu,"
++            "%.12g,%.12g,%.12g\n",
++            iteration, t0, g_dt_old, dt_used, t0 + dt_used, solver, precision,
++            drycheck, drain_nodata, rain_mode,
++            v_before, v_after, dV_valid, vn_before, vn_after,
++            rain_vol, point_vol, s.ext_raw_valid, drain_vol,
++            s.to_nodata_raw, delta_valid, s.clip_valid,
++            s.face_mismatch, s.face_mismatch_valid, r_valid, g_cum_r_valid,
++            delta_all, s.clip_all, s.ext_raw_all,
++            r_all, g_cum_r_all,
++            s.n_dry_all, s.n_dry_valid, s.n_clip_all, s.n_clip_valid,
++            s.n_valid, s.n_nodata,
++            v_after + vn_after, vf_after, (v_after + vn_after) - vf_after);
++        if ((g_nsteps % 5000) == 0) fflush(g_csv);
++    }
++}
++
++void assess_current(const void* H, const void* DEM, const void* Qx, const void* Qy,
++                    int drycheck)
++{
++    assess_step(H, DEM, Qx, Qy, g_xsz, g_ysz, g_nodata, g_dx, g_dy, g_dt, drycheck);
++}
++
++}  // namespace plan23
++}  // namespace cuda
++}  // namespace lis
+diff --git a/source/cuda/plan23_audit.cuh b/source/cuda/plan23_audit.cuh
+index 014725f..28e0d08 100644
+--- a/source/cuda/plan23_audit.cuh
++++ b/source/cuda/plan23_audit.cuh
+@@ -1,40 +1,47 @@
+-#pragma once
+-#include <cstdio>
+-#include <cstring>
+-
+-// PLAN23 stepwise mass audit (diagnostic only; compiled with -DPLAN23_MASS_AUDIT=1)
+-namespace lis {
+-namespace cuda {
+-namespace plan23 {
+-
+-typedef struct Audit {
+-    double dv_raw;
+-    double dv_limited;
+-    double drycheck_delta;
+-    double clip_correction;
+-    double external_eff;
+-    double valid_to_nodata_eff;
+-    double rain;
+-    double point;
+-    double drain;
+-    double massstats_in;
+-    double massstats_out;
+-    unsigned long long n_dry;
+-    unsigned long long n_clip;
+-    unsigned long long n_nodata_drained;
+-    unsigned long long n_valid_cells;
+-} Audit;
+-
+-void init(const char* outdir, int verbose);
+-void finish(int verbose);
+-void zero_step();
+-void volume_step(const void* H, const void* DEM, int xsz, int ysz,
+-                 double nodata, double* v_valid, double* v_nodata,
+-                 unsigned long long* n_valid, unsigned long long* n_nodata);
+-void record(int iteration, double t0, double dt, double v_valid_before,
+-            double v_nodata_before, double v_valid_after, double v_nodata_after,
+-            int drycheck, int drain_nodata, int rain_mode);
+-
+-}  // namespace plan23
+-}  // namespace cuda
+-}  // namespace lis
++#pragma once
++#include <cuda_runtime.h>
++#include "stats.h"
++
++// PLAN23 per-internal-step mass audit (compile with -DPLAN23_MASS_AUDIT; runtime
++// enable with env PLAN23_AUDIT_DIR=<dir>). Read-only: never modifies H, Qx, Qy,
++// dt, boundary or solver physics.
++
++namespace lis {
++namespace cuda {
++namespace plan23 {
++
++struct Accum {
++    double dV_raw_all, dV_lim_all, clip_all;
++    double dV_raw_valid, dV_lim_valid, clip_valid;
++    double ext_raw_all, ext_raw_valid;
++    double to_nodata_raw;
++    double face_mismatch, face_mismatch_valid;
++    double vol_valid, vol_nodata;
++    double vol_all_f32;
++    unsigned long long n_dry_all, n_dry_valid, n_clip_all, n_clip_valid;
++    unsigned long long n_valid, n_nodata;
++};
++
++void init_host(const char* outdir, int verbose, int xsz, int ysz,
++               double dx, double dy, double nodata);
++void finish_host(int verbose);
++void begin_step(const void* H, const void* DEM, int xsz, int ysz,
++                double nodata, double dx, double dy);
++void capture_after_drain(const void* H, const void* DEM, int xsz, int ysz,
++                         double nodata, double dx, double dy);
++void assess_step(const void* H, const void* DEM, const void* Qx, const void* Qy,
++                 int xsz, int ysz, double nodata, double dx, double dy,
++                 double dt, int drycheck);
++void assess_current(const void* H, const void* DEM, const void* Qx, const void* Qy,
++                    int drycheck);
++void set_dt(double dt);
++void record_step(int iteration, double t0, double dt_used,
++                 const char* solver, const char* precision,
++                 int drycheck, int drain_nodata, const char* rain_mode,
++                 double rain_rate_m_s, const MassStats* instant_dev,
++                 int xsz, int ysz, double nodata, double dx, double dy,
++                 const void* H, const void* DEM);
++
++}  // namespace plan23
++}  // namespace cuda
++}  // namespace lis

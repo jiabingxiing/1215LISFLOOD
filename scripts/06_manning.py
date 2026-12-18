@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -58,6 +59,12 @@ CHANNEL_N = 0.035   # S3 河槽 n（channel.yaml depth.n_manning），河槽覆�
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--channel-dir", default="data/processed/channel",
+                    help="PLAN23 P23-09：独立扩展构建的 channel 目录")
+    ap.add_argument("--out-dir", default="data/processed/roughness",
+                    help="PLAN23 P23-09：独立扩展构建的 roughness 输出目录")
+    args = ap.parse_args()
     grid = yaml.safe_load(open(ROOT / "config/grid.yaml", encoding="utf-8"))
     chcfg = yaml.safe_load(open(ROOT / "config/channel.yaml", encoding="utf-8"))
     rcfg = yaml.safe_load(open(ROOT / "config/roughness.yaml", encoding="utf-8"))
@@ -66,11 +73,12 @@ def main() -> int:
     kf = float(rcfg.get("multipliers", {}).get("k_f", 1.0))
     assert 0.8 <= kc <= 1.2 and 0.8 <= kf <= 1.2, "PLAN §10.3：k_c/k_f 只允许 0.8–1.2"
 
-    with rasterio.open(ROOT / "data/processed/channel/dem_channel_12.5.tif") as ds:
+    chdir = ROOT / args.channel_dir
+    with rasterio.open(chdir / "dem_channel_12.5.tif") as ds:
         tr, shape, crs, dem = ds.transform, ds.shape, ds.crs, ds.read(1)
-    with rasterio.open(ROOT / "data/processed/channel/channel_mask_12.5.tif") as ds:
+    with rasterio.open(chdir / "channel_mask_12.5.tif") as ds:
         ch = ds.read(1).astype(bool)
-    out = ROOT / "data/processed/roughness"
+    out = ROOT / args.out_dir
     out.mkdir(parents=True, exist_ok=True)
 
     # ---- 重投影类别到目标网格（最近邻，不插值类别码） ----
@@ -122,8 +130,8 @@ def main() -> int:
         "counts": counts,
         "pct_of_aoi": comp(np.ones(shape, dtype=bool)),
         "pct_within_500m_of_channel": comp(
-            rasterio.open(ROOT / "data/processed/channel/centerline_12.5.tif").read(1).astype(bool)
-            if (ROOT / "data/processed/channel/centerline_12.5.tif").exists() else ch),
+            rasterio.open(chdir / "centerline_12.5.tif").read(1).astype(bool)
+            if (chdir / "centerline_12.5.tif").exists() else ch),
         "n_stats_prior": {
             "min": float(n_prior.min()), "max": float(n_prior.max()),
             "mean": round(float(n_prior.mean()), 4),
@@ -155,7 +163,7 @@ def main() -> int:
                 == (tr.a, tr.c, tr.f),
                 "crs_equal": ds.crs == crs,
             }
-    with rasterio.open(ROOT / "data/processed/channel/dem_channel_12.5.tif") as ds:
+    with rasterio.open(chdir / "dem_channel_12.5.tif") as ds:
         checks["dem"] = {"shape": list(ds.shape), "transform": list(ds.transform)[:6]}
     checks["all_pass"] = all(all(v for k2, v in v2.items() if isinstance(v, bool))
                              for k2, v2 in checks.items() if isinstance(v2, dict))

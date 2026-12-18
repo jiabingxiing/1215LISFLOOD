@@ -1,0 +1,169 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-08",
+  "diagnostic_only": true,
+  "run_id": "input_cpu_acc",
+  "solver": "cpu_acc",
+  "description": "PLAN23 合成基准 M05-A / cpu_acc",
+  "started_utc_estimate": "2026-12-17T17:23:09.119371+00:00",
+  "finished_utc_estimate": "2026-12-17T17:23:30.351311+00:00",
+  "time_source": "文件 mtime 估计（run.par=开始、末次 res 输出=结束）；非仪器计时，精度有限",
+  "exit_code": null,
+  "git_repo": {
+    "commit": "2e5f0ba767af7563974e43a03d466fcef8d5b376",
+    "branch": "master",
+    "status_porcelain": [
+      "M scripts/02_dem.py",
+      " M scripts/03_channel.py",
+      " M scripts/06_manning.py",
+      " M scripts/07_imerg.py",
+      " M scripts/08_forcing.py",
+      " M scripts/09_case.py",
+      "?? PLAN23.md",
+      "?? config/experiments/p23_cpu_gpu.yaml",
+      "?? config/experiments/p23_e2_diagnostic.yaml",
+      "?? config/experiments/p23_mass_benchmarks.yaml",
+      "?? config/experiments/p23_solver_comparison.yaml",
+      "?? config/plan23.yaml",
+      "?? data/interim/plan23_ext/",
+      "?? models/build-plan23-cuda-acc-audit/",
+      "?? models/build-plan23-cuda-acc-test/",
+      "?? models/lisflood-fp-8.3-p23/",
+      "?? models/patches/plan23/",
+      "?? pid.txt",
+      "?? reports/plan23/",
+      "?? runs/diagnostics/",
+      "?? scripts/23_00_preflight.py",
+      "?? scripts/23_01_static_solver_audit.py",
+      "?? scripts/23_02_validate_mass_audit.py",
+      "?? scripts/23_03_report_benchmarks.py",
+      "?? scripts/23_03_run_mass_benchmarks.py",
+      "?? scripts/23_04_compare_cpu_gpu.py",
+      "?? scripts/23_05_root_cause_report.py",
+      "?? scripts/23_06_station_forcing_qc.py",
+      "?? scripts/23_07_compare_solvers.py",
+      "?? scripts/23_08_write_run_manifests.py",
+      "?? scripts/23_09_extend_domain.py",
+      "?? scripts/23_10_finalize.py",
+      "?? src/lfp/cpu_gpu_compare.py",
+      "?? src/lfp/domain_builder.py",
+      "?? src/lfp/mass_balance_step.py",
+      "?? src/lfp/plan23.py",
+      "?? src/lfp/plan23_benchmarks.py",
+      "?? src/lfp/solver_compare.py",
+      "?? src/lfp/solver_source_audit.py",
+      "?? src/lfp/station_qc.py",
+      "?? tests/test_domain_extension.py",
+      "?? tests/test_plan23.py",
+      "?? tests/test_plan23_mass_ledger.py"
+    ],
+    "diff_sha256": "48e73cb21a23b1777b79dcd434cd99bf3de4c8a85bb58266e777cbd07f3f6521"
+  },
+  "upstream": {
+    "commit": "5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1",
+    "branch": "main",
+    "status_porcelain": [
+      "M source/CMakeLists.txt",
+      " M source/cuda/acc/cuda_acc_simulate.cu",
+      " M source/lisflood2/lisflood_processing.cpp",
+      "?? build-cpu.log",
+      "?? build.log",
+      "?? build2.log"
+    ],
+    "diff_sha256": "e5f222e7cf4c121ee0d68e2c22dc1622bf69e18cbafd083b25f64833e79bb882"
+  },
+  "upstream_p23_copy": {
+    "commit": "7ab2474318ddb5c7aa7fe304e02739e1937c6b2c",
+    "branch": "main",
+    "status_porcelain": [
+      "M source/CMakeLists.txt",
+      " M source/cuda/acc/cuda_acc_simulate.cu",
+      " M source/cuda/cuda_boundary.cu",
+      " M source/cuda/plan23_audit.cuh",
+      "?? source/cuda/plan23_audit.cu"
+    ],
+    "diff_sha256": "ca3ce4ce8e144160bee7c3286d189cba0523351075f7b3c65d0342948eff4699"
+  },
+  "patch_hash": null,
+  "solver_binary": {
+    "path": "models/lisflood-fp-8.3/build-cpu/lisflood",
+    "sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab"
+  },
+  "build": {
+    "cmake_cuda_compiler": null,
+    "numeric_type": "float (_NUMERIC_MODE=0)",
+    "source": null
+  },
+  "numeric_type": "float",
+  "environment": {
+    "python": "3.12.3",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Fri_Jan__6_16:45:21_PST_2023\nCuda compilation tools, release 12.0, V12.0.140\nBuild cuda_12.0.r12.0/compiler.32267302_0",
+    "driver": "0, NVIDIA RTX PRO 5000 72GB Blackwell, 71440 MiB, 73415 MiB, 89 %, 620.73.04",
+    "nvidia_smi_sha256": "d1a3e2255010203e5f592782423fda02c8e15daac27f74fde2e67cf19080ac4b",
+    "hostname": "ubuntu-pro5000"
+  },
+  "inputs": {
+    "start.wd": {
+      "sha256": "9f612a1ee382a9a89d3b6f55de46715a6ffb821d5ef7b6976fcf154814c71ed5",
+      "bytes": 9727
+    },
+    "model.bci": {
+      "sha256": "fb4beff8efb781e4e2f23b7a84c2af3c67ff6e93b58bf48fb636cc0231721f30",
+      "bytes": 28
+    },
+    "model.bdy": {
+      "sha256": "416485e7a430ccff7ce0d6ee16175e2d3e3da74eb2345a4ac59cd8e642e5c194",
+      "bytes": 51
+    }
+  },
+  "inputs_identical_to_baseline": {
+    "start.wd": false,
+    "model.bci": false,
+    "model.bdy": false
+  },
+  "params": {
+    "DEMfile": "dem.dem",
+    "resroot": "res",
+    "dirroot": ".",
+    "initial_tstep": "5",
+    "cfl": "0.7",
+    "massint": "60",
+    "nodata_elevation": "-9999.0",
+    "acceleration": null,
+    "ascii_out": null,
+    "output_precision": "5",
+    "sim_time": "3600",
+    "saveint": "3600",
+    "maxint": "3600",
+    "startfile": "start.wd",
+    "bcifile": "model.bci",
+    "bdyfile": "model.bdy"
+  },
+  "par_sha256": "1cf102186331fd9a18cadf9f372e1ec1cdf5de4e4f3ca224a53265ca96ef4cf0",
+  "volume_definitions": {
+    "storage": "Σ h_i * dx²（ASCII 快照 .wd；有效格）",
+    "rain": ".rain (mm/h) × dt × 有效面积",
+    "point_source": ".bdy Q/dx × dx × dt（QVAR 点源）",
+    "external_boundary": ".Qx/.Qy 边界面积分；CUDA m²/s，CPU m³/s",
+    "nodata_sink": "drain_nodata 体积（如启用）",
+    "units": "m3"
+  },
+  "command": "OMP_NUM_THREADS=104 <binary> run.par",
+  "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/diagnostics/PLAN23/M05-A/input_cpu_acc",
+  "stdout": "runs/diagnostics/PLAN23/M05-A/input_cpu_acc/stdout.log",
+  "stderr": "runs/diagnostics/PLAN23/M05-A/input_cpu_acc/stderr.log",
+  "time_log": null,
+  "mass_ledger": null,
+  "limits": {
+    "one_gpu_at_a_time": true,
+    "no_overwrite": true,
+    "no_formal_gate": true,
+    "output_precision": "5"
+  },
+  "result_summary": {
+    "n_wd_snapshots": 2,
+    "has_audit_csv": false,
+    "has_res_mass": true
+  },
+  "notes": "本文件为 PLAN23 §17.2 的补充 manifest；原有 manifest.json（如有）保持未改。"
+}

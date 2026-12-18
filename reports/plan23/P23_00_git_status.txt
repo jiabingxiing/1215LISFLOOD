@@ -1,0 +1,4 @@
+# root
+['?? PLAN23.md', '?? reports/plan23/', '?? scripts/23_00_preflight.py']
+# solver
+['M source/CMakeLists.txt', ' M source/cuda/acc/cuda_acc_simulate.cu', ' M source/lisflood2/lisflood_processing.cpp', '?? build-cpu.log', '?? build.log', '?? build2.log']

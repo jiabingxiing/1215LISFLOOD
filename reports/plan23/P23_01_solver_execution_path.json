@@ -1,0 +1,235 @@
+{
+  "checks": {
+    "rain_uniform_file": {
+      "enabled": true,
+      "dynamic_rain_file": false,
+      "netcdf_dynamic_rain_compiled": true,
+      "rain_file_exists": true,
+      "source_uniform_update": {
+        "found": true,
+        "line": 205,
+        "snippet": "if (states.rainfall == ON) {\n\n\t\t\trainfall_uniform.update_rainfall(filenames.rainfilename, solver.t);\n\n\t\t\tsolve->update_uniform_rain(rainfall_uniform.value);\n\t\t}\n\n\t\tstats_collector.accumulate_mass();\n\n\t\tstats_collector.zero_instantaneous_mass();\n\n\t\tcuda::Boundary::update_H(d_U.H, d_DEM, d_U.Qx, d_U.Qy, \n\t\t\t\tstats_collector.instantaneous_mass(), grid_size, states.drychecking);\n\n\t\tstats_collector.acc"
+      },
+      "source_uniform_kernel": {
+        "found": true,
+        "line": 140,
+        "snippet": "update_uniform_rain_func\n(\n\tFlow U,\n\tNUMERIC_TYPE* DEM,\n\tNUMERIC_TYPE  rain_rate\n)\n{\n\tint global_i = blockIdx.x * blockDim.x + threadIdx.x;\n\tint global_j = blockIdx.y * blockDim.y + threadIdx.y;\n\n\tfor (int j = global_j; j < cuda::geometry.ysz; j += blockDim.y * gridDim.y)\n\t{\n\t\tfor (int i = global_i; i < cuda::geometry.xsz; i += blockDim.x * gridDim.x)\n\t\t{\n\t\t\tNUMERIC_TYPE cell_rain;\n\n\t\t\tcell_rain ="
+      },
+      "source_rain_interp": {
+        "found": true,
+        "line": 90,
+        "snippet": "value = value_1 + (value_2 - value_1) / ((t_2 - t_1) * time_multiplier) * (time_now - t_1 * time_multiplier);\n\t\t\tvalue /= (C(1000.0) * C(3600.0));\n\t\t}\n\t}\n\n} Rainfall_uniform;"
+      },
+      "source_rain_units": {
+        "found": true,
+        "line": 91,
+        "snippet": "value /= (C(1000.0) * C(3600.0));\n\t\t}\n\t}\n\n} Rainfall_uniform;"
+      },
+      "note": "E2 只启用 .rain 均匀时序降雨；无 dynamicrainfile ⇒ DynamicRain 分支不启用（M06 not_applicable_to_E2）"
+    },
+    "time_order": {
+      "update_dt": {
+        "found": true,
+        "line": 190,
+        "snippet": "dynamic_dt.update_dt_ACC(); \n\n\t\tsolve->FloodplainQ();\n\n\t\tcuda::Boundary::update_time_series(solver.t); \n\n        solve->update_ghost_cells(); \n\n\t\tif (pars.drain_nodata)\n\t\t{\n\n\t\t\tcuda::Boundary::drain_nodata_waterACC(d_U.H, d_DEM,\n\t\t\t\t\tstats_collector.instantaneous_mass(), grid_size); \n\t\t}\n\n\t\tif (states.rainfall == ON) {\n\n\t\t\trainfall_uniform.update_rainfall(filenames.rainfilename, solver.t);\n\n\t\t\tsol"
+      },
+      "rain_after_dt": {
+        "found": true,
+        "line": 207,
+        "snippet": "rainfall_uniform.update_rainfall(filenames.rainfilename, solver.t);\n\n\t\t\tsolve->update_uniform_rain(rainfall_uniform.value);\n\t\t}\n\n\t\tstats_collector.accumulate_mass();\n\n\t\tstats_collector.zero_instantaneous_mass();\n\n\t\tcuda::Boundary::update_H(d_U.H, d_DEM, d_U.Qx, d_U.Qy, \n\t\t\t\tstats_collector.instantaneous_mass(), grid_size, states.drychecking);\n\n\t\tstats_collector.accumulate_mass();\n\t\n\n\t\td_U = solve-"
+      },
+      "rain_kernel_uses_dt": {
+        "found": true,
+        "line": 156,
+        "snippet": "cell_rain = rain_rate * cuda::dt;\n\n\t\t\tNUMERIC_TYPE Z = DEM[j * cuda::geometry.xsz + i];\n\t\t\tif (FABS(Z - cuda::solver_params.nodata_elevation) < C(1e-6) /* || Z < C(0.0) */) {\n\n\t\t\t}\n\t\t\telse {\n\n\t\t\t\tNUMERIC_TYPE& Hval = U.H[j * cuda::geometry.xsz + i];\n\t\t\t\tHval += cell_rain;\n\t\t\t}\n\t\t}\n\t}\n}\n\n__global__ void update_ghost_cells\n(\n\tFlow U,\n\tNUMERIC_TYPE* DEM,\n\tNUMERIC_TYPE* manning\n)\n{\n\tint p0, p1, sign, "
+      },
+      "bdy_sample": {
+        "found": true,
+        "line": 648,
+        "snippet": "void lis::cuda::Boundary::update_time_series\n(\n\tNUMERIC_TYPE t\n)\n{\n\tcuda::update_time_series<<<1, 1>>>(t);\n\tupdate_time_varying_boundary_conditions<<<64, CUDA_BLOCK_SIZE>>>();\n\tupdate_time_varying_point_sources<<<1, CUDA_BLOCK_SIZE>>>();\n}\n\nvoid lis::cuda::Boundary::update_point_sources\n(\n\tNUMERIC_TYPE* H,\n\tNUMERIC_TYPE* DEM,\n\tMassStats* mass_stats\n)\n{\n\tcuda::update_point_sources<<<1, CUDA_BLOCK_S"
+      },
+      "bdy_interp": {
+        "found": true,
+        "line": 11,
+        "snippet": "linear_interpolate\n(\n\tTimeSeries& time_series,\n\tNUMERIC_TYPE t\n)\n{\n\tNUMERIC_TYPE* times = time_series.time;\n\tNUMERIC_TYPE* values = time_series.value;\n\n\tif (t < times[0]) return values[0];\n\n\tfor (int i=1; i < time_series.count; i++)\n\t{\n\t\tif (times[i - 1] <= t && times[i] > t)\n\t\t{\n\t\t\tNUMERIC_TYPE dt, a1, a2;\n\t\t\tdt = times[i] - times[i - 1];\n\t\t\ta1 = (t - times[i - 1]) / dt;\n\t\t\ta2 = C(1.0) - a1;\n\n\t\t\t"
+      },
+      "advance_t": {
+        "found": true,
+        "line": 230,
+        "snippet": "solver.t += cuda::dt; \n\t\tsolver.itCount++;\n\n\t\t//if ((Statesptr->reset_timeinit == ON) & (Solverptr->t > Parptr->reset_timeinit_time))\n\t\t//{ //reset the time of initial inundation if called for in parameter file\n\t\t//\tStatesptr->reset_timeinit = OFF;\n\n\t\t//\t//#pragma omp parallel for private(j,ptr) // irrelevent benefit JCN\n\t\t//\tfor (j = 0; j < Parptr->ysz; j++) for (i = 0; i < Parptr->xsz; i++)\n\t\t//"
+      },
+      "note": "ACC: update_dt_ACC() → FloodplainQ → update_time_series(solver.t) → update_ghost_cells → drain_nodata → uniform rain(cuda::dt) → update_H → update_flow_variables → solver.t += cuda::dt。雨量使用当前步长 cuda::dt，与 .rain 在 solver.t 处线性插值一致；边界时间序列也在 solver.t 采样。"
+    },
+    "drycheck_clip": {
+      "default_on": {
+        "found": true,
+        "line": 240,
+        "snippet": "SimStates.drychecking = ON;\n\tSimStates.voutput = OFF;\n\tSimStates.steadycheck = OFF;\n\tSimStates.hazard = OFF;\n\tSimStates.startq2d = OFF;\n\tSimStates.Roe_slow = OFF;\n\tSimStates.multiplerivers = OFF;\n\tSimStates.SGC = OFF;\n\tSimStates.SGCbed = OFF;\n\tSimStates.SGClevee = OFF;\n\tSimStates.SGCcat_area = OFF;\n\tSimStates.SGCchangroup = OFF;\n\tSimStates.SGCchanprams = OFF;\n\tSimStates.SGCbfh_mode = OFF;\n\tSimStat"
+      },
+      "off_keyword": {
+        "found": true,
+        "line": 733,
+        "snippet": "drycheckoff\", verbose, mode))\n\t{ // turns DryCheck off use at own risk!\n\t\tStatesptr->drychecking = OFF;\n\t\tif (verbose == ON) printf(\"DryCheck is off\\n\");\n\t\treturn;\n\t}\n\tif (read_string_param(param_name, line_number, param_value_ptr, \"multiriverfile\", Fnameptr->multiriverfilename, verbose, mode))\n\t{\n\t\tStatesptr->multiplerivers = ON;\n\t\tif (verbose == ON) printf(\"\\nMultiple river mode selected\\n\");\n\t\t"
+      },
+      "e2_has_drycheckoff": false,
+      "local_scale": {
+        "found": true,
+        "line": 251,
+        "snippet": "WDweight = -cv / dV; \n\t\t\t\t\tif (qxptr0 < C(0.0)) qxptr0 *= WDweight;\n\t\t\t\t\tif (qxptr1 > C(0.0)) qxptr1 *= WDweight;\n\t\t\t\t\tif (qyptr0 < C(0.0)) qyptr0 *= WDweight;\n\t\t\t\t\tif (qyptr1 > C(0.0)) qyptr1 *= WDweight;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tdV = cuda::dt * (qxptr0 - qxptr1 + qyptr0 - qyptr1);\n\t\t\thptr += dV / (cuda::geometry.dx * cuda::geometry.dx);\n\t\t\tif (hptr < C(0.0)) hptr = C(0.0);\n\n\t\t}\n\t}\n}\n__global__ void\n__laun"
+      },
+      "no_writeback": {
+        "found": true,
+        "line": 252,
+        "snippet": "if (qxptr0 < C(0.0)) qxptr0 *= WDweight;\n\t\t\t\t\tif (qxptr1 > C(0.0)) qxptr1 *= WDweight;\n\t\t\t\t\tif (qyptr0 < C(0.0)) qyptr0 *= WDweight;\n\t\t\t\t\tif (qyptr1 > C(0.0)) qyptr1 *= WDweight;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tdV = cuda::dt * (qxptr0 - qxptr1 + qyptr0 - qyptr1);\n\t\t\thptr += dV / (cuda::geometry.dx * cuda::geometry.dx);\n\t\t\tif (hptr < C(0.0)) hptr = C(0.0);\n\n\t\t}\n\t}\n}\n__global__ void\n__launch_bounds__(CUDA_BLOCK_SIZE"
+      },
+      "clip": {
+        "found": true,
+        "line": 261,
+        "snippet": "if (hptr < C(0.0)) hptr = C(0.0);\n\n\t\t}\n\t}\n}\n__global__ void\n__launch_bounds__(CUDA_BLOCK_SIZE)\ndrain_nodata_water\n(\n\tNUMERIC_TYPE* H,\n\tNUMERIC_TYPE* DEM,\n\tMassStats* mass_stats\n)\n{\n\tint global_i = blockIdx.x*blockDim.x + threadIdx.x;\n\tint global_j = blockIdx.y*blockDim.y + threadIdx.y;\n\n\tfor (int j=global_j+1; j<cuda::geometry.ysz+1; j+=blockDim.y*gridDim.y)\n\t{\n\t\tfor (int i=global_i+1; i<cuda::geo"
+      },
+      "readback_of_shared_Q": {
+        "found": true,
+        "line": 237,
+        "snippet": "NUMERIC_TYPE qxptr0 = Qx[i + j * (cuda::geometry.xsz + 1)];\n\t\t\tNUMERIC_TYPE qxptr1 = Qx[i + j * (cuda::geometry.xsz + 1) + 1];\n\t\t\tNUMERIC_TYPE qyptr0 = Qy[i + j * (cuda::geometry.xsz + 1)];\n\t\t\tNUMERIC_TYPE qyptr1 = Qy[i + (j + 1) * (cuda::geometry.xsz + 1)];\n\t\t\tNUMERIC_TYPE& hptr = H[i + j * (cuda::geometry.xsz)];\n\t\t\t\n\t\t\tdV = cuda::dt * (qxptr0 - qxptr1 + qyptr0 - qyptr1);\n\n\t\t\tcv = hptr * (cuda::g"
+      },
+      "note": "dry-check 在 update_H 中把四个局部通量副本按 WDweight 缩放后直接更新 H；缩放值不写回共享 Qx/Qy。相邻单元各自独立判断，同一共享面两侧可能用不同 WDweight（R02）⇒ 内部面有效通量不再严格两两抵消。.Qx/.Qy 快照写的是 Qxold/Qyold（update_flow_variables 后的 Q/dx），是未缩放面通量（R01）。"
+    },
+    "nodata_drain": {
+      "keyword_enabled": true,
+      "acc_kernel": {
+        "found": true,
+        "line": 301,
+        "snippet": "drain_nodata_waterACC\n(\n\tNUMERIC_TYPE* H,\n\tNUMERIC_TYPE* DEM,\n\tMassStats* mass_stats\n)\n{\n\tint global_i = blockIdx.x*blockDim.x + threadIdx.x;\n\tint global_j = blockIdx.y*blockDim.y + threadIdx.y;\n\n\tfor (int j=global_j; j<cuda::geometry.ysz; j+=blockDim.y*gridDim.y)\n\t{\n\t\tfor (int i=global_i; i<cuda::geometry.xsz; i+=blockDim.x*gridDim.x)\n\t\t{\n\t\t\tNUMERIC_TYPE Z = DEM[j*cuda::geometry.xsz + i];\n\t\t\tif ("
+      },
+      "kernel_body": {
+        "found": false,
+        "line": null,
+        "snippet": null
+      },
+      "massstats_record": {
+        "found": true,
+        "line": 293,
+        "snippet": "accumulate_point_source_stats(mass_stats, Q);\n\t\t\t}\n\t\t}\n\t}\n}\n\n__global__ void\n__launch_bounds__(CUDA_BLOCK_SIZE)\ndrain_nodata_waterACC\n(\n\tNUMERIC_TYPE* H,\n\tNUMERIC_TYPE* DEM,\n\tMassStats* mass_stats\n)\n{\n\tint global_i = blockIdx.x*blockDim.x + threadIdx.x;\n\tint global_j = blockIdx.y*blockDim.y + threadIdx.y;\n\n\tfor (int j=global_j; j<cuda::geometry.ysz; j+=blockDim.y*gridDim.y)\n\t{\n\t\tfor (int i=global_"
+      },
+      "cpu_drain": {
+        "found": true,
+        "line": 1476,
+        "snippet": "void drain_nodata_water\n(\n    Pars* Parptr,\n    Solver* Solverptr,\n    BoundCs* BCptr,\n    Arrays* Arrptr\n)\n{\n    if (Parptr->drain_nodata == OFF) return;\n\n    NUMERIC_TYPE total_discharge = C(0.0);\n#pragma omp parallel for reduction (+:total_discharge)\n\tfor (int j=0; j<Parptr->ysz; j++)\n\t{\n\t\tfor(int i=0; i<Parptr->xsz; i++)\n\t\t{\n\t\t\tNUMERIC_TYPE Z = Arrptr->DEM[j*Parptr->xsz + i];\n\n            if ("
+      },
+      "note": "E2 run.par 开启 drain_nodata；但基线 DEM 的 NoData 单元数为 0，故 drain 路径在 E2 中不产生实际体积（仍记录为独立项）。"
+    },
+    "precision": {
+      "ghost_elements": {
+        "found": true,
+        "line": 9,
+        "snippet": "elements_H(Geometry& geometry)\n{\n\treturn (geometry.xsz)*(geometry.ysz);\n}\n\nint lis::GhostRaster::elements_Q(Geometry& geometry)\n{\n\treturn (geometry.xsz + 1)*(geometry.ysz + 1);\n}\n\nint lis::GhostRaster::pitch(Geometry& geometry)\n{\n\treturn geometry.xsz + 2;\n}\n\nint lis::GhostRaster::offset(Geometry& geometry)\n{\n\treturn geometry.xsz + 3;\n}\n\nint lis::GhostRaster::pitch_ACC(Geometry& geometry)\n{\n\treturn"
+      },
+      "stats_volume": {
+        "found": true,
+        "line": 144,
+        "snippet": "NUMERIC_TYPE lis::cuda::StatsCollector::volume\n(\n\tNUMERIC_TYPE* H\n)\n{\n\n\tcheckCudaErrors(cub::DeviceReduce::Sum(volume_temp, volume_bytes,\n\t\t\t\tH, d_volume, elements));\n\n\tNUMERIC_TYPE h_volume;\n\n\tcuda::copy(&h_volume, d_volume, sizeof(NUMERIC_TYPE));\n\n\treturn h_volume * geometry.dx * geometry.dy;\n}\n\nvoid lis::cuda::StatsCollector::zero_cumulative_mass()\n{\n\tMassStats temp_stats = {};\n\tcuda::copy(d_cu"
+      },
+      "stats_cub": {
+        "found": true,
+        "line": 54,
+        "snippet": "cub::DeviceReduce::Sum(volume_temp, volume_bytes,\n\t\t\t\tdummy_in, dummy_reduce_out, elements));\n\tvolume_temp = malloc_device(volume_bytes);\n\n\td_volume = static_cast<NUMERIC_TYPE*>(malloc_device(sizeof(NUMERIC_TYPE)));\n\n\td_instantaneous_mass = static_cast<MassStats*>(\n\t\t\tmalloc_device(sizeof(MassStats)));\n\td_cumulative_mass = static_cast<MassStats*>(\n\t\t\tmalloc_device(sizeof(MassStats)));\n\tzero_cumula"
+      },
+      "stats_header": {
+        "found": true,
+        "line": 30,
+        "snippet": "void lis::Stats::write_header(NUMERIC_TYPE time)\n{\n\tif (time == 0) {\n\n\n\t\tfprintf(file, \"Time         Tstep      MinTstep   NumTsteps    Area         Vol         Qin         Hds        Qout          Qerror       Verror       Rain-(Inf+Evap)\\n\");\n\t}\n\telse\n\t{\n\t\t// make a note in the mass file that this is a restart point - user can then edit the overlap out if they want a continuous mass file record."
+      },
+      "note": "NUMERIC_TYPE=float（config.float.cmake _NUMERIC_MODE=0）；CUB 求和类型为 float；.mass 输出用 %12.4e；.wd/.Qx/.Qy 为 ASCII %g，精度受 output_precision=3 影响。"
+    },
+    "mass_stats": {
+      "accumulate_calls": 2,
+      "cumulative_time": {
+        "found": true,
+        "line": 83,
+        "snippet": "cumulative_time += cuda::dt;\n}\n\nlis::StatsEntry lis::cuda::StatsCollector::create_entry\n(\n\t::Solver& solver,\n\tNUMERIC_TYPE* H\n)\n{\n\tNUMERIC_TYPE current_volume = volume(H);\n\tNUMERIC_TYPE volume_change = current_volume - previous_volume;\n\tprevious_volume = current_volume;\n\n\tMassStats h_instantaneous_mass;\n\tcuda::copy(&h_instantaneous_mass, d_instantaneous_mass, sizeof(MassStats));\n\n\tMassStats h_cumu"
+      },
+      "zero_after_update": {
+        "found": true,
+        "line": 188,
+        "snippet": "stats_collector.zero_instantaneous_mass(); \n\n\t\tdynamic_dt.update_dt_ACC(); \n\n\t\tsolve->FloodplainQ();\n\n\t\tcuda::Boundary::update_time_series(solver.t); \n\n        solve->update_ghost_cells(); \n\n\t\tif (pars.drain_nodata)\n\t\t{\n\n\t\t\tcuda::Boundary::drain_nodata_waterACC(d_U.H, d_DEM,\n\t\t\t\t\tstats_collector.instantaneous_mass(), grid_size); \n\t\t}\n\n\t\tif (states.rainfall == ON) {\n\n\t\t\trainfall_uniform.update_rain"
+      },
+      "qerror": {
+        "found": false,
+        "line": null,
+        "snippet": null
+      },
+      "note": "每步 accumulate_mass() 调用 2 次（drain/rain 后一次、update_H 后一次），cumulative_time 每步被加 2×dt，导致 .mass 的 Qerror/Verror 时间归一化偏差；Qout 恒为 0（Stats::write 写死 0），Verror 仅来自 MassStats 与 volume 差，启动首行因 previous_volume 初始为 0 有 -Vol 启动瞬态。"
+    },
+    "point_source_units": {
+      "qvar_update": {
+        "found": true,
+        "line": 128,
+        "snippet": "Hvalue += discharge * cuda::dt / cuda::geometry.dx;\n\n\t\t\t\taccumulate_point_source_stats(mass_stats,\n\t\t\t\t\t\tdischarge * cuda::geometry.dx);\n\t\t\t}\n\t\t\tbreak;\n\t\t}\n\t}\n}\n\n__global__ void update_point_sources_Q\n(\n\tNUMERIC_TYPE* H,\n\tMassStats* mass_stats\n)\n{\n\tint global_i = blockIdx.x * blockDim.x + threadIdx.x;\n\n\tfor (int i = global_i; i < cuda::boundaries.PS_count; i += blockDim.x * gridDim.x)\n\t{\n\t\tNUMERIC"
+      },
+      "qvar_stats": {
+        "found": true,
+        "line": 131,
+        "snippet": "discharge * cuda::geometry.dx);\n\t\t\t}\n\t\t\tbreak;\n\t\t}\n\t}\n}\n\n__global__ void update_point_sources_Q\n(\n\tNUMERIC_TYPE* H,\n\tMassStats* mass_stats\n)\n{\n\tint global_i = blockIdx.x * blockDim.x + threadIdx.x;\n\n\tfor (int i = global_i; i < cuda::boundaries.PS_count; i += blockDim.x * gridDim.x)\n\t{\n\t\tNUMERIC_TYPE& Hvalue = H[cuda::boundaries.PS_idx[i]];\n\n\t\tswitch (cuda::boundaries.PS_type[i])\n\t\t{\n\t\tcase QFIX4:\n"
+      },
+      "hvar_update": {
+        "found": true,
+        "line": 117,
+        "snippet": "NUMERIC_TYPE discharge = (H_new - Hvalue)\n\t\t\t\t\t* cuda::geometry.dx*cuda::geometry.dy / cuda::dt;\n\t\t\t\tHvalue = H_new;\t\n\n\t\t\t\taccumulate_point_source_stats(mass_stats, discharge);\n\t\t\t}\n\t\t\tbreak;\n\t\tcase QFIX4:\n\t\tcase QVAR5:\n\t\t\t{\n\t\t\t\tNUMERIC_TYPE discharge = cuda::boundaries.PS_value[i];\n\t\t\t\tHvalue += discharge * cuda::dt / cuda::geometry.dx;\n\n\t\t\t\taccumulate_point_source_stats(mass_stats,\n\t\t\t\t\t\tdischar"
+      },
+      "note": "点源 QVAR：PS_value=Q/dx，H 增量 = value*dt/dx，体积=value*dx*dt=Q*dt；MassStats 记 in/out。外部 QVAR 边界（BC）不走 update_point_sources；外边界通量只通过 ghost 面 Q 体现，不在 MassStats 中单独记账。"
+    },
+    "q_snapshot": {
+      "qx_written_from": {
+        "found": false,
+        "line": null,
+        "snippet": null
+      },
+      "qxold_defined": {
+        "found": true,
+        "line": 606,
+        "snippet": "Uold.Qxold[pqptr]=Uold.Qx[pqptr]*(C(1.0)/cuda::geometry.dx);\t\t\t\n\t\t\t\n\t\t}\n\t}\n}\n\n\n\n\n\n\n__global__ void\n__launch_bounds__(CUDA_BLOCK_SIZE)\nupdate_flow_variables_y\n(\n\tFlow Uold\n)\n{\n\tint global_i = blockIdx.x*blockDim.x + threadIdx.x;\n\tint global_j = blockIdx.y*blockDim.y + threadIdx.y;\n\n    for (int j = global_j; j < cuda::geometry.ysz + 1; j += blockDim.y*gridDim.y)\n    {\n        for (int i = global_i;"
+      },
+      "q_divided_by_dx": {
+        "found": true,
+        "line": 606,
+        "snippet": "*(C(1.0)/cuda::geometry.dx);\t\t\t\n\t\t\t\n\t\t}\n\t}\n}\n\n\n\n\n\n\n__global__ void\n__launch_bounds__(CUDA_BLOCK_SIZE)\nupdate_flow_variables_y\n(\n\tFlow Uold\n)\n{\n\tint global_i = blockIdx.x*blockDim.x + threadIdx.x;\n\tint global_j = blockIdx.y*blockDim.y + threadIdx.y;\n\n    for (int j = global_j; j < cuda::geometry.ysz + 1; j += blockDim.y*gridDim.y)\n    {\n        for (int i = global_i; i < cuda::geometry.xsz; i += bl"
+      },
+      "note": ".Qx/.Qy = Qxold/Qyold = Q/dx（m²/s），写在 update_flow_variables 之后；是原始面通量，不含 dry-check 的局部缩放，也不含 H 更新时实际用到的有效通量。"
+    }
+  },
+  "inputs": {
+    "run_par_sha": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "par_keys": [
+      "resroot",
+      "dirroot",
+      "DEMfile",
+      "manningfile",
+      "startfile",
+      "bcifile",
+      "bdyfile",
+      "rainfall",
+      "sim_time",
+      "initial_tstep",
+      "cfl",
+      "depththresh",
+      "massint",
+      "saveint",
+      "maxint",
+      "nodata_elevation",
+      "drain_nodata",
+      "ascii_out",
+      "output_precision",
+      "acceleration",
+      "cuda",
+      "stagefile",
+      "qoutput",
+      "elevoff"
+    ],
+    "manifest_plan": null,
+    "dem_nodata_cells": 0,
+    "dem_cells": 1596375
+  },
+  "source": "models/lisflood-fp-8.3",
+  "source_commit": "5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1",
+  "run": "runs/E2/50m-s11best-imerg"
+}

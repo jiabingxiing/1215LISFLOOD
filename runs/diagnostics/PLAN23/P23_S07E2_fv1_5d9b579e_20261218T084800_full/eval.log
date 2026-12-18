@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py", line 170, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py", line 161, in main
+    res = evaluate_run(run, event)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py", line 67, in evaluate_run
+    times = snapshot_times(run / "run.log")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py", line 40, in snapshot_times
+    for line in log.read_text(errors="ignore").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/xiongjiabing/Projects/1215LISFLOOD/runs/diagnostics/PLAN23/P23_S07E2_fv1_5d9b579e_20261218T084800_full/run.log'

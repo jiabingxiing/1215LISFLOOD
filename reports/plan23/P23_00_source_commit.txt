@@ -1,0 +1,7 @@
+repo_commit: 2e5f0ba767af7563974e43a03d466fcef8d5b376
+repo_branch: master
+solver_repo: https://github.com/ihaseeburrehman/LISFLOOD-FP-8.3.git
+solver_commit: 5d9b579e32b7fd18bdb31f0d74c746ff7afe5eb1
+solver_branch: main
+solver_dirty_files: 6
+solver_dirty_diff_sha256: e5f222e7cf4c121ee0d68e2c22dc1622bf69e18cbafd083b25f64833e79bb882

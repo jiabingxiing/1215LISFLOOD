@@ -1,0 +1,10 @@
+plan_id: PLAN23
+work_package: P23-03
+mode: diagnostic_only
+solver_binary: models/build-plan23-cuda-acc-audit/lisflood
+baseline_binary: models/lisflood-fp-8.3/build/lisflood
+cases: [M01-A, M01-B, M01-C, M02-A, M02-B, M02-C, M02-D, M03-A, M03-B, M03-C, M03-D,
+        M04-A, M04-B, M04-C, M04-D, M05-A, M05-B, M06]
+grid: {ny: 32, nx: 32, resolution_m: 50}
+solver: acc
+audit_output_every_internal_step: true
