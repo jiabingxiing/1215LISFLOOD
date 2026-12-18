@@ -257,12 +257,18 @@ def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> 
                         "current_build_sha256 为当前磁盘二进制（v2 重建）。")
     # v3 运行在 16:51 重建前后启动：manifest 由重建后的脚本生成，无法从运行目录
     # 反查当时二进制；已用当前二进制复现 short6h 并确认快照逐字节一致。
+    run_sha_unknown = False
     if run.name in ("P23_E2AUDIT_full240h_v3", "P23_E2AUDIT_short6h_v3"):
+        run_sha_unknown = True
+        at_run_sha = None
         rebuilt_note = ("运行于 16:49（full）/16:48（short）启动，audit 二进制于 "
                         "16:51:53 因同一 source 的最后一步 dt_next 回退逻辑重建；"
-                        "运行目录未保存当时二进制哈希。已用当前二进制复现 short6h_v3："
-                        "res-*.wd 与 res.mass 逐字节一致，账本仅差 float32 atomicAdd "
-                        "噪声（ΣR 差 <1e-6 m3，单步 V_valid 最大 1e-3 m3）。")
+                        "运行目录未保存当时二进制哈希，故 solver_binary.sha256 记为 "
+                        "null（未知），current_build_sha256 为当前磁盘二进制。"
+                        "已用当前二进制复现 short6h_v3：res-*.wd 与 res.mass 逐字节"
+                        "一致；账本仅差 float32 atomicAdd 归约顺序噪声（ΣR 差 "
+                        "<1e-6 m3，单步 V_valid 最大 1e-3 m3）。full v3 的 481 个"
+                        "快照与 res.mass 与基线逐字节一致。")
     manifest = dict(
         plan_id="PLAN23", work_package="P23-08", diagnostic_only=True,
         run_id=run.name,
@@ -279,6 +285,7 @@ def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> 
         patch_hash=sha256(patch_path) if patch_path and patch_path.exists() else None,
         solver_binary=dict(path=binary, sha256=at_run_sha,
                            current_build_sha256=current_bin_sha,
+                           run_binary_sha256_known=not run_sha_unknown,
                            rebuilt_after_run=bool(rebuilt_note),
                            note=rebuilt_note),
         build=dict(
@@ -495,7 +502,15 @@ def main() -> int:
         L.append(f"- `{k}`: 与 P22 基线逐字节相同 = **{v}**")
     L += ["- audit v2 全 240 h 运行（`P23_E2AUDIT_full240h_v3`）与基线 "
           "`runs/E2/50m-s11best-imerg` 的 `res-*.wd`/`res.mass` 逐字节一致，"
-          "确认 v2 插桩非侵入。",]
+          "确认 v2 插桩非侵入。",
+          "- **已知限制**：`P23_E2AUDIT_full240h_v3` 与 `P23_E2AUDIT_short6h_v3` 于 "
+          "16:48–16:49 启动，audit 二进制在 16:51:53 因最后一步 `dt_next` 回退逻辑"
+          "被重建；运行目录未保存当时二进制哈希，故这两个 manifest 的 "
+          "`solver_binary.sha256=null`、`run_binary_sha256_known=false`，"
+          "并给出 `current_build_sha256=7290c6cd…`。已用当前二进制复现 short6h_v3："
+          "`res-*.wd`/`res.mass` 逐字节一致，账本仅差 float32 atomicAdd 归约噪声"
+          "（ΣR 差 <1e-6 m³）；full v3 的 481 个快照与 `res.mass` 与基线逐字节一致。"
+          "`short6h_p6_v3`、`24h_v3` 在重建后运行，二进制哈希已知。",]
     L += ["", "## 补丁可复现性", "",
           "- `models/patches/plan23/0001-stepwise-mass-audit.patch`：audit v1"
           "（`fcfa365`，39/40 列账本），在 P23 baseline（`7ab2474`）上 `git apply` 通过。",

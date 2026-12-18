@@ -18,10 +18,10 @@
 
 | run_id | solver | exit | 快照 | audit CSV | 输入=基线 |
 |---|---|---:|---:|---:|---:|
-| P23_E2AUDIT_full240h_v3 | cuda_acc_audit_v2 | None | 481 | True | True |
-| P23_E2AUDIT_short6h_v3 | cuda_acc_audit_v2 | None | 13 | True | True |
-| P23_E2AUDIT_short6h_p6_v3 | cuda_acc_audit_v2 | None | 13 | True | True |
-| P23_C04E2_cuda_acc_24h_v3 | cuda_acc_audit_v2 | None | 49 | True | True |
+| P23_E2AUDIT_full240h_v3 | cuda_acc_audit_v2 | 0 | 481 | True | True |
+| P23_E2AUDIT_short6h_v3 | cuda_acc_audit_v2 | 0 | 13 | True | True |
+| P23_E2AUDIT_short6h_p6_v3 | cuda_acc_audit_v2 | 0 | 13 | True | True |
+| P23_C04E2_cuda_acc_24h_v3 | cuda_acc_audit_v2 | 0 | 49 | True | True |
 | P23_E2AUDIT_full240h_v2 | cuda_acc_audit | None | 481 | True | True |
 | P23_E2AUDIT_full240h | cuda_acc_audit | None | 481 | True | True |
 | P23_E2AUDIT_short6h | cuda_acc_audit | None | 13 | True | True |
@@ -51,6 +51,7 @@
 - `res-0480.wd`: 与 P22 基线逐字节相同 = **True**
 - `res.mass`: 与 P22 基线逐字节相同 = **True**
 - audit v2 全 240 h 运行（`P23_E2AUDIT_full240h_v3`）与基线 `runs/E2/50m-s11best-imerg` 的 `res-*.wd`/`res.mass` 逐字节一致，确认 v2 插桩非侵入。
+- **已知限制**：`P23_E2AUDIT_full240h_v3` 与 `P23_E2AUDIT_short6h_v3` 于 16:48–16:49 启动，audit 二进制在 16:51:53 因最后一步 `dt_next` 回退逻辑被重建；运行目录未保存当时二进制哈希，故这两个 manifest 的 `solver_binary.sha256=null`、`run_binary_sha256_known=false`，并给出 `current_build_sha256=7290c6cd…`。已用当前二进制复现 short6h_v3：`res-*.wd`/`res.mass` 逐字节一致，账本仅差 float32 atomicAdd 归约噪声（ΣR 差 <1e-6 m³）；full v3 的 481 个快照与 `res.mass` 与基线逐字节一致。`short6h_p6_v3`、`24h_v3` 在重建后运行，二进制哈希已知。
 
 ## 补丁可复现性
 

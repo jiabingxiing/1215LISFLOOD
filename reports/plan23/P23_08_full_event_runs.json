@@ -6,7 +6,7 @@
     {
       "run_id": "P23_E2AUDIT_full240h_v3",
       "solver": "cuda_acc_audit_v2",
-      "exit_code": null,
+      "exit_code": 0,
       "n_wd_snapshots": 481,
       "has_audit_csv": true,
       "inputs_identical": {
@@ -18,13 +18,13 @@
         "net_rain.rain": true,
         "stage.stage": true
       },
-      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "binary_sha256": null,
       "manifest": "P23_E2AUDIT_full240h_v3"
     },
     {
       "run_id": "P23_E2AUDIT_short6h_v3",
       "solver": "cuda_acc_audit_v2",
-      "exit_code": null,
+      "exit_code": 0,
       "n_wd_snapshots": 13,
       "has_audit_csv": true,
       "inputs_identical": {
@@ -36,13 +36,13 @@
         "net_rain.rain": true,
         "stage.stage": true
       },
-      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "binary_sha256": null,
       "manifest": "P23_E2AUDIT_short6h_v3"
     },
     {
       "run_id": "P23_E2AUDIT_short6h_p6_v3",
       "solver": "cuda_acc_audit_v2",
-      "exit_code": null,
+      "exit_code": 0,
       "n_wd_snapshots": 13,
       "has_audit_csv": true,
       "inputs_identical": {
@@ -60,7 +60,7 @@
     {
       "run_id": "P23_C04E2_cuda_acc_24h_v3",
       "solver": "cuda_acc_audit_v2",
-      "exit_code": null,
+      "exit_code": 0,
       "n_wd_snapshots": 49,
       "has_audit_csv": true,
       "inputs_identical": {
