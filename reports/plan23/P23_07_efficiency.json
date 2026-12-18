@@ -1,0 +1,122 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-07",
+  "mode": "diagnostic_only",
+  "note": "效率指标用于诊断对照，不作为门禁；E2 240 h 运行时间为求解器 loop time（stdout.log/run.log）；合成基准为墙钟时间与 nvidia-smi 采样峰值显存/利用率。",
+  "e2_runs": {
+    "acc_original": {
+      "run": "runs/E2/50m-s11best-imerg",
+      "loop_time_s": 121.0,
+      "output": {
+        "bytes": 14027208320,
+        "files": 1449,
+        "mb": 14027.208
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+    },
+    "acc_audit": {
+      "run": "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3",
+      "loop_time_s": 2027.0,
+      "output": {
+        "bytes": 14027208320,
+        "files": 1449,
+        "mb": 14027.208
+      },
+      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "note": "含逐内部步 audit 开销；与原始 ACC 同一输入。"
+    },
+    "fv1": {
+      "run": "runs/diagnostics/PLAN23/P23_S07E2_fv1_5d9b579e_20261218T084800_full",
+      "loop_time_s": 305.0,
+      "output": {
+        "bytes": 14381187971,
+        "files": 1446,
+        "mb": 14381.188
+      },
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+    },
+    "speedup_fv1_vs_acc": 0.39672131147540984,
+    "audit_overhead_ratio": 16.75206611570248
+  },
+  "synthetic": [
+    {
+      "case": "S1",
+      "solver": "acc",
+      "wall_s": 3.8,
+      "exit_code": 0,
+      "gpu_peak_mem_mb": 500.0,
+      "gpu_util_max_pct": 75.0,
+      "gpu_util_mean_pct": 50.4,
+      "cpu_util_max_pct": 137.71572333987316,
+      "cpu_util_mean_pct": 90.81937850134148,
+      "output_bytes": 10019967,
+      "output_files": 25
+    },
+    {
+      "case": "S1",
+      "solver": "fv1",
+      "wall_s": 3.758,
+      "exit_code": 0,
+      "gpu_peak_mem_mb": 496.0,
+      "gpu_util_max_pct": 80.0,
+      "gpu_util_mean_pct": 71.2,
+      "cpu_util_max_pct": 145.29991765455455,
+      "cpu_util_mean_pct": 91.6470568958672,
+      "output_bytes": 8591350,
+      "output_files": 22
+    },
+    {
+      "case": "S2",
+      "solver": "acc",
+      "wall_s": 2.801,
+      "exit_code": 0,
+      "gpu_peak_mem_mb": 492.0,
+      "gpu_util_max_pct": 75.0,
+      "gpu_util_mean_pct": 60.25,
+      "cpu_util_max_pct": 149.56258093015458,
+      "cpu_util_mean_pct": 90.89820980249412,
+      "output_bytes": 10207116,
+      "output_files": 25
+    },
+    {
+      "case": "S2",
+      "solver": "fv1",
+      "wall_s": 1.801,
+      "exit_code": 0,
+      "gpu_peak_mem_mb": 488.0,
+      "gpu_util_max_pct": 57.0,
+      "gpu_util_mean_pct": 55.0,
+      "cpu_util_max_pct": 138.08870548780317,
+      "cpu_util_mean_pct": 86.10072119752613,
+      "output_bytes": 9015692,
+      "output_files": 22
+    },
+    {
+      "case": "S3",
+      "solver": "acc",
+      "wall_s": 3.292,
+      "exit_code": 0,
+      "gpu_peak_mem_mb": 484.0,
+      "gpu_util_max_pct": 76.0,
+      "gpu_util_mean_pct": 68.4,
+      "cpu_util_max_pct": 136.72463926109043,
+      "cpu_util_mean_pct": 91.26042118366483,
+      "output_bytes": 9960597,
+      "output_files": 25
+    },
+    {
+      "case": "S3",
+      "solver": "fv1",
+      "wall_s": 3.662,
+      "exit_code": 0,
+      "gpu_peak_mem_mb": 480.0,
+      "gpu_util_max_pct": 80.0,
+      "gpu_util_mean_pct": 71.6,
+      "cpu_util_max_pct": 151.41035072642583,
+      "cpu_util_mean_pct": 92.04186813263365,
+      "output_bytes": 8585567,
+      "output_files": 22
+    }
+  ],
+  "synthetic_source": "runs/diagnostics/PLAN23/S07_synthetic_results.json"
+}

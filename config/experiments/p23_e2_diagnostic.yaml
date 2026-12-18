@@ -6,5 +6,15 @@ candidates:
   - E2_ACC_ORIGINAL_DIAGNOSTIC
   - E2_ACC_AUDIT_ONLY
   - E2_FV1_DIAGNOSTIC
+runs:
+  E2_ACC_ORIGINAL_DIAGNOSTIC: runs/E2/50m-s11best-imerg
+  E2_ACC_AUDIT_ONLY: runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3
+  E2_FV1_DIAGNOSTIC: runs/diagnostics/PLAN23/P23_S07E2_fv1_5d9b579e_20261218T084800_full
+  E2_ACC_OUT_B: runs/diagnostics/PLAN23/P23_OUTB_cuda_acc_e076598c_20261218121500
+audit:
+  columns: 50
+  products: [plan23_mass_summary.json, plan23_mass_terms.csv,
+             plan23_mass_events.csv, plan23_mass_cells.csv, plan23_final_H.f32]
+  events_cap: 100000
 inputs_fixed_by_hash: true
 full_window_h: 240

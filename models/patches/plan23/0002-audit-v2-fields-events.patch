@@ -1,0 +1,1146 @@
+diff --git a/source/cuda/acc/cuda_acc_simulate.cu b/source/cuda/acc/cuda_acc_simulate.cu
+index 853d846..84489d5 100644
+--- a/source/cuda/acc/cuda_acc_simulate.cu
++++ b/source/cuda/acc/cuda_acc_simulate.cu
+@@ -193,6 +193,7 @@ void lis::cuda::acc::Simulation::run
+ #ifdef PLAN23_MASS_AUDIT
+ 		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
+ 		{
++			lis::cuda::plan23::set_step_info((int)solver.itCount, (double)solver.t);
+ 			lis::cuda::plan23::set_dt((double)cuda::dt);
+ 			lis::cuda::plan23::begin_step(d_U.H, d_DEM, geometry.xsz,
+ 				geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
+@@ -201,9 +202,19 @@ void lis::cuda::acc::Simulation::run
+ 		
+ 		if (rain.enabled())
+ 		{
++#ifdef PLAN23_MASS_AUDIT
++			if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++				lis::cuda::plan23::capture_dynamic_rain_before(d_U.H, d_DEM, geometry.xsz,
++					geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++#endif
+ 			rain.update_time(solver.t);
+ 			lis::cuda::DynamicRain::updateACC << <grid_size, CUDA_BLOCK_SIZE >> > (
+ 				d_DEM, d_U.H, rain.data());
++#ifdef PLAN23_MASS_AUDIT
++			if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++				lis::cuda::plan23::capture_dynamic_rain_after(d_U.H, d_DEM, geometry.xsz,
++					geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++#endif
+ 		}
+ 
+ 		stats_collector.zero_instantaneous_mass(); 
+@@ -212,7 +223,7 @@ void lis::cuda::acc::Simulation::run
+ 
+ #ifdef PLAN23_MASS_AUDIT
+ 		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
+-			lis::cuda::plan23::set_dt((double)cuda::dt);
++			lis::cuda::plan23::set_dt_next((double)cuda::dt);
+ #endif
+ 
+ 		solve->FloodplainQ();
+@@ -223,9 +234,17 @@ void lis::cuda::acc::Simulation::run
+ 
+ 		if (pars.drain_nodata)
+ 		{
+-
++#ifdef PLAN23_MASS_AUDIT
++			if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++				lis::cuda::plan23::events_nodata_before_drain(d_U.H, d_DEM, geometry.xsz,
++					geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++#endif
+ 			cuda::Boundary::drain_nodata_waterACC(d_U.H, d_DEM,
+ 					stats_collector.instantaneous_mass(), grid_size); 
++#ifdef PLAN23_MASS_AUDIT
++			if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++				lis::cuda::plan23::capture_massstats(stats_collector.instantaneous_mass());
++#endif
+ 		}
+ #ifdef PLAN23_MASS_AUDIT
+ 		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
+@@ -234,10 +253,19 @@ void lis::cuda::acc::Simulation::run
+ #endif
+ 
+ 		if (states.rainfall == ON) {
+-
++#ifdef PLAN23_MASS_AUDIT
++			if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++				lis::cuda::plan23::capture_rain_before(d_U.H, d_DEM, geometry.xsz,
++					geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++#endif
+ 			rainfall_uniform.update_rainfall(filenames.rainfilename, solver.t);
+ 
+ 			solve->update_uniform_rain(rainfall_uniform.value);
++#ifdef PLAN23_MASS_AUDIT
++			if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++				lis::cuda::plan23::capture_rain_after(d_U.H, d_DEM, geometry.xsz,
++					geometry.ysz, (double)pars.nodata_elevation, geometry.dx, geometry.dy);
++#endif
+ 		}
+ 
+ 		stats_collector.accumulate_mass();
+@@ -249,14 +277,19 @@ void lis::cuda::acc::Simulation::run
+ 
+ #ifdef PLAN23_MASS_AUDIT
+ 		if (getenv("PLAN23_AUDIT_DIR") != nullptr)
++		{
++			const char* rain_mode = rain.enabled()
++				? (states.rainfall == ON ? "uniform+dynamic" : "dynamic")
++				: (states.rainfall == ON ? "uniform" : "none");
+ 			lis::cuda::plan23::record_step((int)solver.itCount, solver.t,
+ 				(double)cuda::dt, "acc", "float", states.drychecking,
+-				pars.drain_nodata, "uniform",
+-				(double)rainfall_uniform.value,
++				pars.drain_nodata, rain_mode,
++				(double)rainfall_uniform.value, rain.enabled() ? 1 : 0,
+ 				stats_collector.instantaneous_mass(),
+ 				geometry.xsz, geometry.ysz,
+ 				(double)pars.nodata_elevation, geometry.dx, geometry.dy,
+ 				d_U.H, d_DEM);
++		}
+ #endif
+ 
+ 		stats_collector.accumulate_mass();
+diff --git a/source/cuda/plan23_audit.cu b/source/cuda/plan23_audit.cu
+index d5e5266..4b53a95 100644
+--- a/source/cuda/plan23_audit.cu
++++ b/source/cuda/plan23_audit.cu
+@@ -6,6 +6,8 @@
+ #include <cmath>
+ #include <algorithm>
+ #include <string>
++#include <cstdlib>
++#include <vector>
+ 
+ namespace lis {
+ namespace cuda {
+@@ -13,14 +15,65 @@ namespace plan23 {
+ 
+ static Accum* g_host = nullptr;
+ static FILE* g_csv = nullptr;
++static FILE* g_evcsv = nullptr;
+ static int g_verbose = 0;
+ static long long g_nsteps = 0;
+ static double g_min_dt = 1e30, g_max_dt = 0.0, g_max_r = 0.0;
+ static double g_cum_r_valid = 0.0, g_cum_r_all = 0.0;
+ static double g_before_valid = 0.0, g_before_nodata = 0.0;
+-static double g_after_drain_nodata = 0.0;
++static double g_after_drain_nodata = 0.0, g_after_drain_valid = 0.0;
++static bool g_have_after_drain = false;
+ static int g_xsz = 0, g_ysz = 0;
+ static double g_nodata = 0.0, g_dx = 0.0, g_dy = 0.0, g_dt = 0.0, g_dt_old = 0.0;
++static int g_iter = 0;
++static double g_t0 = 0.0;
++static double g_drain_ms_in = 0.0, g_drain_ms_out = 0.0;
++static const void* g_last_H = nullptr;
++static int g_last_H_n = 0;
++static int g_cell_steps = 0;
++static FILE* g_cellcsv = nullptr;
++static const void* g_prev_Qx = nullptr;
++static const void* g_prev_Qy = nullptr;
++static double g_rain_uniform_actual = 0.0, g_rain_dynamic_actual = 0.0;
++static double g_before_rain_valid = 0.0, g_before_dyn_valid = 0.0;
++
++// Running totals for the C++ side summary (PLAN23 §6.8).
++static double g_tot_rain_uniform = 0.0, g_tot_rain_dynamic = 0.0;
++static double g_tot_rain_expected = 0.0, g_tot_point = 0.0;
++static double g_tot_ext_valid = 0.0, g_tot_ext_all = 0.0;
++static double g_tot_drain = 0.0, g_tot_to_nodata = 0.0;
++static double g_tot_delta_valid = 0.0, g_tot_delta_all = 0.0;
++static double g_tot_clip_valid = 0.0, g_tot_clip_all = 0.0;
++static double g_tot_internal_div = 0.0, g_tot_mismatch_valid = 0.0;
++static double g_tot_ms_in = 0.0, g_tot_ms_out = 0.0;
++static double g_tot_dv_valid = 0.0, g_tot_dv_all = 0.0;
++
++// §6.6 event buffer: dry-check / clip / shared-face mismatch / NoData drain.
++static const unsigned long long EVENT_CAP = 100000ULL;
++static EventRec* g_evbuf = nullptr;
++static unsigned long long* g_evcount = nullptr;
++static int g_events_enabled = 1;
++static int g_nodata_events = 0;
++
++struct PendingRow {
++    bool has;
++    int iteration;
++    double t0, dt_old, dt_used;
++    char solver[16], precision[16], rain_mode[32];
++    int drycheck, drain_nodata;
++    double v_before, v_after, dV_valid, vn_before, vn_after;
++    double rain_uniform, rain_dynamic, rain_expected, rain_actual;
++    double point_vol, ext_valid, ext_all, drain_vol, to_nodata;
++    double delta_valid, clip_valid, internal_div, internal_mis;
++    double face_mis_all, face_mis_valid;
++    double ms_in, ms_out;
++    double r_valid, r_cum;
++    double delta_all, clip_all, ext_all_raw, r_all, r_cum_all;
++    unsigned long long n_dry_all, n_dry_valid, n_clip_all, n_clip_valid;
++    unsigned long long n_valid, n_nodata;
++    double v_all64, v_all32, v_diff, v_prec;
++};
++static PendingRow g_pending;
+ 
+ __device__ __forceinline__ double warp_sum(double v)
+ {
+@@ -122,9 +175,6 @@ __global__ void assess_kernel(const NUMERIC_TYPE* __restrict__ H,
+         NUMERIC_TYPE h0 = H[j * xsz + i];
+         NUMERIC_TYPE dV_raw = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
+         NUMERIC_TYPE cv = (NUMERIC_TYPE)(h0 * dx * dx);
+-        // Raw (pre-limiter) external boundary and valid->NoData face fluxes.
+-        // These must use the unmodified Q arrays; the limiter scaling below is
+-        // a numerical correction recorded separately in V_drycheck_delta.
+         double ext = 0.0;
+         if (i == 0) ext += (double)qx0;
+         if (i == xsz - 1) ext -= (double)qx1;
+@@ -158,7 +208,6 @@ __global__ void assess_kernel(const NUMERIC_TYPE* __restrict__ H,
+         double clip = 0.0;
+         bool clipped = false;
+         if (h_after < C(0.0)) { clipped = true; clip = (double)(-h_after) * cell_area; }
+-        // shared-face mismatch (each cell checks its east and south face once)
+         double mis_all = 0.0, mis_valid = 0.0;
+         if (i < xsz - 1)
+         {
+@@ -168,8 +217,6 @@ __global__ void assess_kernel(const NUMERIC_TYPE* __restrict__ H,
+             {
+                 double q = (double)qx1;
+                 bool dummy1, dummy2;
+-                double wl = dry ? (double)(-1.0) : 1.0; // placeholder overwritten below
+-                // recompute weights for both adjacent cells in a consistent way
+                 double w1 = cell_w(H, Qx, Qy, i, j, xsz, dt, drycheck, dx, &dummy1);
+                 double w2 = cell_w(H, Qx, Qy, i + 1, j, xsz, dt, drycheck, dx, &dummy2);
+                 double eff_l = (q > 0.0) ? q * w1 : q;
+@@ -191,7 +238,6 @@ __global__ void assess_kernel(const NUMERIC_TYPE* __restrict__ H,
+                 double w2 = cell_w(H, Qx, Qy, i, j + 1, xsz, dt, drycheck, dx, &dummy2);
+                 double eff_t = (q > 0.0) ? q * w1 : q;
+                 double eff_b = (q < 0.0) ? q * w2 : q;
+-                // top cell sees qy1 (south face, outflow if q>0); bottom sees qy0 (north, inflow if q>0)
+                 double m = dt * (eff_b - eff_t);
+                 mis_all += m;
+                 if (valid && vb) mis_valid += m;
+@@ -335,6 +381,316 @@ __global__ void face_kernel(const NUMERIC_TYPE* __restrict__ H,
+     }
+ }
+ 
++__device__ __forceinline__ void emit_event(EventRec* buf, unsigned long long* count,
++                                           unsigned long long cap, const EventRec& rec)
++{
++    unsigned long long idx = atomicAdd(count, 1ULL);
++    if (idx < cap) buf[idx] = rec;
++}
++
++// §6.6 per-cell / per-face event records (first EVENT_CAP triggered records).
++__global__ void events_kernel(const NUMERIC_TYPE* __restrict__ H,
++                              const NUMERIC_TYPE* __restrict__ DEM,
++                              const NUMERIC_TYPE* __restrict__ Qx,
++                              const NUMERIC_TYPE* __restrict__ Qy,
++                              int xsz, int ysz, double nodata, double dt, int drycheck,
++                              double dx, double dy, int iteration, double t0,
++                              EventRec* buf, unsigned long long* count,
++                              unsigned long long cap)
++{
++    double cell_area = dx * dy;
++    int total = xsz * ysz;
++    long long gtid = (long long)blockIdx.x * blockDim.x + threadIdx.x;
++    long long stride = (long long)gridDim.x * blockDim.x;
++    for (long long p = gtid; p < total; p += stride)
++    {
++        if (*count >= cap) return;
++        int i = (int)(p % xsz);
++        int j = (int)(p / xsz);
++        NUMERIC_TYPE qx0 = Qx[j * (xsz + 1) + i];
++        NUMERIC_TYPE qx1 = Qx[j * (xsz + 1) + i + 1];
++        NUMERIC_TYPE qy0 = Qy[j * (xsz + 1) + i];
++        NUMERIC_TYPE qy1 = Qy[(j + 1) * (xsz + 1) + i];
++        NUMERIC_TYPE h0 = H[j * xsz + i];
++        NUMERIC_TYPE qx0_raw = qx0, qx1_raw = qx1, qy0_raw = qy0, qy1_raw = qy1;
++        NUMERIC_TYPE dV_raw = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
++        NUMERIC_TYPE cv = (NUMERIC_TYPE)(h0 * dx * dx);
++        NUMERIC_TYPE dV_lim = dV_raw;
++        bool dry = false;
++        double w = 1.0;
++        if (drycheck && (cv + dV_raw < C(0.0)))
++        {
++            dry = true;
++            w = (double)(-cv / dV_raw);
++            if (qx0 < C(0.0)) qx0 *= (NUMERIC_TYPE)w;
++            if (qx1 > C(0.0)) qx1 *= (NUMERIC_TYPE)w;
++            if (qy0 < C(0.0)) qy0 *= (NUMERIC_TYPE)w;
++            if (qy1 > C(0.0)) qy1 *= (NUMERIC_TYPE)w;
++            dV_lim = (NUMERIC_TYPE)(dt * (qx0 - qx1 + qy0 - qy1));
++        }
++        NUMERIC_TYPE h_after_raw = h0 + dV_lim / (NUMERIC_TYPE)(dx * dx);
++        bool clipped = (h_after_raw < C(0.0));
++        if (dry || clipped)
++        {
++            EventRec rec;
++            memset(&rec, 0, sizeof(rec));
++            rec.kind = dry ? 1 : 2;
++            rec.iteration = iteration;
++            rec.t0 = t0;
++            rec.i = i; rec.j = j; rec.ni = -1; rec.nj = -1;
++            rec.h_before = (float)h0;
++            rec.h_after_raw = (float)h_after_raw;
++            rec.h_after = (float)(h_after_raw < C(0.0) ? C(0.0) : h_after_raw);
++            rec.dV_raw = (float)dV_raw;
++            rec.dV_lim = (float)dV_lim;
++            rec.wd_weight = (float)w;
++            rec.clip_volume = clipped ? (float)(-h_after_raw) * (float)cell_area : 0.0f;
++            rec.qx0_raw = (float)qx0_raw; rec.qx1_raw = (float)qx1_raw;
++            rec.qy0_raw = (float)qy0_raw; rec.qy1_raw = (float)qy1_raw;
++            rec.qx0_eff = (float)qx0; rec.qx1_eff = (float)qx1;
++            rec.qy0_eff = (float)qy0; rec.qy1_eff = (float)qy1;
++            emit_event(buf, count, cap, rec);
++        }
++        // shared-face mismatch events (east and south faces, each face once)
++        if (i < xsz - 1)
++        {
++            double q = (double)Qx[j * (xsz + 1) + i + 1];
++            bool d1, d2;
++            double w1 = cell_w(H, Qx, Qy, i, j, xsz, dt, drycheck, dx, &d1);
++            double w2 = cell_w(H, Qx, Qy, i + 1, j, xsz, dt, drycheck, dx, &d2);
++            double eff_l = (q > 0.0) ? q * w1 : q;
++            double eff_r = (q < 0.0) ? q * w2 : q;
++            double delta = dt * (eff_r - eff_l);
++            if ((w1 != 1.0 || w2 != 1.0) &&
++                fabs(delta) > 1e-12 * fmax(fabs(q), 1e-12))
++            {
++                EventRec rec;
++                memset(&rec, 0, sizeof(rec));
++                rec.kind = 3;
++                rec.iteration = iteration;
++                rec.t0 = t0;
++                rec.i = i; rec.j = j; rec.ni = i + 1; rec.nj = j;
++                rec.face_q_raw = (float)q;
++                rec.w_left = (float)w1;
++                rec.w_right = (float)w2;
++                rec.face_eff_left = (float)eff_l;
++                rec.face_eff_right = (float)eff_r;
++                rec.face_delta_m3 = (float)delta;
++                emit_event(buf, count, cap, rec);
++            }
++        }
++        if (j < ysz - 1)
++        {
++            double q = (double)Qy[(j + 1) * (xsz + 1) + i];
++            bool d1, d2;
++            double w1 = cell_w(H, Qx, Qy, i, j, xsz, dt, drycheck, dx, &d1);
++            double w2 = cell_w(H, Qx, Qy, i, j + 1, xsz, dt, drycheck, dx, &d2);
++            double eff_t = (q > 0.0) ? q * w1 : q;
++            double eff_b = (q < 0.0) ? q * w2 : q;
++            double delta = dt * (eff_b - eff_t);
++            if ((w1 != 1.0 || w2 != 1.0) &&
++                fabs(delta) > 1e-12 * fmax(fabs(q), 1e-12))
++            {
++                EventRec rec;
++                memset(&rec, 0, sizeof(rec));
++                rec.kind = 3;
++                rec.iteration = iteration;
++                rec.t0 = t0;
++                rec.i = i; rec.j = j; rec.ni = i; rec.nj = j + 1;
++                rec.face_q_raw = (float)q;
++                rec.w_left = (float)w1;
++                rec.w_right = (float)w2;
++                rec.face_eff_left = (float)eff_t;
++                rec.face_eff_right = (float)eff_b;
++                rec.face_delta_m3 = (float)delta;
++                emit_event(buf, count, cap, rec);
++            }
++        }
++    }
++}
++
++__global__ void nodata_events_kernel(const NUMERIC_TYPE* __restrict__ H,
++                                     const NUMERIC_TYPE* __restrict__ DEM,
++                                     int xsz, int ysz, double nodata,
++                                     double cell_area, int iteration, double t0,
++                                     EventRec* buf, unsigned long long* count,
++                                     unsigned long long cap)
++{
++    int total = xsz * ysz;
++    long long gtid = (long long)blockIdx.x * blockDim.x + threadIdx.x;
++    long long stride = (long long)gridDim.x * blockDim.x;
++    for (long long p = gtid; p < total; p += stride)
++    {
++        if (*count >= cap) return;
++        double z = (double)DEM[p];
++        if (fabs(z - nodata) < 1e-6)
++        {
++            double h = (double)H[p];
++            if (h > 0.0)
++            {
++                EventRec rec;
++                memset(&rec, 0, sizeof(rec));
++                rec.kind = 4;
++                rec.iteration = iteration;
++                rec.t0 = t0;
++                rec.i = (int)(p % xsz);
++                rec.j = (int)(p / xsz);
++                rec.ni = -1; rec.nj = -1;
++                rec.h_before = (float)h;
++                rec.nodata_volume = (float)(h * cell_area);
++                emit_event(buf, count, cap, rec);
++            }
++        }
++    }
++}
++
++struct CellStep {
++    int iteration;
++    double t0;
++    std::vector<float> rows;
++};
++static CellStep g_last_cell;
++static std::vector<CellStep> g_cell_ring;
++static const size_t CELL_RING_MAX = 8;
++
++static void dump_cells_host(const void* H, const void* DEM, const void* Qx,
++                            const void* Qy, int xsz, int ysz, double nodata,
++                            double dt, int drycheck, double dx, double dy,
++                            int iteration, double t0)
++{
++    // Host-side per-cell dump for small synthetic cases only (PLAN23 §6.6).
++    // Keeps the last PLAN23_AUDIT_CELL_STEPS steps in memory (rolling ring).
++    if (g_cell_steps <= 0 || g_cellcsv == nullptr) return;
++    int total = xsz * ysz;
++    std::vector<float> hH((size_t)total), hDEM((size_t)total);
++    std::vector<float> hQx((size_t)xsz * (ysz + 1)), hQy((size_t)(xsz + 1) * ysz);
++    cuda::sync();
++    cudaMemcpy(hH.data(), H, (size_t)total * sizeof(float), cudaMemcpyDeviceToHost);
++    cudaMemcpy(hDEM.data(), DEM, (size_t)total * sizeof(float), cudaMemcpyDeviceToHost);
++    cudaMemcpy(hQx.data(), Qx, (size_t)xsz * (ysz + 1) * sizeof(float),
++               cudaMemcpyDeviceToHost);
++    cudaMemcpy(hQy.data(), Qy, (size_t)(xsz + 1) * ysz * sizeof(float),
++               cudaMemcpyDeviceToHost);
++    double cell_area = dx * dy;
++    CellStep cs;
++    cs.iteration = iteration; cs.t0 = t0;
++    cs.rows.reserve((size_t)total * 24);
++    for (int j = 0; j < ysz; j++)
++        for (int i = 0; i < xsz; i++)
++        {
++            int p = j * xsz + i;
++            bool valid = fabs((double)hDEM[p] - nodata) >= 1e-6;
++            double qx0 = (double)hQx[j * xsz + i];
++            double qx1 = (double)hQx[j * xsz + i + 1];
++            double qy0 = (double)hQy[j * (xsz + 1) + i];
++            double qy1 = (double)hQy[(j + 1) * (xsz + 1) + i];
++            double h0 = (double)hH[p];
++            double dV_raw = dt * (qx0 - qx1 + qy0 - qy1);
++            double cv = h0 * cell_area;
++            double dV_lim = dV_raw;
++            bool dry = false;
++            double w = 1.0;
++            int nfaces = 0;
++            if (drycheck && (cv + dV_raw < 0.0))
++            {
++                dry = true;
++                w = -cv / dV_raw;
++                if (qx0 < 0.0) { qx0 *= w; nfaces++; }
++                if (qx1 > 0.0) { qx1 *= w; nfaces++; }
++                if (qy0 < 0.0) { qy0 *= w; nfaces++; }
++                if (qy1 > 0.0) { qy1 *= w; nfaces++; }
++                dV_lim = dt * (qx0 - qx1 + qy0 - qy1);
++            }
++            double h_raw = h0 + dV_lim / cell_area;
++            bool clipped = (h_raw < 0.0);
++            double h_after = clipped ? 0.0 : h_raw;
++            float row[24] = {
++                (float)iteration, (float)t0, (float)i, (float)j,
++                valid ? 1.0f : 0.0f, (float)h0, (float)h_raw, (float)h_after,
++                (float)dV_raw, (float)dV_lim, (float)w,
++                (float)qx0, (float)qx1, (float)qy0, (float)qy1,
++                hQx[j * xsz + i], hQx[j * xsz + i + 1],
++                hQy[j * (xsz + 1) + i], hQy[(j + 1) * (xsz + 1) + i],
++                clipped ? (float)((-h_raw) * cell_area) : 0.0f,
++                dry ? 1.0f : 0.0f, clipped ? 1.0f : 0.0f, (float)nfaces,
++                dry ? 1.0f : 0.0f
++            };
++            for (int k = 0; k < 24; k++) cs.rows.push_back(row[k]);
++        }
++    // Keep the most recent step as fallback, and up to g_cell_steps triggered
++    // steps (dry-check or clip occurred) for the §6.6 per-cell record.
++    bool triggered = false;
++    for (size_t r = 20; r < cs.rows.size(); r += 24)
++        if (cs.rows[r] != 0.0f || cs.rows[r + 1] != 0.0f) { triggered = true; break; }
++    g_last_cell = cs;
++    if (triggered)
++    {
++        g_cell_ring.push_back(std::move(cs));
++        while (g_cell_ring.size() > (size_t)g_cell_steps)
++            g_cell_ring.erase(g_cell_ring.begin());
++        while (g_cell_ring.size() > CELL_RING_MAX)
++            g_cell_ring.erase(g_cell_ring.begin());
++    }
++}
++
++static void write_cell_ring()
++{
++    if (!g_cellcsv) return;
++    std::vector<CellStep> steps = g_cell_ring;
++    bool have_last = false;
++    for (const CellStep& cs : steps)
++        if (!g_last_cell.rows.empty() && cs.iteration == g_last_cell.iteration)
++            have_last = true;
++    if (!g_last_cell.rows.empty() && !have_last) steps.push_back(g_last_cell);
++    for (const CellStep& cs : steps)
++    {
++        for (size_t r = 0; r + 24 <= cs.rows.size(); r += 24)
++        {
++            const float* v = &cs.rows[r];
++            fprintf(g_cellcsv,
++                "%d,%.9g,%d,%d,%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,"
++                "%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%d\n",
++                (int)v[0], (double)v[1], (int)v[2], (int)v[3], (int)v[4],
++                (double)v[5], (double)v[6], (double)v[7], (double)v[8],
++                (double)v[9], (double)v[10], (double)v[11], (double)v[12],
++                (double)v[13], (double)v[14], (double)v[15], (double)v[16],
++                (double)v[17], (double)v[18], (double)v[19], (double)v[20],
++                (double)v[21], (double)v[22], (int)v[23]);
++        }
++    }
++    fflush(g_cellcsv);
++    g_cell_ring.clear();
++    g_last_cell.rows.clear(); g_last_cell.iteration = -1; g_last_cell.t0 = 0.0;
++}
++
++static void flush_pending(double dt_next)
++{
++    if (!g_pending.has) return;
++    PendingRow& p = g_pending;
++    if (dt_next < 0.0) dt_next = p.dt_used;  // last step: no next dt yet
++    if (g_csv)
++    {
++        fprintf(g_csv,
++            "%d,%.9g,%.9g,%.9g,%.9g,%.9g,%s,%s,%d,%d,%s,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%.12g,%llu,%llu,%llu,%llu,%llu,%llu,%.12g,%.12g,%.12g,%.12g\n",
++            p.iteration, p.t0, p.dt_old, p.dt_used, p.t0 + p.dt_used, dt_next,
++            p.solver, p.precision, p.drycheck, p.drain_nodata, p.rain_mode,
++            p.v_before, p.v_after, p.dV_valid, p.vn_before, p.vn_after,
++            p.rain_uniform, p.rain_dynamic, p.rain_expected, p.rain_actual,
++            p.point_vol, p.ext_valid, p.ext_valid, p.drain_vol,
++            p.to_nodata, p.delta_valid, p.clip_valid,
++            p.internal_div, p.internal_mis,
++            p.face_mis_all, p.face_mis_valid,
++            p.ms_in, p.ms_out,
++            p.r_valid, p.r_cum,
++            p.delta_all, p.clip_all, p.ext_all_raw, p.r_all, p.r_cum_all,
++            p.n_dry_all, p.n_dry_valid, p.n_clip_all, p.n_clip_valid,
++            p.n_valid, p.n_nodata,
++            p.v_all64, p.v_all32, p.v_diff, p.v_prec);
++        if ((g_nsteps % 5000) == 0) fflush(g_csv);
++    }
++    p.has = false;
++}
++
+ void init_host(const char* outdir, int verbose, int xsz, int ysz,
+                double dx, double dy, double nodata)
+ {
+@@ -349,25 +705,110 @@ void init_host(const char* outdir, int verbose, int xsz, int ysz,
+     else
+     {
+         fprintf(g_csv,
+-            "iteration,t0_s,dt_old_s,dt_used_s,t1_s,solver,precision,drychecking,drain_nodata,rain_mode,"
++            "iteration,t0_s,dt_old_s,dt_used_s,t1_s,dt_next_s,solver,precision,drychecking,"
++            "drain_nodata,rain_mode,"
+             "V_valid_before,V_valid_after,dV_valid_storage,V_nodata_before,V_nodata_after,"
+-            "V_rain_actual,V_point_source_net,V_external_boundary_net_valid,V_nodata_drain,"
+-            "V_valid_to_nodata_net,V_drycheck_delta,V_negative_clip_correction,"
+-            "V_face_mismatch_all,V_face_mismatch_valid,R_step,R_cumulative,"
+-            "V_drycheck_delta_all,V_negative_clip_correction_all,V_external_boundary_net_all,"
+-            "R_step_all,R_cumulative_all,n_drycheck,n_drycheck_valid,n_clip,n_clip_valid,"
+-            "n_valid,n_nodata,V_all_fp64,V_all_fp32,volume_fp64_minus_fp32\n");
++            "V_rain_uniform_actual,V_rain_dynamic_actual,V_rain_expected,V_rain_actual,"
++            "V_point_source_net,V_external_boundary_net,V_external_boundary_net_valid,"
++            "V_nodata_drain,V_valid_to_nodata_net,V_drycheck_delta,"
++            "V_negative_clip_correction,V_internal_divergence_sum,"
++            "V_internal_face_mismatch,V_face_mismatch_all,V_face_mismatch_valid,"
++            "V_massstats_in,V_massstats_out,R_step,R_cumulative,"
++            "V_drycheck_delta_all,V_negative_clip_correction_all,"
++            "V_external_boundary_net_all,R_step_all,R_cumulative_all,"
++            "n_drycheck,n_drycheck_valid,n_clip,n_clip_valid,n_valid,n_nodata,"
++            "V_all_fp64,V_all_fp32,volume_fp64_minus_fp32,V_reduction_precision_delta\n");
++    }
++    const char* ev = getenv("PLAN23_AUDIT_EVENTS");
++    g_events_enabled = (ev == nullptr) ? 1 : (atoi(ev) != 0);
++    const char* nev = getenv("PLAN23_AUDIT_NODATA_EVENTS");
++    g_nodata_events = (nev == nullptr) ? 0 : (atoi(nev) != 0);
++    const char* ncs = getenv("PLAN23_AUDIT_CELL_STEPS");
++    g_cell_steps = (ncs == nullptr) ? 0 : atoi(ncs);
++    if (g_cell_steps > 0)
++    {
++        std::string cp = std::string(outdir ? outdir : ".") + "/plan23_mass_cells.csv";
++        g_cellcsv = fopen(cp.c_str(), "w");
++        if (g_cellcsv)
++            fprintf(g_cellcsv,
++                "iteration,t0_s,i,j,valid,h_before,h_raw,h_after,dV_raw,dV_lim,"
++                "wd_weight,qx0_eff,qx1_eff,qy0_eff,qy1_eff,"
++                "qx0_raw,qx1_raw,qy0_raw,qy1_raw,clip_volume,dry_flag,clip_flag,"
++                "n_faces_limited,dry\n");
++    }
++    g_last_H = nullptr; g_last_H_n = 0;
++    g_cell_ring.clear();
++    if (g_events_enabled)
++    {
++        if (g_evbuf == nullptr)
++            cudaMallocManaged((void**)&g_evbuf, EVENT_CAP * sizeof(EventRec));
++        if (g_evcount == nullptr)
++            cudaMallocManaged((void**)&g_evcount, sizeof(unsigned long long));
++        memset(g_evbuf, 0, EVENT_CAP * sizeof(EventRec));
++        *g_evcount = 0;
++        std::string evp = std::string(outdir ? outdir : ".") + "/plan23_mass_events.csv";
++        g_evcsv = fopen(evp.c_str(), "w");
++        if (g_evcsv)
++        {
++            fprintf(g_evcsv,
++                "kind,iteration,t0_s,i,j,ni,nj,h_before,h_after_raw,h_after,"
++                "dV_raw,dV_lim,wd_weight,clip_volume,face_q_raw,"
++                "face_eff_left,face_eff_right,face_delta_m3,w_left,w_right,"
++                "nodata_volume,qx0_raw,qx1_raw,qy0_raw,qy1_raw,"
++                "qx0_eff,qx1_eff,qy0_eff,qy1_eff\n");
++        }
+     }
+     g_nsteps = 0;
+     g_min_dt = 1e30; g_max_dt = 0.0; g_max_r = 0.0;
+     g_cum_r_valid = 0.0; g_cum_r_all = 0.0;
+     g_before_valid = 0.0; g_before_nodata = 0.0;
+-    g_after_drain_nodata = 0.0;
++    g_after_drain_nodata = 0.0; g_after_drain_valid = 0.0;
++    g_have_after_drain = false;
++    g_rain_uniform_actual = 0.0; g_rain_dynamic_actual = 0.0;
++    g_before_rain_valid = 0.0; g_before_dyn_valid = 0.0;
++    g_tot_rain_uniform = 0.0; g_tot_rain_dynamic = 0.0;
++    g_tot_rain_expected = 0.0; g_tot_point = 0.0;
++    g_tot_ext_valid = 0.0; g_tot_ext_all = 0.0;
++    g_tot_drain = 0.0; g_tot_to_nodata = 0.0;
++    g_tot_delta_valid = 0.0; g_tot_delta_all = 0.0;
++    g_tot_clip_valid = 0.0; g_tot_clip_all = 0.0;
++    g_tot_internal_div = 0.0; g_tot_mismatch_valid = 0.0;
++    g_tot_ms_in = 0.0; g_tot_ms_out = 0.0;
++    g_tot_dv_valid = 0.0; g_tot_dv_all = 0.0;
++    g_pending.has = false;
+     if (verbose) printf("PLAN23 audit: writing %s\n", csvp.c_str());
+ }
+ 
++static void write_event_csv()
++{
++    if (!g_evcsv || !g_evbuf || !g_evcount) return;
++    cuda::sync();
++    unsigned long long total = *g_evcount;
++    unsigned long long n = total < EVENT_CAP ? total : EVENT_CAP;
++    for (unsigned long long k = 0; k < n; k++)
++    {
++        const EventRec& r = g_evbuf[k];
++        const char* kind = r.kind == 1 ? "dry" : r.kind == 2 ? "clip" :
++                           r.kind == 3 ? "face_mismatch" : "nodata_drain";
++        fprintf(g_evcsv,
++            "%s,%d,%.9g,%d,%d,%d,%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,"
++            "%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,"
++            "%.9g,%.9g,%.9g,%.9g\n",
++            kind, r.iteration, r.t0, r.i, r.j, r.ni, r.nj,
++            r.h_before, r.h_after_raw, r.h_after, r.dV_raw, r.dV_lim,
++            r.wd_weight, r.clip_volume, r.face_q_raw, r.face_eff_left,
++            r.face_eff_right, r.face_delta_m3, r.w_left, r.w_right,
++            r.nodata_volume, r.qx0_raw, r.qx1_raw, r.qy0_raw, r.qy1_raw,
++            r.qx0_eff, r.qx1_eff, r.qy0_eff, r.qy1_eff);
++    }
++    fflush(g_evcsv);
++    fclose(g_evcsv);
++    g_evcsv = nullptr;
++}
++
+ void finish_host(int verbose)
+ {
++    flush_pending(-1.0);
+     if (g_csv)
+     {
+         fprintf(stderr,
+@@ -377,6 +818,84 @@ void finish_host(int verbose)
+         fclose(g_csv);
+         g_csv = nullptr;
+     }
++    write_cell_ring();
++    if (g_cellcsv)
++    {
++        fflush(g_cellcsv);
++        fclose(g_cellcsv);
++        g_cellcsv = nullptr;
++    }
++    if (g_last_H != nullptr && g_last_H_n > 0)
++    {
++        std::string hp = std::string(getenv("PLAN23_AUDIT_DIR") ? getenv("PLAN23_AUDIT_DIR") : ".")
++                         + "/plan23_final_H.f32";
++        FILE* hf = fopen(hp.c_str(), "wb");
++        if (hf)
++        {
++            cuda::sync();
++            std::vector<float> host((size_t)g_last_H_n);
++            cudaMemcpy(host.data(), g_last_H, (size_t)g_last_H_n * sizeof(float),
++                       cudaMemcpyDeviceToHost);
++            fwrite(host.data(), sizeof(float), (size_t)g_last_H_n, hf);
++            fclose(hf);
++        }
++    }
++    if (g_events_enabled && g_evcount)
++    {
++        fprintf(stderr, "PLAN23_AUDIT_EVENTS total=%llu written=%llu\n",
++                *g_evcount, (*g_evcount < EVENT_CAP) ? *g_evcount : EVENT_CAP);
++        write_event_csv();
++    }
++    // C++ side summary (augmented by scripts/23_02_mass_products.py afterwards).
++    std::string sump = std::string(getenv("PLAN23_AUDIT_DIR") ? getenv("PLAN23_AUDIT_DIR") : ".")
++                       + "/plan23_mass_summary_cpp.json";
++    FILE* sf = fopen(sump.c_str(), "w");
++    if (sf)
++    {
++        fprintf(sf,
++            "{\n"
++            "  \"source\": \"plan23_audit.cu finish_host\",\n"
++            "  \"steps\": %lld,\n"
++            "  \"min_dt_s\": %.12g,\n"
++            "  \"max_dt_s\": %.12g,\n"
++            "  \"cum_R_valid_m3\": %.12g,\n"
++            "  \"cum_R_all_m3\": %.12g,\n"
++            "  \"max_abs_R_step_m3\": %.12g,\n"
++            "  \"dt_next_last_s\": -1.0,\n"
++            "  \"totals\": {\n"
++            "    \"dV_valid_storage\": %.12g,\n"
++            "    \"dV_all_storage\": %.12g,\n"
++            "    \"V_rain_uniform_actual\": %.12g,\n"
++            "    \"V_rain_dynamic_actual\": %.12g,\n"
++            "    \"V_rain_expected\": %.12g,\n"
++            "    \"V_point_source_net\": %.12g,\n"
++            "    \"V_external_boundary_net_valid\": %.12g,\n"
++            "    \"V_external_boundary_net_all\": %.12g,\n"
++            "    \"V_nodata_drain\": %.12g,\n"
++            "    \"V_valid_to_nodata_net\": %.12g,\n"
++            "    \"V_drycheck_delta\": %.12g,\n"
++            "    \"V_drycheck_delta_all\": %.12g,\n"
++            "    \"V_negative_clip_correction\": %.12g,\n"
++            "    \"V_negative_clip_correction_all\": %.12g,\n"
++            "    \"V_internal_divergence_sum\": %.12g,\n"
++            "    \"V_internal_face_mismatch\": %.12g,\n"
++            "    \"V_massstats_in\": %.12g,\n"
++            "    \"V_massstats_out\": %.12g\n"
++            "  },\n"
++            "  \"events\": {\"total\": %llu, \"written\": %llu, \"cap\": %llu}\n"
++            "}\n",
++            g_nsteps, g_min_dt, g_max_dt, g_cum_r_valid, g_cum_r_all, g_max_r,
++            g_tot_dv_valid, g_tot_dv_all,
++            g_tot_rain_uniform, g_tot_rain_dynamic, g_tot_rain_expected,
++            g_tot_point, g_tot_ext_valid, g_tot_ext_all, g_tot_drain,
++            g_tot_to_nodata, g_tot_delta_valid, g_tot_delta_all,
++            g_tot_clip_valid, g_tot_clip_all, g_tot_internal_div,
++            g_tot_mismatch_valid, g_tot_ms_in, g_tot_ms_out,
++            g_evcount ? *g_evcount : 0ULL,
++            (g_evcount && *g_evcount < EVENT_CAP) ? *g_evcount : EVENT_CAP,
++            EVENT_CAP);
++        fclose(sf);
++    }
+     if (verbose) printf("PLAN23 audit: finished %lld steps\n", g_nsteps);
+ }
+ 
+@@ -394,6 +913,18 @@ static void run_vol(const void* H, const void* DEM, int xsz, int ysz,
+ 
+ void set_dt(double dt) { g_dt = dt; }
+ 
++void set_step_info(int iteration, double t0)
++{
++    g_iter = iteration;
++    g_t0 = t0;
++}
++
++void set_dt_next(double dt)
++{
++    flush_pending(dt);
++    g_dt = dt;
++}
++
+ void begin_step(const void* H, const void* DEM, int xsz, int ysz,
+                 double nodata, double dx, double dy)
+ {
+@@ -401,11 +932,12 @@ void begin_step(const void* H, const void* DEM, int xsz, int ysz,
+     if (g_host == nullptr) return;
+     memset(g_host, 0, sizeof(Accum));
+     g_dt_old = g_dt;
+-    g_dt_old = g_dt;
++    g_rain_uniform_actual = 0.0;
++    g_rain_dynamic_actual = 0.0;
++    g_have_after_drain = false;
++    g_drain_ms_in = 0.0; g_drain_ms_out = 0.0;
+     if (g_nsteps == 0)
+     {
+-        // first step: compute initial volumes. Later steps reuse the after-volume
+-        // of the previous step (H is unchanged between record and next begin_step).
+         run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
+         g_before_valid = g_host->vol_valid;
+         g_before_nodata = g_host->vol_nodata;
+@@ -425,53 +957,138 @@ void capture_after_drain(const void* H, const void* DEM, int xsz, int ysz,
+                              xsz * ysz, nodata, dx * dy, g_host);
+     cuda::sync();
+     g_after_drain_nodata = g_host->vol_nodata;
++    g_after_drain_valid = g_host->vol_valid;
++    g_have_after_drain = true;
+     g_host->vol_valid = 0.0;
+     g_host->vol_nodata = 0.0;
+     g_host->vol_all_f32 = 0.0;
+ }
+ 
++void capture_dynamic_rain_before(const void* H, const void* DEM, int xsz, int ysz,
++                                 double nodata, double dx, double dy)
++{
++    if (g_host == nullptr) return;
++    run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++    g_before_dyn_valid = g_host->vol_valid;
++}
++
++void capture_dynamic_rain_after(const void* H, const void* DEM, int xsz, int ysz,
++                                double nodata, double dx, double dy)
++{
++    if (g_host == nullptr) return;
++    run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++    g_rain_dynamic_actual = g_host->vol_valid - g_before_dyn_valid;
++}
++
++void capture_massstats(const MassStats* dev)
++{
++    if (g_host == nullptr || dev == nullptr) return;
++    MassStats ms;
++    cudaMemcpy(&ms, dev, sizeof(MassStats), cudaMemcpyDeviceToHost);
++    g_drain_ms_in = (double)ms.in;
++    g_drain_ms_out = (double)ms.out;
++}
++
++void capture_rain_before(const void* H, const void* DEM, int xsz, int ysz,
++                         double nodata, double dx, double dy)
++{
++    if (g_host == nullptr) return;
++    if (g_have_after_drain)
++    {
++        g_before_rain_valid = g_after_drain_valid;
++    }
++    else
++    {
++        run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++        g_before_rain_valid = g_host->vol_valid;
++    }
++}
++
++void capture_rain_after(const void* H, const void* DEM, int xsz, int ysz,
++                        double nodata, double dx, double dy)
++{
++    if (g_host == nullptr) return;
++    run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++    g_rain_uniform_actual = g_host->vol_valid - g_before_rain_valid;
++}
++
++void events_nodata_before_drain(const void* H, const void* DEM, int xsz, int ysz,
++                                double nodata, double dx, double dy)
++{
++    if (!g_events_enabled || !g_nodata_events || g_evbuf == nullptr || g_evcount == nullptr)
++        return;
++    if (*g_evcount >= EVENT_CAP) return;
++    nodata_events_kernel<<<256, 256>>>((const NUMERIC_TYPE*)H, (const NUMERIC_TYPE*)DEM,
++                                       xsz, ysz, nodata, dx * dy, g_iter, g_t0,
++                                       g_evbuf, g_evcount, EVENT_CAP);
++    cuda::sync();
++}
++
+ void assess_step(const void* H, const void* DEM, const void* Qx, const void* Qy,
+                  int xsz, int ysz, double nodata, double dx, double dy,
+                  double dt, int drycheck)
+ {
+     if (g_host == nullptr) return;
++    g_prev_Qx = Qx; g_prev_Qy = Qy;
+     assess_kernel<<<256, 256>>>((const NUMERIC_TYPE*)H, (const NUMERIC_TYPE*)DEM,
+                                 (const NUMERIC_TYPE*)Qx, (const NUMERIC_TYPE*)Qy,
+                                 xsz, ysz, nodata, dt, drycheck, dx, dy, g_host);
+     cuda::sync();
++    if (g_events_enabled && g_evbuf && g_evcount && *g_evcount < EVENT_CAP &&
++        (g_host->n_dry_all > 0 || g_host->n_clip_all > 0))
++    {
++        events_kernel<<<256, 256>>>((const NUMERIC_TYPE*)H, (const NUMERIC_TYPE*)DEM,
++                                    (const NUMERIC_TYPE*)Qx, (const NUMERIC_TYPE*)Qy,
++                                    xsz, ysz, nodata, dt, drycheck, dx, dy,
++                                    g_iter, g_t0, g_evbuf, g_evcount, EVENT_CAP);
++        cuda::sync();
++    }
++    dump_cells_host(H, DEM, Qx, Qy, xsz, ysz, nodata, dt, drycheck, dx, dy,
++                    g_iter, g_t0);
+ }
+ 
+ void record_step(int iteration, double t0, double dt_used,
+                  const char* solver, const char* precision,
+                  int drycheck, int drain_nodata, const char* rain_mode,
+-                 double rain_rate_m_s, const MassStats* instant_dev,
++                 double rain_rate_m_s, int dynamic_rain,
++                 const MassStats* instant_dev,
+                  int xsz, int ysz, double nodata, double dx, double dy,
+                  const void* H, const void* DEM)
+ {
+     if (g_host == nullptr) return;
+     run_vol(H, DEM, xsz, ysz, nodata, dx, dy);
++    g_last_H = H;
++    g_last_H_n = xsz * ysz;
+     double v_after = g_host->vol_valid;
+     double vn_after = g_host->vol_nodata;
+     double vf_after = g_host->vol_all_f32;
+     double v_before = g_before_valid;
+     double vn_before = g_before_nodata;
+     Accum s = *g_host;
+-    double rain_vol = rain_rate_m_s * dt_used * (double)s.n_valid * dx * dy;
+-    double point_vol = 0.0;
++    double cell_area = dx * dy;
++    double rain_expected = rain_rate_m_s * dt_used * (double)s.n_valid * cell_area;
++    double rain_uniform = g_rain_uniform_actual;
++    double rain_dynamic = g_rain_dynamic_actual;
++    double rain_actual = rain_uniform + rain_dynamic;
++    double point_vol = 0.0, ms_in = 0.0, ms_out = 0.0;
+     if (instant_dev != nullptr)
+     {
+         MassStats ms;
+         cudaMemcpy(&ms, instant_dev, sizeof(MassStats), cudaMemcpyDeviceToHost);
+-        point_vol = ((double)ms.in - (double)ms.out) * dt_used;
++        ms_in = (double)ms.in * dt_used;
++        ms_out = (double)ms.out * dt_used;
++        point_vol = ms_in - ms_out;
+     }
++    double ms_in_total = ms_in + g_drain_ms_in * dt_used;
++    double ms_out_total = ms_out + g_drain_ms_out * dt_used;
+     double drain_vol = drain_nodata ? std::max(0.0, g_before_nodata - g_after_drain_nodata) : 0.0;
+     double dV_valid = v_after - v_before;
+     double dV_all = (v_after + vn_after) - (v_before + vn_before);
+     double delta_valid = s.dV_lim_valid - s.dV_raw_valid;
+     double delta_all = s.dV_lim_all - s.dV_raw_all;
+-    double r_valid = dV_valid - rain_vol - point_vol - s.ext_raw_valid
++    double r_valid = dV_valid - rain_actual - point_vol - s.ext_raw_valid
+                      + s.to_nodata_raw - delta_valid - s.clip_valid;
+-    double r_all = dV_all - rain_vol - point_vol - s.ext_raw_all
++    double r_all = dV_all - rain_actual - point_vol - s.ext_raw_all
+                    + drain_vol - delta_all - s.clip_all;
+     g_before_valid = v_after;
+     g_before_nodata = vn_after;
+@@ -481,30 +1098,72 @@ void record_step(int iteration, double t0, double dt_used,
+     g_min_dt = std::min(g_min_dt, dt_used);
+     g_max_dt = std::max(g_max_dt, dt_used);
+     g_max_r = std::max(g_max_r, fabs(r_valid));
+-    if (g_csv)
+-    {
+-        fprintf(g_csv,
+-            "%d,%.9g,%.9g,%.9g,%.9g,%s,%s,%d,%d,%s,"
+-            "%.12g,%.12g,%.12g,%.12g,%.12g,"
+-            "%.12g,%.12g,%.12g,%.12g,"
+-            "%.12g,%.12g,%.12g,"
+-            "%.12g,%.12g,%.12g,%.12g,"
+-            "%.12g,%.12g,%.12g,"
+-            "%.12g,%.12g,%llu,%llu,%llu,%llu,%llu,%llu,"
+-            "%.12g,%.12g,%.12g\n",
+-            iteration, t0, g_dt_old, dt_used, t0 + dt_used, solver, precision,
+-            drycheck, drain_nodata, rain_mode,
+-            v_before, v_after, dV_valid, vn_before, vn_after,
+-            rain_vol, point_vol, s.ext_raw_valid, drain_vol,
+-            s.to_nodata_raw, delta_valid, s.clip_valid,
+-            s.face_mismatch, s.face_mismatch_valid, r_valid, g_cum_r_valid,
+-            delta_all, s.clip_all, s.ext_raw_all,
+-            r_all, g_cum_r_all,
+-            s.n_dry_all, s.n_dry_valid, s.n_clip_all, s.n_clip_valid,
+-            s.n_valid, s.n_nodata,
+-            v_after + vn_after, vf_after, (v_after + vn_after) - vf_after);
+-        if ((g_nsteps % 5000) == 0) fflush(g_csv);
+-    }
++    g_tot_rain_uniform += rain_uniform;
++    g_tot_rain_dynamic += rain_dynamic;
++    g_tot_rain_expected += rain_expected;
++    g_tot_point += point_vol;
++    g_tot_ext_valid += s.ext_raw_valid;
++    g_tot_ext_all += s.ext_raw_all;
++    g_tot_drain += drain_vol;
++    g_tot_to_nodata += s.to_nodata_raw;
++    g_tot_delta_valid += delta_valid;
++    g_tot_delta_all += delta_all;
++    g_tot_clip_valid += s.clip_valid;
++    g_tot_clip_all += s.clip_all;
++    g_tot_internal_div += s.dV_lim_valid;
++    g_tot_mismatch_valid += s.face_mismatch_valid;
++    g_tot_ms_in += ms_in_total;
++    g_tot_ms_out += ms_out_total;
++    g_tot_dv_valid += dV_valid;
++    g_tot_dv_all += dV_all;
++    // Fill pending row; dt_next is written by the next step's set_dt_next().
++    PendingRow& p = g_pending;
++    p.has = true;
++    p.iteration = iteration;
++    p.t0 = t0;
++    p.dt_old = g_dt_old;
++    p.dt_used = dt_used;
++    snprintf(p.solver, sizeof(p.solver), "%s", solver);
++    snprintf(p.precision, sizeof(p.precision), "%s", precision);
++    snprintf(p.rain_mode, sizeof(p.rain_mode), "%s", rain_mode);
++    p.drycheck = drycheck;
++    p.drain_nodata = drain_nodata;
++    p.v_before = v_before; p.v_after = v_after; p.dV_valid = dV_valid;
++    p.vn_before = vn_before; p.vn_after = vn_after;
++    p.rain_uniform = rain_uniform;
++    p.rain_dynamic = rain_dynamic;
++    p.rain_expected = rain_expected;
++    p.rain_actual = rain_actual;
++    p.point_vol = point_vol;
++    p.ext_valid = s.ext_raw_valid;
++    p.ext_all = s.ext_raw_all;
++    p.drain_vol = drain_vol;
++    p.to_nodata = s.to_nodata_raw;
++    p.delta_valid = delta_valid;
++    p.clip_valid = s.clip_valid;
++    p.internal_div = s.dV_lim_valid;
++    p.internal_mis = s.face_mismatch_valid;
++    p.face_mis_all = s.face_mismatch;
++    p.face_mis_valid = s.face_mismatch_valid;
++    p.ms_in = ms_in_total;
++    p.ms_out = ms_out_total;
++    p.r_valid = r_valid;
++    p.r_cum = g_cum_r_valid;
++    p.delta_all = delta_all;
++    p.clip_all = s.clip_all;
++    p.ext_all_raw = s.ext_raw_all;
++    p.r_all = r_all;
++    p.r_cum_all = g_cum_r_all;
++    p.n_dry_all = s.n_dry_all;
++    p.n_dry_valid = s.n_dry_valid;
++    p.n_clip_all = s.n_clip_all;
++    p.n_clip_valid = s.n_clip_valid;
++    p.n_valid = s.n_valid;
++    p.n_nodata = s.n_nodata;
++    p.v_all64 = v_after + vn_after;
++    p.v_all32 = vf_after;
++    p.v_diff = p.v_all64 - p.v_all32;
++    p.v_prec = p.v_all64 - p.v_all32;
+ }
+ 
+ void assess_current(const void* H, const void* DEM, const void* Qx, const void* Qy,
+diff --git a/source/cuda/plan23_audit.cuh b/source/cuda/plan23_audit.cuh
+index 28e0d08..84a3ebd 100644
+--- a/source/cuda/plan23_audit.cuh
++++ b/source/cuda/plan23_audit.cuh
+@@ -1,47 +1,78 @@
+-#pragma once
+-#include <cuda_runtime.h>
+-#include "stats.h"
+-
+-// PLAN23 per-internal-step mass audit (compile with -DPLAN23_MASS_AUDIT; runtime
+-// enable with env PLAN23_AUDIT_DIR=<dir>). Read-only: never modifies H, Qx, Qy,
+-// dt, boundary or solver physics.
+-
+-namespace lis {
+-namespace cuda {
+-namespace plan23 {
+-
+-struct Accum {
+-    double dV_raw_all, dV_lim_all, clip_all;
+-    double dV_raw_valid, dV_lim_valid, clip_valid;
+-    double ext_raw_all, ext_raw_valid;
+-    double to_nodata_raw;
+-    double face_mismatch, face_mismatch_valid;
+-    double vol_valid, vol_nodata;
+-    double vol_all_f32;
+-    unsigned long long n_dry_all, n_dry_valid, n_clip_all, n_clip_valid;
+-    unsigned long long n_valid, n_nodata;
+-};
+-
+-void init_host(const char* outdir, int verbose, int xsz, int ysz,
+-               double dx, double dy, double nodata);
+-void finish_host(int verbose);
+-void begin_step(const void* H, const void* DEM, int xsz, int ysz,
+-                double nodata, double dx, double dy);
+-void capture_after_drain(const void* H, const void* DEM, int xsz, int ysz,
+-                         double nodata, double dx, double dy);
+-void assess_step(const void* H, const void* DEM, const void* Qx, const void* Qy,
+-                 int xsz, int ysz, double nodata, double dx, double dy,
+-                 double dt, int drycheck);
+-void assess_current(const void* H, const void* DEM, const void* Qx, const void* Qy,
+-                    int drycheck);
+-void set_dt(double dt);
+-void record_step(int iteration, double t0, double dt_used,
+-                 const char* solver, const char* precision,
+-                 int drycheck, int drain_nodata, const char* rain_mode,
+-                 double rain_rate_m_s, const MassStats* instant_dev,
+-                 int xsz, int ysz, double nodata, double dx, double dy,
+-                 const void* H, const void* DEM);
+-
+-}  // namespace plan23
+-}  // namespace cuda
+-}  // namespace lis
++#pragma once
++#include <cuda_runtime.h>
++#include "stats.h"
++
++// PLAN23 per-internal-step mass audit (compile with -DPLAN23_MASS_AUDIT; runtime
++// enable with env PLAN23_AUDIT_DIR=<dir>). Read-only: never modifies H, Qx, Qy,
++// dt, boundary or solver physics.
++
++namespace lis {
++namespace cuda {
++namespace plan23 {
++
++struct Accum {
++    double dV_raw_all, dV_lim_all, clip_all;
++    double dV_raw_valid, dV_lim_valid, clip_valid;
++    double ext_raw_all, ext_raw_valid;
++    double to_nodata_raw;
++    double face_mismatch, face_mismatch_valid;
++    double vol_valid, vol_nodata;
++    double vol_all_f32;
++    unsigned long long n_dry_all, n_dry_valid, n_clip_all, n_clip_valid;
++    unsigned long long n_valid, n_nodata;
++};
++
++// PLAN23 §6.6 per-cell / per-face event record.
++// kind: 1 = drycheck, 2 = negative clip, 3 = shared-face limiter mismatch,
++//       4 = NoData cell holding water before drain (only when
++//           PLAN23_AUDIT_NODATA_EVENTS=1).
++struct EventRec {
++    int kind;
++    int iteration;
++    double t0;
++    int i, j, ni, nj;
++    float h_before, h_after_raw, h_after;
++    float dV_raw, dV_lim, wd_weight, clip_volume;
++    float face_q_raw, face_eff_left, face_eff_right, face_delta_m3;
++    float w_left, w_right, nodata_volume;
++    float qx0_raw, qx1_raw, qy0_raw, qy1_raw;
++    float qx0_eff, qx1_eff, qy0_eff, qy1_eff;
++};
++
++void init_host(const char* outdir, int verbose, int xsz, int ysz,
++               double dx, double dy, double nodata);
++void finish_host(int verbose);
++void begin_step(const void* H, const void* DEM, int xsz, int ysz,
++                double nodata, double dx, double dy);
++void capture_after_drain(const void* H, const void* DEM, int xsz, int ysz,
++                         double nodata, double dx, double dy);
++void capture_dynamic_rain_before(const void* H, const void* DEM, int xsz, int ysz,
++                                 double nodata, double dx, double dy);
++void capture_dynamic_rain_after(const void* H, const void* DEM, int xsz, int ysz,
++                                double nodata, double dx, double dy);
++void capture_massstats(const MassStats* dev);
++void capture_rain_before(const void* H, const void* DEM, int xsz, int ysz,
++                         double nodata, double dx, double dy);
++void capture_rain_after(const void* H, const void* DEM, int xsz, int ysz,
++                        double nodata, double dx, double dy);
++void events_nodata_before_drain(const void* H, const void* DEM, int xsz, int ysz,
++                                double nodata, double dx, double dy);
++void assess_step(const void* H, const void* DEM, const void* Qx, const void* Qy,
++                 int xsz, int ysz, double nodata, double dx, double dy,
++                 double dt, int drycheck);
++void assess_current(const void* H, const void* DEM, const void* Qx, const void* Qy,
++                    int drycheck);
++void set_dt(double dt);
++void set_dt_next(double dt);
++void set_step_info(int iteration, double t0);
++void record_step(int iteration, double t0, double dt_used,
++                 const char* solver, const char* precision,
++                 int drycheck, int drain_nodata, const char* rain_mode,
++                 double rain_rate_m_s, int dynamic_rain,
++                 const MassStats* instant_dev,
++                 int xsz, int ysz, double nodata, double dx, double dy,
++                 const void* H, const void* DEM);
++
++}  // namespace plan23
++}  // namespace cuda
++}  // namespace lis

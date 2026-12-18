@@ -26,4 +26,5 @@
 
 - JSON：`reports/plan23/P23_04_cpu_gpu_comparison.json`（含逐快照/通量序列）。
 - CSV：`reports/plan23/P23_04_cpu_gpu_comparison.csv`（合成 + E2 汇总）。
-- 账本：`ledger.cuda6` / `ledger.cuda24` 给出逐内部步 R；CPU 无 audit CSV。
+- 账本：`ledger.cuda6` / `ledger.cuda24` 给出逐内部步 R（audit v2，50 列全字段）；CPU 无 audit CSV。
+- 6 h 成对运行：`P23_E2AUDIT_short6h_p6_v3` vs `P23_C04E2_cpu_acc_2e5f0ba_20261218T083400`；24 h：`P23_C04E2_cuda_acc_24h_v3` vs `P23_C04E2_cpu_acc_2e5f0ba_20261218T104500`。v2 构建与 v1 快照逐字节一致。

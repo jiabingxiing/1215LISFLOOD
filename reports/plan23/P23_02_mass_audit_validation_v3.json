@@ -1,0 +1,108 @@
+{
+  "validation": {
+    "n_steps": 477873,
+    "iteration_monotonic": true,
+    "time_monotonic": true,
+    "dt_positive": true,
+    "t0_first": 0.0,
+    "t0_last": 863998.438,
+    "dt_min": 1.79999995,
+    "dt_max": 1.79999995,
+    "identity_max_abs_m3": 1.046537398824432e-07,
+    "r_step_sum_m3": 3842.4631415804406,
+    "r_cumulative_last_m3": 3842.46314158,
+    "r_identity_finite": true
+  },
+  "sums": {
+    "dV_valid_storage": 483041575.5473145,
+    "V_rain_actual": 491768079.201379,
+    "V_rain_uniform_actual": 491768079.201379,
+    "V_rain_dynamic_actual": 0.0,
+    "V_rain_expected": 492632001.83121574,
+    "V_point_source_net": 1490560405.4274328,
+    "V_external_boundary_net": -1499579778.011664,
+    "V_external_boundary_net_valid": -1499579778.011664,
+    "V_valid_to_nodata_net": 0.0,
+    "V_drycheck_delta": 289026.43405139114,
+    "V_negative_clip_correction": 0.03317778774070354,
+    "V_internal_divergence_sum": -1499291390.1134834,
+    "V_internal_face_mismatch": 249705.0693094927,
+    "V_face_mismatch_all": 249705.0693094927,
+    "V_face_mismatch_valid": 249705.0693094927,
+    "R_step": 3842.4631415804406,
+    "V_nodata_drain": 0.0,
+    "V_massstats_in": 1490560405.4274328,
+    "V_massstats_out": 0.0,
+    "V_reduction_precision_delta_last": -1.86576712132,
+    "R_cumulative_last": 3842.46314158,
+    "n_drycheck": 557572,
+    "n_drycheck_valid": 557572,
+    "n_clip": 110873,
+    "n_clip_valid": 110873,
+    "n_valid": 1596375,
+    "n_nodata": 0,
+    "V_all_fp64_last": 695566593.009,
+    "V_all_fp32_last": 695566594.875,
+    "volume_fp64_minus_fp32_last": -1.86576712132,
+    "max_abs_R_step": 0.63949831701
+  },
+  "plan_id": "PLAN23",
+  "work_package": "P23-02",
+  "mode": "diagnostic_only",
+  "run": "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3",
+  "csv_sha256": "4a177885d16ccb43dc5bfedad266c983f7e9753814d145e742e47b219f3a6064",
+  "csv_bytes": 218171107,
+  "csv_rows": 477873,
+  "identity_scale_m3": 17864.5121475,
+  "identity_tolerance_m3": 1e-06,
+  "checks": {
+    "time_monotonic": true,
+    "dt_positive": true,
+    "iteration_monotonic": true,
+    "identity_within_1e_6_m3": true,
+    "step_cumulative_consistent": true,
+    "dt_next_chain_consistent": true,
+    "massstats_matches_point_source": true,
+    "rain_actual_matches_expected_rel_1e-2": true
+  },
+  "status": "diagnostic_pass",
+  "audit_version": "v2",
+  "v2_fields_present": {
+    "dt_next_s": true,
+    "V_rain_uniform_actual": true,
+    "V_rain_dynamic_actual": true,
+    "V_rain_expected": true,
+    "V_external_boundary_net": true,
+    "V_internal_divergence_sum": true,
+    "V_internal_face_mismatch": true,
+    "V_massstats_in": true,
+    "V_massstats_out": true,
+    "V_reduction_precision_delta": true
+  },
+  "products": {
+    "plan23_mass_summary.json": {
+      "exists": true,
+      "bytes": 7481
+    },
+    "plan23_mass_terms.csv": {
+      "exists": true,
+      "bytes": 1465
+    },
+    "plan23_mass_events.csv": {
+      "exists": true,
+      "bytes": 15501368
+    },
+    "plan23_mass_cells.csv": {
+      "exists": false,
+      "bytes": null
+    },
+    "plan23_final_H.f32": {
+      "exists": true,
+      "bytes": 6385500
+    }
+  },
+  "events": {
+    "face_mismatch": 71212,
+    "dry": 28788
+  }
+}

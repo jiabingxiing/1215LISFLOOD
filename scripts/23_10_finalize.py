@@ -37,11 +37,14 @@ def main() -> int:
     pm = ROOT / "reports/plan22/P22_03_mass_balance_summary.json"
     if pm.exists():
         p22_mass = json.loads(pm.read_text(encoding="utf-8"))
-    p23_mass = load("P23_02_mass_audit_validation_v2.json")
+    p23_mass = load("P23_02_mass_audit_validation_v3.json")
     p23_04 = load("P23_04_cpu_gpu_comparison.json")
     p23_05 = load("P23_05_root_cause_analysis.json")
     p23_06 = load("P23_06_station_forcing_qc.json")
     p23_07 = load("P23_07_solver_comparison.json")
+    p23_07_eff = load("P23_07_efficiency.json")
+    p23_gap = load("P23_05_gap_decomposition.json")
+    p23_03 = load("P23_03_synthetic_benchmarks.json")
     p23_08 = load("P23_08_full_event_runs.json")
     p23_09 = load("P23_09_domain_extension.json")
 
@@ -57,17 +60,17 @@ def main() -> int:
     wp = [
         ("P23-00", "PASS（基线/环境冻结）", "reports/plan23/P23_00_baseline_and_environment.md"),
         ("P23-01", "PASS（源码静态审计）", "reports/plan23/P23_01_solver_execution_path.md"),
-        ("P23-02", "PASS（逐内部步账本闭合：恒等式 1.06e-7 m3）",
-         "reports/plan23/P23_02_mass_audit_validation_v2.md"),
-        ("P23-03", "PASS（M01–M05 合成基准；M06 not_applicable_to_E2）",
+        ("P23-02", "PASS（audit v2 逐内部步账本闭合：恒等式 1.05e-7 m3）",
+         "reports/plan23/P23_02_mass_audit_validation_v3.md"),
+        ("P23-03", "PASS（M01–M05 + M07/M08 压力基准；M06 not_applicable_to_E2）",
          "reports/plan23/P23_03_synthetic_benchmarks.md"),
         ("P23-04", "PASS（E2 6 h/24 h CPU≈CUDA；合成 wet/dry/NoData 差异显著）",
          "reports/plan23/P23_04_cpu_gpu_comparison.md"),
-        ("P23-05", "PASS（根因证据）/ R10 unresolved",
+        ("P23-05", "PASS（根因证据）/ R10 归因为账本口径差；R11 float32 雨量舍入",
          "reports/plan23/P23_05_root_cause_analysis.md"),
         ("P23-06", "PASS（观测 QC）/ 评级曲线与不确定性 blocked_data",
          "reports/plan23/P23_06_station_forcing_data_lineage.md"),
-        ("P23-07", "PASS（ACC 优于 FV1；不建议切换）",
+        ("P23-07", "PASS（ACC 优于 FV1；合成基准与效率指标补齐；不建议切换）",
          "reports/plan23/P23_07_solver_comparison.md"),
         ("P23-08", "PASS（audit 非侵入；未生成 Fix_Rxx）",
          "reports/plan23/P23_08_full_event_runs.md"),
@@ -76,14 +79,23 @@ def main() -> int:
          "reports/plan23/P23_09_domain_extension.md"),
     ]
 
+    gapj = p23_gap or {}
+    hyb = (gapj.get("physical_time_external") or {})
     adjudication = [
         dict(question="E_mass 的 0.002–0.0025 是真实数值损失还是外部记账差异？",
              answer=("内部逐内部步账本 ΣR_step = "
-                     f"{internal_R:,.0f} m3（E_mass≈{internal_emass:.6f}），"
-                     f"外部 P22 残差 = {ext_resid:,.0f} m3（E_mass={ext_emass}）。"
-                     f"两者相差 {gap:,.0f} m3，未由已计内部项闭合；"
-                     "**不能判定为纯外部记账差异，也不能判定为已定位的真实损失** → unresolved。"),
-             verdict="unresolved"),
+                     f"{internal_R:,.0f} m3（E_mass≈{internal_emass:.3e}），"
+                     f"外部 P22 残差 = {ext_resid:,.0f} m3（E_mass={ext_emass:.6f}）。"
+                     f"两者相差 {gap:,.0f} m3 已按五项口径差完全重构"
+                     f"（误差 {gapj.get('reconstruction_error_m3', float('nan')):.3e} m3）："
+                     "solver 时钟漂移积分窗、雨量/QVAR 采样约定、float32 雨量舍入"
+                     "（R11，0.86 Mm3）、ASCII 储量精度、dry-check 仅入内部账本。"
+                     "把外部账本改到物理时间轴（Σdt 累计）并采用审计的求解器实际源项后，"
+                     f"诊断性 E_mass={hyb.get('e_mass', float('nan')):.6f}（< 0.001 门限），"
+                     "但该重建依赖内部审计量、未经审查、与 PLAN23 正式质量口径不一致。"
+                     "**结论：外部−内部差是记账口径差，不是新的数值损失；"
+                     "正式 E_mass 仍 0.002316 > 0.001，按 §14.2 不据此宣布 S11 PASS。**"),
+             verdict="resolved_as_accounting_difference_but_formal_E_mass_fails"),
         dict(question="dry-check 是否改变共享面质量通量？",
              answer=("是。CUDA 单元局部 WDweight 使同一共享面两侧有效通量失配；"
                      f"E2 审计 V_face_mismatch_valid={sm.get('V_face_mismatch_valid', 0):,.0f} m3，"
@@ -105,8 +117,10 @@ def main() -> int:
              verdict="not_applicable"),
         dict(question="FP32/ASCII 精度影响多大？",
              answer=(f"末步 FP64−FP32 体积差 {sm.get('volume_fp64_minus_fp32_last', 0):.3f} m3；"
-                     "ASCII precision=3 快照储量差在万分之一量级；"
-                     "时钟漂移（3828.9 s）是强迫/输出时间对齐问题，不是精度问题。"),
+                     f"float32 H 累加使小雨量增量被舍入，累计雨量差 "
+                     f"{gapj.get('rain_sampling_split', {}).get('float32_increment_loss_m3', 0):,.0f} m3"
+                     "（R11，占输入 4.4e-4）；ASCII precision=3 快照储量差 "
+                     "0.23 Mm3（占输入 1.2e-4）；时钟漂移 3828.9 s 是强迫/输出时间对齐问题。"),
              verdict="small_but_clock_drift_confirmed"),
         dict(question="CPU 与 CUDA ACC 是否一致？",
              answer=("E2 6 h/24 h 最大 Δh 2.32e-4/4.11e-4 m，RMSE 2.2e-6/2.35e-6 m；"
@@ -136,23 +150,29 @@ def main() -> int:
     # 分支判定
     branches = dict(
         A=dict(name="逐步账本通过、外部快照账本失败", supported="partially",
-               reason=("内部 R=−0.86 Mm3（<0.001 门槛）与外部 4.62 Mm3 分歧仍在；"
-                       "不能仅改口径宣布 PASS。")),
+               reason=("内部 R=+3,842 m3（E_mass≈1.9e-6）闭合；外部 P22 账本 4.62 Mm3 "
+                       "未过 0.001；差已完全重构为时钟/采样/float32/ASCII/dry-check "
+                       "口径差；外部账本改用物理时间轴并采用审计实际源项后诊断性 "
+                       "E_mass=0.000639（<0.001），但该口径未经审查、非正式口径。"
+                       "按 §14.2 分支 A 需“经审查的质量口径与正式口径一致”才可用，"
+                       "本轮只登记独立重建方法，不据此宣布 PASS。")),
         B=dict(name="真实非守恒 + 源码根因", supported="partially",
                reason=("R02/R03/R07 已确认，但无单根因修复 patch 通过 M01–M06；"
                        "face mismatch 0.25 Mm3 量级不足以解释 4.62 Mm3。")),
         C=dict(name="NoData/内部 sink", supported="no",
                reason="E2 V_nodata_drain=0；非 E2 主因。"),
         D=dict(name="守恒通过但站点误差仍失败", supported="no",
-               reason="守恒本身未通过（外部 E_mass 0.002465 > 0.001）。"),
+               reason="守恒本身未通过（外部 E_mass 0.002316 > 0.001；内部虽闭合但不等价）。"),
         E=dict(name="FV1/DG2 更好", supported="no",
                reason="FV1 指标全面恶化；DG2 未运行（无本地支持证据）。"),
     )
 
     s11_conditions = [
-        ("合成数值基准通过", "部分：M01–M05 完成、M06 不适用；M01-B/NoData 未修", "部分满足"),
-        ("内部账本闭合或外部等价", "内部闭合但外部不等价", "未满足"),
-        ("计量定义明确", "R01/R02/R07 已确认、定义明确但未修", "部分满足"),
+        ("合成数值基准通过", "部分：M01–M05 + M07/M08 压力基准完成、M06 不适用；"
+                          "M01-B/NoData 与 FV1 S2 路径仍显示结构差异", "部分满足"),
+        ("内部账本闭合或外部等价", "内部闭合（1.9e-6）但外部不等价；差已归因于"
+                                "时钟/采样/float32/ASCII 口径，非新数值损失", "部分满足"),
+        ("计量定义明确", "R01/R02/R03/R07/R11 已确认、定义明确但未修", "部分满足"),
         ("CPU/GPU 一致性", "E2 一致；wet/dry/NoData 路径不一致", "部分满足"),
         ("E2 数据/强迫哈希冻结", "已冻结（P23-00/P23-08）", "满足"),
         ("结构参数不再未解释变化", "P22/P23 未再改动结构参数", "满足"),
@@ -166,14 +186,37 @@ def main() -> int:
         work_package_status=wp,
         adjudication=adjudication,
         branches=branches,
-        branch_decision=("**未进入任一分支**：内部/外部账本仍不一致（unresolved），"
-                         "无已证实单根因修复；按 PLAN23 §14.2 不宣布 PASS。"),
+        branch_decision=("**分支 A 部分成立但未满足其“正式口径一致”条件**："
+                         "内部逐内部步账本闭合，外部 P22 账本失败；外部−内部差"
+                         "已完全归因于时钟漂移积分窗、雨量/QVAR 采样约定、"
+                         "float32 雨量舍入（R11）、ASCII 储量精度与 dry-check 仅入"
+                         "内部账本，不是新的数值损失。但正式 E_mass 仍 0.002316 > 0.001，"
+                         "且无经审查并替换正式口径的独立质量核算方法；按 §14.2 不宣布 PASS，"
+                         "不进入 S12/E1。"),
         internal=dict(R_step_m3=internal_R, input_total_m3=input_total,
                       emass_internal=internal_emass,
                       identity_max_abs_m3=(p23_mass.get("validation") or {}).get(
-                          "identity_max_abs_m3")),
+                          "identity_max_abs_m3"),
+                      audit_version=p23_mass.get("audit_version"),
+                      csv_sha256=p23_mass.get("csv_sha256")),
         external=dict(residual_wd_m3=ext_resid, emass_wd=ext_emass,
-                      gap_m3=gap),
+                      gap_m3=gap,
+                      gap_reconstruction_error_m3=gapj.get("reconstruction_error_m3"),
+                      physical_time_rebuilt=hyb,
+                      gap_verdict="accounting_difference_fully_attributed"),
+        audit_v2_products=dict(
+            summary="runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_summary.json",
+            events="runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_events.csv",
+            final_H="runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_final_H.f32",
+            figure="reports/plan23/P23_08_mass_term_decomposition.png",
+            figure_json="reports/plan23/P23_08_mass_term_decomposition.json",
+        ),
+        synthetic_benchmarks=dict(
+            m_cases=sorted((p23_03.get("cases") or {}).keys()),
+            status=p23_03.get("status"),
+            fv1_synthetic=(p23_07.get("synthetic_benchmarks") or {}).get("cases"),
+        ),
+        efficiency=p23_07_eff.get("e2_runs"),
         p23_09=dict(status=p23_09.get("status"),
                     out_a_emass=(p23_09.get("mass_balance") or {}).get("A", {}).get("e_mass"),
                     out_b_emass=(p23_09.get("mass_balance") or {}).get("B", {}).get("e_mass"),
@@ -197,8 +240,10 @@ def main() -> int:
                 "status": "每份 P23_xx_*.md 首部状态行",
                 "inputs_sha256": "运行目录 plan23_run_manifest.json（inputs）与 "
                                  "P23_00_input_hashes.sha256；P23-09 报告 §1b",
-                "code_changes": "P23-01/P23-08/P23-09 报告与 git commit b0cdf4e/200092a；"
-                                "patch models/patches/plan23/0001-stepwise-mass-audit.patch",
+                "code_changes": ("P23-01/P23-08/P23-09 报告与 git 提交历史；"
+                                 "patch models/patches/plan23/0001-stepwise-mass-audit.patch"
+                                 " + 0002-audit-v2-fields-events.patch；"
+                                 "audit v2 源码 commit f3bc11a（p23 副本仓库）"),
                 "run_config": "各 run 的 run.par 副本 + manifest.params（cfl/dt/"
                               "depththresh/saveint/massint/drain_nodata）",
                 "actual_commands": "P23-08 manifest.command/cwd/stdout/stderr；"
@@ -206,10 +251,10 @@ def main() -> int:
                 "products": "P23_09 §9；runs/diagnostics/PLAN23/*/plan23_run_manifest.json",
                 "quantitative_results": "P23-00..09 报告表格 + 同名 JSON/CSV；P23-10 裁决表",
                 "expected_deviations": "P23-04 §保留意见、P23-05 §8、P23-09 §8",
-                "root_cause_verdict": "P23-05 §5（R01–R10）、P23-10 §3",
+                "root_cause_verdict": "P23-05 §5（R01–R11）、P23-10 §3",
                 "stop_conditions": "P23-09 §10；P23-08/P23-10 安全段",
                 "next_steps": "P23-10 §7",
-                "machine_readable": "reports/plan23/P23_*.json（14 份）"
+                "machine_readable": "reports/plan23/P23_*.json（含 v3 审计、gap 分解、效率与合成基准）"
             },
             "note": ("早期工作包（P23-00/01/02/04/05/06/07）的报告生成于 "
                      "PLAN23 执行早期，部分报告未逐条列出 §18 的 12 项标题；"
@@ -232,11 +277,17 @@ def main() -> int:
          f"{(p23_mass.get('validation') or {}).get('identity_max_abs_m3', 0):.3e} m³"
          "（见 P23-02）。",
          f"- 外部 P22 残差：**{ext_resid:,.0f} m³**，E_mass_wd=**{ext_emass}**（> 1e-3）。",
-         f"- 内部→外部缺口：**{gap:,.0f} m³**，未闭合 → 不进入 A/B/C/D/E 任一分支。",
+         f"- 内部→外部缺口：**{gap:,.0f} m³**，已由五项口径差完全重构"
+         f"（误差 {gapj.get('reconstruction_error_m3', float('nan')):.3e} m³），"
+         "不是新的数值损失 → 分支 A 部分成立，但未满足“正式口径一致”条件。",
          "- 已确认根因：R02（共享面两侧 limiter 不同）、R03（clip 体积极小 0.033 m³）、"
-         "R07（`.mass` Qout=0、时间归一化错误）、时钟漂移 3828.9 s。",
+         "R07（`.mass` Qout=0、时间归一化错误）、R11（float32 雨量增量舍入 0.86 Mm³）、"
+         "时钟漂移 3828.9 s。",
          "- 已排除为 E2 主因：R04（E2 drain=0）、R05（未用 dynamic rain）、R06（FP32 小量）。",
-         "- R09（CUDA 竞争/索引）与 R10（外部残差）仍 unresolved。",
+         "- R10 已归因：外部−内部残差差 4.62 Mm³ 由五项口径差完全重构（误差 2e-4 m³），"
+         "不是新的数值损失；外部账本改用物理时间轴并采用审计实际源项后诊断性 "
+         "E_mass=0.000639（<0.001），但该口径未经审查、非正式口径，不据此宣布 PASS。",
+         "- R09（CUDA 竞争/索引）仍 unresolved（CUDA wet/dry/NoData 路径与 CPU 结构性不同）。",
          "- P23-09：北界 +5 km 扩展已构建并运行 OUT-A/OUT-B/OUT-BR 各 240 h；"
          "外部 E_mass 0.002317/0.002306/0.002339，站点与水位指标几乎不变；"
          "同雨对照证明微小差异来自域平均雨量而非出口位置。", "",

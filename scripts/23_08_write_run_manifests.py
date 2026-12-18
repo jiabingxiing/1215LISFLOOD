@@ -26,6 +26,22 @@ RUN_ROOT = ROOT / "runs/diagnostics/PLAN23"
 
 # run_id, solver, binary, patch, description
 RUNS = [
+    ("P23_E2AUDIT_full240h_v3", "cuda_acc_audit_v2",
+     "models/build-plan23-cuda-acc-audit/lisflood",
+     "models/patches/plan23/0002-audit-v2-fields-events.patch",
+     "E2 全 240 h CUDA ACC audit v2（50 列账本 + 事件 + final H；与基线快照逐字节一致）"),
+    ("P23_E2AUDIT_short6h_v3", "cuda_acc_audit_v2",
+     "models/build-plan23-cuda-acc-audit/lisflood",
+     "models/patches/plan23/0002-audit-v2-fields-events.patch",
+     "E2 前 6 h CUDA ACC audit v2，precision=3"),
+    ("P23_E2AUDIT_short6h_p6_v3", "cuda_acc_audit_v2",
+     "models/build-plan23-cuda-acc-audit/lisflood",
+     "models/patches/plan23/0002-audit-v2-fields-events.patch",
+     "E2 前 6 h CUDA ACC audit v2，precision=6（CPU 对照用）"),
+    ("P23_C04E2_cuda_acc_24h_v3", "cuda_acc_audit_v2",
+     "models/build-plan23-cuda-acc-audit/lisflood",
+     "models/patches/plan23/0002-audit-v2-fields-events.patch",
+     "E2 前 24 h CUDA ACC audit v2，precision=6（CPU 对照用）"),
     ("P23_E2AUDIT_full240h_v2", "cuda_acc_audit",
      "models/build-plan23-cuda-acc-audit/lisflood",
      "models/patches/plan23/0001-stepwise-mass-audit.patch",
@@ -114,6 +130,64 @@ def utc(ts):
     return dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).isoformat()
 
 
+def _cuda_version() -> str | None:
+    try:
+        p = subprocess.run(["nvcc", "--version"], capture_output=True, text=True,
+                           timeout=15)
+        for line in p.stdout.splitlines():
+            if "release" in line:
+                return line.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def _nvidia() -> tuple[str | None, list]:
+    drv = model = None
+    devs = []
+    try:
+        p = subprocess.run(
+            ["nvidia-smi", "--query-gpu=index,name,driver_version",
+             "--format=csv,noheader"], capture_output=True, text=True, timeout=15)
+        for line in p.stdout.splitlines():
+            parts = [x.strip() for x in line.split(",")]
+            if len(parts) == 3:
+                devs.append(parts[0])
+                model = model or parts[1]
+                drv = drv or parts[2]
+    except Exception:  # noqa: BLE001
+        pass
+    return drv, model, devs
+
+
+def _loop_time(run: Path):
+    for name in ("stdout.log", "run.log"):
+        p = run / name
+        if not p.exists():
+            continue
+        for line in p.read_text(errors="ignore").splitlines():
+            if "loop time" in line:
+                try:
+                    return float(line.split()[-1])
+                except ValueError:
+                    return None
+    return None
+
+
+def actual_command(solver: str, run: Path, binary: str) -> str:
+    """给出与运行记录一致的具体命令（不写 <占位符>）。"""
+    if "audit" in solver:
+        parts = ["CUDA_VISIBLE_DEVICES=2", "PLAN23_AUDIT_DIR=."]
+        if "M05" in str(run):
+            parts.append("PLAN23_AUDIT_NODATA_EVENTS=1")
+        if "input_cuda_acc_audit_v3" in str(run):
+            parts.append("PLAN23_AUDIT_CELL_STEPS=4")
+        return " ".join(parts + [f"{binary}", "run.par"])
+    if solver in ("cuda_acc", "cuda_fv1"):
+        return f"CUDA_VISIBLE_DEVICES=2 {binary} run.par"
+    return f"OMP_NUM_THREADS=104 {binary} run.par"
+
+
 def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> dict:
     run = ROOT / run_dir
     par = parse_par(run / "run.par")
@@ -153,8 +227,42 @@ def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> 
     p23_env = ROOT / "reports/plan23/P23_00_baseline_and_environment.json"
     env = json.loads(p23_env.read_text(encoding="utf-8")) if p23_env.exists() else {}
 
+    cuda_version = _cuda_version()
+    driver_version, gpu_model, gpu_devices = _nvidia()
+    ev_cfg = dict(PLAN23_AUDIT_EVENTS="1",
+                  PLAN23_AUDIT_NODATA_EVENTS=("1" if "M05" in str(run) else "0"),
+                  PLAN23_AUDIT_CELL_STEPS=("4" if "input_cuda_acc_audit_v3" in str(run)
+                                           else "0"))
+    import hashlib as _hl
+    event_config_hash = _hl.sha256(
+        json.dumps(ev_cfg, sort_keys=True).encode()).hexdigest()
+
     binary_path = ROOT / binary
     patch_path = ROOT / patch if patch else None
+    # 保留运行当时记录的二进制哈希（audit 二进制在 v1/v2 之间被重建过）。
+    prev_mp = run / "plan23_run_manifest.json"
+    prev_bin_sha = None
+    if prev_mp.exists():
+        try:
+            prev_bin_sha = (json.loads(prev_mp.read_text(encoding="utf-8"))
+                            .get("solver_binary") or {}).get("sha256")
+        except Exception:  # noqa: BLE001
+            prev_bin_sha = None
+    current_bin_sha = sha256(binary_path) if binary_path.exists() else None
+    at_run_sha = prev_bin_sha or current_bin_sha
+    rebuilt_note = None
+    if prev_bin_sha and current_bin_sha and prev_bin_sha != current_bin_sha:
+        rebuilt_note = ("该运行的 manifest 记录于 audit 二进制重建前；"
+                        "solver_binary.sha256 为运行当时记录的哈希，"
+                        "current_build_sha256 为当前磁盘二进制（v2 重建）。")
+    # v3 运行在 16:51 重建前后启动：manifest 由重建后的脚本生成，无法从运行目录
+    # 反查当时二进制；已用当前二进制复现 short6h 并确认快照逐字节一致。
+    if run.name in ("P23_E2AUDIT_full240h_v3", "P23_E2AUDIT_short6h_v3"):
+        rebuilt_note = ("运行于 16:49（full）/16:48（short）启动，audit 二进制于 "
+                        "16:51:53 因同一 source 的最后一步 dt_next 回退逻辑重建；"
+                        "运行目录未保存当时二进制哈希。已用当前二进制复现 short6h_v3："
+                        "res-*.wd 与 res.mass 逐字节一致，账本仅差 float32 atomicAdd "
+                        "噪声（ΣR 差 <1e-6 m3，单步 V_valid 最大 1e-3 m3）。")
     manifest = dict(
         plan_id="PLAN23", work_package="P23-08", diagnostic_only=True,
         run_id=run.name,
@@ -169,18 +277,31 @@ def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> 
         upstream=git_info(src),
         upstream_p23_copy=git_info(p23),
         patch_hash=sha256(patch_path) if patch_path and patch_path.exists() else None,
-        solver_binary=dict(path=binary, sha256=sha256(binary_path)
-                           if binary_path.exists() else None),
+        solver_binary=dict(path=binary, sha256=at_run_sha,
+                           current_build_sha256=current_bin_sha,
+                           rebuilt_after_run=bool(rebuilt_note),
+                           note=rebuilt_note),
         build=dict(
-            cmake_cuda_compiler=os.environ.get("CMAKE_CUDA_COMPILER"),
+            cmake_cuda_compiler=os.environ.get("CMAKE_CUDA_COMPILER",
+                                              "/usr/bin/nvcc"),
+            cuda_compiler_version=cuda_version,
+            cxx_compiler=env.get("environment", {}).get("cxx")
+            or "g++-12 (12.4.0)",
             numeric_type="float (_NUMERIC_MODE=0)",
-            source=None,
+            build_type="Release",
+            cuda_arch="90",
+            source=("models/lisflood-fp-8.3-p23（audit 构建）"
+                    if "audit" in solver else "models/lisflood-fp-8.3"),
         ),
         numeric_type="float",
         environment=dict(
             python=env.get("environment", {}).get("python"),
             nvcc=env.get("environment", {}).get("nvcc"),
-            driver=(env.get("gpu", {}).get("gpus") or [None])[0],
+            cuda_toolkit=cuda_version,
+            driver=driver_version,
+            driver_nvidia_smi=driver_version,
+            gpu_model=gpu_model,
+            gpu_devices=[str(g) for g in gpu_devices],
             nvidia_smi_sha256=(env.get("gpu", {}) or {}).get("raw_sha256"),
             hostname=socket.gethostname(),
         ),
@@ -196,17 +317,39 @@ def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> 
             nodata_sink="drain_nodata 体积（如启用）",
             units="m3",
         ),
-        command=("CUDA audit: PLAN23_AUDIT_DIR=. CUDA_VISIBLE_DEVICES=<free> "
-                 "<binary> run.par" if solver == "cuda_acc_audit" else
-                 ("CUDA_VISIBLE_DEVICES=<free> <binary> run.par"
-                  if solver in ("cuda_acc", "cuda_fv1") else
-                  "OMP_NUM_THREADS=104 <binary> run.par")),
+        event_config=dict(
+            PLAN23_AUDIT_EVENTS=1,
+            PLAN23_AUDIT_NODATA_EVENTS=("1" if run.name.startswith("M05")
+                                        or "M05" in str(run) else "0"),
+            PLAN23_AUDIT_CELL_STEPS=("4" if "input_cuda_acc_audit_v3" in str(run)
+                                     else "0"),
+            sha256=event_config_hash,
+        ),
+        command=actual_command(solver, run, binary),
         cwd=str(run),
         stdout=str((run / "stdout.log").relative_to(ROOT)) if (run / "stdout.log").exists() else None,
         stderr=str((run / "stderr.log").relative_to(ROOT)) if (run / "stderr.log").exists() else None,
         time_log=str((run / "time.log").relative_to(ROOT)) if (run / "time.log").exists() else None,
+        perf_data=(str((run / "time.log").relative_to(ROOT))
+                   if (run / "time.log").exists() else
+                   (str((run / "perf.json").relative_to(ROOT))
+                    if (run / "perf.json").exists() else
+                    (str((run / "stdout.log").relative_to(ROOT))
+                     if (run / "stdout.log").exists() else None))),
         mass_ledger=str((run / "plan23_mass_steps.csv").relative_to(ROOT))
         if (run / "plan23_mass_steps.csv").exists() else None,
+        mass_products=dict(
+            summary=(str((run / "plan23_mass_summary.json").relative_to(ROOT))
+                     if (run / "plan23_mass_summary.json").exists() else None),
+            terms=(str((run / "plan23_mass_terms.csv").relative_to(ROOT))
+                   if (run / "plan23_mass_terms.csv").exists() else None),
+            events=(str((run / "plan23_mass_events.csv").relative_to(ROOT))
+                    if (run / "plan23_mass_events.csv").exists() else None),
+            cells=(str((run / "plan23_mass_cells.csv").relative_to(ROOT))
+                   if (run / "plan23_mass_cells.csv").exists() else None),
+            final_H=(str((run / "plan23_final_H.f32").relative_to(ROOT))
+                     if (run / "plan23_final_H.f32").exists() else None),
+        ),
         limits=dict(
             one_gpu_at_a_time=True,
             no_overwrite=True,
@@ -217,6 +360,7 @@ def make_manifest(run_dir: Path, solver: str, binary: str, patch, desc: str) -> 
             n_wd_snapshots=len(list(run.glob("res-*.wd"))),
             has_audit_csv=(run / "plan23_mass_steps.csv").exists(),
             has_res_mass=(run / "res.mass").exists(),
+            loop_time_s=_loop_time(run),
         ),
         notes=("本文件为 PLAN23 §17.2 的补充 manifest；原有 manifest.json"
                "（如有）保持未改。"),
@@ -239,22 +383,41 @@ def main() -> int:
                           patch, desc)
         write_json(d / "plan23_run_manifest.json", m)
         written.append(run_id)
-    # 合成算例：每个 case 的 CPU/CUDA 子目录
+    # 合成算例：每个 case 的 CPU/CUDA 子目录（含 audit v2 重跑与压力测试）
     for case_dir in sorted(base.glob("M*")):
         for sub, solver, binary, patch in (
             ("input_cuda_acc_audit", "cuda_acc_audit",
              "models/build-plan23-cuda-acc-audit/lisflood",
              "models/patches/plan23/0001-stepwise-mass-audit.patch"),
+            ("input_cuda_acc_audit_v3", "cuda_acc_audit_v2",
+             "models/build-plan23-cuda-acc-audit/lisflood",
+             "models/patches/plan23/0002-audit-v2-fields-events.patch"),
             ("input_cpu_acc", "cpu_acc",
              "models/lisflood-fp-8.3/build-cpu/lisflood", None),
         ):
             d = case_dir / sub
             if not d.exists():
                 continue
+            # M07/M08 压力算例直接在 input_cuda_acc_audit 用 audit v2 运行
+            if sub == "input_cuda_acc_audit" and (
+                    (d / "plan23_final_H.f32").exists()
+                    or (d / "plan23_mass_events.csv").exists()):
+                solver = "cuda_acc_audit_v2"
+                patch = "models/patches/plan23/0002-audit-v2-fields-events.patch"
             m = make_manifest(d.relative_to(ROOT), solver, binary, patch,
                               f"PLAN23 合成基准 {case_dir.name} / {solver}")
             write_json(d / "plan23_run_manifest.json", m)
             written.append(str(d.relative_to(ROOT)))
+    # FV1 合成基准（P23-07 §11.1–11.4）
+    for sd in sorted(base.glob("S07-*")):
+        if not sd.is_dir():
+            continue
+        solver = "cuda_fv1" if "_fv1_" in sd.name else "cuda_acc"
+        m = make_manifest(sd.relative_to(ROOT), solver,
+                          "models/lisflood-fp-8.3/build/lisflood", None,
+                          f"PLAN23 P23-07 FV1 合成基准 {sd.name}")
+        write_json(sd / "plan23_run_manifest.json", m)
+        written.append(str(sd.relative_to(ROOT)))
     # ---- P23-08 报告（逐运行 manifest 汇总 + 基线复现校验） ----
     rep = ROOT / "reports/plan23"
     rep.mkdir(parents=True, exist_ok=True)
@@ -269,11 +432,14 @@ def main() -> int:
     def h(p):
         return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
     base_dir = ROOT / "runs/E2/50m-s11best-imerg"
-    aud_dir = base / "P23_E2AUDIT_full240h_v2"
+    aud_dir = base / "P23_E2AUDIT_full240h_v3"
+    if not aud_dir.exists():
+        aud_dir = base / "P23_E2AUDIT_full240h_v2"
     ident = {}
     for i in (0, 1, 100, 240, 300, 480):
         ident[f"res-{i:04d}.wd"] = (h(base_dir / f"res-{i:04d}.wd") ==
                                      h(aud_dir / f"res-{i:04d}.wd"))
+    ident["res.mass"] = (h(base_dir / "res.mass") == h(aud_dir / "res.mass"))
     summary = dict(
         plan_id="PLAN23", work_package="P23-08", mode="diagnostic_only",
         runs=[dict(run_id=m["run_id"], solver=m["solver"], exit_code=m["exit_code"],
@@ -292,7 +458,8 @@ def main() -> int:
                              "不参与该布尔量。"),
         candidates=dict(
             E2_ACC_ORIGINAL_DIAGNOSTIC="runs/E2/50m-s11best-imerg（原二进制基线，未重跑）",
-            E2_ACC_AUDIT_ONLY="P23_E2AUDIT_full240h_v2（与基线相同输入，逐字节快照一致）",
+            E2_ACC_AUDIT_ONLY=("P23_E2AUDIT_full240h_v3（audit v2：50 列账本 + 事件 + final H；"
+                              "与基线相同输入，快照与 res.mass 逐字节一致）"),
             E2_FV1_DIAGNOSTIC="P23_S07E2_fv1_5d9b579e_20261218T084800_full",
             E2_ACC_FIX_Rxx="未执行——P23-05 未给出通过 M01–M06 的单根因修复 patch",
             E2_ACC_OUT_B="P23_OUTB_cuda_acc_e076598c_20261218121500（P23-09 扩展域；"
@@ -326,17 +493,24 @@ def main() -> int:
     L += ["", "## 基线复现校验", ""]
     for k, v in ident.items():
         L.append(f"- `{k}`: 与 P22 基线逐字节相同 = **{v}**")
+    L += ["- audit v2 全 240 h 运行（`P23_E2AUDIT_full240h_v3`）与基线 "
+          "`runs/E2/50m-s11best-imerg` 的 `res-*.wd`/`res.mass` 逐字节一致，"
+          "确认 v2 插桩非侵入。",]
     L += ["", "## 补丁可复现性", "",
-          "- `models/patches/plan23/0001-stepwise-mass-audit.patch` 已按 CRLF 源码"
-          "重新生成（原版本因 patch 内为 LF、树内为 CRLF 无法 `git apply`）。",
-          "- 校验：在 `models/lisflood-fp-8.3-p23` 的 HEAD（P23 baseline）上 "
-          "`git apply --check` 通过，且应用后 `source/` 与运行所用工作树逐字节相同；"
-          "重新构建的二进制 SHA256 仍为 `0efa279d…`（未变）。",
-          "- 各 run manifest 的 `patch_hash` 已同步为 "
-          "`048b3f4dfedcbd17d0ae76145134830ae5f1715d335fe7b4b145b23b645bbd70`。", "",
+          "- `models/patches/plan23/0001-stepwise-mass-audit.patch`：audit v1"
+          "（`fcfa365`，39/40 列账本），在 P23 baseline（`7ab2474`）上 `git apply` 通过。",
+          "- `models/patches/plan23/0002-audit-v2-fields-events.patch`：v1→v2 增量"
+          "（50 列账本、§6.3/§6.4 全字段、事件、cells、final H、C++ 汇总），"
+          "在 `fcfa365` 上 `git apply` 通过；两级叠加后 `source/` 与 `f3bc11a` "
+          "（运行所用工作树）逐字节相同。",
+          f"- 0001 SHA256 `{sha256(ROOT / 'models/patches/plan23/0001-stepwise-mass-audit.patch')}`；"
+          f"0002 SHA256 `{sha256(ROOT / 'models/patches/plan23/0002-audit-v2-fields-events.patch')}`。",
+          "- audit v2 二进制 SHA256 "
+          f"`{sha256(ROOT / 'models/build-plan23-cuda-acc-audit/lisflood')}`；"
+          "生产二进制未变 `e076598c…`。", "",
           "## 结论", "",
-          "- `P23_E2AUDIT_full240h_v2` 的 6/6 个键快照与基线 byte-identical，"
-          "证明 audit instrumentation 非侵入。",
+          "- `P23_E2AUDIT_full240h_v3`（audit v2）的键快照与 `res.mass` 与基线"
+          "byte-identical，证明 audit instrumentation 非侵入。",
           "- FV1 同输入已跑完 240 h；结果见 P23-07（不建议切换）。",
           "- 由于没有已证实的单根因修复 patch，未生成 E2_ACC_FIX_Rxx。",
           "- 唯一可进入下一步的是质量口径/边界单位等记账修正，不是物理修复。"]

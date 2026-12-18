@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P23-05：数值机制根因定位与保守性修复评估（只读审计，diagnostic_only）。
 
-读取 P23-02 full240h_v2 的逐内部步账本与源码审计，计算：
+读取 P23-02 full240h_v3 的逐内部步账本与源码审计，计算：
 - 各修正项累计与占输入比例；
 - R_step 与各机制项的相关性（逐内部步/逐日）；
 - 时钟漂移量（solver.t 浮点累计 vs dt 物理累计）；
@@ -25,9 +25,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from lfp.io import sha256, write_json  # noqa: E402
 from lfp.mass_balance_step import read_ledger, summarize  # noqa: E402
 
-FULL = ROOT / "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v2"
+FULL = ROOT / "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3"
 BASE = ROOT / "runs/E2/50m-s11best-imerg"
-AUDIT_JSON = ROOT / "reports/plan23/P23_02_mass_audit_validation_v2.json"
+AUDIT_JSON = ROOT / "reports/plan23/P23_02_mass_audit_validation_v3.json"
+GAP_JSON = ROOT / "reports/plan23/P23_05_gap_decomposition.json"
 P22_JSON = ROOT / "reports/plan22/P22_03_mass_balance_summary.json"
 P23_01 = ROOT / "reports/plan23/P23_01_solver_execution_path.json"
 
@@ -88,7 +89,7 @@ def daily(df: pd.DataFrame) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default="runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v2")
+    ap.add_argument("--run", default="runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3")
     ap.add_argument("--out", default="reports/plan23")
     args = ap.parse_args()
     out = ROOT / args.out
@@ -111,6 +112,7 @@ def main() -> int:
     if p22_path.exists():
         p22 = json.loads(p22_path.read_text(encoding="utf-8"))
     audit = json.loads(AUDIT_JSON.read_text(encoding="utf-8")) if AUDIT_JSON.exists() else {}
+    gap = json.loads(GAP_JSON.read_text(encoding="utf-8")) if GAP_JSON.exists() else {}
 
     rel = dict(
         dry_check=sm["V_drycheck_delta"] / input_total,
@@ -211,14 +213,12 @@ def main() -> int:
                        "说明 CUDA 的 wet/dry+NoData 路径与 CPU 结构性不同；"
                        "未做 compute-sanitizer，不能判定为竞争错误。"),
              action="优先按 R02 的单面 limiter 继续定位；非本轮修复范围。"),
-        dict(id="R10", mechanism="当前数据/源项不闭合",
-             verdict="unresolved",
-             evidence=("审计内部恒等式闭合到 "
-                       f"{s['validation']['identity_max_abs_m3']:.3e} m3，但外部 P22 "
-                       "残差 4.6 Mm3 未由任何已计量内部项解释；"
-                       "雨量/点源审计实际量与 P22 积分差见 diffs；时钟漂移 3829 s "
-                       "只改变强迫采样时刻，物理时间重算反而更差。"),
-             action="不得把剩余残差转嫁给观测误差；S11 仍 FAIL。"),
+        dict(id="R10", mechanism="外部 P22 残差与内部逐内部步账本口径不一致",
+             verdict="resolved_as_accounting_difference",
+             evidence=(gap.get("conclusion") or "见 P23_05_gap_decomposition.json")),
+        dict(id="R11", mechanism="float32 H 累加使小雨量增量被舍入（rain_actual < rain_expected）",
+             verdict="confirmed",
+             evidence=(gap.get("r11", {}).get("evidence") or "见 gap decomposition")),
     ]
 
     result = dict(
@@ -236,22 +236,30 @@ def main() -> int:
         audit_validation={k: audit.get(k) for k in
                           ("validation", "sums", "status") if k in audit},
         causes=causes,
+        gap_decomposition=gap,
         status="diagnostic_pass",
         conclusions=[
-            "内部逐内部步账本闭合：ΣR_step = -0.860 Mm3，恒等式最大偏差 1.06e-7 m3。",
-            "已确认的数值修正项：face mismatch 249705 m3、drycheck delta 289026 m3、"
-            "negative clip 0.033 m3；相对外部残差 4.6 Mm3 均为小量。",
-            "时钟漂移 3829 s 是真实的强迫/输出时间对齐缺陷，但不能解释 P22 的 "
-            "E_mass：用物理时间重算外部账本得到更差残差。",
-            "剩余 4.6 Mm3 外部残差未闭合，R10 仍 unresolved；不能宣布 E_mass PASS。",
+            f"内部逐内部步账本闭合：ΣR_step = {sm['R_step']:,.0f} m3"
+            f"（E_mass_internal={abs(sm['R_step'])/input_total:.3e}），恒等式最大偏差 "
+            f"{s['validation']['identity_max_abs_m3']:.3e} m3。",
+            f"已确认的数值修正项：face mismatch {sm['V_face_mismatch_valid']:,.0f} m3、"
+            f"drycheck delta {sm['V_drycheck_delta']:,.0f} m3、"
+            f"negative clip {sm['V_negative_clip_correction']:.3f} m3。",
+            "时钟漂移 3829 s 是真实的强迫/输出时间对齐缺陷；外部 P22 账本用 solver 时钟"
+            "积分而内部账本用逐步 dt，这是外部−内部差距的第一来源。",
+            (f"外部−内部残差差 {gap.get('gap_m3', float('nan')):,.0f} m3 已由五项口径差异"
+             f"完全重构（误差 {gap.get('reconstruction_error_m3', float('nan')):.3e} m3）："
+             "时钟漂移积分窗、雨量/QVAR 采样约定、float32 雨量舍入、ASCII 储量精度、"
+             "dry-check 仅入内部账本。R10 不再未解释；但外部 E_mass=0.002316 仍超门限。"),
             "R01/R02/R03/R07 已由源码与审计确认；R04 对 E2 为无触发；R05 不适用；"
-            "R06 小量；R09 unresolved（CUDA wet/dry/NoData 路径与 CPU 不同）。",
+            "R06 小量；R09 unresolved（CUDA wet/dry/NoData 路径与 CPU 不同）；"
+            "R11 确认（float32 雨量增量舍入损失 0.86 Mm3）。",
         ])
     write_json(out / "P23_05_root_cause_analysis.json", result)
 
     # 报告
     L = ["# P23-05 数值机制根因定位与保守性修复评估", "",
-         "- 状态：**diagnostic_pass**（证据充分）/ 外部残差 **unresolved**",
+         "- 状态：**diagnostic_pass**（证据充分）/ R10 已归因为两套账本口径差",
          f"- 输入账本：`{run.relative_to(ROOT)}/plan23_mass_steps.csv` "
          f"({len(df)} 行，SHA256 `{sha256(csvp)}`)",
          "- 求解器：CUDA ACC audit 构建，float（`_NUMERIC_MODE=0`），"
@@ -304,11 +312,37 @@ def main() -> int:
               f"(差 {diffs.get('boundary_audit_net_plus_p22_outflow', float('nan')):,.0f})。"]
     else:
         L += ["- 未读到 P22 summary；差异未列。"]
-    L += ["", "## 7. 结论与保守性修复评估", "",
+    L += ["", "## 7. 外部−内部残差分解（R10 归因）", ""]
+    if gap:
+        g = gap
+        L += [f"- 外部 P22 残差 {g['external']['res']:,.0f} m3（E_mass "
+              f"{abs(g['external']['res'])/(g['external']['rain']+g['external']['qin']):.6f}）；"
+              f"内部 ΣR_step {g['internal']['R']:,.0f} m3（E_mass "
+              f"{abs(g['internal']['R'])/(g['internal']['rain']+g['internal']['qin']):.3e}）；"
+              f"差 {g['gap_m3']:,.0f} m3。",
+              f"- solver 时钟末值 {g['clock']['solver_time_end_s']:.2f} s vs 物理积分时间 "
+              f"{g['clock']['physical_time_end_s']:.2f} s（漂移 {g['clock']['drift_s']:.2f} s，"
+              f"比值 {g['clock']['ratio']:.9f}）。",
+              "", "| 项 | 差值 (m3) | 其中：时钟积分窗 | 其中：采样/定义 |",
+              "|---|---:|---:|---:|"]
+        d = g["decomposition"]
+        L += [f"| ASCII 储量 − 内部储量 | {d['storage_ascii_vs_internal']['total']:,.1f} | - | - |"]
+        for k in ("rain", "qin", "out"):
+            L.append(f"| {k} 外部−内部 | {d[k]['total']:,.1f} | {d[k]['clock']:,.1f} | {d[k]['sampling']:,.1f} |")
+        L += [f"| V_drycheck_delta（仅内部账本） | {d['drycheck']['total']:,.1f} | - | - |",
+              f"| V_negative_clip_correction | {d['clip']['total']:.3f} | - | - |",
+              "",
+              f"- 重构：{g['reconstruction_m3']:,.3f} m3，误差 {g['reconstruction_error_m3']:.3e} m3。",
+              f"- 雨量采样再拆分：P22 分段线性 vs 求解器左矩形 {g['rain_sampling_split']['interp_convention_m3']:,.0f} m3；"
+              f"float32 增量舍入损失 {g['rain_sampling_split']['float32_increment_loss_m3']:,.0f} m3（R11）。",
+              f"- 结论：{g['conclusion']}"]
+    else:
+        L += ["- 未找到 P23_05_gap_decomposition.json。"]
+    L += ["", "## 8. 结论与保守性修复评估", "",
           "- 不做物理修复（无单根因 patch 通过 M01–M06 的完整证据链）；"
           "本轮只登记已确认缺陷。",
           "- 优先处理顺序：① R02 单面统一 limiter（需设计+回归）；② R07 `.mass` 报告口径；"
-          "③ R08 跨 solver 单位归一；④ 继续定位 R10 外部残差。",
+          "③ R08 跨 solver 单位归一；④ R11 float32 雨量舍入（float64 构建可消除）。",
           "- **不得**通过改质量统计口径让 S11 通过；S11 仍 FAIL，S12/E1 锁定。"]
     (out / "P23_05_root_cause_analysis.md").write_text("\n".join(L) + "\n",
                                                        encoding="utf-8")

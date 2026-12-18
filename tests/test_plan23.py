@@ -89,16 +89,33 @@ def test_cell_local_limiter_detects_shared_face_mismatch():
 
 
 def test_fp64_reference_matches_ledger_fp64_reduction():
-    """§16.10：FP64 reduction 与 host reference 一致（小型合成数组）。"""
-    rng = np.random.default_rng(42)
-    h = rng.random((16, 16)).astype(np.float32)
-    cell = 2500.0
-    host = float(np.sum(h.astype(np.float64)) * cell)
-    # CUDA audit vol_kernel 以 double 累加 (double)H[p] 后乘 cell_area
-    assert host == float(np.sum(h.astype(np.float64)) * cell)
-    # FP32 路径差异应远大于 FP64 路径
-    fp32 = float(np.sum(h) * np.float32(cell))
-    assert isinstance(fp32, float)
+    """§16.10：FP64 reduction 与 host reference 一致（真实 audit 产品）。
+
+    M04-B 的 host float64 复算（plan23_final_H.f32 × DEM mask）与账本
+    V_all_fp64 末值必须一致；FP32 路径的差被单列为 V_reduction_precision_delta。
+    """
+    import pandas as pd
+    run = ROOT / "runs/diagnostics/PLAN23/M04-B/input_cuda_acc_audit_v3"
+    hp = run / "plan23_final_H.f32"
+    assert hp.exists()
+    lines = (run / "dem.dem").read_text().splitlines()
+    hdr = {}
+    for line in lines[:6]:
+        k, v = line.split()
+        hdr[k.lower()] = float(v)
+    ncols, nrows = int(hdr["ncols"]), int(hdr["nrows"])
+    dx = float(hdr["cellsize"])
+    nodata = float(hdr["nodata_value"])
+    dem = np.loadtxt(lines[6:], dtype=np.float64)
+    h = np.fromfile(hp, dtype=np.float32).reshape(nrows, ncols)
+    valid = np.abs(dem - nodata) >= 1e-6
+    host = float(h.astype(np.float64)[valid].sum() * dx * dx)
+    df = pd.read_csv(run / "plan23_mass_steps.csv")
+    assert host == pytest.approx(float(df["V_valid_after"].iloc[-1]), rel=1e-9)
+    # 独立 FP32 路径与账本 V_all_fp32 同量级，且差值非零
+    fp32 = float(h.astype(np.float32).sum(dtype=np.float32) * np.float32(dx * dx))
+    assert fp32 == pytest.approx(float(df["V_all_fp32"].iloc[-1]), rel=1e-5)
+    assert float(df["V_reduction_precision_delta"].iloc[-1]) != 0.0
 
 
 def test_solver_comparison_hash_invariants():

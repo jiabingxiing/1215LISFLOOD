@@ -1,0 +1,31 @@
+{
+  "source": "plan23_audit.cu finish_host",
+  "steps": 12000,
+  "min_dt_s": 1.79999995232,
+  "max_dt_s": 1.79999995232,
+  "cum_R_valid_m3": 17.1643440584,
+  "cum_R_all_m3": 17.1643440584,
+  "max_abs_R_step_m3": 0.17161668994,
+  "dt_next_last_s": -1.0,
+  "totals": {
+    "dV_valid_storage": 684749.640188,
+    "dV_all_storage": 684749.640188,
+    "V_rain_uniform_actual": 1.51991844177e-05,
+    "V_rain_dynamic_actual": 0,
+    "V_rain_expected": 0,
+    "V_point_source_net": 29073599.1327,
+    "V_external_boundary_net_valid": -28388866.6569,
+    "V_external_boundary_net_all": -28388866.6569,
+    "V_nodata_drain": 0,
+    "V_valid_to_nodata_net": 0,
+    "V_drycheck_delta": -6.34372554487e-11,
+    "V_drycheck_delta_all": -5.95719029661e-11,
+    "V_negative_clip_correction": 0,
+    "V_negative_clip_correction_all": 0,
+    "V_internal_divergence_sum": -28388880.6252,
+    "V_internal_face_mismatch": 0,
+    "V_massstats_in": 29073599.1327,
+    "V_massstats_out": 0
+  },
+  "events": {"total": 0, "written": 0, "cap": 100000}
+}

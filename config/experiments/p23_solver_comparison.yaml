@@ -8,3 +8,22 @@ fixed: [DEM, manning, startfile, bci, bdy, rain, sim_time, initial_tstep, cfl,
 no_independent_calibration: true
 short_window_h: 144
 full_window_h: 240
+
+# §11.4 实验顺序：1 合成直槽/回水；2 湿干/NoData；3 E2 短时段；4 E2 240 h
+synthetic_benchmarks:
+  S1: "straight channel + upstream QVAR + downstream FREE (backwater/outflow)"
+  S2: "wet/dry front on steep thin film (dry-check / negative clip path)"
+  S3: "internal NoData hole + point-source QVAR + drain_nodata"
+  script: scripts/23_07_fv1_synthetic.py
+  results: runs/diagnostics/PLAN23/S07_synthetic_results.json
+  sim_time_s: 86400
+  grid: {ny: 120, nx: 360, resolution_m: 50}
+metrics: [NSE_rise, RMSE_rise_m, peak_timing_h, R_step, E_mass, negative_depth,
+          wet_dry_correction, max_cfl, min_dt, internal_steps,
+          wall_time, gpu_peak_mem_mb, gpu_util_pct, cpu_util_pct, output_bytes]
+products:
+  - reports/plan23/P23_07_solver_comparison.md
+  - reports/plan23/P23_07_solver_comparison.json
+  - reports/plan23/P23_07_solver_comparison.csv
+  - reports/plan23/P23_07_efficiency.md
+  - reports/plan23/P23_07_efficiency.json

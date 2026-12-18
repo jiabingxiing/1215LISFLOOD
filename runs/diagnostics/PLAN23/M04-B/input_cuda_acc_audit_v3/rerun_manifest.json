@@ -1,0 +1,24 @@
+{
+  "case": "M04-B",
+  "solver": "cuda_acc_audit_v3",
+  "status": "ok",
+  "exit_code": 0,
+  "wall_s": 2.77,
+  "run_dir": "runs/diagnostics/PLAN23/M04-B/input_cuda_acc_audit_v3",
+  "inputs": {
+    "dem.dem": {
+      "sha256": "4b9e7614dbf82c85a8311701b32228d81e33fe4e40829cd4b95fc535524b9b42",
+      "bytes": 14909
+    },
+    "start.wd": {
+      "sha256": "a040db333f321d1f716e0cbd0ea2945157b1d9ca9818d455d482c6fba6cdba87",
+      "bytes": 14527
+    },
+    "run.par": {
+      "sha256": "e6f146d4998d1bf3d31c280022ff75eda3e31c70d509c280fcd314c0c97680cb",
+      "bytes": 258
+    }
+  },
+  "audit_csv_sha256": "724fdc97bb165788050d07c07e99cba1aaf245c34b9b35a594d7029a1b5a0833",
+  "audit_csv_rows": 539
+}

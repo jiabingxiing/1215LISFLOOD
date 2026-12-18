@@ -1,0 +1,127 @@
+{
+ "plan_id": "PLAN23",
+ "work_package": "P23-05",
+ "mode": "diagnostic_only",
+ "run": "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3",
+ "external_run": "runs/E2/50m-s11best-imerg (P22 formal ledger)",
+ "residual_definition": "res = dV − qin − rain + out; R = dV − rain − qin + out − dry − clip + to_nodata",
+ "clock": {
+  "solver_time_end_s": 864000.23799995,
+  "physical_time_end_s": 860171.37610635,
+  "drift_s": 3828.8618935999693,
+  "ratio": 0.9955684481031356,
+  "note": "solver.t 为 float32 累计，物理积分时间为 Σdt；外部正式账本用快照时刻（solver 时钟）积分，内部账本用逐步 dt。"
+ },
+ "external": {
+  "rain": 496001703.9089062,
+  "qin": 1498088228.3,
+  "out": 1506200454.2643962,
+  "dv": 483271865.0,
+  "res": -4617612.944509983
+ },
+ "internal": {
+  "rain": 491768079.201379,
+  "qin": 1490560405.4274328,
+  "out": 1499579778.011664,
+  "dv": 483041575.5473145,
+  "R": 3842.4631415804406
+ },
+ "gap_m3": -4621455.407651563,
+ "decomposition": {
+  "storage_ascii_vs_internal": {
+   "term": "dV_ascii − dV_internal",
+   "total": 230289.45268547535,
+   "enters_as": "+1"
+  },
+  "rain": {
+   "total": 4233624.70752722,
+   "clock": 2198057.2918055058,
+   "sampling": 2035567.4157217145,
+   "formula": "total = (e − e*r) + (e*r − i)",
+   "term": "rain_ext − rain_int",
+   "enters_as": "-1"
+  },
+  "qin": {
+   "total": 7527822.872567177,
+   "clock": 6638855.729793072,
+   "sampling": 888967.1427741051,
+   "formula": "total = (e − e*r) + (e*r − i)",
+   "term": "qin_ext − qin_int",
+   "enters_as": "-1"
+  },
+  "out": {
+   "total": 6620676.252732277,
+   "clock": 6674805.480153322,
+   "sampling": -54129.2274210453,
+   "formula": "total = (e − e*r) + (e*r − i)",
+   "term": "out_ext − out_int",
+   "enters_as": "+1"
+  },
+  "drycheck": {
+   "term": "V_drycheck_delta (only internal)",
+   "total": 289026.43405139114,
+   "enters_as": "+1"
+  },
+  "clip": {
+   "term": "V_negative_clip_correction (only internal)",
+   "total": 0.03317778774070354,
+   "enters_as": "+1"
+  },
+  "to_nodata": {
+   "term": "V_valid_to_nodata_net (only internal)",
+   "total": -0.0,
+   "enters_as": "-1"
+  }
+ },
+ "reconstruction_m3": -4621455.407447467,
+ "reconstruction_error_m3": 0.00020409654825925827,
+ "rain_sampling_split": {
+  "interp_convention_m3": 1171644.7858849764,
+  "float32_increment_loss_m3": 863922.6298367381,
+  "note": "P22 对 .rain 做精确分段线性积分；求解器每步取 t 时刻值并保持 dt（左矩形），且 H 为 float32，雨量增量在 H 较大时被舍入。"
+ },
+ "physical_time_external": {
+  "dv": 483271865.0,
+  "qin": 1490560405.4274328,
+  "rain": 492632001.83121574,
+  "out": 1498653873.7070627,
+  "res": -1266668.5515856743,
+  "e_mass": 0.0006387017956248534,
+  "internal_R": 3842.4631415804406,
+  "diff_vs_internal": -1270511.0147272546,
+  "decomposition": {
+   "ascii_storage_vs_internal": 230289.45268547535,
+   "rain_expected_minus_actual": {
+    "total": 863922.6298367381,
+    "enters_as": "-1"
+   },
+   "qin_diff": 0.0,
+   "outflow_physical_time_vs_internal": {
+    "total": -925904.3046011925,
+    "enters_as": "+1"
+   },
+   "drycheck_only_internal": 289026.43405139114,
+   "clip_only_internal": 0.03317778774070354,
+   "to_nodata_only_internal": -0.0
+  },
+  "reconstruction_error_m3": 0.0002039782702922821,
+  "meets_0.001": true,
+  "formal_status": "diagnostic_only_not_formal_convention",
+  "snapshot_time_mapping": {
+   "n_snapshots": 481,
+   "max_abs_t_solver_minus_step_end_s": 0.013000049977563322,
+   "physical_time_last_s": 860171.376101611,
+   "note": "快照时刻为 solver 时钟；按其最近的内部步末端取 Σdt 物理时间，再对 .Qx/.Qy 边界通量做梯形积分。"
+  },
+  "note": "诊断重建（§14.2 分支 A）：储量用 ASCII .wd（外部）、qin 用审计实际施加量、rain 用审计名义施加量、出流用 .Qx/.Qy 快照在物理时间轴（Σdt 累计）上的梯形积分。不是 PLAN23 正式质量口径，不得据此宣布 S11 PASS。"
+ },
+ "conclusion": "外部−内部残差差 -4621455 m³ 由五项口径差完全重构（重构误差 2.041e-04 m³）：solver 时钟积分窗、雨量/QVAR 采样约定（左矩形 vs 分段线性）、float32 雨量增量舍入（R11，863923 m³）、ASCII 储量精度、dry-check 修正仅入内部账本。这不是新的数值损失。把外部账本改到物理时间轴（Σdt 累计）并用审计的求解器实际源项后，诊断性 E_mass=0.000639（< 0.001 门限），但这依赖内部审计量且未经审查、与 PLAN23 正式质量口径不一致；按 §14.2 分支 A，不得据此宣布 S11 PASS，正式门禁未改。",
+ "verdict": "R10 resolved as accounting/definition difference (not a new numerical loss)",
+ "r11": {
+  "id": "R11",
+  "mechanism": "float32 H 累加导致小雨量增量被舍入（rain_actual < rain_expected）",
+  "verdict": "confirmed",
+  "evidence": "Σ(V_rain_expected−V_rain_uniform_actual)=863922.6 m³，占输入 4.36e-04；逐步雨量增量 ~3e-7 m，在 H≈3.6 m 时仅为 float32 ulp(2.4e-7 m) 的 1.2 倍。",
+  "action": "仅登记；float64 构建可消除，但不作为 E_mass 解释或门禁依据。"
+ }
+}

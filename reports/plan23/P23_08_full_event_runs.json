@@ -4,6 +4,78 @@
   "mode": "diagnostic_only",
   "runs": [
     {
+      "run_id": "P23_E2AUDIT_full240h_v3",
+      "solver": "cuda_acc_audit_v2",
+      "exit_code": null,
+      "n_wd_snapshots": 481,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "manifest": "P23_E2AUDIT_full240h_v3"
+    },
+    {
+      "run_id": "P23_E2AUDIT_short6h_v3",
+      "solver": "cuda_acc_audit_v2",
+      "exit_code": null,
+      "n_wd_snapshots": 13,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "manifest": "P23_E2AUDIT_short6h_v3"
+    },
+    {
+      "run_id": "P23_E2AUDIT_short6h_p6_v3",
+      "solver": "cuda_acc_audit_v2",
+      "exit_code": null,
+      "n_wd_snapshots": 13,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "manifest": "P23_E2AUDIT_short6h_p6_v3"
+    },
+    {
+      "run_id": "P23_C04E2_cuda_acc_24h_v3",
+      "solver": "cuda_acc_audit_v2",
+      "exit_code": null,
+      "n_wd_snapshots": 49,
+      "has_audit_csv": true,
+      "inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": true,
+        "stage.stage": true
+      },
+      "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "manifest": "P23_C04E2_cuda_acc_24h_v3"
+    },
+    {
       "run_id": "P23_E2AUDIT_full240h_v2",
       "solver": "cuda_acc_audit",
       "exit_code": null,
@@ -261,13 +333,14 @@
     "res-0100.wd": true,
     "res-0240.wd": true,
     "res-0300.wd": true,
-    "res-0480.wd": true
+    "res-0480.wd": true,
+    "res.mass": true
   },
   "all_core_inputs_identical_all_runs": true,
   "_input_identity_note": "仅对输入设计为基线的运行计算；P23_OUTA/P23_OUTB 是 P23-09 扩展域算例，其 dem/manning/startfile 有意不同，不参与该布尔量。",
   "candidates": {
     "E2_ACC_ORIGINAL_DIAGNOSTIC": "runs/E2/50m-s11best-imerg（原二进制基线，未重跑）",
-    "E2_ACC_AUDIT_ONLY": "P23_E2AUDIT_full240h_v2（与基线相同输入，逐字节快照一致）",
+    "E2_ACC_AUDIT_ONLY": "P23_E2AUDIT_full240h_v3（audit v2：50 列账本 + 事件 + final H；与基线相同输入，快照与 res.mass 逐字节一致）",
     "E2_FV1_DIAGNOSTIC": "P23_S07E2_fv1_5d9b579e_20261218T084800_full",
     "E2_ACC_FIX_Rxx": "未执行——P23-05 未给出通过 M01–M06 的单根因修复 patch",
     "E2_ACC_OUT_B": "P23_OUTB_cuda_acc_e076598c_20261218121500（P23-09 扩展域；诊断对照，不作为候选）"

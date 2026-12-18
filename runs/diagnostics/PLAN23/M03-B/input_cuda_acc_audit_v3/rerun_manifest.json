@@ -1,0 +1,32 @@
+{
+  "case": "M03-B",
+  "solver": "cuda_acc_audit_v3",
+  "status": "ok",
+  "exit_code": 0,
+  "wall_s": 3.37,
+  "run_dir": "runs/diagnostics/PLAN23/M03-B/input_cuda_acc_audit_v3",
+  "inputs": {
+    "dem.dem": {
+      "sha256": "37ad613fd645e321309cb6ddc082cb12f811d2452cc033aeb7fdd07307d435bb",
+      "bytes": 8279
+    },
+    "start.wd": {
+      "sha256": "82134effd5cf62bb0372dd3423a6dd7e617a3a5d2878565a67510774c6517ed5",
+      "bytes": 9727
+    },
+    "run.par": {
+      "sha256": "534ab271aed07a64a54cc9b8916281e8d57c40067e6dc6799b95e119e06664bb",
+      "bytes": 276
+    },
+    "model.bci": {
+      "sha256": "fb4beff8efb781e4e2f23b7a84c2af3c67ff6e93b58bf48fb636cc0231721f30",
+      "bytes": 28
+    },
+    "model.bdy": {
+      "sha256": "ce67206235aee1ee42b2fc88d9a34a2d4ca0de303375dc8abe5f317c908d99cb",
+      "bytes": 57
+    }
+  },
+  "audit_csv_sha256": "f28a115e2b8a709606df3559929db07b69573e7651c70ea82a64e9f2b1aa941e",
+  "audit_csv_rows": 721
+}

@@ -180,6 +180,9 @@ def case_m03(d: Path, variant: str):
 def case_m04(d: Path, variant: str):
     # 浅水薄膜沿陡坡向干区推进：初始 h=2 mm、坡降 3 m/格、dt=20 s，
     # 使单步出流体积超过局部储量，从而触发 dry-check / negative clip。
+    # 变体 D 不改变数值参数：它与 M04-B 使用完全相同的输入，用于对照
+    # “原始输出 Q（.Qx/.Qy 快照）”与“dry-check 后实际采用的 Q（audit 事件
+    # 记录 qx*_raw 与 qx*_eff）”，由 23_03_report_benchmarks.py 生成对照表。
     ny, nx = 30, 60
     col = np.arange(nx)[None, :]
     dem = 10.0 - 3.0 * col * np.ones((ny, 1))  # 向东每格降 3 m（坡降 0.06）
@@ -193,9 +196,9 @@ def case_m04(d: Path, variant: str):
     items = [x for x in items if x[0] != "depththresh"] + [("depththresh", "1e-3")]
     if variant == "A":
         items = [x for x in items if x[0] != "drycheckoff"] + [("drycheckoff", None)]
-    elif variant in ("C", "D"):
-        thr = "1e-5" if variant == "C" else "1e-4"
-        items = [x for x in items if x[0] != "depththresh"] + [("depththresh", thr)]
+    elif variant == "C":
+        items = [x for x in items if x[0] != "depththresh"] + [("depththresh", "1e-5")]
+    # M04-B 与 M04-D 输入完全相同；D 用于 raw-Q vs effective-Q 对照。
     write_par(d, items)
 
 
@@ -216,6 +219,54 @@ def case_m05(d: Path, drain: bool):
     if not drain:
         items = [x for x in items if x[0] != "drain_nodata"]
     write_par(d, items)
+
+
+def case_m07_stress(d: Path):
+    """§7.1 较大规模压力测试：240×240 网格（57.6 km²）、浅水+降雨+QVAR 1 h。
+
+    目的：验证逐内部步账本在大网格/多内部步下仍完整（无缺行、时间单调、
+    恒等式闭合），并量化 audit 开销（与无 audit 运行同一构建对比）。
+    """
+    ny, nx = 240, 240
+    rng = np.random.default_rng(7)
+    dem = 10.0 + 0.05 * rng.standard_normal((ny, nx))  # 微地形
+    dem[100:140, :] -= 0.5
+    h0 = np.where(dem < 10.2, 0.4, 0.0)
+    write_asc(d / "dem.dem", dem, 0, 0, 50, nodata=NODATA, precision=3)
+    write_asc(d / "start.wd", h0, 0, 0, 50, nodata=NODATA, precision=6)
+    with open(d / "rain.rain", "w") as f:
+        f.write("# mm/h\n2 hours\n3.6\t0\n3.6\t2\n")
+    with open(d / "model.bci", "w") as f:
+        f.write("W 1000.00 1400.00 QVAR inflow\n")
+    with open(d / "model.bdy", "w") as f:
+        f.write("# boundary\ninflow\n2 seconds\n0.2000\t0.0\n0.2000\t3600.0\n")
+    extra = [("startfile", "start.wd"), ("rainfall", "rain.rain"),
+             ("bcifile", "model.bci"), ("bdyfile", "model.bdy")]
+    write_par(d, base_par(extra=extra))
+
+
+def case_m08_stress(d: Path):
+    """§7.1 较大规模压力测试（E2 量级 1/7）：480×480 = 230,400 单元，2 h。
+
+    降雨 + QVAR + 微地形，验证逐内部步账本在大网格/长步数下完整，并与
+    无 audit 运行比较墙钟时间（audit 开销）。
+    """
+    ny, nx = 480, 480
+    rng = np.random.default_rng(11)
+    dem = 10.0 + 0.05 * rng.standard_normal((ny, nx))
+    dem[200:280, :] -= 0.5
+    h0 = np.where(dem < 10.2, 0.4, 0.0)
+    write_asc(d / "dem.dem", dem, 0, 0, 50, nodata=NODATA, precision=3)
+    write_asc(d / "start.wd", h0, 0, 0, 50, nodata=NODATA, precision=6)
+    with open(d / "rain.rain", "w") as f:
+        f.write("# mm/h\n3 hours\n3.6\t0\n3.6\t1\n3.6\t3\n")
+    with open(d / "model.bci", "w") as f:
+        f.write("W 2000.00 2800.00 QVAR inflow\n")
+    with open(d / "model.bdy", "w") as f:
+        f.write("# boundary\ninflow\n2 seconds\n0.2000\t0.0\n0.2000\t3600.0\n")
+    extra = [("startfile", "start.wd"), ("rainfall", "rain.rain"),
+             ("bcifile", "model.bci"), ("bdyfile", "model.bdy")]
+    write_par(d, base_par(sim=7200, saveint=7200, extra=extra))
 
 
 def case_m06(d: Path):
@@ -249,6 +300,8 @@ def main() -> int:
         ("M04-D", lambda d: case_m04(d, "D")),
         ("M05-A", lambda d: case_m05(d, drain=False)),
         ("M05-B", lambda d: case_m05(d, drain=True)),
+        ("M07-stress", lambda d: case_m07_stress(d)),
+        ("M08-stress", lambda d: case_m08_stress(d)),
     ]
     results = []
     for name, builder in specs:

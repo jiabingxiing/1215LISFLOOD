@@ -3,9 +3,9 @@
 
 输入：
   - P23-03 合成算例汇总 `reports/plan23/P23_03_synthetic_benchmarks.json`；
-  - E2 6 h 成对运行：CUDA audit（`P23_E2AUDIT_short6h_p6`）与 CPU ACC
+  - E2 6 h 成对运行：CUDA audit v2（`P23_E2AUDIT_short6h_p6_v3`）与 CPU ACC
     （`P23_C04E2_cpu_acc_2e5f0ba_20261218T083400`）；
-  - E2 24 h：CUDA audit（`P23_C04E2_cuda_acc_0efa279d_20261218105000`）与
+  - E2 24 h：CUDA audit v2（`P23_C04E2_cuda_acc_24h_v3`）与
     CPU ACC（`P23_C04E2_cpu_acc_2e5f0ba_20261218T104500`，若已完成）。
 
 输出：
@@ -32,9 +32,9 @@ from lfp.io import sha256, write_json  # noqa: E402
 from lfp.mass_balance_step import read_ledger, summarize  # noqa: E402
 from lfp.metrics import read_stage, window_wet_max  # noqa: E402
 
-CUDA_6H = ROOT / "runs/diagnostics/PLAN23/P23_E2AUDIT_short6h_p6"
+CUDA_6H = ROOT / "runs/diagnostics/PLAN23/P23_E2AUDIT_short6h_p6_v3"
 CPU_6H = ROOT / "runs/diagnostics/PLAN23/P23_C04E2_cpu_acc_2e5f0ba_20261218T083400"
-CUDA_24H = ROOT / "runs/diagnostics/PLAN23/P23_C04E2_cuda_acc_0efa279d_20261218105000"
+CUDA_24H = ROOT / "runs/diagnostics/PLAN23/P23_C04E2_cuda_acc_24h_v3"
 CPU_24H = ROOT / "runs/diagnostics/PLAN23/P23_C04E2_cpu_acc_2e5f0ba_20261218T104500"
 P23_03 = ROOT / "reports/plan23/P23_03_synthetic_benchmarks.json"
 
@@ -61,6 +61,10 @@ def ledger_summary(run: Path) -> dict | None:
         V_nodata_drain_m3=s["sums"]["V_nodata_drain"],
         n_drycheck=int(df["n_drycheck"].sum()),
         n_clip=int(df["n_clip"].sum()),
+        V_internal_face_mismatch_m3=s["sums"].get("V_internal_face_mismatch"),
+        V_massstats_in_m3=s["sums"].get("V_massstats_in"),
+        V_massstats_out_m3=s["sums"].get("V_massstats_out"),
+        audit_version=("v2" if "dt_next_s" in df.columns else "v1"),
     )
 
 
@@ -149,6 +153,9 @@ def main() -> int:
         pairs=pairs,
         synthetic=syn,
         ledger=led,
+        audit_version_note=("CUDA 侧使用 audit v2 构建（50 列账本、§6.3/§6.4 字段、"
+                            "事件与 host 复算）；CPU 侧无 audit CSV，故只能对比 .wd/.stage/"
+                            ".Qx/.Qy 与 .mass。"),
         findings=[
             "CPU ACC `.Qx/.Qy` 输出单位为 m3/s（fp_acc.cpp::CalcFPQxAcc 返回 Q*dx），"
             "CUDA ACC 为 m2/s（cuda_acc_snapshot.cu 写 Qxold，update_flow_variables_x 已 /dx）；"
@@ -234,7 +241,12 @@ def main() -> int:
               "## 可复算", "",
               "- JSON：`reports/plan23/P23_04_cpu_gpu_comparison.json`（含逐快照/通量序列）。",
               "- CSV：`reports/plan23/P23_04_cpu_gpu_comparison.csv`（合成 + E2 汇总）。",
-              "- 账本：`ledger.cuda6` / `ledger.cuda24` 给出逐内部步 R；CPU 无 audit CSV。"]
+              "- 账本：`ledger.cuda6` / `ledger.cuda24` 给出逐内部步 R（audit v2，"
+             "50 列全字段）；CPU 无 audit CSV。",
+             "- 6 h 成对运行：`P23_E2AUDIT_short6h_p6_v3` vs "
+             "`P23_C04E2_cpu_acc_2e5f0ba_20261218T083400`；24 h："
+             "`P23_C04E2_cuda_acc_24h_v3` vs "
+             "`P23_C04E2_cpu_acc_2e5f0ba_20261218T104500`。v2 构建与 v1 快照逐字节一致。"]
     (out / "P23_04_cpu_gpu_comparison.md").write_text("\n".join(lines) + "\n",
                                                       encoding="utf-8")
     print("written", out / "P23_04_cpu_gpu_comparison.{md,json,csv}")

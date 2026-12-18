@@ -1,0 +1,17 @@
+real	1.801s
+{
+ "n_samples": 4,
+ "gpu_card_mem_base_mb": 104.0,
+ "gpu_peak_mem_mb": 488.0,
+ "gpu_peak_mem_delta_mb": 384.0,
+ "gpu_util_max_pct": 57.0,
+ "gpu_util_mean_pct": 55.0,
+ "gpu_card_util_max_pct": 76.0,
+ "cpu_util_max_pct": 138.08870548780317,
+ "cpu_util_mean_pct": 86.10072119752613,
+ "wall_s": 1.801,
+ "exit_code": 0,
+ "gpu": 2,
+ "binary": "models/lisflood-fp-8.3/build/lisflood",
+ "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+}

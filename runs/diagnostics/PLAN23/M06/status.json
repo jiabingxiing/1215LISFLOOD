@@ -1,0 +1,12 @@
+{
+  "case": "M06",
+  "status": "not_applicable_to_E2",
+  "reason": "E2 run.par 无 dynamicrainfile；ACC 主循环仅 rainfall_uniform 路径（rain.enabled()==false）。",
+  "checked": {
+    "e2_run_par_has_dynamicrainfile": false,
+    "e2_run_par_has_rainfall": true,
+    "source_rain_branch": "source/cuda/acc/cuda_acc_simulate.cu: if (rain.enabled()) DynamicRain::updateACC; if (states.rainfall==ON) update_uniform_rain",
+    "e2_dynamic_rain_enabled": false
+  },
+  "scope_note": "按 PLAN23 §7.7 仅当 E2 使用 NetCDF dynamic-rain 时执行；当前不适用，未改动 E2 输入路径。audit 代码仍记录 V_rain_dynamic_actual 列（E2 为 0），供未来 dynamic-rain 分支使用。"
+}

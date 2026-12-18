@@ -1,0 +1,766 @@
+{
+  "plan_id": "PLAN23",
+  "work_package": "P23-07",
+  "mode": "diagnostic_only",
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "numeric_type": "float (_NUMERIC_MODE=0)",
+  "note": "同输入、同二进制、同数值参数，仅 solver 标志不同；GPU 峰值显存与利用率为运行期间 nvidia-smi 采样，CPU 利用率为 /proc/<pid>/stat 采样。",
+  "runs": [
+    {
+      "case": "S1",
+      "solver": "acc",
+      "run": "S07-S1_acc_20261218T183304",
+      "run_dir": "runs/diagnostics/PLAN23/S07-S1_acc_20261218T183304",
+      "description": "straight channel + upstream QVAR + downstream FREE (backwater/outflow)",
+      "inputs": {
+        "dem.dem": {
+          "sha256": "b7fb7e84d01220d14150c7be615c31d0f37c18fbc27bd108e03bf5b5033e9046",
+          "bytes": 293881
+        },
+        "start.wd": {
+          "sha256": "79c160bcc4c452e3d35b8f801078541554ff4b57838306aff1e97f7ca78f103b",
+          "bytes": 388933
+        },
+        "run.par": {
+          "sha256": "871411a56ab68b48313fd7823c5c78796f366814d7b8a9993f740dba0248bcb7",
+          "bytes": 319
+        },
+        "model.bci": {
+          "sha256": "b95e7a278493a1d59922b0e24fdadd7622ab0da1221a8801d3eb4af3fb0a1556",
+          "bytes": 56
+        },
+        "model.bdy": {
+          "sha256": "584ae818832edd7ab4ac64df77405b58510663fbb30a6c0687bb15f467a9ffc8",
+          "bytes": 53
+        }
+      },
+      "perf": {
+        "n_samples": 8,
+        "gpu_card_mem_base_mb": 116.0,
+        "gpu_peak_mem_mb": 500.0,
+        "gpu_peak_mem_delta_mb": 384.0,
+        "gpu_util_max_pct": 75.0,
+        "gpu_util_mean_pct": 50.4,
+        "gpu_card_util_max_pct": 78.0,
+        "cpu_util_max_pct": 137.71572333987316,
+        "cpu_util_mean_pct": 90.81937850134148,
+        "wall_s": 3.8,
+        "exit_code": 0,
+        "gpu": 2,
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "output_bytes": 10019967,
+        "output_files": 25
+      },
+      "status": "ok",
+      "n_wd": 5,
+      "storage_first_m3": 1801200.0,
+      "storage_last_m3": 22536000.112499997,
+      "storage_last_valid_m3": 22536000.112499997,
+      "wet_cells": 17542,
+      "negative_cells": 0,
+      "nan_cells": 0,
+      "max_depth_m": 1.336581,
+      "n_mass_rows": 1441,
+      "mass_last_V": 22536000.0,
+      "mass_last_Qin": 0.0,
+      "mass_last_Qout": 0.0,
+      "last_wd": "runs/diagnostics/PLAN23/S07-S1_acc_20261218T183304/res-0004.wd"
+    },
+    {
+      "case": "S1",
+      "solver": "fv1",
+      "run": "S07-S1_fv1_20261218T183304",
+      "run_dir": "runs/diagnostics/PLAN23/S07-S1_fv1_20261218T183304",
+      "description": "straight channel + upstream QVAR + downstream FREE (backwater/outflow)",
+      "inputs": {
+        "dem.dem": {
+          "sha256": "b7fb7e84d01220d14150c7be615c31d0f37c18fbc27bd108e03bf5b5033e9046",
+          "bytes": 293881
+        },
+        "start.wd": {
+          "sha256": "79c160bcc4c452e3d35b8f801078541554ff4b57838306aff1e97f7ca78f103b",
+          "bytes": 388933
+        },
+        "run.par": {
+          "sha256": "9c19164752ae21e7a8acd60b92da76635b16e52f15ebd0c7ff163aae81cb19ec",
+          "bytes": 305
+        },
+        "model.bci": {
+          "sha256": "b95e7a278493a1d59922b0e24fdadd7622ab0da1221a8801d3eb4af3fb0a1556",
+          "bytes": 56
+        },
+        "model.bdy": {
+          "sha256": "584ae818832edd7ab4ac64df77405b58510663fbb30a6c0687bb15f467a9ffc8",
+          "bytes": 53
+        }
+      },
+      "perf": {
+        "n_samples": 8,
+        "gpu_card_mem_base_mb": 112.0,
+        "gpu_peak_mem_mb": 496.0,
+        "gpu_peak_mem_delta_mb": 384.0,
+        "gpu_util_max_pct": 80.0,
+        "gpu_util_mean_pct": 71.2,
+        "gpu_card_util_max_pct": 84.0,
+        "cpu_util_max_pct": 145.29991765455455,
+        "cpu_util_mean_pct": 91.6470568958672,
+        "wall_s": 3.758,
+        "exit_code": 0,
+        "gpu": 2,
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "output_bytes": 8591350,
+        "output_files": 22
+      },
+      "status": "ok",
+      "n_wd": 5,
+      "storage_first_m3": 1801200.0,
+      "storage_last_m3": 22535994.785000004,
+      "storage_last_valid_m3": 22535994.785000004,
+      "wet_cells": 20828,
+      "negative_cells": 0,
+      "nan_cells": 0,
+      "max_depth_m": 1.314822,
+      "n_mass_rows": 1441,
+      "mass_last_V": 22743000.0,
+      "mass_last_Qin": 240.0,
+      "mass_last_Qout": 0.0,
+      "last_wd": "runs/diagnostics/PLAN23/S07-S1_fv1_20261218T183304/res-0004.wd"
+    },
+    {
+      "case": "S2",
+      "solver": "acc",
+      "run": "S07-S2_acc_20261218T183304",
+      "run_dir": "runs/diagnostics/PLAN23/S07-S2_acc_20261218T183304",
+      "description": "wet/dry front on steep thin film (dry-check / negative clip path)",
+      "inputs": {
+        "dem.dem": {
+          "sha256": "f224880e54fe27de7ae0e5c5f41165f8419ab9b21dc0cc3a6f554cdfa1030bb8",
+          "bytes": 386041
+        },
+        "start.wd": {
+          "sha256": "7528bc8e8ccaa609ae94e3fa355dbd4bbf2c019be23a743b3b993295559f7748",
+          "bytes": 388933
+        },
+        "run.par": {
+          "sha256": "713c1342c9afdd7a9d17048088d9d31ff0caf44fb740a8a3b30c949a356083af",
+          "bytes": 301
+        }
+      },
+      "perf": {
+        "n_samples": 6,
+        "gpu_card_mem_base_mb": 108.0,
+        "gpu_peak_mem_mb": 492.0,
+        "gpu_peak_mem_delta_mb": 384.0,
+        "gpu_util_max_pct": 75.0,
+        "gpu_util_mean_pct": 60.25,
+        "gpu_card_util_max_pct": 80.0,
+        "cpu_util_max_pct": 149.56258093015458,
+        "cpu_util_mean_pct": 90.89820980249412,
+        "wall_s": 2.801,
+        "exit_code": 0,
+        "gpu": 2,
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "output_bytes": 10207116,
+        "output_files": 25
+      },
+      "status": "ok",
+      "n_wd": 5,
+      "storage_first_m3": 23824.2,
+      "storage_last_m3": 892410.0,
+      "storage_last_valid_m3": 892410.0,
+      "wet_cells": 29280,
+      "negative_cells": 0,
+      "nan_cells": 0,
+      "max_depth_m": 2.882351,
+      "n_mass_rows": 1441,
+      "mass_last_V": 892420.0,
+      "mass_last_Qin": 0.0,
+      "mass_last_Qout": 0.0,
+      "last_wd": "runs/diagnostics/PLAN23/S07-S2_acc_20261218T183304/res-0004.wd"
+    },
+    {
+      "case": "S2",
+      "solver": "fv1",
+      "run": "S07-S2_fv1_20261218T183304",
+      "run_dir": "runs/diagnostics/PLAN23/S07-S2_fv1_20261218T183304",
+      "description": "wet/dry front on steep thin film (dry-check / negative clip path)",
+      "inputs": {
+        "dem.dem": {
+          "sha256": "f224880e54fe27de7ae0e5c5f41165f8419ab9b21dc0cc3a6f554cdfa1030bb8",
+          "bytes": 386041
+        },
+        "start.wd": {
+          "sha256": "7528bc8e8ccaa609ae94e3fa355dbd4bbf2c019be23a743b3b993295559f7748",
+          "bytes": 388933
+        },
+        "run.par": {
+          "sha256": "76a7ace049f3f0a5a498462f8d6cea1b18a14267e9eb5b7caa6cb77ba30e172e",
+          "bytes": 287
+        }
+      },
+      "perf": {
+        "n_samples": 4,
+        "gpu_card_mem_base_mb": 104.0,
+        "gpu_peak_mem_mb": 488.0,
+        "gpu_peak_mem_delta_mb": 384.0,
+        "gpu_util_max_pct": 57.0,
+        "gpu_util_mean_pct": 55.0,
+        "gpu_card_util_max_pct": 76.0,
+        "cpu_util_max_pct": 138.08870548780317,
+        "cpu_util_mean_pct": 86.10072119752613,
+        "wall_s": 1.801,
+        "exit_code": 0,
+        "gpu": 2,
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "output_bytes": 9015692,
+        "output_files": 22
+      },
+      "status": "ok",
+      "n_wd": 5,
+      "storage_first_m3": 21600.0,
+      "storage_last_m3": 21600.300000000003,
+      "storage_last_valid_m3": 21600.300000000003,
+      "wet_cells": 8760,
+      "negative_cells": 0,
+      "nan_cells": 0,
+      "max_depth_m": 0.001001,
+      "n_mass_rows": 1441,
+      "mass_last_V": 22257.0,
+      "mass_last_Qin": 0.0,
+      "mass_last_Qout": 0.0,
+      "last_wd": "runs/diagnostics/PLAN23/S07-S2_fv1_20261218T183304/res-0004.wd"
+    },
+    {
+      "case": "S3",
+      "solver": "acc",
+      "run": "S07-S3_acc_20261218T183304",
+      "run_dir": "runs/diagnostics/PLAN23/S07-S3_acc_20261218T183304",
+      "description": "internal NoData hole + point-source QVAR + drain_nodata",
+      "inputs": {
+        "dem.dem": {
+          "sha256": "e7d3fa22e911a1218c3b7402649fe6d77f8a3beaab79ec9ade0d00148bc35382",
+          "bytes": 288121
+        },
+        "start.wd": {
+          "sha256": "65d67741f42749f2235c2396a5b220e00755056d89ae97666479361e44229e30",
+          "bytes": 388933
+        },
+        "run.par": {
+          "sha256": "871411a56ab68b48313fd7823c5c78796f366814d7b8a9993f740dba0248bcb7",
+          "bytes": 319
+        },
+        "model.bci": {
+          "sha256": "07f3c2fb58658a94e5b846cb3bec904c6a1938574c7d59a1b14183f60f36040f",
+          "bytes": 30
+        },
+        "model.bdy": {
+          "sha256": "416485e7a430ccff7ce0d6ee16175e2d3e3da74eb2345a4ac59cd8e642e5c194",
+          "bytes": 51
+        }
+      },
+      "perf": {
+        "n_samples": 7,
+        "gpu_card_mem_base_mb": 100.0,
+        "gpu_peak_mem_mb": 484.0,
+        "gpu_peak_mem_delta_mb": 384.0,
+        "gpu_util_max_pct": 76.0,
+        "gpu_util_mean_pct": 68.4,
+        "gpu_card_util_max_pct": 78.0,
+        "cpu_util_max_pct": 136.72463926109043,
+        "cpu_util_mean_pct": 91.26042118366483,
+        "wall_s": 3.292,
+        "exit_code": 0,
+        "gpu": 2,
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "output_bytes": 9960597,
+        "output_files": 25
+      },
+      "status": "ok",
+      "n_wd": 5,
+      "storage_first_m3": 36000050.0,
+      "storage_last_m3": 20287955.634999998,
+      "storage_last_valid_m3": 20258048.779999997,
+      "wet_cells": 21817,
+      "negative_cells": 0,
+      "nan_cells": 0,
+      "max_depth_m": 0.61311,
+      "n_mass_rows": 1441,
+      "mass_last_V": 20288000.0,
+      "mass_last_Qin": 10.0,
+      "mass_last_Qout": 0.0,
+      "last_wd": "runs/diagnostics/PLAN23/S07-S3_acc_20261218T183304/res-0004.wd"
+    },
+    {
+      "case": "S3",
+      "solver": "fv1",
+      "run": "S07-S3_fv1_20261218T183304",
+      "run_dir": "runs/diagnostics/PLAN23/S07-S3_fv1_20261218T183304",
+      "description": "internal NoData hole + point-source QVAR + drain_nodata",
+      "inputs": {
+        "dem.dem": {
+          "sha256": "e7d3fa22e911a1218c3b7402649fe6d77f8a3beaab79ec9ade0d00148bc35382",
+          "bytes": 288121
+        },
+        "start.wd": {
+          "sha256": "65d67741f42749f2235c2396a5b220e00755056d89ae97666479361e44229e30",
+          "bytes": 388933
+        },
+        "run.par": {
+          "sha256": "9c19164752ae21e7a8acd60b92da76635b16e52f15ebd0c7ff163aae81cb19ec",
+          "bytes": 305
+        },
+        "model.bci": {
+          "sha256": "07f3c2fb58658a94e5b846cb3bec904c6a1938574c7d59a1b14183f60f36040f",
+          "bytes": 30
+        },
+        "model.bdy": {
+          "sha256": "416485e7a430ccff7ce0d6ee16175e2d3e3da74eb2345a4ac59cd8e642e5c194",
+          "bytes": 51
+        }
+      },
+      "perf": {
+        "n_samples": 8,
+        "gpu_card_mem_base_mb": 96.0,
+        "gpu_peak_mem_mb": 480.0,
+        "gpu_peak_mem_delta_mb": 384.0,
+        "gpu_util_max_pct": 80.0,
+        "gpu_util_mean_pct": 71.6,
+        "gpu_card_util_max_pct": 86.0,
+        "cpu_util_max_pct": 151.41035072642583,
+        "cpu_util_mean_pct": 92.04186813263365,
+        "wall_s": 3.662,
+        "exit_code": 0,
+        "gpu": 2,
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "output_bytes": 8585567,
+        "output_files": 22
+      },
+      "status": "ok",
+      "n_wd": 5,
+      "storage_first_m3": 36000000.0,
+      "storage_last_m3": 18747974.995,
+      "storage_last_valid_m3": 18747974.995,
+      "wet_cells": 21600,
+      "negative_cells": 0,
+      "nan_cells": 0,
+      "max_depth_m": 0.409226,
+      "n_mass_rows": 1441,
+      "mass_last_V": 19179000.0,
+      "mass_last_Qin": 0.0,
+      "mass_last_Qout": 125.731,
+      "last_wd": "runs/diagnostics/PLAN23/S07-S3_fv1_20261218T183304/res-0004.wd"
+    }
+  ],
+  "cases": {
+    "S1": {
+      "acc": {
+        "case": "S1",
+        "solver": "acc",
+        "run": "S07-S1_acc_20261218T183304",
+        "run_dir": "runs/diagnostics/PLAN23/S07-S1_acc_20261218T183304",
+        "description": "straight channel + upstream QVAR + downstream FREE (backwater/outflow)",
+        "inputs": {
+          "dem.dem": {
+            "sha256": "b7fb7e84d01220d14150c7be615c31d0f37c18fbc27bd108e03bf5b5033e9046",
+            "bytes": 293881
+          },
+          "start.wd": {
+            "sha256": "79c160bcc4c452e3d35b8f801078541554ff4b57838306aff1e97f7ca78f103b",
+            "bytes": 388933
+          },
+          "run.par": {
+            "sha256": "871411a56ab68b48313fd7823c5c78796f366814d7b8a9993f740dba0248bcb7",
+            "bytes": 319
+          },
+          "model.bci": {
+            "sha256": "b95e7a278493a1d59922b0e24fdadd7622ab0da1221a8801d3eb4af3fb0a1556",
+            "bytes": 56
+          },
+          "model.bdy": {
+            "sha256": "584ae818832edd7ab4ac64df77405b58510663fbb30a6c0687bb15f467a9ffc8",
+            "bytes": 53
+          }
+        },
+        "perf": {
+          "n_samples": 8,
+          "gpu_card_mem_base_mb": 116.0,
+          "gpu_peak_mem_mb": 500.0,
+          "gpu_peak_mem_delta_mb": 384.0,
+          "gpu_util_max_pct": 75.0,
+          "gpu_util_mean_pct": 50.4,
+          "gpu_card_util_max_pct": 78.0,
+          "cpu_util_max_pct": 137.71572333987316,
+          "cpu_util_mean_pct": 90.81937850134148,
+          "wall_s": 3.8,
+          "exit_code": 0,
+          "gpu": 2,
+          "binary": "models/lisflood-fp-8.3/build/lisflood",
+          "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+          "output_bytes": 10019967,
+          "output_files": 25
+        },
+        "status": "ok",
+        "n_wd": 5,
+        "storage_first_m3": 1801200.0,
+        "storage_last_m3": 22536000.112499997,
+        "storage_last_valid_m3": 22536000.112499997,
+        "wet_cells": 17542,
+        "negative_cells": 0,
+        "nan_cells": 0,
+        "max_depth_m": 1.336581,
+        "n_mass_rows": 1441,
+        "mass_last_V": 22536000.0,
+        "mass_last_Qin": 0.0,
+        "mass_last_Qout": 0.0,
+        "last_wd": "runs/diagnostics/PLAN23/S07-S1_acc_20261218T183304/res-0004.wd"
+      },
+      "fv1": {
+        "case": "S1",
+        "solver": "fv1",
+        "run": "S07-S1_fv1_20261218T183304",
+        "run_dir": "runs/diagnostics/PLAN23/S07-S1_fv1_20261218T183304",
+        "description": "straight channel + upstream QVAR + downstream FREE (backwater/outflow)",
+        "inputs": {
+          "dem.dem": {
+            "sha256": "b7fb7e84d01220d14150c7be615c31d0f37c18fbc27bd108e03bf5b5033e9046",
+            "bytes": 293881
+          },
+          "start.wd": {
+            "sha256": "79c160bcc4c452e3d35b8f801078541554ff4b57838306aff1e97f7ca78f103b",
+            "bytes": 388933
+          },
+          "run.par": {
+            "sha256": "9c19164752ae21e7a8acd60b92da76635b16e52f15ebd0c7ff163aae81cb19ec",
+            "bytes": 305
+          },
+          "model.bci": {
+            "sha256": "b95e7a278493a1d59922b0e24fdadd7622ab0da1221a8801d3eb4af3fb0a1556",
+            "bytes": 56
+          },
+          "model.bdy": {
+            "sha256": "584ae818832edd7ab4ac64df77405b58510663fbb30a6c0687bb15f467a9ffc8",
+            "bytes": 53
+          }
+        },
+        "perf": {
+          "n_samples": 8,
+          "gpu_card_mem_base_mb": 112.0,
+          "gpu_peak_mem_mb": 496.0,
+          "gpu_peak_mem_delta_mb": 384.0,
+          "gpu_util_max_pct": 80.0,
+          "gpu_util_mean_pct": 71.2,
+          "gpu_card_util_max_pct": 84.0,
+          "cpu_util_max_pct": 145.29991765455455,
+          "cpu_util_mean_pct": 91.6470568958672,
+          "wall_s": 3.758,
+          "exit_code": 0,
+          "gpu": 2,
+          "binary": "models/lisflood-fp-8.3/build/lisflood",
+          "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+          "output_bytes": 8591350,
+          "output_files": 22
+        },
+        "status": "ok",
+        "n_wd": 5,
+        "storage_first_m3": 1801200.0,
+        "storage_last_m3": 22535994.785000004,
+        "storage_last_valid_m3": 22535994.785000004,
+        "wet_cells": 20828,
+        "negative_cells": 0,
+        "nan_cells": 0,
+        "max_depth_m": 1.314822,
+        "n_mass_rows": 1441,
+        "mass_last_V": 22743000.0,
+        "mass_last_Qin": 240.0,
+        "mass_last_Qout": 0.0,
+        "last_wd": "runs/diagnostics/PLAN23/S07-S1_fv1_20261218T183304/res-0004.wd"
+      }
+    },
+    "S2": {
+      "acc": {
+        "case": "S2",
+        "solver": "acc",
+        "run": "S07-S2_acc_20261218T183304",
+        "run_dir": "runs/diagnostics/PLAN23/S07-S2_acc_20261218T183304",
+        "description": "wet/dry front on steep thin film (dry-check / negative clip path)",
+        "inputs": {
+          "dem.dem": {
+            "sha256": "f224880e54fe27de7ae0e5c5f41165f8419ab9b21dc0cc3a6f554cdfa1030bb8",
+            "bytes": 386041
+          },
+          "start.wd": {
+            "sha256": "7528bc8e8ccaa609ae94e3fa355dbd4bbf2c019be23a743b3b993295559f7748",
+            "bytes": 388933
+          },
+          "run.par": {
+            "sha256": "713c1342c9afdd7a9d17048088d9d31ff0caf44fb740a8a3b30c949a356083af",
+            "bytes": 301
+          }
+        },
+        "perf": {
+          "n_samples": 6,
+          "gpu_card_mem_base_mb": 108.0,
+          "gpu_peak_mem_mb": 492.0,
+          "gpu_peak_mem_delta_mb": 384.0,
+          "gpu_util_max_pct": 75.0,
+          "gpu_util_mean_pct": 60.25,
+          "gpu_card_util_max_pct": 80.0,
+          "cpu_util_max_pct": 149.56258093015458,
+          "cpu_util_mean_pct": 90.89820980249412,
+          "wall_s": 2.801,
+          "exit_code": 0,
+          "gpu": 2,
+          "binary": "models/lisflood-fp-8.3/build/lisflood",
+          "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+          "output_bytes": 10207116,
+          "output_files": 25
+        },
+        "status": "ok",
+        "n_wd": 5,
+        "storage_first_m3": 23824.2,
+        "storage_last_m3": 892410.0,
+        "storage_last_valid_m3": 892410.0,
+        "wet_cells": 29280,
+        "negative_cells": 0,
+        "nan_cells": 0,
+        "max_depth_m": 2.882351,
+        "n_mass_rows": 1441,
+        "mass_last_V": 892420.0,
+        "mass_last_Qin": 0.0,
+        "mass_last_Qout": 0.0,
+        "last_wd": "runs/diagnostics/PLAN23/S07-S2_acc_20261218T183304/res-0004.wd"
+      },
+      "fv1": {
+        "case": "S2",
+        "solver": "fv1",
+        "run": "S07-S2_fv1_20261218T183304",
+        "run_dir": "runs/diagnostics/PLAN23/S07-S2_fv1_20261218T183304",
+        "description": "wet/dry front on steep thin film (dry-check / negative clip path)",
+        "inputs": {
+          "dem.dem": {
+            "sha256": "f224880e54fe27de7ae0e5c5f41165f8419ab9b21dc0cc3a6f554cdfa1030bb8",
+            "bytes": 386041
+          },
+          "start.wd": {
+            "sha256": "7528bc8e8ccaa609ae94e3fa355dbd4bbf2c019be23a743b3b993295559f7748",
+            "bytes": 388933
+          },
+          "run.par": {
+            "sha256": "76a7ace049f3f0a5a498462f8d6cea1b18a14267e9eb5b7caa6cb77ba30e172e",
+            "bytes": 287
+          }
+        },
+        "perf": {
+          "n_samples": 4,
+          "gpu_card_mem_base_mb": 104.0,
+          "gpu_peak_mem_mb": 488.0,
+          "gpu_peak_mem_delta_mb": 384.0,
+          "gpu_util_max_pct": 57.0,
+          "gpu_util_mean_pct": 55.0,
+          "gpu_card_util_max_pct": 76.0,
+          "cpu_util_max_pct": 138.08870548780317,
+          "cpu_util_mean_pct": 86.10072119752613,
+          "wall_s": 1.801,
+          "exit_code": 0,
+          "gpu": 2,
+          "binary": "models/lisflood-fp-8.3/build/lisflood",
+          "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+          "output_bytes": 9015692,
+          "output_files": 22
+        },
+        "status": "ok",
+        "n_wd": 5,
+        "storage_first_m3": 21600.0,
+        "storage_last_m3": 21600.300000000003,
+        "storage_last_valid_m3": 21600.300000000003,
+        "wet_cells": 8760,
+        "negative_cells": 0,
+        "nan_cells": 0,
+        "max_depth_m": 0.001001,
+        "n_mass_rows": 1441,
+        "mass_last_V": 22257.0,
+        "mass_last_Qin": 0.0,
+        "mass_last_Qout": 0.0,
+        "last_wd": "runs/diagnostics/PLAN23/S07-S2_fv1_20261218T183304/res-0004.wd"
+      }
+    },
+    "S3": {
+      "acc": {
+        "case": "S3",
+        "solver": "acc",
+        "run": "S07-S3_acc_20261218T183304",
+        "run_dir": "runs/diagnostics/PLAN23/S07-S3_acc_20261218T183304",
+        "description": "internal NoData hole + point-source QVAR + drain_nodata",
+        "inputs": {
+          "dem.dem": {
+            "sha256": "e7d3fa22e911a1218c3b7402649fe6d77f8a3beaab79ec9ade0d00148bc35382",
+            "bytes": 288121
+          },
+          "start.wd": {
+            "sha256": "65d67741f42749f2235c2396a5b220e00755056d89ae97666479361e44229e30",
+            "bytes": 388933
+          },
+          "run.par": {
+            "sha256": "871411a56ab68b48313fd7823c5c78796f366814d7b8a9993f740dba0248bcb7",
+            "bytes": 319
+          },
+          "model.bci": {
+            "sha256": "07f3c2fb58658a94e5b846cb3bec904c6a1938574c7d59a1b14183f60f36040f",
+            "bytes": 30
+          },
+          "model.bdy": {
+            "sha256": "416485e7a430ccff7ce0d6ee16175e2d3e3da74eb2345a4ac59cd8e642e5c194",
+            "bytes": 51
+          }
+        },
+        "perf": {
+          "n_samples": 7,
+          "gpu_card_mem_base_mb": 100.0,
+          "gpu_peak_mem_mb": 484.0,
+          "gpu_peak_mem_delta_mb": 384.0,
+          "gpu_util_max_pct": 76.0,
+          "gpu_util_mean_pct": 68.4,
+          "gpu_card_util_max_pct": 78.0,
+          "cpu_util_max_pct": 136.72463926109043,
+          "cpu_util_mean_pct": 91.26042118366483,
+          "wall_s": 3.292,
+          "exit_code": 0,
+          "gpu": 2,
+          "binary": "models/lisflood-fp-8.3/build/lisflood",
+          "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+          "output_bytes": 9960597,
+          "output_files": 25
+        },
+        "status": "ok",
+        "n_wd": 5,
+        "storage_first_m3": 36000050.0,
+        "storage_last_m3": 20287955.634999998,
+        "storage_last_valid_m3": 20258048.779999997,
+        "wet_cells": 21817,
+        "negative_cells": 0,
+        "nan_cells": 0,
+        "max_depth_m": 0.61311,
+        "n_mass_rows": 1441,
+        "mass_last_V": 20288000.0,
+        "mass_last_Qin": 10.0,
+        "mass_last_Qout": 0.0,
+        "last_wd": "runs/diagnostics/PLAN23/S07-S3_acc_20261218T183304/res-0004.wd"
+      },
+      "fv1": {
+        "case": "S3",
+        "solver": "fv1",
+        "run": "S07-S3_fv1_20261218T183304",
+        "run_dir": "runs/diagnostics/PLAN23/S07-S3_fv1_20261218T183304",
+        "description": "internal NoData hole + point-source QVAR + drain_nodata",
+        "inputs": {
+          "dem.dem": {
+            "sha256": "e7d3fa22e911a1218c3b7402649fe6d77f8a3beaab79ec9ade0d00148bc35382",
+            "bytes": 288121
+          },
+          "start.wd": {
+            "sha256": "65d67741f42749f2235c2396a5b220e00755056d89ae97666479361e44229e30",
+            "bytes": 388933
+          },
+          "run.par": {
+            "sha256": "9c19164752ae21e7a8acd60b92da76635b16e52f15ebd0c7ff163aae81cb19ec",
+            "bytes": 305
+          },
+          "model.bci": {
+            "sha256": "07f3c2fb58658a94e5b846cb3bec904c6a1938574c7d59a1b14183f60f36040f",
+            "bytes": 30
+          },
+          "model.bdy": {
+            "sha256": "416485e7a430ccff7ce0d6ee16175e2d3e3da74eb2345a4ac59cd8e642e5c194",
+            "bytes": 51
+          }
+        },
+        "perf": {
+          "n_samples": 8,
+          "gpu_card_mem_base_mb": 96.0,
+          "gpu_peak_mem_mb": 480.0,
+          "gpu_peak_mem_delta_mb": 384.0,
+          "gpu_util_max_pct": 80.0,
+          "gpu_util_mean_pct": 71.6,
+          "gpu_card_util_max_pct": 86.0,
+          "cpu_util_max_pct": 151.41035072642583,
+          "cpu_util_mean_pct": 92.04186813263365,
+          "wall_s": 3.662,
+          "exit_code": 0,
+          "gpu": 2,
+          "binary": "models/lisflood-fp-8.3/build/lisflood",
+          "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+          "output_bytes": 8585567,
+          "output_files": 22
+        },
+        "status": "ok",
+        "n_wd": 5,
+        "storage_first_m3": 36000000.0,
+        "storage_last_m3": 18747974.995,
+        "storage_last_valid_m3": 18747974.995,
+        "wet_cells": 21600,
+        "negative_cells": 0,
+        "nan_cells": 0,
+        "max_depth_m": 0.409226,
+        "n_mass_rows": 1441,
+        "mass_last_V": 19179000.0,
+        "mass_last_Qin": 0.0,
+        "mass_last_Qout": 125.731,
+        "last_wd": "runs/diagnostics/PLAN23/S07-S3_fv1_20261218T183304/res-0004.wd"
+      }
+    }
+  },
+  "acc_vs_fv1": {
+    "S1": {
+      "n_wd_acc": 5,
+      "n_wd_fv1": 5,
+      "storage_last_acc_m3": 22536000.112499997,
+      "storage_last_fv1_m3": 22535994.785000004,
+      "storage_ratio_fv1_over_acc": 0.9999997636004629,
+      "wd_max_abs_diff_m": 0.222891,
+      "wd_rmse_m": 0.02466611724331099,
+      "wet_acc": 17542,
+      "wet_fv1": 20828,
+      "negative_acc": 0,
+      "negative_fv1": 0,
+      "wall_acc_s": 3.8,
+      "wall_fv1_s": 3.758
+    },
+    "S2": {
+      "n_wd_acc": 5,
+      "n_wd_fv1": 5,
+      "storage_last_acc_m3": 892410.0,
+      "storage_last_fv1_m3": 21600.300000000003,
+      "storage_ratio_fv1_over_acc": 0.02420445759236226,
+      "wd_max_abs_diff_m": 2.882351,
+      "wd_rmse_m": 0.15191349836431953,
+      "wet_acc": 29280,
+      "wet_fv1": 8760,
+      "negative_acc": 0,
+      "negative_fv1": 0,
+      "wall_acc_s": 2.801,
+      "wall_fv1_s": 1.801
+    },
+    "S3": {
+      "n_wd_acc": 5,
+      "n_wd_fv1": 5,
+      "storage_last_acc_m3": 20258048.779999997,
+      "storage_last_fv1_m3": 18747974.995,
+      "storage_ratio_fv1_over_acc": 0.9254580832833794,
+      "wd_max_abs_diff_m": 0.61311,
+      "wd_rmse_m": 0.023168190963245235,
+      "wet_acc": 21817,
+      "wet_fv1": 21600,
+      "negative_acc": 0,
+      "negative_fv1": 0,
+      "wall_acc_s": 3.292,
+      "wall_fv1_s": 3.662
+    }
+  }
+}

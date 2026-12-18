@@ -1,0 +1,21 @@
+{
+  "run": "S07-S2_acc_20261218T183304",
+  "case": "S2",
+  "solver": "acc",
+  "n_samples": 6,
+  "gpu_card_mem_base_mb": 108.0,
+  "gpu_peak_mem_mb": 492.0,
+  "gpu_peak_mem_delta_mb": 384.0,
+  "gpu_util_max_pct": 75.0,
+  "gpu_util_mean_pct": 60.25,
+  "gpu_card_util_max_pct": 80.0,
+  "cpu_util_max_pct": 149.56258093015458,
+  "cpu_util_mean_pct": 90.89820980249412,
+  "wall_s": 2.801,
+  "exit_code": 0,
+  "gpu": 2,
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "output_bytes": 10207116,
+  "output_files": 25
+}

@@ -5,3 +5,13 @@ cpu_binary: models/build-plan23-cpu-acc/lisflood
 cuda_binary: models/build-plan23-cuda-acc-audit/lisflood
 cases: [C04-01, C04-02, C04-03, C04-04, C04-05, C04-06]
 inputs: [M01-A, M02-A, M02-B, M03-A, M03-B, M04-A, M04-B, M05-A, M05-B, E2]
+# 实际执行：E2 6 h 与 24 h 成对 + M01–M05 合成算例（见 P23_04 报告）
+e2_pairs:
+  - {name: C04E2_6h, cuda: P23_E2AUDIT_short6h_p6_v3,
+     cpu: P23_C04E2_cpu_acc_2e5f0ba_20261218T083400, sim_time_s: 21600}
+  - {name: C04E2_24h, cuda: P23_C04E2_cuda_acc_24h_v3,
+     cpu: P23_C04E2_cpu_acc_2e5f0ba_20261218T104500, sim_time_s: 86400}
+synthetic_cases: [M01-A, M01-B, M01-C, M02-A, M02-B, M02-C, M03-A, M03-B, M03-C,
+                  M03-D, M04-A, M04-B, M04-C, M04-D, M05-A, M05-B, M07-stress, M08-stress]
+cpu_q_units: m3/s
+cuda_q_units: m2/s

@@ -30,6 +30,8 @@ FV1_SHORT = ROOT / "runs/diagnostics/PLAN23/P23_S07E2_fv1_5d9b579e_20261218T0845
 FV1_FULL = ROOT / "runs/diagnostics/PLAN23/P23_S07E2_fv1_5d9b579e_20261218T084800_full"
 ACC = ROOT / "runs/E2/50m-s11best-imerg"
 TZ = "Asia/Shanghai"
+S07_SYNTH = ROOT / "runs/diagnostics/PLAN23/S07_synthetic_results.json"
+EFF = ROOT / "reports/plan23/P23_07_efficiency.json"
 
 
 def compare_inputs(run_a: Path, run_b: Path) -> dict:
@@ -79,6 +81,9 @@ def main() -> int:
     mass = dict(fv1=mass_file_diagnostics(FV1_FULL), acc=mass_file_diagnostics(ACC))
     bnd = fv1_boundary_approx(FV1_FULL)
     inputs = compare_inputs(ACC, FV1_FULL)
+    synth = json.loads(S07_SYNTH.read_text(encoding="utf-8")) \
+        if S07_SYNTH.exists() else {}
+    eff = json.loads(EFF.read_text(encoding="utf-8")) if EFF.exists() else {}
 
     summary = dict(
         plan_id="PLAN23", work_package="P23-07", mode="diagnostic_only",
@@ -96,6 +101,14 @@ def main() -> int:
         fv1_vs_acc=diff,
         mass_file=mass,
         fv1_boundary_approx=bnd,
+        synthetic_benchmarks=dict(
+            source=str(S07_SYNTH.relative_to(ROOT)) if S07_SYNTH.exists() else None,
+            cases=synth.get("acc_vs_fv1", {}),
+            runs=synth.get("runs", []),
+            note=("三个合成基准（S1 直槽+QVAR+FREE、S2 湿干前沿、S3 NoData 孔洞）"
+                  "同一生产二进制、同输入、仅 solver 标志不同；§11.1–11.4。"),
+        ),
+        efficiency=eff,
         verdict=dict(
             switching_recommended=False,
             reason=("FV1 在不调参的同输入下两站水位指标显著恶化："
@@ -167,7 +180,52 @@ def main() -> int:
               "质量比较必须独立重建（ACC 已有逐内部步账本；FV1 尚无）。",
               "- FV1 `.Qx/.Qy` 为 cell-centered（ny×nx），ACC 为面通量（ny×(nx+1)）；"
               "直接用首/末行求和会漏掉边界面差异，P23-07 不把该近似用于正式 E_mass。",
-              "", "## 判定", "",
+              "", "## 合成基准（§11.1–11.4）", "",
+              "| 算例 | 描述 | ACC 末储量 (m³) | FV1 末储量 (m³) | FV1/ACC | max |Δh| (m) | RMSE (m) | 湿单元 ACC/FV1 |",
+              "|---|---|---:|---:|---:|---:|---:|---|"]
+    for k, v in (synth.get("acc_vs_fv1") or {}).items():
+        desc = next((r.get("description", "") for r in synth.get("runs", [])
+                     if r.get("case") == k), "")
+        lines.append(
+            f"| {k} | {desc} | {v['storage_last_acc_m3']:,.1f} | "
+            f"{v['storage_last_fv1_m3']:,.1f} | {v['storage_ratio_fv1_over_acc']:.4f} | "
+            f"{v['wd_max_abs_diff_m']:.3f} | {v['wd_rmse_m']:.4f} | "
+            f"{v['wet_acc']}/{v['wet_fv1']} |")
+    lines += ["", "- S1（直槽/回水）：两 solver 末储量差 1e-4 量级，但湿单元数与局部水深差明显"
+              "（FV1 湿单元更多、最大 Δh 0.22 m），说明数值扩散/湿干处理不同。",
+              "- S2（薄层陡坡湿干前沿）：ACC 保持 0.89 Mm³，FV1 只剩 0.022 Mm³"
+              "（2.4%），max Δh 2.88 m——FV1 在极薄层上大量丢失水体（与 M04-B 同类路径）。",
+              "- S3（NoData 孔洞）：ACC 末储量 20.26 Mm³，FV1 18.75 Mm³（−7.5%）；"
+              "两者均无负水深。",
+              "", "## 效率指标（§11.5）", ""]
+    if eff:
+        er = eff.get("e2_runs", {})
+        lines += ["| 运行 | loop time (s) | 输出体量 (MB) | 输出文件数 |",
+                  "|---|---:|---:|---:|"]
+        for k, v in er.items():
+            if isinstance(v, dict):
+                o = v.get("output", {})
+                lines.append(f"| {k} | {v.get('loop_time_s')} | {o.get('mb')} | {o.get('files')} |")
+        if "speedup_fv1_vs_acc" in er:
+            lines.append("")
+            lines.append(f"- E2 240 h：ACC/FV1 loop time 比 {er['speedup_fv1_vs_acc']:.3f}"
+                         f"（ACC {er['acc_original']['loop_time_s']} s，FV1 {er['fv1']['loop_time_s']} s）。")
+        if "audit_overhead_ratio" in er:
+            lines.append(f"- audit 开销比（audit 构建/原始 ACC）：{er['audit_overhead_ratio']:.3f}"
+                         f"（{er['acc_audit']['loop_time_s']} s vs {er['acc_original']['loop_time_s']} s）。")
+        if eff.get("synthetic"):
+            lines += ["", "| 算例 | solver | wall (s) | GPU 峰值 (MB) | GPU util max/mean (%) | CPU util max/mean (%) | 输出 (MB) |",
+                      "|---|---|---:|---:|---:|---:|---:|"]
+            for r in eff["synthetic"]:
+                lines.append(
+                    f"| {r['case']} | {r['solver']} | {r['wall_s']} | "
+                    f"{r['gpu_peak_mem_mb']} | {r['gpu_util_max_pct']}/{r['gpu_util_mean_pct']} | "
+                    f"{r['cpu_util_max_pct']:.1f}/{r['cpu_util_mean_pct']:.1f} | "
+                    f"{(r['output_bytes'] or 0)/1e6:.2f} |")
+            lines += ["", "- GPU 峰值显存为整卡 `nvidia-smi` 采样（GPU 2 空闲，基线 ~100 MB，"
+                      "增量 384 MB 即本进程）；SM 利用率为 `nvidia-smi pmon` 按 PID 采样；"
+                      "CPU 利用率为 `/proc/<pid>/stat`（多线程可 >100%）。"]
+    lines += ["", "## 判定", "",
               "- **不建议切换到 FV1**：同输入不调参下两站误差全面恶化，且质量记账"
               "尚不可比；FV1 若作为候选，须先补齐独立质量账本与合成基准。",
               "- 继续使用 ACC 诊断，但不得用切换 solver 绕开 S11 门禁。"]

@@ -9,7 +9,7 @@
 | 候选 | 状态 | 说明 |
 |---|---|---|
 | E2_ACC_ORIGINAL_DIAGNOSTIC | 参照/未执行 | runs/E2/50m-s11best-imerg（原二进制基线，未重跑） |
-| E2_ACC_AUDIT_ONLY | 已执行 | P23_E2AUDIT_full240h_v2（与基线相同输入，逐字节快照一致） |
+| E2_ACC_AUDIT_ONLY | 已执行 | P23_E2AUDIT_full240h_v3（audit v2：50 列账本 + 事件 + final H；与基线相同输入，快照与 res.mass 逐字节一致） |
 | E2_FV1_DIAGNOSTIC | 已执行 | P23_S07E2_fv1_5d9b579e_20261218T084800_full |
 | E2_ACC_FIX_Rxx | 参照/未执行 | 未执行——P23-05 未给出通过 M01–M06 的单根因修复 patch |
 | E2_ACC_OUT_B | 已执行 | P23_OUTB_cuda_acc_e076598c_20261218121500（P23-09 扩展域；诊断对照，不作为候选） |
@@ -18,6 +18,10 @@
 
 | run_id | solver | exit | 快照 | audit CSV | 输入=基线 |
 |---|---|---:|---:|---:|---:|
+| P23_E2AUDIT_full240h_v3 | cuda_acc_audit_v2 | None | 481 | True | True |
+| P23_E2AUDIT_short6h_v3 | cuda_acc_audit_v2 | None | 13 | True | True |
+| P23_E2AUDIT_short6h_p6_v3 | cuda_acc_audit_v2 | None | 13 | True | True |
+| P23_C04E2_cuda_acc_24h_v3 | cuda_acc_audit_v2 | None | 49 | True | True |
 | P23_E2AUDIT_full240h_v2 | cuda_acc_audit | None | 481 | True | True |
 | P23_E2AUDIT_full240h | cuda_acc_audit | None | 481 | True | True |
 | P23_E2AUDIT_short6h | cuda_acc_audit | None | 13 | True | True |
@@ -45,16 +49,19 @@
 - `res-0240.wd`: 与 P22 基线逐字节相同 = **True**
 - `res-0300.wd`: 与 P22 基线逐字节相同 = **True**
 - `res-0480.wd`: 与 P22 基线逐字节相同 = **True**
+- `res.mass`: 与 P22 基线逐字节相同 = **True**
+- audit v2 全 240 h 运行（`P23_E2AUDIT_full240h_v3`）与基线 `runs/E2/50m-s11best-imerg` 的 `res-*.wd`/`res.mass` 逐字节一致，确认 v2 插桩非侵入。
 
 ## 补丁可复现性
 
-- `models/patches/plan23/0001-stepwise-mass-audit.patch` 已按 CRLF 源码重新生成（原版本因 patch 内为 LF、树内为 CRLF 无法 `git apply`）。
-- 校验：在 `models/lisflood-fp-8.3-p23` 的 HEAD（P23 baseline）上 `git apply --check` 通过，且应用后 `source/` 与运行所用工作树逐字节相同；重新构建的二进制 SHA256 仍为 `0efa279d…`（未变）。
-- 各 run manifest 的 `patch_hash` 已同步为 `048b3f4dfedcbd17d0ae76145134830ae5f1715d335fe7b4b145b23b645bbd70`。
+- `models/patches/plan23/0001-stepwise-mass-audit.patch`：audit v1（`fcfa365`，39/40 列账本），在 P23 baseline（`7ab2474`）上 `git apply` 通过。
+- `models/patches/plan23/0002-audit-v2-fields-events.patch`：v1→v2 增量（50 列账本、§6.3/§6.4 全字段、事件、cells、final H、C++ 汇总），在 `fcfa365` 上 `git apply` 通过；两级叠加后 `source/` 与 `f3bc11a` （运行所用工作树）逐字节相同。
+- 0001 SHA256 `048b3f4dfedcbd17d0ae76145134830ae5f1715d335fe7b4b145b23b645bbd70`；0002 SHA256 `24f216b2c857263e1d7d5247612138c207616af9433f4aa3c36cd86e28597a94`。
+- audit v2 二进制 SHA256 `7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16`；生产二进制未变 `e076598c…`。
 
 ## 结论
 
-- `P23_E2AUDIT_full240h_v2` 的 6/6 个键快照与基线 byte-identical，证明 audit instrumentation 非侵入。
+- `P23_E2AUDIT_full240h_v3`（audit v2）的键快照与 `res.mass` 与基线byte-identical，证明 audit instrumentation 非侵入。
 - FV1 同输入已跑完 240 h；结果见 P23-07（不建议切换）。
 - 由于没有已证实的单根因修复 patch，未生成 E2_ACC_FIX_Rxx。
 - 唯一可进入下一步的是质量口径/边界单位等记账修正，不是物理修复。

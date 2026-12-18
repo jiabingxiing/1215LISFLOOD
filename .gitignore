@@ -108,5 +108,21 @@ data/interim/plan23_ext/imerg/*.npy
 # 测试夹具：短时/合成账本保留在仓库（完整 240 h 账本仍忽略）
 !runs/diagnostics/PLAN23/P23_E2AUDIT_short6h/plan23_mass_steps.csv
 !runs/diagnostics/PLAN23/P23_E2AUDIT_short6h_p6/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/P23_E2AUDIT_short6h_v3/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/P23_E2AUDIT_short6h_p6_v3/plan23_mass_steps.csv
 !runs/diagnostics/PLAN23/M*/input_cuda_acc_audit/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/M*/input_cuda_acc_audit_v3/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/M07-stress/input_cuda_acc_audit/plan23_mass_steps.csv
+!runs/diagnostics/PLAN23/M08-stress/input_cuda_acc_audit/plan23_mass_steps.csv
 !runs/diagnostics/PLAN23/smoke_*/plan23_mass_steps.csv
+# 事件/逐单元记录体积大，仅保留 M04-B/M05-B 的 v3 事件作测试夹具
+runs/diagnostics/PLAN23/**/plan23_mass_events.csv
+runs/diagnostics/PLAN23/**/plan23_mass_cells.csv
+!runs/diagnostics/PLAN23/M04-B/input_cuda_acc_audit_v3/plan23_mass_events.csv
+runs/diagnostics/PLAN23/**/plan23_final_H.f32
+!runs/diagnostics/PLAN23/M04-B/input_cuda_acc_audit_v3/plan23_final_H.f32
+# FV1 合成基准：只保留最新一轮（183304）的元数据与 perf，旧轮次可由脚本重跑
+runs/diagnostics/PLAN23/S07-S*_20261218T173719/
+runs/diagnostics/PLAN23/S07-S*_20261218T174104/
+runs/diagnostics/PLAN23/S07-S*_20261218T183049/
+runs/diagnostics/PLAN23/S07-S*_20261218T183156/

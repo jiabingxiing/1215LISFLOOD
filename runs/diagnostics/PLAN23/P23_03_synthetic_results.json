@@ -207,6 +207,32 @@
       "solver": "cpu_acc",
       "rc": 0,
       "wall_s": 25.35
+    },
+    {
+      "case": "M07-stress",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 3.66,
+      "audit_csv": "runs/diagnostics/PLAN23/M07-stress/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M07-stress",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 24.28
+    },
+    {
+      "case": "M08-stress",
+      "solver": "cuda_acc_audit",
+      "rc": 0,
+      "wall_s": 7.31,
+      "audit_csv": "runs/diagnostics/PLAN23/M08-stress/input_cuda_acc_audit/plan23_mass_steps.csv"
+    },
+    {
+      "case": "M08-stress",
+      "solver": "cpu_acc",
+      "rc": 0,
+      "wall_s": 64.75
     }
   ]
 }
