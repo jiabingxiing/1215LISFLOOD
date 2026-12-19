@@ -126,3 +126,31 @@ runs/diagnostics/PLAN23/S07-S*_20261218T173719/
 runs/diagnostics/PLAN23/S07-S*_20261218T174104/
 runs/diagnostics/PLAN23/S07-S*_20261218T183049/
 runs/diagnostics/PLAN23/S07-S*_20261218T183156/
+
+# PLAN24-R1：影子/诊断运行求解器输出（体积大、可重跑；manifest/eval/审计 JSON 元数据入库）
+runs/diagnostics/PLAN24-R1/**/res-*
+runs/diagnostics/PLAN24-R1/**/*.Qx
+runs/diagnostics/PLAN24-R1/**/*.Qy
+runs/diagnostics/PLAN24-R1/**/run.log
+runs/diagnostics/PLAN24-R1/**/stdout.log
+runs/diagnostics/PLAN24-R1/**/stderr.log
+runs/diagnostics/PLAN24-R1/**/dem.asc
+runs/diagnostics/PLAN24-R1/**/manning.asc
+runs/diagnostics/PLAN24-R1/**/start.wd
+runs/diagnostics/PLAN24-R1/**/start_steady.wd
+runs/diagnostics/PLAN24-R1/**/res.mass
+runs/diagnostics/PLAN24-R1/**/res.stage
+runs/diagnostics/PLAN24-R1/**/res.max
+runs/diagnostics/PLAN24-R1/**/res.*tm
+runs/diagnostics/PLAN24-R1/**/res.dem
+runs/diagnostics/PLAN24-R1/**/res.mxe
+runs/diagnostics/PLAN24-R1/**/*.elev
+runs/diagnostics/PLAN24-R1/**/stage.stage
+runs/diagnostics/PLAN24-R1/**/net_rain.rain
+runs/diagnostics/PLAN24-R1/**/model.bdy
+# PLAN24-R1 大体积派生栅格（可由 scripts/plan24_r1 重建）
+data/derived/plan24_r1/gf3/gf3_dn_*_bilinear.tif
+data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif
+# 运行时 PID 文件
+/pid.txt
+/pid_swot.txt

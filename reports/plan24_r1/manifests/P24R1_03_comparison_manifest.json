@@ -1,0 +1,149 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_03_compare_hoo_candidates.py",
+  "script_sha256": "e2588cfd6567e5d6a03ed15c8e520b3058078463755aa6fd5227cfc494a37937",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_03_compare_hoo_candidates.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T02:16:57+00:00",
+  "created_local": "2026-12-19T10:16:57+08:00",
+  "inputs": [
+    {
+      "path": "data/processed/plan24_r1/hoo_station_timeseries.parquet",
+      "exists": true,
+      "size_bytes": 883834,
+      "sha256": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_section_flux.parquet",
+      "exists": true,
+      "size_bytes": 163579,
+      "sha256": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+      "exists": true,
+      "size_bytes": 450560,
+      "sha256": "231a1cd8ae17215a5dbe70831fceae5dd0af718b85bc62eac9d27413651f819a"
+    },
+    {
+      "path": "data/processed/hydro/E2_hydro_long.csv",
+      "exists": true,
+      "size_bytes": 181989,
+      "sha256": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/eval.json",
+      "exists": true,
+      "size_bytes": 3088,
+      "sha256": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_01_HOO_results.md",
+      "exists": true,
+      "size_bytes": 13853,
+      "sha256": "c994ace352ca0725d97f2bf3994b2a7ddde771f3ba6f5135086e817cb11f13bc"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_candidate_metrics.csv",
+      "exists": true,
+      "size_bytes": 16312,
+      "sha256": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_section_flux_summary.csv",
+      "exists": true,
+      "size_bytes": 2980,
+      "sha256": "c18575b87382ea5889f92a48a6d47f91c365654f73fa628167853a425ecc65ca"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_candidate_spread.csv",
+      "exists": true,
+      "size_bytes": 948,
+      "sha256": "5667a49b6fc335774d6708a58b2b6f6e41fb406e5605822b02bd8cd4f24120b3"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_a_vs_bcd_metrics.csv",
+      "exists": true,
+      "size_bytes": 4351,
+      "sha256": "56aafb7e1e8cc9b986760b0b79351589df099bc13a533d1ffa449b1f2d8944a3"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_candidate_phase_metrics.csv",
+      "exists": true,
+      "size_bytes": 7050,
+      "sha256": "9b0ce95b6a96e0433d4fe9507b87e57d33bfe577921c8ee7e0430a6bfbe3f044"
+    },
+    {
+      "path": "figures/plan24_r1/hoo_station_map.png",
+      "exists": true,
+      "size_bytes": 103373,
+      "sha256": "66fdd28abae140b8ae107d412e3635e9089fdfd08ef3aaab3672ad087562bc49"
+    },
+    {
+      "path": "figures/plan24_r1/hoo_cross_section_profiles.png",
+      "exists": true,
+      "size_bytes": 626675,
+      "sha256": "f60984fa84098980ceff75661a7db13a06ce261ae1fabf51b47e8fccd55168ac"
+    },
+    {
+      "path": "figures/plan24_r1/hoo_stage_timeseries_overlay.png",
+      "exists": true,
+      "size_bytes": 257636,
+      "sha256": "e03fa31b8a1d962a8b23f8ad60a463cfd8473ea2766ec9fe1151a028bb4f5c44"
+    },
+    {
+      "path": "figures/plan24_r1/hoo_stage_difference_heatmap.png",
+      "exists": true,
+      "size_bytes": 97276,
+      "sha256": "c3e010113702adc6da0a40bc5e55f78d594558a8313b675504f836d8adb7782e"
+    },
+    {
+      "path": "figures/plan24_r1/hoo_section_normal_flux.png",
+      "exists": true,
+      "size_bytes": 196895,
+      "sha256": "d12db992d3ee05cc0f425425ae9b61b4847ecf5585fbe2ed7a69d85117f76bcc"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "selection_uses_rmse": false,
+    "all_candidates_reported": true,
+    "n_candidates": 40,
+    "baseline_reproduction_ok": true,
+    "q_provenance": "unconfirmed (no rating curve); Q not independent of Z",
+    "official_coordinates_modified": false,
+    "evidence_grades_preserved": true
+  }
+}

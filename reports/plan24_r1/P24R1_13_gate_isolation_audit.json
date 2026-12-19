@@ -1,0 +1,97 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "check": "manifests_all_have_gate_isolation",
+      "n_manifests": 16,
+      "failures": [],
+      "passed": true
+    },
+    {
+      "check": "manifest_outputs_inside_allowed_dirs",
+      "n_outside": 0,
+      "failures": [],
+      "passed": true
+    },
+    {
+      "check": "formal_inputs_unchanged",
+      "n_checked": 20,
+      "n_from_extra": 15,
+      "failures": [],
+      "passed": true
+    },
+    {
+      "check": "allow_e1_execution_still_false",
+      "value": false,
+      "passed": true
+    },
+    {
+      "check": "e1_allowed_function_present",
+      "passed": true
+    },
+    {
+      "check": "no_forbidden_verdict_strings",
+      "hits": [],
+      "passed": true
+    },
+    {
+      "check": "formal_e1_dir_has_no_run_outputs",
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "check": "diagnostic_run_dirs",
+      "dirs": [
+        "E1_SHADOW_BASELINE",
+        "E1_SHADOW_FULL_BASE",
+        "E1_SHADOW_FULL_SPIN",
+        "E1_SHADOW_FULL_SPINBASE",
+        "E1_SHADOW_ORIGINAL_INPUT",
+        "E1_SHADOW_ORIGINAL_INPUT_QOUTPUT"
+      ],
+      "passed": true
+    },
+    {
+      "check": "plan24r1_configs_marked_diagnostic",
+      "configs": [
+        {
+          "file": "gf3_processing.yaml",
+          "diagnostic_only": true,
+          "shadow_diagnostic": true
+        },
+        {
+          "file": "gf3_time_uncertainty.yaml",
+          "diagnostic_only": true,
+          "shadow_diagnostic": true
+        },
+        {
+          "file": "hoo_candidates.yaml",
+          "diagnostic_only": true,
+          "shadow_diagnostic": true
+        },
+        {
+          "file": "shadow_run.yaml",
+          "diagnostic_only": true,
+          "shadow_diagnostic": true
+        },
+        {
+          "file": "topology_corridor.yaml",
+          "diagnostic_only": true,
+          "shadow_diagnostic": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "n_manifests": 16,
+  "n_formal_checked": 20,
+  "forbidden_hits": [],
+  "run_dirs": [
+    "E1_SHADOW_BASELINE",
+    "E1_SHADOW_FULL_BASE",
+    "E1_SHADOW_FULL_SPIN",
+    "E1_SHADOW_FULL_SPINBASE",
+    "E1_SHADOW_ORIGINAL_INPUT",
+    "E1_SHADOW_ORIGINAL_INPUT_QOUTPUT"
+  ]
+}

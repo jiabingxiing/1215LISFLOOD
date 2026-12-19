@@ -1,0 +1,188 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_07_e1_shadow_analysis.py",
+  "script_sha256": "af5e328cf5f42297240ec4c2d9ee9894b7ea225eb0291f6534f92499da545f27",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_07_e1_shadow_analysis.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T07:10:45+00:00",
+  "created_local": "2026-12-19T15:10:45+08:00",
+  "inputs": [
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/manifest.json",
+      "exists": true,
+      "size_bytes": 6782,
+      "sha256": "9e65738d0c319a2c523be1d05588915eef6b0a90f9b00d7e727d5310eaf7b93d"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/run.log",
+      "exists": true,
+      "size_bytes": 13058537,
+      "sha256": "500b93e44ad9e55f03dec2c5037525c643c22fdbccf18efd98229935a33d337a"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/res.mass",
+      "exists": true,
+      "size_bytes": 1914239,
+      "sha256": "b370632d6a8b7a0d3f0dd6a192a5b30d949050b3829b479343fc1a254443d883"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/eval.json",
+      "exists": true,
+      "size_bytes": 880,
+      "sha256": "eda068d70cb305b16fd5bc7f19bf5bec8f1765af2fe3a498e044a7caa89145d3"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/stage_probes.json",
+      "exists": true,
+      "size_bytes": 3599,
+      "sha256": "7d024d85499ad7d9a7d5eaf9e8f8afd57d7696cab3d063ca162e8cd522488670"
+    },
+    {
+      "path": "data/processed/hydro/E1_hydro_long.csv",
+      "exists": true,
+      "size_bytes": 99253,
+      "sha256": "8be17406d2416d0ddb28c1e4a15fcebae4fb112251c59b6ea1f4a457662737a7"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif",
+      "exists": true,
+      "size_bytes": 48116,
+      "sha256": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+    },
+    {
+      "path": "reports/plan24/P24_01_E1_timestamp_audit.md",
+      "exists": true,
+      "size_bytes": 11652,
+      "sha256": "ae08d999d64344e06326bffb2a98fd1aedef7d899a0452683c8e5064ac67d9cd"
+    },
+    {
+      "path": "config/experiments/plan24_r1/shadow_run.yaml",
+      "exists": true,
+      "size_bytes": 3672,
+      "sha256": "c183f51dfbb2fb17195e45431fdc7d4ccbba7d8a7aca86fe45849006ff889c80"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_GF3_validation_report.md",
+      "exists": true,
+      "size_bytes": 9597,
+      "sha256": "e84e7b0f3d66eed5a0dabbfd0ccca878282a74f3a9b8bfb20eb0763985b70f6d"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_time_window_metrics.csv",
+      "exists": true,
+      "size_bytes": 106895,
+      "sha256": "164a9c239a7a9d3a75f5053b4a549605648a97f561210bd65157df0a92788b40"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_time_window_summary.csv",
+      "exists": true,
+      "size_bytes": 12635,
+      "sha256": "4f6141fa70db220c6836146b8513961dd877541c094687249d35ef766f6b5052"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_official_peak_comparison.csv",
+      "exists": true,
+      "size_bytes": 958,
+      "sha256": "5257e22644f76973174cca4f4696d10fea3e2e9bc6420b62051bf02d9c70e3cc"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_shadow_run_manifest.json",
+      "exists": true,
+      "size_bytes": 7689,
+      "sha256": "0e0ca82c44bc5698271246f06755918f5e2bd2bd17374b90f2317fb5c0027185"
+    },
+    {
+      "path": "figures/plan24_r1/P24R1_06_E1_GF3_time_window.png",
+      "exists": true,
+      "size_bytes": 130299,
+      "sha256": "b194da475609b2a906a430dfd0ba0adf1d592c7d2cf1fc90b096c8fcd70a7298"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "time_window_candidates": 13,
+    "depth_thresholds": [
+      0.05,
+      0.1,
+      0.15,
+      0.3
+    ],
+    "common_valid_cells": 349857,
+    "valid_area_km2": 874.64,
+    "emass_corrected": 0.001297,
+    "emass_formal_evaluator": 1.100903,
+    "official_peak_comparison": [
+      {
+        "comparison": "80704100 WSE (datum unclosed)",
+        "observed": 123.69,
+        "observed_time": "2026-08-25 07:30",
+        "observed_kind": "official_instantaneous",
+        "model": 102.38,
+        "model_time": "2026-08-26 17:54:00",
+        "model_kind": "window max WSE (wet cells >0.05 m)",
+        "timing_diff_h": 34.4,
+        "datum_note": "DEM vertical datum unknown; absolute model−observed WSE not comparable",
+        "rise_note": "county has no E1 hourly series; official peak only"
+      },
+      {
+        "comparison": "80704000 WSE (upstream QVAR boundary, not independent)",
+        "observed": 124.59,
+        "observed_time": "2026-08-25 00:40",
+        "observed_kind": "official_instantaneous",
+        "model": 103.4,
+        "model_time": "2026-08-26 08:00:00.937500",
+        "model_kind": "upstream boundary cell WSE",
+        "timing_diff_h": 31.33,
+        "datum_note": "boundary cell; station is QVAR inflow → not a validation target",
+        "rise_note": "model WSE rise from event start 89.74 to 103.4 = 13.66 m; hourly observed rise 124.59−111.09 = 13.50 m"
+      },
+      {
+        "comparison": "80704000 hourly peak (E1 table)",
+        "observed": 124.59,
+        "observed_time": "2026-08-24 23:00",
+        "observed_kind": "hourly_max",
+        "model": 103.4,
+        "model_time": "2026-08-26 08:00:00.937500",
+        "model_kind": "upstream boundary cell WSE",
+        "timing_diff_h": 33.0,
+        "datum_note": "hourly table maximum; official instantaneous 8/25 00:40 differs 1 h 40 min",
+        "rise_note": "not automatically corrected"
+      }
+    ],
+    "time_window_is_not_precision": true,
+    "best_time_selected": false,
+    "e1_used_for_parameter_tuning": false
+  }
+}

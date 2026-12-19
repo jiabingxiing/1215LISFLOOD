@@ -1,0 +1,263 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_05_gf3_water_masks.py",
+  "script_sha256": "3ef3073d07f104912d11be4a8d94cd0fc6348b09a3d75e64c21cdbbe63a0e69b",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_05_gf3_water_masks.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T02:48:14+00:00",
+  "created_local": "2026-12-19T10:48:14+08:00",
+  "inputs": [
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月6日SAR影像.tif",
+      "exists": true,
+      "size_bytes": 96236375,
+      "sha256": "7a15b43ab7b9e3b393cdbf81d356066c5605e454f17c85da4a3cb0f0bad67614"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif",
+      "exists": true,
+      "size_bytes": 122689344,
+      "sha256": "1f1db36ca81498556f6c7be6e8635493746e5aa46dc37295d3691f9d7f748a9c"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/CLCD/CLCD_v01_2025_albert.tif",
+      "exists": true,
+      "size_bytes": 795945432,
+      "sha256": "184427e7334c3ea3994582bd2bf1f84b304ca3bd3f7d7c68fb15347d1ae7ffa3"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/GRWL_mask_V01.01/NF48.tif",
+      "exists": true,
+      "size_bytes": 4807367,
+      "sha256": "b34dcf40d8769db7129669dac948f6d03f781d4f4508deecef30c724aa2bcc1a"
+    },
+    {
+      "path": "data/processed/terrain/dem_main.tif",
+      "exists": true,
+      "size_bytes": 19250568,
+      "sha256": "081b330b0af677334812dcb56a032bd46860a7965c43e5ec0a37238c5ff24435"
+    },
+    {
+      "path": "config/experiments/plan24_r1/gf3_processing.yaml",
+      "exists": true,
+      "size_bytes": 5345,
+      "sha256": "f365835385378627e4fd32651d2ea4d19fd78e56254615a380f27cccaf96b2d7"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_0806_water_conservative.tif",
+      "exists": true,
+      "size_bytes": 97871,
+      "sha256": "56d89df9955575854472630f538b7bb804b6e61f449b654167ac8c3ebf0471d6"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_0824_water_conservative.tif",
+      "exists": true,
+      "size_bytes": 131132,
+      "sha256": "ae2a77aa333d12706126a98435e756667c2d774407f0e533a6e80ac677fff10c"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_new_water_conservative.tif",
+      "exists": true,
+      "size_bytes": 107520,
+      "sha256": "c92a2dc128e1356c9f8a05eb67ce9c11a84ff11aa4adbf82c4d022c8e1f20ec7"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_0806_water_primary.tif",
+      "exists": true,
+      "size_bytes": 112957,
+      "sha256": "124488b49eb2ef39d33797f597f18f74dad8456dd0b627dd9e8c4469ea480c66"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_0824_water_primary.tif",
+      "exists": true,
+      "size_bytes": 161164,
+      "sha256": "0164c07f6356b78f9b419796f69754e96f36d44d183567f5dac0ef9b03c4fba5"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_new_water_primary.tif",
+      "exists": true,
+      "size_bytes": 128901,
+      "sha256": "647e3aa4c48330a45658c7d9d41affe0d6b1ead1521d703f53c33120a8d7124f"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_0806_water_permissive.tif",
+      "exists": true,
+      "size_bytes": 152332,
+      "sha256": "28087ee8ab346dde68285f1fe148286f96261fb9f06a92c4e85b9acaddf31c46"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_0824_water_permissive.tif",
+      "exists": true,
+      "size_bytes": 223704,
+      "sha256": "a36a7525977bcc750ea1fb59e69f437e63d33f5fb5d60346326b7eca750d6dd1"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_new_water_permissive.tif",
+      "exists": true,
+      "size_bytes": 173082,
+      "sha256": "ffcd836c0ef729ef2a0253540bac6970cb5b4dee7c6578592f3c58a75985b96d"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif",
+      "exists": true,
+      "size_bytes": 48116,
+      "sha256": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_permanent_water_mask.tif",
+      "exists": true,
+      "size_bytes": 53218,
+      "sha256": "477f58d8acf025a58f4d97b3ff483b43213a7fade50dd1e99fa96bfe538cfd82"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_shadow_layover_uncertain_mask.tif",
+      "exists": true,
+      "size_bytes": 191226,
+      "sha256": "225986edf412d7dcd261a0b3905b51ec5a68f37ba5e40668e001d08466c55d3c"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_urban_uncertain_mask.tif",
+      "exists": true,
+      "size_bytes": 64189,
+      "sha256": "56639539e49805679125ac12829b98451cc74968db5eb26d708af0e36e049723"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_vegetation_flood_candidate_mask.tif",
+      "exists": true,
+      "size_bytes": 91992,
+      "sha256": "c81d2a8e933c791aa9995d053ea459afe72d9d2447510b89bb8d1ded14a1884f"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_dn_0806_bilinear.tif",
+      "exists": true,
+      "size_bytes": 11186522,
+      "sha256": "0659c3f33732f3788b3ddf9498e5a5af4c8a847aab8d3eb31a51fa9b5b117b09"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_dn_0824_bilinear.tif",
+      "exists": true,
+      "size_bytes": 14491281,
+      "sha256": "ef03abf7f62a12322d60125ab78decc95e302a56ccdfe4e12e36c1a1b8ffc159"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_05_GF3_area_accounting.csv",
+      "exists": true,
+      "size_bytes": 3703,
+      "sha256": "347aaacc1b0246787e1bf3f83f4ba6a9ac3ad481597211c0f4076dd3e354cd6c"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_05_GF3_classification_sensitivity.csv",
+      "exists": true,
+      "size_bytes": 1563,
+      "sha256": "dcf80ce8b166f9d97e7b876669894e859cb3bb255da6425798c8108094296fa3"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_05_GF3_patch_stats.csv",
+      "exists": true,
+      "size_bytes": 2185401,
+      "sha256": "0d8067a0b4a0e298f6f92ce5dd8a92f3f8287830ab89706ed1515c90b5a1c165"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_05_GF3_target_grid.json",
+      "exists": true,
+      "size_bytes": 1293,
+      "sha256": "7661c5b9515dcad837d289ef9c45b5dfd43b1f119abfe455870ccc8a1ddb0645"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_05_GF3_registration_report.md",
+      "exists": true,
+      "size_bytes": 1899,
+      "sha256": "3b316a266bf9a08e956fd286bebcdd6226e713a9860c3c4c510c3cdb4a37a0b2"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_05_GF3_water_mask_method.md",
+      "exists": true,
+      "size_bytes": 3479,
+      "sha256": "6b7cde3bd5a7a4cf595b5e929ab15707de21dca18e491fdda68285217099a010"
+    },
+    {
+      "path": "figures/plan24_r1/P24R1_05_GF3_mask_review.png",
+      "exists": true,
+      "size_bytes": 619132,
+      "sha256": "4cd01cef0d5b359127e008f902da82bde9e2153bb0fad4ca4d8521469b7e591f"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "target_grid": {
+      "crs": "EPSG:32648",
+      "res_m": 30.0,
+      "width": 2643,
+      "height": 2923,
+      "transform": [
+        30.0,
+        0.0,
+        697290.0,
+        0.0,
+        -30.0,
+        2477100.0
+      ],
+      "bounds": [
+        697290.0,
+        2389410.0,
+        776580.0,
+        2477100.0
+      ],
+      "alignment_note": "x0/ytop 均为 30 m 整数倍（697290/2477100），与 GRWL 30 m 网格精确对齐；GRWL 原点 (185970,2657580) 相差 (511320,180480) m = 整数 30 m"
+    },
+    "thresholds": {
+      "conservative": 10.0,
+      "primary": 20.0,
+      "permissive": 40.0
+    },
+    "common_valid_km2": 2758.27,
+    "new_water_primary_km2": 65.212,
+    "relative_registration": {
+      "dx_blocks": -2,
+      "dy_blocks": 0,
+      "corr": 0.15611925721168518,
+      "shift_m": [
+        -240.0,
+        0.0
+      ]
+    },
+    "absolute_geolocation_verified": false,
+    "nodata_as_dry": false,
+    "suspect_difference_shp_used": false,
+    "thresholds_selected_by_model": false,
+    "patch_count_primary": 23130,
+    "note": "independent reconstruction from two raw SAR TIFFs"
+  }
+}

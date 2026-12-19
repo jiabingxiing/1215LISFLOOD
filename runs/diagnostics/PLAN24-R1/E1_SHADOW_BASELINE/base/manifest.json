@@ -1,0 +1,292 @@
+{
+  "event": "E1",
+  "resolution_m": 50.0,
+  "tag": "base",
+  "rain_source": "imerg",
+  "grid": {
+    "ny": 1075,
+    "nx": 658,
+    "trim_to_col": 658
+  },
+  "sim_start": "2026-08-18 00:00:00+08:00",
+  "event_start": "2026-08-20 00:00:00+08:00",
+  "event_end": "2026-08-27 00:00:00+08:00",
+  "n_hours": 217,
+  "spinup_hours": 48,
+  "boundary_station": "80704000",
+  "validation_primary": "80704100",
+  "initial_condition": {
+    "n_wet": 12525,
+    "n_dry": 694825,
+    "h_min": 0.050999999046325684,
+    "h_median": 3.6630001068115234,
+    "h_max": 30.322999954223633,
+    "frac": 0.5,
+    "method": "稳态预热末态（PLAN §12.4）：scripts/09b_spinup.py 恒定低流量跑到漂移 < 0.01 m/日 的 res-*.wd",
+    "source": "steady_spinup:start_steady.wd"
+  },
+  "bci": [
+    "P 728389.84 2449322.62 QVAR upstream",
+    "P 695539.84 2471072.62 QVAR zuojiang",
+    "N 726564.84 726664.84 FREE -1",
+    "E 2473947.62 2474197.62 FREE -1"
+  ],
+  "manning_aggregation": {
+    "method": "12.5m 走廊（烧槽）占比≥0.25 → 河槽 n；否则漫滩面积均值；k_c/k_f 在 12.5m 施加",
+    "channel_fraction_threshold": 0.25,
+    "k_c": 1.0,
+    "k_f": 0.8,
+    "channel_n": 0.03,
+    "channel_cells": 34429,
+    "manning_mean_channel": 0.03,
+    "manning_mean_floodplain": 0.0659,
+    "why": "对 12.5m n 取 max 会把 51.6% 河槽格赋成漫滩 n；按 channel_mask 的 chfrac>=0.5 判定则只有 62% 主河槽拿到河槽 n（平均 0.0529），且 4 邻域不连通（S11 实测）"
+  },
+  "plan23_extension": {
+    "terrain_dir": "data/processed/terrain",
+    "channel_dir": "data/processed/channel",
+    "roughness_dir": "data/processed/roughness",
+    "forcing_dir": "data/processed/forcing",
+    "imerg_interim_dir": "data/interim/imerg",
+    "extent": {
+      "ny": 1075,
+      "nx": 658,
+      "res": 50.0,
+      "xll": 695514.84375,
+      "yll": 2431397.6201261147,
+      "top": 2485147.6201261147
+    }
+  },
+  "bed_aggregation": {
+    "method": "50 m 格内有任一走廊（12.5 m）子格 → 取走廊内最小床面（保留烧槽深槽）；否则取 16 子格均值",
+    "why": "均值聚合把河岸混入河床：宁明 50m 床面 88.53 vs S3 烧槽床面 85.35（+3.2 m）、在妙 +8 m；河槽变浅使洪水波传播偏慢、漫滩壅高",
+    "station_bed_50m": {
+      "宁明": [
+        86.01,
+        88.53
+      ],
+      "县城": [
+        76.46,
+        75.67
+      ]
+    },
+    "mean_50m_note": "mean 版本仅作对照，不用于模型"
+  },
+  "calibration_params": {
+    "n_c": 0.03,
+    "k_c": 1.0,
+    "k_f": 0.8,
+    "dscale": 0.75,
+    "rain_kind": "net_scs",
+    "source": "imerg"
+  },
+  "upstream_segments": [
+    {
+      "rows": [
+        219,
+        223
+      ],
+      "upa_median": 6697.3,
+      "upa_max": 26789.3,
+      "dist": 22508.80029296875
+    },
+    {
+      "rows": [
+        302,
+        302
+      ],
+      "upa_median": 79.4,
+      "upa_max": 79.4,
+      "dist": 4201.114654541016
+    },
+    {
+      "rows": [
+        417,
+        417
+      ],
+      "upa_median": 97.8,
+      "upa_max": 97.8,
+      "dist": 4182.718116760254
+    },
+    {
+      "rows": [
+        715,
+        717
+      ],
+      "upa_median": 3206.9,
+      "upa_max": 4275.9,
+      "dist": 4.62109375
+    }
+  ],
+  "boundary_station_upa_km2": 4280.5,
+  "upstream_selected_rows": [
+    715,
+    717
+  ],
+  "upstream": {
+    "station": "80704000",
+    "name": "宁明",
+    "cell": [
+      716,
+      657
+    ],
+    "xy": [
+      728389.84,
+      2449322.62
+    ],
+    "upa_km2": 4275.9,
+    "q_max": 5130.0,
+    "kind": "QVAR(measured)",
+    "qvar_note": "PS_value = Q/dx"
+  },
+  "zuojiang": {
+    "station": "80702200",
+    "name": "龙州",
+    "cell": [
+      281,
+      0
+    ],
+    "xy": [
+      695539.84,
+      2471072.62
+    ],
+    "upa_km2": 13090.7,
+    "q_max": 6780.0,
+    "kind": "QVAR(measured)"
+  },
+  "outlets": [
+    {
+      "edge": "north",
+      "span": [
+        621,
+        622
+      ],
+      "upa_km2": 6254.0
+    },
+    {
+      "edge": "east",
+      "span": [
+        219,
+        223
+      ],
+      "upa_km2": 26789.3
+    }
+  ],
+  "side_borders": {
+    "south": "closed(dry)",
+    "east_except_inflow": "closed(dry)",
+    "note": "PLAN §12.3 禁止四边全 FREE"
+  },
+  "rain_domain": {
+    "n_lat": 6,
+    "n_lon": 5,
+    "lon_range": [
+      106.894,
+      107.22
+    ],
+    "lat_range": [
+      21.972,
+      22.461
+    ],
+    "full_aoi_total_mm": 781.5
+  },
+  "rain": {
+    "source": "imerg",
+    "kind": "net_scs",
+    "n_hours": 217,
+    "total_mm": 794.9,
+    "net_mm": 651.5,
+    "applied_net_mm": 652.24,
+    "applied_note": "线性插值在 [0,N] 上的积分；模型实际施加量（末点重复）",
+    "max_mm_h": 34.82,
+    "note": "recomputed over trimmed domain: 6x5 IMERG cells, lon 106.894-107.220, lat 21.972-22.461"
+  },
+  "probes": {
+    "stations": [
+      {
+        "station": "80704100",
+        "name": "宁明县城",
+        "raw_xy": [
+          713685.84,
+          2449812.87
+        ],
+        "raw_cell": [
+          706,
+          363
+        ],
+        "center_cell": [
+          707,
+          364
+        ],
+        "center_xy": [
+          713739.84,
+          2449772.62
+        ],
+        "snap_dist_m": 67.4,
+        "window": "±2 cells (5×5)",
+        "window_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "raw_probe_index": 25,
+        "center_dem_m": 76.46
+      }
+    ],
+    "note": "窗口探针=站最近中心线格±2 格（5×5）；raw_anchor 仅诊断，不评分；取值=窗口内湿格(h>0.05m)最大水深（PLAN §16.3）"
+  },
+  "plan22": {
+    "experiment_id": null,
+    "variant_id": null,
+    "diagnostic_only": true,
+    "unique_change": "E1 shadow baseline: frozen E2 params(n_c=0.03,k_c=1.0,k_f=0.8,dscale=0.75), original 12.5m terrain inputs, E1 original boundary/rain",
+    "geometry_override": {}
+  },
+  "params": {
+    "resroot": "res",
+    "dirroot": ".",
+    "DEMfile": "dem.asc",
+    "manningfile": "manning.asc",
+    "startfile": "start.wd",
+    "bcifile": "model.bci",
+    "bdyfile": "model.bdy",
+    "rainfall": "net_rain.rain",
+    "sim_time": "781200",
+    "initial_tstep": "1.83",
+    "cfl": "0.7",
+    "depththresh": "1e-3",
+    "massint": "60",
+    "saveint": "1800",
+    "maxint": "781200",
+    "nodata_elevation": "-9999.0",
+    "drain_nodata": null,
+    "ascii_out": null,
+    "output_precision": "3",
+    "acceleration": null,
+    "cuda": null,
+    "stagefile": "stage.stage",
+    "qoutput": null
+  }
+}

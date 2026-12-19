@@ -1,0 +1,151 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_01_build_hoo_candidates.py",
+  "script_sha256": "bb1357b81af8d0d87be16b4c0ae0a22bb9e8349d724f7ddd8208f807d17734bc",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_01_build_hoo_candidates.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T02:18:07+00:00",
+  "created_local": "2026-12-19T10:18:07+08:00",
+  "inputs": [
+    {
+      "path": "config/experiments/plan24_r1/hoo_candidates.yaml",
+      "exists": true,
+      "size_bytes": 6090,
+      "sha256": "3b52d9454ed806adb24b362ac74ea265398348769b5c6ce70e77457b3ae63707"
+    },
+    {
+      "path": "data/processed/plan24/station_channel_assignment.csv",
+      "exists": true,
+      "size_bytes": 1808,
+      "sha256": "c3baa8d93001ab09d7f2f470221f9d49dc88acdce5cc4a09a8631209975d93a4"
+    },
+    {
+      "path": "data/processed/plan24/station_cross_sections.gpkg",
+      "exists": true,
+      "size_bytes": 159744,
+      "sha256": "cc0131fa1952e5a328e5186d50896e81afedcd9650c7147fb8638687d440292a"
+    },
+    {
+      "path": "data/processed/plan24/station_evidence_grades.csv",
+      "exists": true,
+      "size_bytes": 556,
+      "sha256": "07778574d14270ef84be0d093d6780041dff062cd47a69ee27ce4af2b4b530b9"
+    },
+    {
+      "path": "data/processed/plan24/station_coordinate_sources.csv",
+      "exists": true,
+      "size_bytes": 647,
+      "sha256": "aef051c1d6f7aae85b3cf03b04f2880c53b87f2b89fca01bcbdfdb4bea08b001"
+    },
+    {
+      "path": "data/processed/plan24/P24_01_station_geolocation.json",
+      "exists": true,
+      "size_bytes": 76269,
+      "sha256": "41823dbb3abcfae03af67d70e308a4555d1fed4f41fad9c6f10a68a9191606ee"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/dem.asc",
+      "exists": true,
+      "size_bytes": 11015650,
+      "sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/stage_probes.json",
+      "exists": true,
+      "size_bytes": 7000,
+      "sha256": "edd6119aa4b5af3e64ba384b932d4340b0af831badca5fbe77a6ac2d9ebc59c1"
+    },
+    {
+      "path": "data/processed/channel/corridor_12.5.tif",
+      "exists": true,
+      "size_bytes": 118270,
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b"
+    },
+    {
+      "path": "data/processed/channel/width_12.5.tif",
+      "exists": true,
+      "size_bytes": 233712,
+      "sha256": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa"
+    },
+    {
+      "path": "data/processed/channel/centerline_12.5.tif",
+      "exists": true,
+      "size_bytes": 101931,
+      "sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+      "exists": true,
+      "size_bytes": 450560,
+      "sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa"
+    },
+    {
+      "path": "data/processed/plan24_r1/station_decision_register.csv",
+      "exists": true,
+      "size_bytes": 1755,
+      "sha256": "5b0c991fec6b5e0ab21fc698eb1b7355d0db557a9ca98eb70536a4e52c453f28"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_01_station_decision_register.csv",
+      "exists": true,
+      "size_bytes": 1755,
+      "sha256": "5b0c991fec6b5e0ab21fc698eb1b7355d0db557a9ca98eb70536a4e52c453f28"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_01_HOO_method.md",
+      "exists": true,
+      "size_bytes": 4443,
+      "sha256": "02f2423b808ccce0b7e845c4fa47012cd165ca0f9813e92d378186f359926af6"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "n_geometries": 19,
+    "n_candidates": 40,
+    "station_point_rule": "station anchors are not observation candidates",
+    "candidate_policy": {
+      "selection_uses_rmse": false,
+      "evidence_grades_preserved": true,
+      "all_candidates_reported": true,
+      "sample_window_cells": 5,
+      "wet_threshold_m": 0.05,
+      "flux_units": "Qx/Qy snapshots are m2/s (unit-width discharge), multiply by cell width to m3/s",
+      "flux_formula": "Qn = sum_f (qx*nx + qy*ny)*L_f"
+    },
+    "evidence_preserved": true,
+    "official_coordinates_modified": false,
+    "tangent_source": "MERIT D8 direction at nearest 12.5m centerline cell"
+  }
+}

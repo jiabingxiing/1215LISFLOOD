@@ -1,0 +1,283 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_09_topology_baseline_audit.py",
+  "script_sha256": "d548f880d6296f8ad880f82ded46c36e562246a92c0ca33dd1583c5c5b4aab56",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_09_topology_baseline_audit.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T06:31:22+00:00",
+  "created_local": "2026-12-19T14:31:22+08:00",
+  "inputs": [
+    {
+      "path": "data/processed/channel/corridor_12.5.tif",
+      "exists": true,
+      "size_bytes": 118270,
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b"
+    },
+    {
+      "path": "data/processed/channel/centerline_12.5.tif",
+      "exists": true,
+      "size_bytes": 101931,
+      "sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5"
+    },
+    {
+      "path": "data/processed/channel/width_12.5.tif",
+      "exists": true,
+      "size_bytes": 233712,
+      "sha256": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa"
+    },
+    {
+      "path": "data/processed/channel/depth_12.5.tif",
+      "exists": true,
+      "size_bytes": 253090,
+      "sha256": "cff89b8f425689e6994b11edac38c74b7e3ad1de58377a191361a53b08d914d2"
+    },
+    {
+      "path": "data/processed/channel/dem_channel_12.5.tif",
+      "exists": true,
+      "size_bytes": 20039800,
+      "sha256": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4"
+    },
+    {
+      "path": "data/processed/terrain/dem_smooth.tif",
+      "exists": true,
+      "size_bytes": 19217670,
+      "sha256": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440"
+    },
+    {
+      "path": "data/processed/channel/upa_12.5.tif",
+      "exists": true,
+      "size_bytes": 2536227,
+      "sha256": "ab5d4b4b4ad22f5976ea986e11f59c6997f5a5b426cd199abcb837beb3f749d7"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/dir_n00e090/n20e105_dir.tif",
+      "exists": true,
+      "size_bytes": 10103312,
+      "sha256": "768a28ab854b0bdb0b3e1bae54f37fbdb165b017877cfab476e5d937f094b3af"
+    },
+    {
+      "path": "data/interim/merit_upa_native.npy",
+      "exists": true,
+      "size_bytes": 288000128,
+      "sha256": "59c4c378e3310272b5545ee08fd7b86fef6a45df7eadb9dc6def9fc639247028"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/processed/plan24_r1/P24R1_07_corridor_metrics.csv",
+      "exists": true,
+      "size_bytes": 1918,
+      "sha256": "6f8873d2e1b9dd4a2af4ad607972aa7c2123afb10c3a90e77e692b858effeaba"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_07_neck_shortcut_pairs.csv",
+      "exists": true,
+      "size_bytes": 8418,
+      "sha256": "19d3df866e56073968ee005831a2b1058c8e83629500ad3044f3696885d748b9"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_07_channel_burn_volume.csv",
+      "exists": true,
+      "size_bytes": 3106,
+      "sha256": "49cf76faed83369f297e6e426513308250e2c10973c26fb7e68fcdf0f498a7ca"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_07_channel_burn_volume_50m_variants.csv",
+      "exists": true,
+      "size_bytes": 177,
+      "sha256": "d4aef0a5f3dbe402a413ed2bdb9137f9794436db83730aacb9f76da662de0824"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_09_topology_gate.json",
+      "exists": true,
+      "size_bytes": 1105,
+      "sha256": "97575c3a2e1437c130f1ed051f313222332994e691a5fa2f2a3efbdcef3c1e42"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_07_topology_baseline_audit.md",
+      "exists": true,
+      "size_bytes": 3320,
+      "sha256": "97a7449cb53293e564daf884c70f52cebc6739b603d1e91c20b8648fdaacf03a"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_08_topology_algorithm.md",
+      "exists": true,
+      "size_bytes": 2264,
+      "sha256": "dd908c5cbce85f3f0e8236d838c2ede8083358499fac61be88ed01af46fe815f"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_09_candidate_geometry_decision.md",
+      "exists": true,
+      "size_bytes": 1260,
+      "sha256": "ed1fee070bac03e8713f2b684e0cf63ce2987dec5d83bb771217aa2c4dd414a9"
+    },
+    {
+      "path": "figures/plan24_r1/neck_shortcut_baseline.png",
+      "exists": true,
+      "size_bytes": 81666,
+      "sha256": "7ed100a7c05fd14e2aac2fbb06f0b22579950d09caf6c8eec8aa430632e35b31"
+    },
+    {
+      "path": "figures/plan24_r1/neck_longitudinal_profile.png",
+      "exists": true,
+      "size_bytes": 50218,
+      "sha256": "4482c1d3037eca284ec602a634010e6f766ca4ccabb01c0e157e700889c24996"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif",
+      "exists": true,
+      "size_bytes": 120937,
+      "sha256": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/corridor_segment_id_12p5m.tif",
+      "exists": true,
+      "size_bytes": 498574,
+      "sha256": "8ab169acd1304b8b56e6741ec709875f67ea4cbd74fb58833be477fe083f2c7b"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/corridor_cell_collision_12p5m.tif",
+      "exists": true,
+      "size_bytes": 44109,
+      "sha256": "c7e943d013ad0cd1da51e3fcf8fc887fe486e75818f43171b69b89a41b1737b9"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif",
+      "exists": true,
+      "size_bytes": 20025629,
+      "sha256": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_50m.tif",
+      "exists": true,
+      "size_bytes": 3568477,
+      "sha256": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/corridor_channel_fraction_50m.tif",
+      "exists": true,
+      "size_bytes": 59332,
+      "sha256": "30caf3c1971762d0c3ad7e4c0d98684d24ffb2d3cdeb63474f9f28b599a24558"
+    },
+    {
+      "path": "data/derived/plan24_r1/topology/corridor_graph_edges.gpkg",
+      "exists": true,
+      "size_bytes": 98304,
+      "sha256": "5c7c8f48bf507c38a9556406c4ade47bbd96d0634cfa24b7d362d07fa8ea5ce9"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_07_topology_baseline.gpkg",
+      "exists": true,
+      "size_bytes": 118784,
+      "sha256": "c19adc3b484d5ab6af8d543acf64ef7c66d8f5e8047d6129f82fd7bf348685e7"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "roi": [
+      2895,
+      2930,
+      1450,
+      1640
+    ],
+    "n_reaches": 2579,
+    "n_sites": 40860,
+    "n_segments": 23349,
+    "baseline_roi_shortcut": 12,
+    "candidate_roi_shortcut": 0,
+    "baseline_global_shortcut": 1974,
+    "candidate_global_shortcut": 0,
+    "reaches_multi_component_baseline": 11,
+    "reaches_multi_component_candidate": 14,
+    "collision_cells": 601,
+    "collision_roi": 7,
+    "native_roi_chainage_max_sep_300m": 389.9,
+    "non_adjacency_rule": "非相邻 = 不在允许邻接集合（同 reach 相邻 50m chainage bin 或 D8 汇流上下游）且 4-邻域共享边；ROI 固定；1.9 km 是 ROI 长度，不是 chainage 阈值",
+    "gate": {
+      "passed": true,
+      "roi_shortcut_edges_baseline": 12,
+      "roi_shortcut_edges_candidate": 0,
+      "global_shortcut_edges_candidate": 0,
+      "centerline_preserved": true,
+      "centerline_cells_lost": 0,
+      "true_confluences_total": 83,
+      "true_confluences_preserved": 76,
+      "true_confluences_baseline_total": 83,
+      "true_confluences_baseline_preserved": 76,
+      "true_confluences_lost_pairs": [],
+      "n_adjacent_pairs": 23348,
+      "same_reach_chainage_m": 100.0,
+      "confluence_dist_m": 250.0,
+      "collision_cells_explicit": 601,
+      "collision_cells_roi": 7,
+      "reaches_multi_component": 14,
+      "non_adjacency_rule": "非相邻 = 不在允许邻接集合（同 reach 相邻 50m chainage bin 或 D8 汇流上下游）且 4-邻域共享边；ROI 固定；1.9 km 是 ROI 长度，不是 chainage 阈值",
+      "note": "ROI 内非相邻跨腿 shortcut 为 0，全图非相邻 4-邻域 shortcut 也为 0；中心线格全部保留，D8 真实汇流接触数 76/83（基线同为 76/83，未丢失）；cell collision 601 格已显式输出（不掩盖其不可表示性）；候选只作为诊断候选，不覆盖正式 DEM。"
+    },
+    "burn_volumes": {
+      "v12_all": 260367504.0,
+      "v12_noscale": 347156640.0,
+      "v12_trim": 150183472.0,
+      "v50_all": 601662936.8400574,
+      "v50_trim": 329498843.4791565,
+      "cand12": 259146224.0,
+      "cand12_unscaled": 345528288.0
+    },
+    "variant_50m": [
+      {
+        "variant": "mean",
+        "burn_volume_Mm3": 347.16,
+        "mask_area_km2": 85.94,
+        "n_channel_cells": 34374,
+        "mean_incision_m": 4.012
+      },
+      {
+        "variant": "min_baseline",
+        "burn_volume_Mm3": 601.3,
+        "mask_area_km2": 85.94,
+        "n_channel_cells": 34374,
+        "mean_incision_m": 6.314
+      },
+      {
+        "variant": "partitioned",
+        "burn_volume_Mm3": 544.38,
+        "mask_area_km2": 85.94,
+        "n_channel_cells": 34374,
+        "mean_incision_m": 6.314
+      }
+    ],
+    "collision_unrepresentable": true,
+    "formal_dem_overwritten": false,
+    "solver_run": false
+  }
+}

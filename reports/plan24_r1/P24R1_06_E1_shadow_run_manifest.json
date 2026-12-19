@@ -1,0 +1,175 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base",
+  "run_mode": "E1_SHADOW_DIAGNOSTIC",
+  "frozen_params": {
+    "n_c": 0.03,
+    "k_c": 1.0,
+    "k_f": 0.8,
+    "dscale": 0.75
+  },
+  "calibration": {
+    "n_c": 0.03,
+    "k_c": 1.0,
+    "k_f": 0.8,
+    "dscale": 0.75,
+    "rain_kind": "net_scs",
+    "source": "imerg"
+  },
+  "solver_binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "solver_binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "solver_gpu": 2,
+  "run_start_local": "2026-12-19T10:47:27",
+  "wall_s": 102.77226948738098,
+  "run_log": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/run.log",
+  "run_log_sha256": "500b93e44ad9e55f03dec2c5037525c643c22fdbccf18efd98229935a33d337a",
+  "manifest_sha256": "9e65738d0c319a2c523be1d05588915eef6b0a90f9b00d7e727d5310eaf7b93d",
+  "input_hashes": {
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/dem.asc": "6888e582c0114bf4b70365a1484cc24e73b41a816c888de7d30149ec23c66247",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/manning.asc": "13a5752f527878cfc4906f48b8d733c0fa63a6561e1862c7eb8b3375e19ed1f3",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/model.bci": "0d80e5fd8d8b7ac1da5d5fbb699fdef5eb133dd0a4fee468bc80e8f7bce97dbb",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/model.bdy": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/net_rain.rain": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/start.wd": "4aa194ebfdbf93b01308a03236d15d6cc6eaf02e994d4f50ba46dcdfa5b93f2d",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/run.par": "1085525ad8ce70bdbd4afdaa06fc2cec030d1680100420de380028226c2687a2",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/stage_probes.json": "7d024d85499ad7d9a7d5eaf9e8f8afd57d7696cab3d063ca162e8cd522488670",
+    "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+  },
+  "spinup_dir": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/E1_SHADOW_BASELINE-spin",
+  "spinup_manifest": {
+    "hours": 144.0,
+    "bdy_const": {
+      "upstream": 4.8,
+      "zuojiang": 9.36
+    },
+    "drift": {
+      "80704100": {
+        "name": "宁明县城",
+        "h_start": 5.092,
+        "h_end": 5.092,
+        "drift_m_per_day": 0.0001
+      }
+    },
+    "steady": true,
+    "drift_tol_m_per_day": 0.01,
+    "source_snapshot": "res-0288.wd",
+    "note": "PLAN §12.4 恒定低流量稳态预热；末态 res-*.wd 作为事件算例 startfile"
+  },
+  "n_snapshots": 435,
+  "n_stage_rows": 13021,
+  "nan_count_checked": 0,
+  "negative_depth_count_checked": 0,
+  "volume": {
+    "v0": 114114970.0,
+    "v_end": 2434400000.0,
+    "dv": 2320285030.0
+  },
+  "inflow": {
+    "boundary_m3": 4018287506.2,
+    "rain_m3": 1154697061.6,
+    "total_m3": 5172984567.9
+  },
+  "outflow_corrected_sign": {
+    "total_m3": 2845988307.0,
+    "by_edge": {
+      "east": 2844120312.9,
+      "west": 0.0,
+      "north": 1867994.1,
+      "south": 0.0
+    }
+  },
+  "emass_diagnostic_corrected_sign": 0.001297,
+  "emass_formal_evaluator": 1.100903,
+  "emass_formal_evaluator_note": "12_evaluate.py uses -trapz for all edges; for E1 the design east outlet has positive Qx (outflow), so the formal evaluator's sign is wrong for this run. Both values exceed the 1e-3 threshold; this is not a PASS.",
+  "time_window": {
+    "center_local": "2026-08-24 08:00",
+    "half_hours": 6,
+    "step_hours": 1,
+    "n_candidates": 13,
+    "time_precision": "date_only",
+    "window_is_not_precision": true,
+    "selection_of_best_csi_time": false
+  },
+  "gf3_masks": {
+    "common_valid_km2_in_model_window": 874.64,
+    "model_valid_cells": 349857,
+    "classification_thresholds": [
+      "conservative",
+      "primary",
+      "permissive"
+    ],
+    "depth_thresholds_m": [
+      0.05,
+      0.1,
+      0.15,
+      0.3
+    ]
+  },
+  "official_peak_comparison": [
+    {
+      "comparison": "80704100 WSE (datum unclosed)",
+      "observed": 123.69,
+      "observed_time": "2026-08-25 07:30",
+      "observed_kind": "official_instantaneous",
+      "model": 102.38,
+      "model_time": "2026-08-26 17:54:00",
+      "model_kind": "window max WSE (wet cells >0.05 m)",
+      "timing_diff_h": 34.4,
+      "datum_note": "DEM vertical datum unknown; absolute model−observed WSE not comparable",
+      "rise_note": "county has no E1 hourly series; official peak only"
+    },
+    {
+      "comparison": "80704000 WSE (upstream QVAR boundary, not independent)",
+      "observed": 124.59,
+      "observed_time": "2026-08-25 00:40",
+      "observed_kind": "official_instantaneous",
+      "model": 103.4,
+      "model_time": "2026-08-26 08:00:00.937500",
+      "model_kind": "upstream boundary cell WSE",
+      "timing_diff_h": 31.33,
+      "datum_note": "boundary cell; station is QVAR inflow → not a validation target",
+      "rise_note": "model WSE rise from event start 89.74 to 103.4 = 13.66 m; hourly observed rise 124.59−111.09 = 13.50 m"
+    },
+    {
+      "comparison": "80704000 hourly peak (E1 table)",
+      "observed": 124.59,
+      "observed_time": "2026-08-24 23:00",
+      "observed_kind": "hourly_max",
+      "model": 103.4,
+      "model_time": "2026-08-26 08:00:00.937500",
+      "model_kind": "upstream boundary cell WSE",
+      "timing_diff_h": 33.0,
+      "datum_note": "hourly table maximum; official instantaneous 8/25 00:40 differs 1 h 40 min",
+      "rise_note": "not automatically corrected"
+    }
+  ],
+  "baseline_classification": {
+    "this_run": "FROZEN_PARAM_DIAGNOSTIC_BASELINE",
+    "meets_frozen_e2_params": true,
+    "meets_original_e1_terrain": false,
+    "meets_original_e1_spinup": false,
+    "meets_original_e1_builder": false,
+    "terrain_diff_vs_original": {
+      "dem_cells_different": 20557,
+      "manning_cells_different": 705543,
+      "note": "当前 builder 的 dem.asc/manning.asc 与 runs/E1/50m-base-imerg 原文件比较"
+    },
+    "explanation": "本运行满足‘冻结 E2 参数’（n_c=0.03,k_c=1.0,k_f=0.8,dscale=0.75），但地形/糙率/初场来自当前 09_case.py（12.5m burn 后走廊最小床面 + 99 值糙率 + 144h 稳态预热），不是旧 E1 原算例的静态地形。因此不能单独当作 PLAN §P24R1-06 第 5 条同时要求‘冻结 E2 参数/原始地形’的完整 E1 影子基线；完整基线见 E1_SHADOW_FULL_BASE。",
+    "missing_for_full_baseline": [
+      "旧 builder 的 50m 均值床面（DEM 差异见 terrain_diff_vs_original）",
+      "旧 builder 的 manning=max 6 值",
+      "旧 E1 初场（S3 设计断面 h×0.5，无 144 h 稳态预热）",
+      "完整基线 E1_SHADOW_FULL_BASE（旧地形+冻结 E2 参数）另存于 runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base"
+    ]
+  },
+  "e1_becomes_development_data_if_used_for_model_changes": true,
+  "future_blind_validation": "E3 or another unused event",
+  "reproducibility_note": "runs/E1/50m-base-imerg 是 S9 时期用旧 case builder 生成的（4x4 mean of dem_channel/12.5, manning max 聚合, n_c=0.035, k_f=1.0, dscale=1.0, 无稳态 spinup），当前 09_case.py 已经改为 12.5m burn + min 聚合 + 稳态 spinup，不能逐位重建旧 E1。本轮 shadow 是用当前 builder + 冻结 E2 参数显式新建，未声称复现旧 E1。"
+}

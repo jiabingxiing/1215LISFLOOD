@@ -1,0 +1,677 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_14_swot_field_audit.py",
+  "script_sha256": "2bcad43c5b4b89659e27d12bd6d4484cb8dd202acacd5b79c76aa088f6eb2185",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_14_swot_field_audit.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T06:46:37+00:00",
+  "created_local": "2026-12-19T14:46:37+08:00",
+  "inputs": [
+    {
+      "path": "data/processed/plan24_r1/swot_granule_inventory.csv",
+      "exists": true,
+      "size_bytes": 1084777,
+      "sha256": "0c6ebf969535bd6f5701fa63b7e57d427452d13022b92f3a7e9b766fb822b570"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/ningming_reach_timeseries.csv",
+      "exists": true,
+      "size_bytes": 937449,
+      "sha256": "aad5ddd04fce734a5002a12597614fdbe257123ce0ecce71c300eebded72296d"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/ningming_node_timeseries.csv",
+      "exists": true,
+      "size_bytes": 40055913,
+      "sha256": "806157e8da067b57f3684814cb02e6bfa3da2e49a33dc5d0c3c78a85fee7ab03"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_001_271_AS_20230730T213246_20230730T214625_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11722764,
+      "sha256": "1f8a3c4fd60fb455ce7300c18ecdc613e63eed830d6b0daa9679d920fd2e69bc"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_001_299_AS_20230731T213105_20230731T214706_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13627634,
+      "sha256": "8e3c5491ae7cc5f75c03937c3c2271e50e6234aee929b7b125cf21500025379a"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_001_340_AS_20230802T082602_20230802T083441_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 7895677,
+      "sha256": "87ff54a07ebbbe35bcb375921116071da0bfe6ab8211598dcad3c3d366f1f43f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_002_299_AS_20230821T181843_20230821T182754_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11528328,
+      "sha256": "dbdb50b58b204f7d89a8f91dfee799e663802627e83e9b6c69a0da4153b83fec"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_002_340_AS_20230823T051317_20230823T051947_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 7919535,
+      "sha256": "0a605f49c266faf6565767670e47b5820b3c3981b3b293296da84463b0bc38c3"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_002_577_AS_20230831T164037_20230831T165014_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11481261,
+      "sha256": "78f729366aaa851bbf5acd1dcd61cf4fbc0a67f2d3cd629971d50940876c3946"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_002_577_AS_20230831T164037_20230831T165014_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 11647186,
+      "sha256": "c734db921e4c814c0232412aa9b1a710591e92a7d26772f5ca3489c003af2b2d"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_062_AS_20230903T033616_20230903T034440_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10135945,
+      "sha256": "d0fe423ece3e61eb861fad6be4227b07e03b1772a7dcc1f90ebdf2da4a164fb6"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_062_AS_20230903T033616_20230903T034440_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 10136120,
+      "sha256": "995558dabb2eeaf49eaa00a72d672d459ddf88bb269c3fe0f1f078c89a978d89"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_271_AS_20230910T150311_20230910T151238_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10809263,
+      "sha256": "02199c25725775a5651f72135f2e6ca9c09e46795baa3cd8cf78c3cce05440cd"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_299_AS_20230911T150349_20230911T151300_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11514753,
+      "sha256": "93c89ebbec25729b65db442d888defc8237f23de71035724f417fbdda68288f7"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_299_AS_20230911T150349_20230911T151300_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 11528328,
+      "sha256": "dafe42b1d6c7796f6464fdde33cb81be58221f2ad18ee481777846f0dc1f53f3"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_340_AS_20230913T015823_20230913T020454_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 7892129,
+      "sha256": "91124e024d4876315eb2aad3aa8be28a3b2a560f7d80bc9e096987b9b220cc86"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_003_577_AS_20230921T132335_20230921T133924_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13045589,
+      "sha256": "78208ad8682653aab18ec696cb1f4b3617023dba870ba0d8b63a5384a276a130"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_004_271_AS_20231001T114800_20231001T120139_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11722768,
+      "sha256": "5c48395898ad9afc43d0a63281f5b92b00d7c6587ea716c2c629ba9b4b97a3c1"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_004_299_AS_20231002T114619_20231002T120220_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13627635,
+      "sha256": "9f6c21c22d32e9b90bb2f4c0f49bff49987ffde063ced955c3d1173e32fba4fa"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_004_340_AS_20231003T224115_20231003T224954_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 7831089,
+      "sha256": "20c2c51f353a0410e2fa4be95a8320c6429660c973fcb3544d27c31f2a7a8c5f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_004_340_AS_20231003T224115_20231003T224954_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 7895672,
+      "sha256": "2218d2e21cffc41e52b7607075f31a2981352da035b3ae8b4e19f3c8d546e86a"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_004_577_AS_20231012T100837_20231012T102426_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13045591,
+      "sha256": "8dd764d6896c29f710340c0e571c5b1fcdd18e84a35f25d27d0803bf3b133cf0"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_005_062_AS_20231014T210353_20231014T211452_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10142114,
+      "sha256": "feaf9e888e36dc56d5d89623d161aa5fda859c02d485c852af668e621f143ec0"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_005_271_AS_20231022T083304_20231022T084643_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11722763,
+      "sha256": "68c2893e1c122210b7e0c9e530688f82719542ed4fdb924dbf12c34387dd8ed9"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_005_299_AS_20231023T083123_20231023T084724_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13591636,
+      "sha256": "8eecf33fce4b0cde5103b71e8652c0938ea1bd0eb3e1cb48a13ae5aa3c9c2d94"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_005_299_AS_20231023T083123_20231023T084724_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 13627635,
+      "sha256": "daee4e16fd080328597d66757784ff2c0ac8bb4dfc0b17f1be9d7e2c908f5b16"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_005_340_AS_20231024T192620_20231024T193459_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 7831091,
+      "sha256": "8c08db7ab7f6374c307eea71ae6095c023ea52958c9117f923f5db03ee16ff12"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_005_577_AS_20231102T065343_20231102T070932_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13045592,
+      "sha256": "7240dc4e3244391910e0139b3f4c993e7f7978d199153a79abbc426ec252f55e"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_006_062_AS_20231104T174858_20231104T175957_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10142115,
+      "sha256": "9278f8a0db4eefb9036fff5b525d57fef1125dc70fa5e778dfd3e64910c95711"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_006_271_AS_20231112T051809_20231112T053148_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11722768,
+      "sha256": "b6947c4d3d865892a7d823cc0861eb1aa82cf97c7b434bc1849239a11b5d1367"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_006_299_AS_20231113T051629_20231113T053229_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13642132,
+      "sha256": "0c4363162cc1df1489f1271e9c664570837cf66293bd5af83c25be51c7e0a1cd"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_006_340_AS_20231114T161125_20231114T162004_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 6464184,
+      "sha256": "86626675a05afd439246f666b27d60f3cb3b4e5eebc4c5f4035af11e04177707"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_006_577_AS_20231123T033848_20231123T035437_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 12823717,
+      "sha256": "7c58c2ce5ce77897f444f2a0f5d81c1b440789c59d58ad7184a7aacf26d72733"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_007_062_AS_20231125T143403_20231125T144503_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10142110,
+      "sha256": "9724eb5f833e6b40677ca9ca63901c1de4c26a1e094f59fe05d055911f7a3ff6"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_007_271_AS_20231203T020315_20231203T021654_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11722769,
+      "sha256": "f4fa79dc9d299553dd664c08f01306f966784124765e8801eda3af1579d27099"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_007_299_AS_20231204T020134_20231204T021735_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13627632,
+      "sha256": "e52ee7f6dcded783fac36fdf23a6c9bd611217395fb7c1ed284f8688b052184d"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_007_340_AS_20231205T125630_20231205T130509_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 7895173,
+      "sha256": "37c99d744c8dcb140f9b9a71ae2f02b00be660033c259581d91b37fe0cf4b34a"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_007_577_AS_20231214T002352_20231214T003940_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13045586,
+      "sha256": "788672915f34acc6e90cd394231c904b1108ea231302b10cf3b1aeb5058eb14d"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_008_062_AS_20231216T111907_20231216T113006_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10142112,
+      "sha256": "6af1486d108b0b9b41bb10c208fc7e36d34af7f9522f60179d340838429b71a7"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_008_577_AS_20240103T210858_20240103T212447_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13045590,
+      "sha256": "dd74dcd17a143e3f7e3aa80546c65b877bb999a334ff0e2bb892fa0fc5cc86f5"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_009_062_AS_20240106T080414_20240106T081513_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 10142111,
+      "sha256": "0babb329ae4a5949bd75683ab440cedd159a91940ace0c17a94e1461f0df287f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_009_271_AS_20240113T193324_20240113T194703_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 11722769,
+      "sha256": "707cd207b1dd4864da23c1998afd1ee67bfa6c4d98c75f0b86a76b4103b1e8ef"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_reach_D/SWOT_L2_HR_RiverSP_Reach_009_299_AS_20240114T193144_20240114T194745_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 13627636,
+      "sha256": "a77e3c24088362540f8816682651c87dcd3bd58804dc43cb1a87506b7c3a1755"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_001_271_AS_20230730T213246_20230730T214625_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81630820,
+      "sha256": "173e04a83c90cdd6302faa2ef81b3c12780e2e0904855713b44e169a752eef38"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_001_299_AS_20230731T213105_20230731T214706_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 96791109,
+      "sha256": "2f1bbfb9d989a25d9295a37de51bbfc8353a721dd4d40d1ea9df556ab033da19"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_001_340_AS_20230802T082602_20230802T083441_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 49928992,
+      "sha256": "a9725c5e2dff37939b843d6eb8081f573717c2d3ac52dc0c9ce58fcc2b09518a"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_002_299_AS_20230821T181843_20230821T182754_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 80316913,
+      "sha256": "231e9a7e74e7d8a749cab87cbb133b4d11e9e6bd83e76de2ff8165168f81f865"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_002_340_AS_20230823T051317_20230823T051947_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 50096286,
+      "sha256": "6621a4f33b9db1760f3204672542dc56df0ea8ec01eac3d0b5b7f30dd6628941"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_002_577_AS_20230831T164037_20230831T165014_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81807751,
+      "sha256": "b4f897ec9724a1fa32e3dc5ae4e5529e5cfb2ac6d2a01dc5277e30d9e733264d"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_002_577_AS_20230831T164037_20230831T165014_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 82706405,
+      "sha256": "f9f9fcb264095ec7dfec6d76bf21b9c4d9dfa3b0d6c13ae013b4ab6c2295d171"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_062_AS_20230903T033616_20230903T034440_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 64946807,
+      "sha256": "f56720d5e7c6d79dde64f968ed55d69cafc61d37f502dc8bb5dcaa587c6c427f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_062_AS_20230903T033616_20230903T034440_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 64946981,
+      "sha256": "cbea46d112a244b178e30258e3fa29c3922d754afa2976aade0c4551d19c97f0"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_271_AS_20230910T150311_20230910T151238_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 74295645,
+      "sha256": "d2991dcef3687252cf21f5fbed82dadb7412940b41ac547d7c2b0bc3b68f17d5"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_299_AS_20230911T150349_20230911T151300_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 80256500,
+      "sha256": "5a4ab70e359ca1bfb4b0af471dd9f165e9fc0e9a9aa95a71da754e5d72c9722f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_299_AS_20230911T150349_20230911T151300_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 80316913,
+      "sha256": "8c1b9c293b0414f7573f29b15bd0f04b556ebb4fc4487f7bb482ce0869f97d17"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_340_AS_20230913T015823_20230913T020454_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 49925458,
+      "sha256": "6a79fa24dfc9b6f0c726ffdac1e107dcc9dd1eda1c349f548ac82bd46d11550e"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_003_577_AS_20230921T132335_20230921T133924_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 93873724,
+      "sha256": "7e78ea5525b4cd9529a035e42f8364b20c2580575125a236f7f8fd4a0135f6d7"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_004_271_AS_20231001T114800_20231001T120139_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81630824,
+      "sha256": "fd09ea03dd25fb869d95f94ce53229b159a5ce32251bcd57e41bc848696423d7"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_004_299_AS_20231002T114619_20231002T120220_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 96791110,
+      "sha256": "eafe3dfbe0b057de5a778c8c430ab3c8c2c4d269e3e98d6c60b481de5ab73ef8"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_004_340_AS_20231003T224115_20231003T224954_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 49482636,
+      "sha256": "ad47357a91f236adde082db0ea10f4508b960ab58ccfe56e664b7dc0bcf88e1e"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_004_340_AS_20231003T224115_20231003T224954_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 49928987,
+      "sha256": "7cb640578ca779bf89151c49a1c17c7f95209eb86b900a7f43c13a51b4273900"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_004_577_AS_20231012T100837_20231012T102426_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 93873726,
+      "sha256": "c9c31a72996433f78fbc9580499a529d0b46a4c3e6e5a6943f34f9b6dc6186fb"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_005_062_AS_20231014T210353_20231014T211452_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 64952952,
+      "sha256": "fd9d67e7405ec33f967be27dbb3d4380394cb91cbd434d015fc0aa1a6ffcf0ed"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_005_271_AS_20231022T083304_20231022T084643_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81630819,
+      "sha256": "f1cfa90056b41ec085ed0af6bffc676ea628507fe6cf284fba51c712a6fca869"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_005_299_AS_20231023T083123_20231023T084724_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 96572442,
+      "sha256": "1244719170e360b272afe471280b44747307a763d98bad493e9315dcb38fec24"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_005_299_AS_20231023T083123_20231023T084724_PGD0_02.zip",
+      "exists": true,
+      "size_bytes": 96791110,
+      "sha256": "66813b1f03a9f237c1f2e7b86f559489a909e3b44d4075f5f33e2f3b4e4f9d57"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_005_340_AS_20231024T192620_20231024T193459_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 49482638,
+      "sha256": "4959c4afd6b3048196069d749be7b5b76c745d3f8ab4ece9a40ab6c77f22d7e6"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_005_577_AS_20231102T065343_20231102T070932_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 93873727,
+      "sha256": "cf593304c2a901775652584697ca2bb870607ce53fb11823d073b485498ac67f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_006_062_AS_20231104T174858_20231104T175957_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 64952953,
+      "sha256": "f5d9c2c5df87c69eacf50ee8c9feaccc8c18de09cea6e7c70a3dde4e2f00b058"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_006_271_AS_20231112T051809_20231112T053148_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81630824,
+      "sha256": "1942ad4cecdea291a11e04e35efd56cc3699543590f6daeae459ccdfa16f5e91"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_006_299_AS_20231113T051629_20231113T053229_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 96903417,
+      "sha256": "68e5abc069aab667b58e49f49d586ebbee3f29cb1309aee81ab6eedcdd64e3d4"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_006_340_AS_20231114T161125_20231114T162004_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 40364852,
+      "sha256": "f62a39fe469df319a4bdd2b88d73bec8c748ca38b2460f0507f69bbc91a1f92a"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_006_577_AS_20231123T033848_20231123T035437_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 92162067,
+      "sha256": "598d772513a6ee115086bbbd7ee141bf4eb87a0203f260612db123536bffeadd"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_007_062_AS_20231125T143403_20231125T144503_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 64952948,
+      "sha256": "3bef99ea51406a80f50d4b32a05b9c5ac9fca8653bcd80b13fef56dda37b6e30"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_007_271_AS_20231203T020315_20231203T021654_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81630825,
+      "sha256": "cf07c35223f8a14d429b3a34ba7a092ed8df6172d45dc7e8e55bfd350dec79e9"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_007_299_AS_20231204T020134_20231204T021735_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 96791107,
+      "sha256": "a79d28e82cfe2ec2d7be8abd858b660f1c904bb40d2f183a0bdd17d8b412d275"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_007_340_AS_20231205T125630_20231205T130509_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 49928490,
+      "sha256": "b43966214d1cb2871fd411707c9414fe0829231d03dd0c68e025f760e45c21b3"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_007_577_AS_20231214T002352_20231214T003940_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 93873721,
+      "sha256": "05a4d63d473082e03047062f62e0d186fef59281c09dab3a308f83bc760ef34f"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_008_062_AS_20231216T111907_20231216T113006_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 64952950,
+      "sha256": "f74d8563d24dd155941407d4486c833e34dfdf6bd75759e7f330099dbb159bd7"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_008_577_AS_20240103T210858_20240103T212447_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 93873725,
+      "sha256": "382c1f53f572280104f4b3dd47e076200ec9965248334b1239c92739a69da5a2"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_009_062_AS_20240106T080414_20240106T081513_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 64952949,
+      "sha256": "24bc9e7622eae30a210c321aebac03d82bf5142c813310433cd7cc44c9349d26"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_009_271_AS_20240113T193324_20240113T194703_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 81630825,
+      "sha256": "57d13e4c021f380f332462c0e29498586bc7c92f3bb35b49b3332fff1dcc6a0c"
+    },
+    {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/river_node_D/SWOT_L2_HR_RiverSP_Node_009_299_AS_20240114T193144_20240114T194745_PGD0_01.zip",
+      "exists": true,
+      "size_bytes": 96791111,
+      "sha256": "bf5fb8c89127eda8d1763ea8f902f63dffc253454cf4a7f9a6318d1ffc2eb0bd"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/processed/plan24_r1/swot_reach_node_crosswalk.csv",
+      "exists": true,
+      "size_bytes": 23008,
+      "sha256": "3df3435282ec16848dc267b75ecd4f67e9a265174aa0a9cc57670ebde8bf488e"
+    },
+    {
+      "path": "data/processed/plan24_r1/swot_quality_flag_frequency.csv",
+      "exists": true,
+      "size_bytes": 273834,
+      "sha256": "1a7e720b74e22976195d8352368ca22cbeb85abe5242c1e7e4368596e52b7721"
+    },
+    {
+      "path": "data/processed/plan24_r1/swot_ming_river_longitudinal_profiles.parquet",
+      "exists": true,
+      "size_bytes": 289626,
+      "sha256": "824fd9c91527067bd49c7b8806848560a971826645da279a7ef208129dfc4889"
+    },
+    {
+      "path": "data/processed/plan24_r1/swot_observation_catalog.parquet",
+      "exists": true,
+      "size_bytes": 3581543,
+      "sha256": "ea7c011761fde97c7ca629121dd83b55835df6bc7874183ac6aad41125c8d694"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_SWOT_field_audit.md",
+      "exists": true,
+      "size_bytes": 5581,
+      "sha256": "749e80b4585160c65cdcc827c0d612af500321fa141845b99c018d6c3d8e5339"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_SWOT_wse_vertical_reference.md",
+      "exists": true,
+      "size_bytes": 1136,
+      "sha256": "ca0eccecff5c88f9d479b627b22e5e00cd88fe0f4690d2ee84908eaf674c7246"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "n_reach_granules_used": 289,
+    "n_node_granules_used": 250,
+    "n_ming_reach_ids": 34,
+    "n_ming_reach_records": 4967,
+    "n_ming_node_records": 109820,
+    "n_sample_overlap": 23,
+    "n_out_of_aoi": 11,
+    "wse_qual_present": false,
+    "version_tokens": {
+      "PID0": 1468,
+      "PGD0": 1319,
+      "nan": 189,
+      "PID2": 73,
+      "PIC2": 6
+    },
+    "version_tokens_from_filename": {
+      "PID0": 1582,
+      "PGD0": 1386,
+      "PID2": 81,
+      "PIC2": 6
+    },
+    "non_pid0_cached": 1398,
+    "non_pid0_from_filename": 1473,
+    "inventory_nan_token_rows": 189,
+    "inventory_nan_token_non_pid0": 75,
+    "is_early_test_stale": 1398,
+    "node_dbf_lonlat_invalid_used": false,
+    "time_columns": [
+      "time_str",
+      "time_utc",
+      "time_local"
+    ],
+    "no_interpolation": true,
+    "vertical_reference_contradiction": true,
+    "absolute_dem_wse_difference": false,
+    "event_coverage": [
+      {
+        "event": "E2",
+        "n_records": 1958,
+        "n_passes": 1,
+        "n_reaches": 21,
+        "passes": [
+          "577_AS"
+        ]
+      },
+      {
+        "event": "E1",
+        "n_records": 1008,
+        "n_passes": 2,
+        "n_reaches": 21,
+        "passes": [
+          "062_AS",
+          "577_AS"
+        ]
+      }
+    ],
+    "quality_definition": {
+      "strict": "overall_q==0 & wse/wse_u valid & no bad bits",
+      "inclusive": "overall_q in {0,1} & wse valid",
+      "raw_audit": "all records, quality annotated"
+    },
+    "ming_2026_coverage": [
+      {
+        "product": "all",
+        "pass_": "062_AS",
+        "n": 54,
+        "time_min": "2026-07-12 17:15:22+08:00",
+        "time_max": "2026-08-23 10:45:37+08:00",
+        "n_reach": 18
+      },
+      {
+        "product": "all",
+        "pass_": "271_AS",
+        "n": 388,
+        "time_min": "2026-07-20 04:40:43+08:00",
+        "time_max": "2026-08-30 22:10:57+08:00",
+        "n_reach": 16
+      },
+      {
+        "product": "all",
+        "pass_": "340_AS",
+        "n": 887,
+        "time_min": "2026-07-01 18:52:36+08:00",
+        "time_max": "2026-08-12 12:22:47+08:00",
+        "n_reach": 22
+      },
+      {
+        "product": "all",
+        "pass_": "577_AS",
+        "n": 3904,
+        "time_min": "2026-07-10 06:18:31+08:00",
+        "time_max": "2026-08-20 23:48:43+08:00",
+        "n_reach": 21
+      }
+    ],
+    "inverse_bathymetry_executed": false,
+    "swot_discharge_not_used_for_qvar": true
+  }
+}

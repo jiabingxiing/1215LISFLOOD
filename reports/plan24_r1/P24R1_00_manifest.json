@@ -1,0 +1,296 @@
+{
+ "plan": "PLAN24-R1",
+ "diagnostic_only": true,
+ "shadow_diagnostic": true,
+ "formal_s11_gate_modified": false,
+ "formal_s12_unlocked": false,
+ "e1_used_for_parameter_tuning": false,
+ "official_dem_overwritten": false,
+ "official_config_overwritten": false,
+ "script": "scripts/plan24_r1/24r1_00_inventory.py",
+ "script_sha256": "9087312c9796b829bd5ebcf35b13cb2434002415aec5013139c8849d081d4cd1",
+ "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_00_inventory.py",
+ "python": "3.12.3",
+ "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+ "libraries": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "rasterio": "1.5.2",
+  "geopandas": "1.2.1",
+  "shapely": "2.2.0",
+  "pyproj": "3.8.0",
+  "matplotlib": "3.11.2",
+  "pyarrow": "26.0.1"
+ },
+ "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+ "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/test_plan24.py",
+ "created_utc": "2026-12-19T00:02:13+00:00",
+ "created_local": "2026-12-19T08:02:13+08:00",
+ "inputs": [
+  {
+   "path": "PLAN.md",
+   "sha256": "da22e14f9ae2993f845cb783bbfe1fa4670cdae85956aa61222847e47868ae7c"
+  },
+  {
+   "path": "PLAN_24_R1.md",
+   "sha256": "78795dff19eadda6e5b6ac8b476ff9d3f1991618705bec564e976f3af2560f1e"
+  },
+  {
+   "path": "PLAN22_S11_1.md",
+   "sha256": "ef7f9fae70d6f02edbad88b160559d0055e09ecc14139c63e667d58af6058dfa"
+  },
+  {
+   "path": "PLAN23.md",
+   "sha256": "b72c7fec50fc182105ae55b0f37fb9f1ba3287587db983ba050d0f61c762a122"
+  },
+  {
+   "path": "reports/plan24/P24_01_CDR2_inventory.md",
+   "sha256": "e6461a578e9cb950911b1e4ae87e99acf0d31152d01a1265d3516ee48d9793e8"
+  },
+  {
+   "path": "reports/plan24/P24_01_E1_timestamp_audit.md",
+   "sha256": "ae08d999d64344e06326bffb2a98fd1aedef7d899a0452683c8e5064ac67d9cd"
+  },
+  {
+   "path": "reports/plan24/P24_01_station_geolocation.md",
+   "sha256": "cc26108cf52f4705651f712432a4030bddc4921544480916458775f2ea726e15"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "reports/plan24_r1/P24R1_00_inventory.md",
+   "exists": true,
+   "size_bytes": 7221,
+   "sha256": "61379eb41061bdaca3693ef0d88445a5839886de3ce3484ead94aa999efb84a1"
+  },
+  {
+   "path": "reports/plan24_r1/P24R1_00_hashes.sha256",
+   "exists": true,
+   "size_bytes": 154123,
+   "sha256": "cf7f9b29961b86f5510b95b6952f5e63da2b28d7b0ce4a436c67948030e9ed78"
+  },
+  {
+   "path": "data/processed/plan24_r1/swot_granule_inventory.csv",
+   "exists": true,
+   "size_bytes": 1084777,
+   "sha256": "0c6ebf969535bd6f5701fa63b7e57d427452d13022b92f3a7e9b766fb822b570"
+  },
+  {
+   "path": "config/experiments/plan24_r1/hoo_candidates.yaml",
+   "exists": true,
+   "size_bytes": 6090,
+   "sha256": "aecac6ff2be8ab68587233f50781f65399a57c6e9a810b39a36d24fe8ef9dfec",
+   "size": 6137
+  },
+  {
+   "path": "config/experiments/plan24_r1/gf3_processing.yaml",
+   "exists": true,
+   "size_bytes": 5345,
+   "sha256": "d113d029933f700323b9ef538937cba0f53f4e55f670223efc5bab50252d5bd2",
+   "size": 5392
+  },
+  {
+   "path": "config/experiments/plan24_r1/gf3_time_uncertainty.yaml",
+   "exists": true,
+   "size_bytes": 3871,
+   "sha256": "d862cb363a09868b3a380b8416aa390acb4c92a4fab0d69d53a9559e0064fb4f",
+   "size": 3918
+  },
+  {
+   "path": "config/experiments/plan24_r1/topology_corridor.yaml",
+   "exists": true,
+   "size_bytes": 4618,
+   "sha256": "90d0eb9cda11b1dd9b32bee814c27d29f9feab0183479e7da6d67806642c70be",
+   "size": 4665
+  },
+  {
+   "path": "config/experiments/plan24_r1/shadow_run.yaml",
+   "exists": true,
+   "size_bytes": 3672,
+   "sha256": "c183f51dfbb2fb17195e45431fdc7d4ccbba7d8a7aca86fe45849006ff889c80"
+  }
+ ],
+ "gate_isolation": {
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false
+ },
+ "extra": {
+  "git": {
+   "pwd": "/data/xiongjiabing/Projects/1215LISFLOOD",
+   "branch": "plan24-r1",
+   "head": "1c889d75694ff598c10299018dd8554eb69a0411",
+   "log1": "1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs",
+   "status_short": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/test_plan24.py"
+  },
+  "e2": {
+   "n_files": 1461,
+   "n_large_files": 1453,
+   "total_bytes": 14071267036,
+   "input_snapshot": {
+    "dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+    "manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9"
+   }
+  },
+  "swot": {
+   "n_granules": 3055,
+   "n_early_test": 1398,
+   "duplicate_groups": [],
+   "csv_audit": {
+    "ningming_reach_timeseries.csv": {
+     "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/ningming_reach_timeseries.csv",
+     "sha256": "aad5ddd04fce734a5002a12597614fdbe257123ce0ecce71c300eebded72296d",
+     "rows": 6883,
+     "columns": [
+      "reach_id",
+      "river_name",
+      "time_str",
+      "wse",
+      "wse_u",
+      "slope",
+      "width",
+      "width_u",
+      "area_total",
+      "p_lon",
+      "p_lat"
+     ],
+     "dtypes": {
+      "reach_id": "int64",
+      "river_name": "str",
+      "time_str": "str",
+      "wse": "float64",
+      "wse_u": "float64",
+      "slope": "float64",
+      "width": "float64",
+      "width_u": "float64",
+      "area_total": "float64",
+      "p_lon": "float64",
+      "p_lat": "float64"
+     },
+     "time_min": "2023-07-30T21:36:39Z",
+     "time_max": "no_data",
+     "n_time_values": 1193,
+     "valid_wse_rows": 4049,
+     "missing_wse_rows": 2834,
+     "unique_ids": 82,
+     "timezone_note": "time_str 是带 Z 的 UTC 字符串；no_data 行 literal='no_data'",
+     "literal_no_data_time_rows": 1446,
+     "duplicate_key_rows": 1966,
+     "ming_river_rows": 2387,
+     "ming_river_reaches": 23
+    },
+    "ningming_node_timeseries.csv": {
+     "path": "/data/xiongjiabing/Datasets/洪涝相关数据/SWOT/ningming_node_timeseries.csv",
+     "sha256": "806157e8da067b57f3684814cb02e6bfa3da2e49a33dc5d0c3c78a85fee7ab03",
+     "rows": 302404,
+     "columns": [
+      "reach_id",
+      "node_id",
+      "river_name",
+      "time_str",
+      "wse",
+      "wse_u",
+      "width",
+      "lon",
+      "lat",
+      "node_q"
+     ],
+     "dtypes": {
+      "reach_id": "int64",
+      "node_id": "int64",
+      "river_name": "str",
+      "time_str": "str",
+      "wse": "float64",
+      "wse_u": "float64",
+      "width": "float64",
+      "lon": "float64",
+      "lat": "float64",
+      "node_q": "int64"
+     },
+     "time_min": "2023-07-30T21:36:33Z",
+     "time_max": "no_data",
+     "n_time_values": 1529,
+     "valid_wse_rows": 160608,
+     "missing_wse_rows": 141796,
+     "unique_ids": 89,
+     "timezone_note": "time_str 是带 Z 的 UTC 字符串；no_data 行 literal='no_data'",
+     "literal_no_data_time_rows": 80933,
+     "duplicate_key_rows": 294276,
+     "ming_river_rows": 93436,
+     "ming_river_reaches": 23,
+     "node_q_value_counts": {
+      "3": 180293,
+      "1": 78949,
+      "0": 24503,
+      "2": 18659
+     }
+    }
+   }
+  },
+  "gf3": {
+   "meta_xml_found": false,
+   "meta_hits": [],
+   "n_legacy_files": 85932
+  },
+  "formal_hashes": {
+   "data/processed/terrain/dem_main.tif": "081b330b0af677334812dcb56a032bd46860a7965c43e5ec0a37238c5ff24435",
+   "data/processed/terrain/dem_smooth.tif": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440",
+   "data/processed/terrain/dem.asc": "3357cc6b82e7c6d1fde6100c3f4544466451e9ee7eb55fba47f642942a431df1",
+   "data/processed/channel/dem_channel_12.5.tif": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4",
+   "data/processed/channel/corridor_12.5.tif": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+   "data/processed/channel/centerline_12.5.tif": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+   "data/processed/channel/channel_mask_12.5.tif": "0c96b8a5cae2d7d80187cd69dd30c10101bbd8c3c51c13e9b653e188c1715c5e",
+   "data/processed/channel/width_12.5.tif": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa",
+   "config/sites.yaml": "2ab97284afc9f9e5df91cb27f423c0e762919174aaf0f9a017a867a2b7ca6c64",
+   "config/channel.yaml": "997db64b3bb963ba07ab1753e51b2a9ff990e0fdb4dd2e23e4a663c32b98491d",
+   "config/plan22.yaml": "97f12a89156076b7d602e025535ed5b007e7a7b9fc06ed1b892282805cb4a645",
+   "config/plan23.yaml": "21b57cef696ee95b07f393ebbedf5715e35df25f091ab1e4527544e7a3afcea5",
+   "config/events.yaml": "5c89aa93ceadc7b28c39bc7357bdf0817098fa56cb320ee5e02a1cb286b47738",
+   "config/roughness.yaml": "69080ccb5b7b75c8971f4ae1ebd1cdafde8ce6e9fc5edde0d493df2a75d8c0d4",
+   "reports/plan22/P22_10_S11_gate.json": "567ce201ee5ecfee7325c5fe5e073cbd28f51b572f8ffaf90f222e6396d94643"
+  },
+  "solver_binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+ },
+ "amendments": [
+  {
+   "utc": "2026-12-19T03:35:21.431282+00:00",
+   "by": "scripts/plan24_r1/24r1_13_gate_isolation_audit.py prerequisite",
+   "reason": "PLAN24-R1 §7.3 要求 plan24_r1 配置显式声明 run 模式；为 4 个配置补充顶层 diagnostic_only=true / shadow_diagnostic=true，仅追加，无其他改动",
+   "files": [
+    {
+     "path": "config/experiments/plan24_r1/hoo_candidates.yaml",
+     "old_sha256": "3b52d9454ed806adb24b362ac74ea265398348769b5c6ce70e77457b3ae63707",
+     "new_sha256": "aecac6ff2be8ab68587233f50781f65399a57c6e9a810b39a36d24fe8ef9dfec"
+    },
+    {
+     "path": "config/experiments/plan24_r1/gf3_processing.yaml",
+     "old_sha256": "f365835385378627e4fd32651d2ea4d19fd78e56254615a380f27cccaf96b2d7",
+     "new_sha256": "d113d029933f700323b9ef538937cba0f53f4e55f670223efc5bab50252d5bd2"
+    },
+    {
+     "path": "config/experiments/plan24_r1/gf3_time_uncertainty.yaml",
+     "old_sha256": "3db039b0657bd6e8f9e7b28b80fc11842f6a210c8751131fd577b70b2c28987c",
+     "new_sha256": "d862cb363a09868b3a380b8416aa390acb4c92a4fab0d69d53a9559e0064fb4f"
+    },
+    {
+     "path": "config/experiments/plan24_r1/topology_corridor.yaml",
+     "old_sha256": "4efd0a8cc1d9e1332fa0f757359bc107252bb21fad83c8ece05990e7900a6eb5",
+     "new_sha256": "90d0eb9cda11b1dd9b32bee814c27d29f9feab0183479e7da6d67806642c70be"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_08_e1_original_replay.py",
+  "script_sha256": "1613929fa9f89b4cbf57d8faaa91f9832330dec141d1e704c80d2a330498d7a6",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_08_e1_original_replay.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T06:57:57+00:00",
+  "created_local": "2026-12-19T14:57:57+08:00",
+  "inputs": [
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/run.log",
+      "exists": true,
+      "size_bytes": 12588230,
+      "sha256": "ae2950123c29f156065fab2115a91c6f4b1d39f4febf3488d5518900c3f6c795"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/run_manifest.json",
+      "exists": true,
+      "size_bytes": 322,
+      "sha256": "644156fff078132bf014d7c7f32fd0a5eb1307357c603868fe82578aff09abba"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/res.mass",
+      "exists": true,
+      "size_bytes": 1914239,
+      "sha256": "a01b326cf77e7e5e5aaa0751327cbbf5f340e56665e34dad1e3b8f78aaa2be1e"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/dem.asc",
+      "exists": true,
+      "size_bytes": 4871025,
+      "sha256": "634f068a4e4aa323bcc6e5897546bbebdbe0ad465ad895361d28e8416185759d"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/manning.asc",
+      "exists": true,
+      "size_bytes": 4244233,
+      "sha256": "a3e570302763d03118314640e39e74f4b1b9e9eaecfce19db09e8392b883d173"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/model.bci",
+      "exists": true,
+      "size_bytes": 106,
+      "sha256": "9bc15b309fbf30d737b0185158c741a6efdf52c2c52a190fdac1363747bb60b6"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/model.bdy",
+      "exists": true,
+      "size_bytes": 7307,
+      "sha256": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/net_rain.rain",
+      "exists": true,
+      "size_bytes": 2374,
+      "sha256": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/start.wd",
+      "exists": true,
+      "size_bytes": 4244233,
+      "sha256": "ee6044350324d1358c7f68d389ad243a166e7560afe84f7b6fa690793b1e5b48"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/run.par",
+      "exists": true,
+      "size_bytes": 402,
+      "sha256": "7885e38024a3ce8367cfddf38e5491a7ce981ddadf79e6d51799dda42c5437b6"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/manifest.json",
+      "exists": true,
+      "size_bytes": 3446,
+      "sha256": "3bffa8c3e45b71401725dd4ee647b35f64f51b9b347fc8c4a6c06f8e71130322"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT/base/run_manifest.json",
+      "exists": true,
+      "size_bytes": 321,
+      "sha256": "cd197e23946c3912027ad6d471f60ca0756d6815530b8ab325ee84ff8051ba11"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif",
+      "exists": true,
+      "size_bytes": 48116,
+      "sha256": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_original_case_replay.md",
+      "exists": true,
+      "size_bytes": 5179,
+      "sha256": "075518b69fae59d0b7eca496971d7bc3dab8b8f5495562d142d9e2b1999c5479"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_original_replay_time_window_metrics.csv",
+      "exists": true,
+      "size_bytes": 103688,
+      "sha256": "e75355658445dd35a2f11c45f91b6e8be630cb8f1a62d3a5b35b69f8bafb642a"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_original_replay_time_window_summary.csv",
+      "exists": true,
+      "size_bytes": 8573,
+      "sha256": "a997861e0d1d95797deef5edbaa6861131d47197e447c9dde40b907b92f0bdf4"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_original_replay_manifest.json",
+      "exists": true,
+      "size_bytes": 5322,
+      "sha256": "3e4846b1c08b8d8bc1c74ba50ee9a4304c40d13e80dfcce388b3db481f523e01"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "original_inputs_byte_identical": {
+      "dem.asc": true,
+      "manning.asc": true,
+      "start.wd": true,
+      "model.bci": true,
+      "model.bdy": true,
+      "net_rain.rain": true,
+      "stage.stage": true
+    },
+    "qoutput_no_hydraulic_change": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "emass_corrected": 0.00016,
+    "county_window_max_h_m": 30.9,
+    "county_window_max_wse_m": 106.57,
+    "county_rise_m": 22.84,
+    "time_window_is_not_precision": true,
+    "best_time_selected": false,
+    "e1_used_for_parameter_tuning": false,
+    "gf3_summary": [
+      {
+        "aggregation": "majority",
+        "observed": "0824_water",
+        "gf3_class_threshold": "conservative",
+        "depth_threshold_m": 0.05,
+        "simulated": "water",
+        "n_time": 13,
+        "csi_min": 0.0914,
+        "csi_median": 0.0966,
+        "csi_max": 0.0972,
+        "pod_min": 0.6261,
+        "pod_median": 0.6264,
+        "pod_max": 0.6311,
+        "far_min": 0.8969,
+        "far_median": 0.8975,
+        "far_max": 0.9034,
+        "f1_min": 0.1676,
+        "f1_median": 0.1762,
+        "f1_max": 0.1771,
+        "iou_min": 0.0914,
+        "iou_median": 0.0966,
+        "iou_max": 0.0972,
+        "area_ratio_min": 6.0735,
+        "area_ratio_median": 6.1105,
+        "area_ratio_max": 6.5321
+      },
+      {
+        "aggregation": "majority",
+        "observed": "0824_water",
+        "gf3_class_threshold": "permissive",
+        "depth_threshold_m": 0.05,
+        "simulated": "water",
+        "n_time": 13,
+        "csi_min": 0.2311,
+        "csi_median": 0.242,
+        "csi_max": 0.2429,
+        "pod_min": 0.5864,
+        "pod_median": 0.5872,
+        "pod_max": 0.5918,
+        "far_min": 0.7069,
+        "far_median": 0.7084,
+        "far_max": 0.725,
+        "f1_min": 0.3755,
+        "f1_median": 0.3897,
+        "f1_max": 0.3909,
+        "iou_min": 0.2311,
+        "iou_median": 0.242,
+        "iou_max": 0.2429,
+        "area_ratio_min": 2.0012,
+        "area_ratio_median": 2.0134,
+        "area_ratio_max": 2.1523
+      },
+      {
+        "aggregation": "majority",
+        "observed": "0824_water",
+        "gf3_class_threshold": "primary",
+        "depth_threshold_m": 0.05,
+        "simulated": "water",
+        "n_time": 13,
+        "csi_min": 0.1421,
+        "csi_median": 0.1498,
+        "csi_max": 0.1506,
+        "pod_min": 0.6174,
+        "pod_median": 0.6179,
+        "pod_max": 0.6222,
+        "far_min": 0.8339,
+        "far_median": 0.8349,
+        "far_max": 0.8445,
+        "f1_min": 0.2488,
+        "f1_median": 0.2606,
+        "f1_max": 0.2618,
+        "iou_min": 0.1421,
+        "iou_median": 0.1498,
+        "iou_max": 0.1506,
+        "area_ratio_min": 3.719,
+        "area_ratio_median": 3.7417,
+        "area_ratio_max": 3.9998
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "gate": {
+    "found": true,
+    "path": "data/processed/plan24_r1/P24R1_09_topology_gate.json",
+    "result": {
+      "passed": true,
+      "roi_shortcut_edges_baseline": 12,
+      "roi_shortcut_edges_candidate": 0,
+      "global_shortcut_edges_candidate": 0,
+      "centerline_preserved": true,
+      "centerline_cells_lost": 0,
+      "true_confluences_total": 83,
+      "true_confluences_preserved": 76,
+      "true_confluences_baseline_total": 83,
+      "true_confluences_baseline_preserved": 76,
+      "true_confluences_lost_pairs": [],
+      "n_adjacent_pairs": 23348,
+      "same_reach_chainage_m": 100.0,
+      "confluence_dist_m": 250.0,
+      "collision_cells_explicit": 601,
+      "collision_cells_roi": 7,
+      "reaches_multi_component": 14,
+      "non_adjacency_rule": "非相邻 = 不在允许邻接集合（同 reach 相邻 50m chainage bin 或 D8 汇流上下游）且 4-邻域共享边；ROI 固定；1.9 km 是 ROI 长度，不是 chainage 阈值",
+      "note": "ROI 内非相邻跨腿 shortcut 为 0，全图非相邻 4-邻域 shortcut 也为 0；中心线格全部保留，D8 真实汇流接触数 76/83（基线同为 76/83，未丢失）；cell collision 601 格已显式输出（不掩盖其不可表示性）；候选只作为诊断候选，不覆盖正式 DEM。"
+    }
+  },
+  "topology_gate_passed": true,
+  "versions": {
+    "hoo_candidates_gpkg": {
+      "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+      "exists": true,
+      "sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa"
+    },
+    "hoo_candidate_metrics": {
+      "path": "data/processed/plan24_r1/hoo_candidate_metrics.csv",
+      "exists": true,
+      "sha256": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008"
+    },
+    "hoo_station_timeseries": {
+      "path": "data/processed/plan24_r1/hoo_station_timeseries.parquet",
+      "exists": true,
+      "sha256": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9"
+    },
+    "hoo_section_flux": {
+      "path": "data/processed/plan24_r1/hoo_section_flux.parquet",
+      "exists": true,
+      "sha256": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568"
+    },
+    "station_decision_register": {
+      "path": "data/processed/plan24_r1/station_decision_register.csv",
+      "exists": true,
+      "sha256": "5b0c991fec6b5e0ab21fc698eb1b7355d0db557a9ca98eb70536a4e52c453f28"
+    },
+    "baseline_corridor_12p5m": {
+      "path": "data/processed/channel/corridor_12.5.tif",
+      "exists": true,
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b"
+    },
+    "baseline_centerline_12p5m": {
+      "path": "data/processed/channel/centerline_12.5.tif",
+      "exists": true,
+      "sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5"
+    },
+    "baseline_width_12p5m": {
+      "path": "data/processed/channel/width_12.5.tif",
+      "exists": true,
+      "sha256": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa"
+    },
+    "gf3_common_valid": {
+      "path": "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif",
+      "exists": true,
+      "sha256": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+    },
+    "gf3_0824_primary": {
+      "path": "data/derived/plan24_r1/gf3/gf3_0824_water_primary.tif",
+      "exists": true,
+      "sha256": "0164c07f6356b78f9b419796f69754e96f36d44d183567f5dac0ef9b03c4fba5"
+    },
+    "gf3_new_primary": {
+      "path": "data/derived/plan24_r1/gf3/gf3_new_water_primary.tif",
+      "exists": true,
+      "sha256": "647e3aa4c48330a45658c7d9d41affe0d6b1ead1521d703f53c33120a8d7124f"
+    },
+    "topology_corridor_v1": {
+      "path": "data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif",
+      "exists": true,
+      "sha256": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70"
+    },
+    "topology_segment_id": {
+      "path": "data/derived/plan24_r1/topology/corridor_segment_id_12p5m.tif",
+      "exists": true,
+      "sha256": "8ab169acd1304b8b56e6741ec709875f67ea4cbd74fb58833be477fe083f2c7b"
+    },
+    "topology_collision": {
+      "path": "data/derived/plan24_r1/topology/corridor_cell_collision_12p5m.tif",
+      "exists": true,
+      "sha256": "c7e943d013ad0cd1da51e3fcf8fc887fe486e75818f43171b69b89a41b1737b9"
+    },
+    "topology_graph_edges": {
+      "path": "data/derived/plan24_r1/topology/corridor_graph_edges.gpkg",
+      "exists": true,
+      "sha256": "5c7c8f48bf507c38a9556406c4ade47bbd96d0634cfa24b7d362d07fa8ea5ce9"
+    },
+    "burn_candidate_12p5m": {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif",
+      "exists": true,
+      "sha256": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5"
+    },
+    "burn_candidate_50m": {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_50m.tif",
+      "exists": true,
+      "sha256": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e"
+    },
+    "e2_baseline_manifest": {
+      "path": "runs/E2/50m-s11best-imerg/manifest.json",
+      "exists": true,
+      "sha256": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9"
+    },
+    "e2_baseline_eval": {
+      "path": "runs/E2/50m-s11best-imerg/eval.json",
+      "exists": true,
+      "sha256": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd"
+    },
+    "e1_shadow_baseline_run_manifest": {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/run_manifest.json",
+      "exists": true,
+      "sha256": "8fed1c2a07be0ceb3893b58501a2edf5d8beab474c951bab0b14ce7b60b5d0c9"
+    },
+    "e1_shadow_full_baseline_run_manifest": {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/run_manifest.json",
+      "exists": true,
+      "sha256": "e646d18acadb8f3205f25c7745a5da770ca39b444363186324abd32c4fae0855"
+    },
+    "e1_shadow_full_baseline_manifest": {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/manifest.json",
+      "exists": true,
+      "sha256": "f14d42d5c2c8a2ce626fa2f6ed673efb187fea39dc146cedad2b3830900c09d5"
+    },
+    "e1_shadow_full_spinbase_run_manifest": {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE/base/run_manifest.json",
+      "exists": true,
+      "sha256": "6aff679233792ba6d9b21dc79e58504e625ddd2449da4204f187b5cabef3de38"
+    },
+    "e1_shadow_full_spinbase_manifest": {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE/base/manifest.json",
+      "exists": true,
+      "sha256": "04748970092cca73aa16a74baffd42e0955d5810a92073ac5c44b474c3ec3c4d"
+    }
+  },
+  "candidate_matrix": [
+    {
+      "case": "C0",
+      "HOO": "HOO-A（当前基线）",
+      "corridor": "当前基线 mask（corridor_12.5）",
+      "gf3": "新审计 GF-3 掩膜（P24R1-05）",
+      "model_run": "不重跑；复用 E2 基线 eval.json",
+      "run_status": "reused",
+      "attribution": "基准对照：无新运行"
+    },
+    {
+      "case": "C1",
+      "HOO": "HOO-A/B/C 并列",
+      "corridor": "当前基线 mask",
+      "gf3": "新审计 GF-3 掩膜",
+      "model_run": "不重跑；仅从 E2 快照提取不同 HOO 序列",
+      "run_status": "extracted",
+      "attribution": "唯一改变因素 = HOO 观测算子（模型场相同）"
+    },
+    {
+      "case": "C2",
+      "HOO": "固定同一 HOO 集合（HOO-A）",
+      "corridor": "topology candidate（corridor_topology_v1_12p5m）",
+      "gf3": "新审计 GF-3 掩膜",
+      "model_run": "E2 diagnostic-only replay（可选；需拓扑门禁通过）",
+      "run_status": "eligible_not_run",
+      "attribution": "唯一改变因素 = 河槽走廊几何（参数/强迫/GF-3 不变）"
+    },
+    {
+      "case": "C3",
+      "HOO": "固定同一 HOO 集合（HOO-A）",
+      "corridor": "topology candidate",
+      "gf3": "新审计 GF-3 掩膜",
+      "model_run": "E1 shadow candidate（需拓扑门禁通过 + 前置条件）",
+      "run_status": "eligible_not_run",
+      "attribution": "唯一改变因素 = 河槽走廊几何（冻结 E2 参数/强迫/边界不变）"
+    }
+  ],
+  "single_factor_rule": "C0 基线；C1 只换 HOO；C2/C3 只换 corridor 几何。参数 n_c/k_c/k_f/dscale、rain/source、solver binary、E1 边界均冻结不变。",
+  "e1_shadow_baseline": {
+    "run_dir": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base",
+    "has_eval": true,
+    "classification": "FROZEN_PARAM_DIAGNOSTIC_BASELINE（冻结 E2 参数；地形/糙率/初场为当前 builder，不是原 E1）",
+    "note": "baseline 使用当前 builder 重建的 E1（与原 E1 旧 builder 不同）；C3 拓扑候选与之仅差 corridor 几何，未运行"
+  },
+  "e1_shadow_full_baseline": {
+    "run_dir": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base",
+    "has_run_manifest": true,
+    "has_manifest": true,
+    "classification": "FROZEN_E2_PARAMS_PLUS_ORIGINAL_TERRAIN_BASELINE（同时满足冻结 E2 参数与旧 builder 原始地形/糙率/初场；PLAN §P24R1-06 第 5 条定义）",
+    "note": "C3 拓扑候选若运行，应相对本完整基线只改变 corridor 几何"
+  },
+  "e1_shadow_full_spinbase": {
+    "run_dir": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE/base",
+    "has_run_manifest": true,
+    "classification": "FROZEN_E2_PARAMS_PLUS_ORIGINAL_TERRAIN_SPINUP_BASELINE（旧地形+冻结E2 参数+144h 稳态预热；与 E1_SHADOW_FULL_BASE 只差初场）",
+    "note": "用于检查初场（原始 start.wd vs 144h 预热）对结果的影响"
+  },
+  "e2_baseline": {
+    "run_dir": "runs/E2/50m-s11best-imerg",
+    "n_snapshots": 481,
+    "note": "C0 复用，未重跑；C2 未运行"
+  }
+}

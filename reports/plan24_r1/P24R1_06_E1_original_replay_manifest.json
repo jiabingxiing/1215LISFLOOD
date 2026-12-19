@@ -1,0 +1,130 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base",
+  "run_mode": "E1_ORIGINAL_CASE_REPLAY_DIAGNOSTIC",
+  "purpose": "用原始 E1 静态输入（旧 builder 产物）做诊断回放，作为‘原始地形/糙率’参照；与 E1_SHADOW_BASELINE（当前 builder+冻结 E2 参数）并列，二者均非正式验证",
+  "baseline_classification": {
+    "this_run": "ORIGINAL_CASE_REPLAY_DIAGNOSTIC",
+    "meets_frozen_e2_params": false,
+    "meets_original_e1_terrain": true,
+    "meets_original_e1_spinup": true,
+    "meets_original_e1_builder": true,
+    "explanation": "本回放逐字节复制原 E1 静态输入（旧 builder：均值床面、manning max 6 值、n_c=0.035/k_f=1.0/dscale=1.0、无稳态预热），因此满足‘原始地形/糙率/初场’，但**不满足**‘冻结 E2 参数’（n_c=0.03/k_f=0.8/dscale=0.75）。它不能单独当作 PLAN §P24R1-06 第 5 条要求的 E1 影子基线，也不能当作 GF-3 验证结论；只是原始算例复现。",
+    "missing_for_full_baseline": [
+      "冻结 E2 参数 n_c=0.03 / k_c=1.0 / k_f=0.8 / dscale=0.75",
+      "冻结 E2 参数的 144 h 稳态初场"
+    ]
+  },
+  "original_inputs_byte_identical": {
+    "dem.asc": true,
+    "manning.asc": true,
+    "start.wd": true,
+    "model.bci": true,
+    "model.bdy": true,
+    "net_rain.rain": true,
+    "stage.stage": true
+  },
+  "run_par_only_added_qoutput": true,
+  "qoutput_does_not_change_hydraulics": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "solver_binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "solver_binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "solver_gpu": 2,
+  "run_start_local": "2026-12-19T11:55:37",
+  "wall_s": 109.89241576194763,
+  "input_hashes": {
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/dem.asc": "634f068a4e4aa323bcc6e5897546bbebdbe0ad465ad895361d28e8416185759d",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/manning.asc": "a3e570302763d03118314640e39e74f4b1b9e9eaecfce19db09e8392b883d173",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/model.bci": "9bc15b309fbf30d737b0185158c741a6efdf52c2c52a190fdac1363747bb60b6",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/model.bdy": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/net_rain.rain": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/start.wd": "ee6044350324d1358c7f68d389ad243a166e7560afe84f7b6fa690793b1e5b48",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/run.par": "7885e38024a3ce8367cfddf38e5491a7ce981ddadf79e6d51799dda42c5437b6",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_ORIGINAL_INPUT_QOUTPUT/base/run.log": "ae2950123c29f156065fab2115a91c6f4b1d39f4febf3488d5518900c3f6c795"
+  },
+  "n_snapshots": 435,
+  "nan_count_checked": 0,
+  "negative_depth_count_checked": 0,
+  "max_depth_m": 55.79,
+  "max_depth_at": {
+    "snapshot": 434,
+    "row": 187,
+    "col": 344
+  },
+  "volume": {
+    "v0": 10908535.0,
+    "v_end": 3295300000.0,
+    "dv": 3284391465.0
+  },
+  "inflow": {
+    "boundary_m3": 4018289401.2,
+    "rain_m3": 1154697061.6,
+    "total_m3": 5172986462.9
+  },
+  "outflow": {
+    "total_m3": 1887769554.8,
+    "by_edge": {
+      "east": 1887769554.8,
+      "west": 0.0,
+      "north": 0.0,
+      "south": 0.0
+    }
+  },
+  "emass_corrected_sign": 0.00016,
+  "gross_error_indicator": 825443.0,
+  "county": {
+    "station": "80704100",
+    "window_max_h_m": 30.9,
+    "window_max_h_at_h": 217.0,
+    "window_max_wse_m": 106.57,
+    "h_at_48h_m": 8.06,
+    "rise_m": 22.84,
+    "official_peak_m": 123.69,
+    "official_peak_local": "2026-08-25 07:30",
+    "datum_note": "模型 WSE=模型 DEM+水深；DEM 垂向基准未知，绝对差无物理意义"
+  },
+  "upstream_boundary": {
+    "station": "80704000",
+    "cell": [
+      715,
+      657
+    ],
+    "max_wse_m": 106.94,
+    "max_wse_at_h": 206.5,
+    "note": "QVAR 边界站，不独立"
+  },
+  "gf3": {
+    "time_window_center_local": "2026-08-24 08:00",
+    "half_hours": 6,
+    "step_hours": 1,
+    "n_candidates": 13,
+    "time_precision": "date_only",
+    "window_is_not_precision": true,
+    "selection_of_best_csi_time": false,
+    "common_valid_cells": 349857,
+    "classification_thresholds": [
+      "conservative",
+      "primary",
+      "permissive"
+    ],
+    "depth_thresholds_m": [
+      0.05,
+      0.1,
+      0.15,
+      0.3
+    ]
+  },
+  "builder_note": "原始 E1 由 S9 旧 builder 生成：DEM=12.5m dem_channel 的 4×4 均值、manning=max（6 个值）、initial h=0.5 设计断面、无稳态预热、initial_tstep=5、n_c=0.035/k_f=1.0/dscale=1.0；当前 09_case.py 已改为 burn 后 min 聚合、n_c=0.03/k_f=0.8/dscale=0.75、稳态预热，不能逐位重建旧 E1。本回放使用原始静态输入原样复制。"
+}

@@ -1,0 +1,278 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_08b_e1_full_baseline.py",
+  "script_sha256": "ddc9745a40866ff10eba4f6b62377baded5d223cad3b97f5ebd58c461eef67f5",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_08b_e1_full_baseline.py --analyze-only",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T07:19:35+00:00",
+  "created_local": "2026-12-19T15:19:35+08:00",
+  "inputs": [
+    {
+      "path": "runs/E1/50m-base-imerg/dem.asc",
+      "exists": true,
+      "size_bytes": 4871025,
+      "sha256": "634f068a4e4aa323bcc6e5897546bbebdbe0ad465ad895361d28e8416185759d"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/manning.asc",
+      "exists": true,
+      "size_bytes": 4244233,
+      "sha256": "a3e570302763d03118314640e39e74f4b1b9e9eaecfce19db09e8392b883d173"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/start.wd",
+      "exists": true,
+      "size_bytes": 4244233,
+      "sha256": "ee6044350324d1358c7f68d389ad243a166e7560afe84f7b6fa690793b1e5b48"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/model.bci",
+      "exists": true,
+      "size_bytes": 106,
+      "sha256": "9bc15b309fbf30d737b0185158c741a6efdf52c2c52a190fdac1363747bb60b6"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/model.bdy",
+      "exists": true,
+      "size_bytes": 7307,
+      "sha256": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/net_rain.rain",
+      "exists": true,
+      "size_bytes": 2374,
+      "sha256": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/run.par",
+      "exists": true,
+      "size_bytes": 394,
+      "sha256": "880f15800f30aed83534ae3cbbe5d38f344d2a7b7a2a7207824d834416b73844"
+    },
+    {
+      "path": "data/processed/terrain/dem_smooth.tif",
+      "exists": true,
+      "size_bytes": 19217670,
+      "sha256": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440"
+    },
+    {
+      "path": "data/processed/channel/dem_channel_12.5.tif",
+      "exists": true,
+      "size_bytes": 20039800,
+      "sha256": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4"
+    },
+    {
+      "path": "data/processed/channel/channel_mask_12.5.tif",
+      "exists": true,
+      "size_bytes": 85870,
+      "sha256": "0c96b8a5cae2d7d80187cd69dd30c10101bbd8c3c51c13e9b653e188c1715c5e"
+    },
+    {
+      "path": "data/processed/roughness/manning_floodplain_12.5.tif",
+      "exists": true,
+      "size_bytes": 3232241,
+      "sha256": "b411f158dd8753c1318e5b6b89f55597ce3093bd122c9b4817b81a9d907f62e2"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/dem.asc",
+      "exists": true,
+      "size_bytes": 4871055,
+      "sha256": "c6fe75aa0139aad8a36d99ac80a4121358e9dbbcdac697a995eb99497d975c1e"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/manning.asc",
+      "exists": true,
+      "size_bytes": 4244231,
+      "sha256": "e0a6c83708db469edb49711a08b8d0af106ce58c92ee97a07067cfc9212b68a4"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/run.log",
+      "exists": true,
+      "size_bytes": 12825575,
+      "sha256": "145ba0b3b3f978720662d1a2a98eb432fef7b86afe0f0f2f7dfdb1ecb2cea92f"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/run_manifest.json",
+      "exists": true,
+      "size_bytes": 320,
+      "sha256": "e646d18acadb8f3205f25c7745a5da770ca39b444363186324abd32c4fae0855"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/stage_probes.json",
+      "exists": true,
+      "size_bytes": 3599,
+      "sha256": "7d024d85499ad7d9a7d5eaf9e8f8afd57d7696cab3d063ca162e8cd522488670"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif",
+      "exists": true,
+      "size_bytes": 48116,
+      "sha256": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_full_baseline.md",
+      "exists": true,
+      "size_bytes": 3819,
+      "sha256": "ce3171dcbd4498e528ea7478ac2a65a2a7349685f8f8ba3770f673e0070ac6ef"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_full_baseline_time_window_metrics.csv",
+      "exists": true,
+      "size_bytes": 103780,
+      "sha256": "b287cd036af83e56970bce3c81326f35ddde47b50ababe509ba5ac628ea72b26"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_full_baseline_time_window_summary.csv",
+      "exists": true,
+      "size_bytes": 8575,
+      "sha256": "d085598093f7498dd6fad1a145bdbc545dc7dc258ac6199746606903e6a63e85"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_full_baseline_manifest.json",
+      "exists": true,
+      "size_bytes": 5137,
+      "sha256": "a2570c09b301a0cacf0c28ab521566ed13dadc5f23a84868a9ff3c929f1ef98d"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base",
+    "baseline_classification": {
+      "this_run": "FROZEN_E2_PARAMS_PLUS_ORIGINAL_TERRAIN_BASELINE",
+      "meets_frozen_e2_params": true,
+      "meets_original_e1_terrain": true,
+      "meets_original_e1_spinup": true,
+      "meets_original_e1_builder_aggregation": true,
+      "spinup_used": false,
+      "spinup_dir": null,
+      "explanation": "本运行用旧 builder 的聚合规则（DEM=12.5m dem_channel 均值；manning=12.5m manning max）叠加冻结 E2 参数（n_c=0.03,k_c=1.0,k_f=0.8,dscale=0.75），并沿用原始 E1 边界/降雨；初场为原始 start.wd（无 144 h 稳态预热）。两者都满足 PLAN §P24R1-06 第 5 条‘原始 E2 冻结参数/原始地形’的几何与参数条件；差异仅在初场。仍为 SHADOW_DIAGNOSTIC，不改变 S11/S12，不用于调参。",
+      "note": "与 E1_SHADOW_BASELINE 的差异 = 地形/糙率/初场的旧 builder 口径；与 E1_SHADOW_ORIGINAL_INPUT_QOUTPUT 的差异 = 冻结 E2 参数 n_c/k_f/dscale；参数/边界/降雨其余冻结。"
+    },
+    "diff_vs_original_case": {
+      "dem_cells_different": 532520,
+      "manning_cells_different": 707350,
+      "dem_max_abs_diff": 2.8852,
+      "manning_max_abs_diff": 0.03
+    },
+    "emass_corrected": 0.000123,
+    "county_window_max_h_m": 28.05,
+    "county_window_max_wse_m": 105.52,
+    "county_rise_m": 20.93,
+    "gf3_summary": [
+      {
+        "aggregation": "majority",
+        "observed": "0824_water",
+        "gf3_class_threshold": "conservative",
+        "depth_threshold_m": 0.05,
+        "simulated": "water",
+        "n_time": 13,
+        "csi_min": 0.0924,
+        "csi_median": 0.0974,
+        "csi_max": 0.0978,
+        "pod_min": 0.6255,
+        "pod_median": 0.6267,
+        "pod_max": 0.6309,
+        "far_min": 0.8961,
+        "far_median": 0.8966,
+        "far_max": 0.9023,
+        "f1_min": 0.1692,
+        "f1_median": 0.1775,
+        "f1_max": 0.1782,
+        "iou_min": 0.0924,
+        "iou_median": 0.0974,
+        "iou_max": 0.0978,
+        "area_ratio_min": 6.0183,
+        "area_ratio_median": 6.0627,
+        "area_ratio_max": 6.4563
+      },
+      {
+        "aggregation": "majority",
+        "observed": "0824_water",
+        "gf3_class_threshold": "permissive",
+        "depth_threshold_m": 0.05,
+        "simulated": "water",
+        "n_time": 13,
+        "csi_min": 0.2334,
+        "csi_median": 0.2435,
+        "csi_max": 0.2444,
+        "pod_min": 0.5857,
+        "pod_median": 0.587,
+        "pod_max": 0.5917,
+        "far_min": 0.7046,
+        "far_median": 0.7061,
+        "far_max": 0.7219,
+        "f1_min": 0.3784,
+        "f1_median": 0.3917,
+        "f1_max": 0.3928,
+        "iou_min": 0.2334,
+        "iou_median": 0.2435,
+        "iou_max": 0.2444,
+        "area_ratio_min": 1.983,
+        "area_ratio_median": 1.9976,
+        "area_ratio_max": 2.1273
+      },
+      {
+        "aggregation": "majority",
+        "observed": "0824_water",
+        "gf3_class_threshold": "primary",
+        "depth_threshold_m": 0.05,
+        "simulated": "water",
+        "n_time": 13,
+        "csi_min": 0.1436,
+        "csi_median": 0.151,
+        "csi_max": 0.1516,
+        "pod_min": 0.6168,
+        "pod_median": 0.6181,
+        "pod_max": 0.622,
+        "far_min": 0.8326,
+        "far_median": 0.8335,
+        "far_max": 0.8427,
+        "f1_min": 0.2511,
+        "f1_median": 0.2623,
+        "f1_max": 0.2634,
+        "iou_min": 0.1436,
+        "iou_median": 0.151,
+        "iou_max": 0.1516,
+        "area_ratio_min": 3.6852,
+        "area_ratio_median": 3.7124,
+        "area_ratio_max": 3.9534
+      }
+    ],
+    "time_window_is_not_precision": true,
+    "best_time_selected": false,
+    "e1_used_for_parameter_tuning": false,
+    "no_144h_spinup": true
+  }
+}
