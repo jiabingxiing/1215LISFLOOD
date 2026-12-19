@@ -1,0 +1,16 @@
+diff --git a/source/cuda/cuda_solver.templates.cu b/source/cuda/cuda_solver.templates.cu
+index 3583b43..c27a4f0 100644
+--- a/source/cuda/cuda_solver.templates.cu
++++ b/source/cuda/cuda_solver.templates.cu
+@@ -67,6 +67,11 @@ lis::cuda::DynamicTimestepACC<F>::DynamicTimestepACC
+ 
+ 		dt_field = cuda::GhostRaster::allocate_device_H(geometry);
+ 
++		// P24R2-01 (0001): dt_field comes from cudaMalloc and update_dt_per_element
++		// reads it before its first write (compute-sanitizer initcheck). The first-step
++		// logic relies on dt_field == 0 -> max_dt (initial_tstep); make it explicit.
++		cudaMemset(dt_field, 0, lis::GhostRaster::elements_H(geometry)*sizeof(NUMERIC_TYPE));
++
+ 
+ }
+ 

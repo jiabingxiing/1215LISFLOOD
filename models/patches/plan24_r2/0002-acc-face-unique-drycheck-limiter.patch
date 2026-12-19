@@ -1,0 +1,297 @@
+diff --git a/source/cuda/cuda_boundary.cu b/source/cuda/cuda_boundary.cu
+index 323bfe3..4ff7dc2 100644
+--- a/source/cuda/cuda_boundary.cu
++++ b/source/cuda/cuda_boundary.cu
+@@ -1,3 +1,4 @@
++#include <stdexcept>
+ #include "cuda_atomic.cuh"
+ #include "cuda_boundary.cuh"
+ #include "cuda_solver.cuh"
+@@ -216,46 +217,203 @@ __global__ void update_point_sources_H
+ }
+ 
+ 
++// P24R2-01 (0002, R02 fix): face-unique dry-check limiter.
++//
++// Original behaviour (R02): each cell scaled LOCAL copies of its outgoing face
++// fluxes with its own WDweight and never wrote them back, so the cell on the other
++// side of the face kept using the unlimited flux -> internal face fluxes did not
++// cancel and mass was created (PLAN23: V_drycheck_delta).
++//
++// New behaviour: every face carries ONE effective flux g*q that both of its cells use.
++// Each cell has one outflow coefficient c (initially 1). A cell whose balance is negative
++// gets the weight of the serial CPU DryCheck (util.cpp: WDweight = -cv/dV applied to all
++// outgoing faces):
++//     first pass   : cv + dt*(q_w - q_e + q_n - q_s) < 0  ->  c = -cv/dV      (original arithmetic)
++//     later passes : cv + inflow(reduced) - outflow(raw) < 0  ->  c = cv/(outflow - inflow)
++// i.e. the CPU weight evaluated with the inflow already reduced by the upstream cells. The
++// CPU loop order (west->east, north->south) propagates the limitation in one serial sweep;
++// the parallel kernel iterates instead: coefficients are written to all outflow faces of
++// their cell and cells whose inflow changed are re-evaluated until no coefficient decreases
++// (cap P24R2_MAX_REFINE; any residual is handled by the existing h<0 clip).
++// With no limiting cell every coefficient is 1.0 and update_H is arithmetically identical
++// to the original kernel (x*1.0f == x).
++#define P24R2_MAX_REFINE 4096
++
++__global__ void limiter_coeff
++(
++	const NUMERIC_TYPE* H,
++	const NUMERIC_TYPE* Qx,
++	const NUMERIC_TYPE* Qy,
++	const NUMERIC_TYPE* Gx,
++	const NUMERIC_TYPE* Gy,
++	NUMERIC_TYPE* Cc,
++	int* n_changed,
++	int use_G
++)
++{
++	int global_i = blockIdx.x * blockDim.x + threadIdx.x;
++	int global_j = blockIdx.y * blockDim.y + threadIdx.y;
++
++	const int xsz = cuda::geometry.xsz;
++	const int nxp = xsz + 1;
++
++	for (int j = global_j; j < cuda::geometry.ysz; j += blockDim.y * gridDim.y)
++	{
++		for (int i = global_i; i < xsz; i += blockDim.x * gridDim.x)
++		{
++			const NUMERIC_TYPE qx0 = Qx[i + j * nxp];
++			const NUMERIC_TYPE qx1 = Qx[i + 1 + j * nxp];
++			const NUMERIC_TYPE qy0 = Qy[i + j * nxp];
++			const NUMERIC_TYPE qy1 = Qy[i + (j + 1) * nxp];
++
++			const NUMERIC_TYPE cv = H[i + j * xsz] * (cuda::geometry.dx * cuda::geometry.dx);
++
++			NUMERIC_TYPE c = C(1.0);
++
++			if (!use_G)
++			{
++				// first pass: exactly the original per-cell arithmetic
++				const NUMERIC_TYPE dV = cuda::dt * (qx0 - qx1 + qy0 - qy1);
++
++				if (cv + dV < C(0.0)) c = -cv / dV;
++			}
++			else
++			{
++				// sign convention as in update_H: dV = dt*(q_w - q_e + q_n - q_s);
++				// inflow faces carry the donor's coefficient, outflow faces are raw
++				NUMERIC_TYPE inflow = C(0.0);
++				NUMERIC_TYPE outflow = C(0.0);
++
++				if (qx0 > C(0.0)) inflow += cuda::dt * Gx[i + j * nxp] * qx0; else outflow -= cuda::dt * qx0;
++				if (qx1 > C(0.0)) outflow += cuda::dt * qx1; else inflow -= cuda::dt * Gx[i + 1 + j * nxp] * qx1;
++				if (qy0 > C(0.0)) inflow += cuda::dt * Gy[i + j * nxp] * qy0; else outflow -= cuda::dt * qy0;
++				if (qy1 > C(0.0)) outflow += cuda::dt * qy1; else inflow -= cuda::dt * Gy[i + (j + 1) * nxp] * qy1;
++
++				if (cv + inflow - outflow < C(0.0)) c = cv / (outflow - inflow);
++			}
++
++			if (c < C(0.0)) c = C(0.0);
++			// float rounding: a reduction below 1e-6 is not a limitation, so the
++			// upstream propagation always terminates (residual handled by h<0 clip)
++			if (c > C(1.0) - C(1e-6)) c = C(1.0);
++
++			const NUMERIC_TYPE c_old = use_G ? Cc[i + j * xsz] : C(1.0);
++
++			if (c < c_old * (C(1.0) - C(1e-6))) atomicAdd(n_changed, 1);
++
++			Cc[i + j * xsz] = c;
++		}
++	}
++}
++
++// one coefficient per face = the coefficient of the DONOR cell (the cell the flux
++// flows out of); faces without an interior donor (boundary inflow) and zero faces keep 1
++__global__ void face_set_x
++(
++	const NUMERIC_TYPE* Qx,
++	const NUMERIC_TYPE* Cc,
++	NUMERIC_TYPE* Gx
++)
++{
++	int global_i = blockIdx.x * blockDim.x + threadIdx.x;
++	int global_j = blockIdx.y * blockDim.y + threadIdx.y;
++
++	const int xsz = cuda::geometry.xsz;
++	const int nxp = xsz + 1;
++
++	for (int j = global_j; j < cuda::geometry.ysz; j += blockDim.y * gridDim.y)
++	{
++		for (int i = global_i; i < nxp; i += blockDim.x * gridDim.x)
++		{
++			const int f = i + j * nxp;
++			const NUMERIC_TYPE q = Qx[f];
++			NUMERIC_TYPE g = C(1.0);
++			if (q > C(0.0))
++			{
++				if (i > 0) g = Cc[i - 1 + j * xsz];   // donor: west cell
++			}
++			else if (q < C(0.0))
++			{
++				if (i < xsz) g = Cc[i + j * xsz];     // donor: east cell
++			}
++			Gx[f] = g;
++		}
++	}
++}
++
++__global__ void face_set_y
++(
++	const NUMERIC_TYPE* Qy,
++	const NUMERIC_TYPE* Cc,
++	NUMERIC_TYPE* Gy
++)
++{
++	int global_i = blockIdx.x * blockDim.x + threadIdx.x;
++	int global_j = blockIdx.y * blockDim.y + threadIdx.y;
++
++	const int xsz = cuda::geometry.xsz;
++	const int nxp = xsz + 1;
++
++	// y-face j at f = i + j*nxp (native solver layout, as read by limiter_coeff/update_H)
++	// lies between north cell (i, j-1) and south cell (i, j); j = 0 is the north domain
++	// boundary, j = ysz the south domain boundary.
++	for (int j = global_j; j < cuda::geometry.ysz + 1; j += blockDim.y * gridDim.y)
++	{
++		for (int i = global_i; i < xsz; i += blockDim.x * gridDim.x)
++		{
++			const int f = i + j * nxp;
++			const NUMERIC_TYPE q = Qy[f];
++			NUMERIC_TYPE g = C(1.0);
++			if (q > C(0.0))
++			{
++				if (j > 0) g = Cc[i + (j - 1) * xsz];   // donor: north cell
++			}
++			else if (q < C(0.0))
++			{
++				if (j < cuda::geometry.ysz) g = Cc[i + j * xsz];   // donor: south cell
++			}
++			Gy[f] = g;
++		}
++	}
++}
++
+ __global__ void update_H
+ (
+ 	NUMERIC_TYPE* H,
+ 	NUMERIC_TYPE* Qx,
+ 	NUMERIC_TYPE* Qy,
++	const NUMERIC_TYPE* Gx,
++	const NUMERIC_TYPE* Gy,
+ 	int drycheck
+ )
+ {
+-	NUMERIC_TYPE dV, cv, WDweight;
++	NUMERIC_TYPE dV;
+ 
+ 	int global_i = blockIdx.x * blockDim.x + threadIdx.x;
+ 	int global_j = blockIdx.y * blockDim.y + threadIdx.y;
+ 
++	const int nxp = cuda::geometry.xsz + 1;
++
+ 	for (int j = global_j; j < cuda::geometry.ysz; j += blockDim.y * gridDim.y)
+ 	{
+ 		for (int i = global_i; i < cuda::geometry.xsz; i += blockDim.x * gridDim.x)
+ 		{
+ 
+-			NUMERIC_TYPE qxptr0 = Qx[i + j * (cuda::geometry.xsz + 1)];
+-			NUMERIC_TYPE qxptr1 = Qx[i + j * (cuda::geometry.xsz + 1) + 1];
+-			NUMERIC_TYPE qyptr0 = Qy[i + j * (cuda::geometry.xsz + 1)];
+-			NUMERIC_TYPE qyptr1 = Qy[i + (j + 1) * (cuda::geometry.xsz + 1)];
++			NUMERIC_TYPE qxptr0 = Qx[i + j * nxp];
++			NUMERIC_TYPE qxptr1 = Qx[i + 1 + j * nxp];
++			NUMERIC_TYPE qyptr0 = Qy[i + j * nxp];
++			NUMERIC_TYPE qyptr1 = Qy[i + (j + 1) * nxp];
+ 			NUMERIC_TYPE& hptr = H[i + j * (cuda::geometry.xsz)];
+-			
+-			dV = cuda::dt * (qxptr0 - qxptr1 + qyptr0 - qyptr1);
+-
+-			cv = hptr * (cuda::geometry.dx * cuda::geometry.dx);
+ 
+ 			if (drycheck) {
+-
+-				if (cv + dV < C(0.0))
+-				{
+-					WDweight = -cv / dV; 
+-					if (qxptr0 < C(0.0)) qxptr0 *= WDweight;
+-					if (qxptr1 > C(0.0)) qxptr1 *= WDweight;
+-					if (qyptr0 < C(0.0)) qyptr0 *= WDweight;
+-					if (qyptr1 > C(0.0)) qyptr1 *= WDweight;
+-				}
++				// P24R2-01 (0002): unique per-face effective flux g*q on both sides
++				qxptr0 *= Gx[i + j * nxp];
++				qxptr1 *= Gx[i + 1 + j * nxp];
++				qyptr0 *= Gy[i + j * nxp];
++				qyptr1 *= Gy[i + (j + 1) * nxp];
+ 			}
+ 
++
+ 			dV = cuda::dt * (qxptr0 - qxptr1 + qyptr0 - qyptr1);
+ 			hptr += dV / (cuda::geometry.dx * cuda::geometry.dx);
+ 			if (hptr < C(0.0)) hptr = C(0.0);
+@@ -677,7 +835,64 @@ void lis::cuda::Boundary::update_H
+ )
+ {
+ 	cuda::update_point_sources_Q << <1, CUDA_BLOCK_SIZE >> > (H, mass_stats);
+-	cuda::update_H << <grid_size, cuda::block_size >> > (H, Qx, Qy, drycheck);
++	// P24R2-01 (0002): face-unique dry-check limiter; buffers allocated once per geometry
++	const NUMERIC_TYPE* lim_Gx = nullptr;
++	const NUMERIC_TYPE* lim_Gy = nullptr;
++	int lim_iter = 0;
++	if (drycheck)
++	{
++		static NUMERIC_TYPE* st_Cc = nullptr;
++		static NUMERIC_TYPE* st_Gx = nullptr;
++		static NUMERIC_TYPE* st_Gy = nullptr;
++		static int* st_n_changed = nullptr;
++		static int* st_n_changed_host = nullptr;
++		static int st_cells = 0;
++		static int st_nface = 0;
++
++		// cuda::geometry lives in __constant__ memory: read it through the runtime API
++		Geometry lim_geom{};
++		if (cudaMemcpyFromSymbol(&lim_geom, cuda::geometry, sizeof(Geometry)) != cudaSuccess)
++			throw std::runtime_error("update_H: cannot read cuda::geometry");
++		const int lim_ncell = lim_geom.xsz * lim_geom.ysz;
++		const int lim_nface = (lim_geom.xsz + 1) * (lim_geom.ysz + 1);
++		if (st_cells != lim_ncell || st_nface != lim_nface)
++		{
++			if (st_cells > 0)
++			{
++				cuda::free_device(st_Cc); cuda::free_device(st_Gx); cuda::free_device(st_Gy);
++				cuda::free_device(st_n_changed);
++				cudaFreeHost(st_n_changed_host);
++			}
++			st_Cc = static_cast<NUMERIC_TYPE*>(cuda::malloc_device(lim_ncell * sizeof(NUMERIC_TYPE)));
++			st_Gx = static_cast<NUMERIC_TYPE*>(cuda::malloc_device(lim_nface * sizeof(NUMERIC_TYPE)));
++			st_Gy = static_cast<NUMERIC_TYPE*>(cuda::malloc_device(lim_nface * sizeof(NUMERIC_TYPE)));
++			st_n_changed = static_cast<int*>(cuda::malloc_device(sizeof(int)));
++			if (cudaMallocHost(&st_n_changed_host, sizeof(int)) != cudaSuccess)
++				throw std::runtime_error("update_H: cannot allocate pinned flag");
++			st_cells = lim_ncell;
++			st_nface = lim_nface;
++		}
++
++		// pass 0 uses the original per-cell arithmetic; while any coefficient decreases the
++		// face coefficients are refreshed and the cells are re-evaluated with reduced inflow
++		for (lim_iter = 0; lim_iter < P24R2_MAX_REFINE; ++lim_iter)
++		{
++			cudaMemsetAsync(st_n_changed, 0, sizeof(int));
++			cuda::limiter_coeff << <grid_size, cuda::block_size >> > (
++				H, Qx, Qy, st_Gx, st_Gy, st_Cc, st_n_changed, (lim_iter > 0) ? 1 : 0);
++			cudaMemcpyAsync(st_n_changed_host, st_n_changed, sizeof(int), cudaMemcpyDeviceToHost);
++			cudaStreamSynchronize(0);
++			if (*st_n_changed_host == 0) break;
++			cuda::face_set_x << <grid_size, cuda::block_size >> > (Qx, st_Cc, st_Gx);
++			cuda::face_set_y << <grid_size, cuda::block_size >> > (Qy, st_Cc, st_Gy);
++		}
++		if (lim_iter > 0)
++		{
++			lim_Gx = st_Gx;
++			lim_Gy = st_Gy;
++		}
++	}
++	cuda::update_H << <grid_size, cuda::block_size >> > (H, Qx, Qy, lim_Gx, lim_Gy, (lim_Gx != nullptr) ? 1 : 0);
+ 	cuda::update_point_sources_H << <1, CUDA_BLOCK_SIZE >> > (H, DEM, mass_stats);
+ }								  
+ void lis::cuda::Boundary::drain_nodata_water
