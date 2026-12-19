@@ -1,0 +1,177 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_06_e1_shadow_protocol.py",
+  "script_sha256": "93dccab2070354c031d02cf2fdecc482078bd9389e3aaa6f23b822f45e96ebf9",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_06_e1_shadow_protocol.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T03:45:22+00:00",
+  "created_local": "2026-12-19T11:45:22+08:00",
+  "inputs": [
+    {
+      "path": "config/experiments/plan24_r1/gf3_time_uncertainty.yaml",
+      "exists": true,
+      "size_bytes": 3918,
+      "sha256": "d862cb363a09868b3a380b8416aa390acb4c92a4fab0d69d53a9559e0064fb4f"
+    },
+    {
+      "path": "config/plan22.yaml",
+      "exists": true,
+      "size_bytes": 1374,
+      "sha256": "97f12a89156076b7d602e025535ed5b007e7a7b9fc06ed1b892282805cb4a645"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/manifest.json",
+      "exists": true,
+      "size_bytes": 3446,
+      "sha256": "3bffa8c3e45b71401725dd4ee647b35f64f51b9b347fc8c4a6c06f8e71130322"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/model.bci",
+      "exists": true,
+      "size_bytes": 106,
+      "sha256": "9bc15b309fbf30d737b0185158c741a6efdf52c2c52a190fdac1363747bb60b6"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/model.bdy",
+      "exists": true,
+      "size_bytes": 7307,
+      "sha256": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc"
+    },
+    {
+      "path": "runs/E1/50m-base-imerg/dem.asc",
+      "exists": true,
+      "size_bytes": 4871025,
+      "sha256": "634f068a4e4aa323bcc6e5897546bbebdbe0ad465ad895361d28e8416185759d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_shadow_protocol.md",
+      "exists": true,
+      "size_bytes": 4928,
+      "sha256": "9b8e350e603c0bd4aec406a96ba425294b32904c059e7fa18b19764e5f07163d"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_06_E1_time_window.csv",
+      "exists": true,
+      "size_bytes": 1209,
+      "sha256": "a8e371cc2ec4c7b53012e054b42394a6f15a7c76ab82908fb0d375802f98a269"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_06_E1_precheck.json",
+      "exists": true,
+      "size_bytes": 4170,
+      "sha256": "045551a1b91fb7ed4a42fe38b388b5f2d73a481a8e6f46c88653a345090cc346"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "time_window_hours": 12,
+    "candidate_step_hours": 1.0,
+    "n_candidates": 13,
+    "acquisition_time_precision": "date_only",
+    "time_window_is_not_precision": true,
+    "e1_shadow_started": false,
+    "precheck": {
+      "allow_e1_execution_in_config_plan22": false,
+      "e1_allowed_function_found": true,
+      "e1_case_exists": true,
+      "e1_has_no_results": true,
+      "e1_grid": {
+        "ny": 1075,
+        "nx": 658,
+        "trim_to_col": 658
+      },
+      "e1_boundary_station": "80704000",
+      "e1_initial_condition_method": "S3 设计断面深度 × frac（非干格起算）",
+      "e1_initial_condition_is_steady_spinup": false,
+      "e1_params": {
+        "resroot": "res",
+        "dirroot": ".",
+        "DEMfile": "dem.asc",
+        "manningfile": "manning.asc",
+        "startfile": "start.wd",
+        "bcifile": "model.bci",
+        "bdyfile": "model.bdy",
+        "rainfall": "net_rain.rain",
+        "sim_time": "781200",
+        "initial_tstep": "5",
+        "cfl": "0.7",
+        "depththresh": "1e-3",
+        "massint": "60",
+        "saveint": "1800",
+        "maxint": "781200",
+        "nodata_elevation": "-9999.0",
+        "drain_nodata": null,
+        "ascii_out": null,
+        "output_precision": "3",
+        "acceleration": null,
+        "cuda": null,
+        "stagefile": "stage.stage"
+      },
+      "e1_frozen_params_match_E2": true,
+      "e1_boundary_limitations": "E1 upstream boundary = 80704000 (宁明站) QVAR → 宁明不再是独立验证；E1 无 80704100/80703500 逐时序列，县城只有官方峰值；左江龙州下游边界 QVAR(实测) 已包含；边界资料完整但 E1 无预率定 spinup。",
+      "e1_has_hourly_80704100": false,
+      "gf3_common_valid_available": true,
+      "gf3_masks_ready": true,
+      "e1_shadow_prereq_pass": true
+    },
+    "frozen_hashes": {
+      "models/lisflood-fp-8.3/build/lisflood": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "runs/E1/50m-base-imerg/dem.asc": "634f068a4e4aa323bcc6e5897546bbebdbe0ad465ad895361d28e8416185759d",
+      "runs/E1/50m-base-imerg/manning.asc": "a3e570302763d03118314640e39e74f4b1b9e9eaecfce19db09e8392b883d173",
+      "runs/E1/50m-base-imerg/model.bci": "9bc15b309fbf30d737b0185158c741a6efdf52c2c52a190fdac1363747bb60b6",
+      "runs/E1/50m-base-imerg/model.bdy": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc",
+      "runs/E1/50m-base-imerg/net_rain.rain": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be",
+      "runs/E1/50m-base-imerg/run.par": "880f15800f30aed83534ae3cbbe5d38f344d2a7b7a2a7207824d834416b73844",
+      "runs/E1/50m-base-imerg/start.wd": "ee6044350324d1358c7f68d389ad243a166e7560afe84f7b6fa690793b1e5b48",
+      "runs/E1/50m-base-imerg/stage_probes.json": "missing",
+      "runs/E1/50m-base-imerg/manifest.json": "3bffa8c3e45b71401725dd4ee647b35f64f51b9b347fc8c4a6c06f8e71130322",
+      "config/plan22.yaml": "97f12a89156076b7d602e025535ed5b007e7a7b9fc06ed1b892282805cb4a645",
+      "config/sites.yaml": "2ab97284afc9f9e5df91cb27f423c0e762919174aaf0f9a017a867a2b7ca6c64",
+      "config/roughness.yaml": "69080ccb5b7b75c8971f4ae1ebd1cdafde8ce6e9fc5edde0d493df2a75d8c0d4",
+      "config/plan23.yaml": "21b57cef696ee95b07f393ebbedf5715e35df25f091ab1e4527544e7a3afcea5",
+      "config/events.yaml": "5c89aa93ceadc7b28c39bc7357bdf0817098fa56cb320ee5e02a1cb286b47738",
+      "data/processed/terrain/dem_main.tif": "081b330b0af677334812dcb56a032bd46860a7965c43e5ec0a37238c5ff24435",
+      "data/processed/terrain/dem_smooth.tif": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440",
+      "data/processed/channel/dem_channel_12.5.tif": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4",
+      "data/processed/channel/corridor_12.5.tif": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+      "data/processed/channel/centerline_12.5.tif": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+      "scripts/09_case.py": "771796a944fd9ba17da55aeafa4bdfdd38c51280420cf0d790e5d1927d380cbe",
+      "scripts/09b_spinup.py": "aafdbd47c8b509b7ecd747ab90d28bf143e926c54a5eab3a834a30c2bfe9788e",
+      "scripts/11_run.py": "e5ba52dc400903864d77daf03de43b8df07442a3eac9458b28041dfc172abaf2"
+    },
+    "shadow_diagnostic": true,
+    "e1_used_for_parameter_tuning": false
+  }
+}

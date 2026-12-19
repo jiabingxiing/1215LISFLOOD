@@ -1,0 +1,130 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_04_gf3_metadata_audit.py",
+  "script_sha256": "d8dfe23aa3cb3108bffd182beeb9940c3a102b73f893409c31c3da4a4b3fb54e",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_04_gf3_metadata_audit.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T02:47:51+00:00",
+  "created_local": "2026-12-19T10:47:51+08:00",
+  "inputs": [
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月6日SAR影像.tif",
+      "exists": true,
+      "size_bytes": 96236375,
+      "sha256": "7a15b43ab7b9e3b393cdbf81d356066c5605e454f17c85da4a3cb0f0bad67614"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif",
+      "exists": true,
+      "size_bytes": 122689344,
+      "sha256": "1f1db36ca81498556f6c7be6e8635493746e5aa46dc37295d3691f9d7f748a9c"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp",
+      "exists": true,
+      "size_bytes": 5720860,
+      "sha256": "f4c573671175e8170650a4d7ca82250b654ec65979486a3f202fe0090644a4ef"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp",
+      "exists": true,
+      "size_bytes": 12197964,
+      "sha256": "122a9e889a6c88711e0e02b6f01447b3a9b99376bae33615c8fcaf3de73f09d3"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp",
+      "exists": true,
+      "size_bytes": 12197964,
+      "sha256": "122a9e889a6c88711e0e02b6f01447b3a9b99376bae33615c8fcaf3de73f09d3"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/flood_visualization/data/processed/assets/sar/ningming_gf3_20260824.json",
+      "exists": true,
+      "size_bytes": 5865,
+      "sha256": "0455061e58132698f78c522683ce59d9b23f4f68bb78e36674df7319e09b109d"
+    },
+    {
+      "path": "config/experiments/plan24_r1/gf3_processing.yaml",
+      "exists": true,
+      "size_bytes": 5345,
+      "sha256": "f365835385378627e4fd32651d2ea4d19fd78e56254615a380f27cccaf96b2d7"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/processed/plan24_r1/gf3_product_inventory.csv",
+      "exists": true,
+      "size_bytes": 14525,
+      "sha256": "ea524745ea59130c8e062d68cbad34f1bfa020edad3a86b785311d2f9d114770"
+    },
+    {
+      "path": "data/processed/plan24_r1/gf3_time_evidence.csv",
+      "exists": true,
+      "size_bytes": 1266,
+      "sha256": "e57dfaf3a0d05601a9b958df99579cc4634a979d9a6bfaa3cbbd06e6b80156d1"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_04_GF3_metadata_fields.json",
+      "exists": true,
+      "size_bytes": 447330,
+      "sha256": "2715205494e6df19647eae417ff2d6d28ca59ec7834cad8dcfa4c8b1ed890d16"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_04_E1_timestamp_alignment.csv",
+      "exists": true,
+      "size_bytes": 1226,
+      "sha256": "bac3d576a7af5dc72ebd4fdd09dfa39875b954715cadb7b2a025281acf1b8c2d"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_04_GF3_provenance_manifest.json",
+      "exists": true,
+      "size_bytes": 61124,
+      "sha256": "efd591682161e8ee76c2fa34e4d6f221d47242ff1defe1cf8332664a7a170344"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_04_GF3_acquisition_time_audit.md",
+      "exists": true,
+      "size_bytes": 6121,
+      "sha256": "49f5a897c7e739031f37e96fe454cbb03113a9726d3c1b3e0483b931bcdcef49"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "acquisition_time_available": false,
+    "time_precision": "date_only",
+    "uncertainty_window_hours": 6,
+    "source_of_uncertainty": "旧项目约定，不是观测精度",
+    "original_files_modified": false,
+    "suspect_difference_shp_used": false
+  }
+}

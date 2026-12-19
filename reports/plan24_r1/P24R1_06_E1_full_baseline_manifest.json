@@ -1,0 +1,117 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base",
+  "run_mode": "E1_SHADOW_FULL_BASELINE_DIAGNOSTIC",
+  "baseline_classification": {
+    "this_run": "FROZEN_E2_PARAMS_PLUS_ORIGINAL_TERRAIN_BASELINE",
+    "meets_frozen_e2_params": true,
+    "meets_original_e1_terrain": true,
+    "meets_original_e1_spinup": true,
+    "meets_original_e1_builder_aggregation": true,
+    "spinup_used": false,
+    "spinup_dir": null,
+    "explanation": "本运行用旧 builder 的聚合规则（DEM=12.5m dem_channel 均值；manning=12.5m manning max）叠加冻结 E2 参数（n_c=0.03,k_c=1.0,k_f=0.8,dscale=0.75），并沿用原始 E1 边界/降雨；初场为原始 start.wd（无 144 h 稳态预热）。两者都满足 PLAN §P24R1-06 第 5 条‘原始 E2 冻结参数/原始地形’的几何与参数条件；差异仅在初场。仍为 SHADOW_DIAGNOSTIC，不改变 S11/S12，不用于调参。",
+    "note": "与 E1_SHADOW_BASELINE 的差异 = 地形/糙率/初场的旧 builder 口径；与 E1_SHADOW_ORIGINAL_INPUT_QOUTPUT 的差异 = 冻结 E2 参数 n_c/k_f/dscale；参数/边界/降雨其余冻结。"
+  },
+  "original_static_inputs": {
+    "dem_from": "data/processed/terrain/dem_smooth.tif + dem_channel_12.5.tif （旧 builder 4x4 均值，dscale=0.75）",
+    "manning_from": "data/processed/roughness/manning_floodplain_12.5.tif + channel_mask_12.5.tif（旧 builder 4x4 max，n_c=0.03,k_f=0.8）",
+    "boundary": "runs/E1/50m-base-imerg/model.bci/model.bdy",
+    "rainfall": "runs/E1/50m-base-imerg/net_rain.rain",
+    "initial_condition": "runs/E1/50m-base-imerg/start.wd",
+    "start_is_original": true,
+    "no_144h_spinup": true,
+    "why_no_spinup": "‘原始地形’含原始初场；144h 稳态预热是当前 builder 新增步骤，不是冻结 E2 率定参数。若需含预热的对照另跑。"
+  },
+  "diff_vs_original_case": {
+    "dem_cells_different": 532520,
+    "manning_cells_different": 707350,
+    "dem_max_abs_diff": 2.8852,
+    "manning_max_abs_diff": 0.03
+  },
+  "solver_binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "solver_binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "solver_gpu": 2,
+  "run_start_local": "2026-12-19T15:03:24",
+  "wall_s": 99.5596911907196,
+  "returncode": 0,
+  "input_hashes": {
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/dem.asc": "c6fe75aa0139aad8a36d99ac80a4121358e9dbbcdac697a995eb99497d975c1e",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/manning.asc": "e0a6c83708db469edb49711a08b8d0af106ce58c92ee97a07067cfc9212b68a4",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/model.bci": "9bc15b309fbf30d737b0185158c741a6efdf52c2c52a190fdac1363747bb60b6",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/model.bdy": "d3a23470a45fc4697d9df37aff686d1c3733850f42dccdb84bfb1a595454f0fc",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/net_rain.rain": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/start.wd": "ee6044350324d1358c7f68d389ad243a166e7560afe84f7b6fa690793b1e5b48",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/run.par": "7885e38024a3ce8367cfddf38e5491a7ce981ddadf79e6d51799dda42c5437b6",
+    "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/run.log": "145ba0b3b3f978720662d1a2a98eb432fef7b86afe0f0f2f7dfdb1ecb2cea92f"
+  },
+  "n_snapshots": 435,
+  "nan_count_checked": 0,
+  "negative_depth_count_checked": 0,
+  "max_depth_m": 54.98,
+  "max_depth_at": {
+    "snapshot": 434,
+    "row": 187,
+    "col": 344
+  },
+  "volume": {
+    "v0": 10908535.0,
+    "v_end": 3026700000.0,
+    "dv": 3015791465.0
+  },
+  "inflow": {
+    "boundary_m3": 4018284190.0,
+    "rain_m3": 1154697061.6,
+    "total_m3": 5172981251.6
+  },
+  "outflow": {
+    "total_m3": 2157828443.2,
+    "by_edge": {
+      "east": 2157828443.2,
+      "west": 0.0,
+      "north": 0.0,
+      "south": 0.0
+    }
+  },
+  "emass_corrected_sign": 0.000123,
+  "county": {
+    "station": "80704100",
+    "window_max_h_m": 28.05,
+    "window_max_h_at_h": 211.5,
+    "window_max_wse_m": 105.52,
+    "h_at_48h_m": 7.12,
+    "rise_m": 20.93,
+    "official_peak_m": 123.69,
+    "official_peak_local": "2026-08-25 07:30",
+    "datum_note": "DEM 垂向基准未知，绝对差不具物理意义"
+  },
+  "gf3": {
+    "time_window_center_local": "2026-08-24 08:00",
+    "half_hours": 6,
+    "step_hours": 1,
+    "n_candidates": 13,
+    "time_precision": "date_only",
+    "window_is_not_precision": true,
+    "selection_of_best_csi_time": false,
+    "common_valid_cells": 349857,
+    "classification_thresholds": [
+      "conservative",
+      "primary",
+      "permissive"
+    ],
+    "depth_thresholds_m": [
+      0.05,
+      0.1,
+      0.15,
+      0.3
+    ]
+  },
+  "future_blind_validation": "E3 or another unused event"
+}

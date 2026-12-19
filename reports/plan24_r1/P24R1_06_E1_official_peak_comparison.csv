@@ -1,0 +1,4 @@
+﻿comparison,observed,observed_time,observed_kind,model,model_time,model_kind,timing_diff_h,datum_note,rise_note
+80704100 WSE (datum unclosed),123.69,2026-08-25 07:30,official_instantaneous,102.38,2026-08-26 17:54:00,window max WSE (wet cells >0.05 m),34.4,DEM vertical datum unknown; absolute model−observed WSE not comparable,county has no E1 hourly series; official peak only
+"80704000 WSE (upstream QVAR boundary, not independent)",124.59,2026-08-25 00:40,official_instantaneous,103.4,2026-08-26 08:00:00.937500,upstream boundary cell WSE,31.33,boundary cell; station is QVAR inflow → not a validation target,model WSE rise from event start 89.74 to 103.4 = 13.66 m; hourly observed rise 124.59−111.09 = 13.50 m
+80704000 hourly peak (E1 table),124.59,2026-08-24 23:00,hourly_max,103.4,2026-08-26 08:00:00.937500,upstream boundary cell WSE,33.0,hourly table maximum; official instantaneous 8/25 00:40 differs 1 h 40 min,not automatically corrected

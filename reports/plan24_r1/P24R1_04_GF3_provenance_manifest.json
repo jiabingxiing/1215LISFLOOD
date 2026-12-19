@@ -1,0 +1,1091 @@
+{
+  "plan": "PLAN24-R1",
+  "generated_by": "scripts/plan24_r1/24r1_04_gf3_metadata_audit.py",
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "raw_delivery": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县",
+  "original_files": [
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.cpg",
+      "size": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.dbf",
+      "size": 1244262,
+      "sha256": "f799a5a0b3d870f73189731b40699bab3ee7528e5e6b03e41d8a445a664e4b68"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.prj",
+      "size": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.sbn",
+      "size": 74356,
+      "sha256": "98947515c8fb6952b945419c80b7c73a2f011469f5e1d7340b8d571f83ffd775"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.sbx",
+      "size": 3124,
+      "sha256": "987ddc5a5cb7f099ab6fb65ea843498c7fa51216c000b90b2ddc53ebb51975ff"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp",
+      "size": 12197964,
+      "sha256": "122a9e889a6c88711e0e02b6f01447b3a9b99376bae33615c8fcaf3de73f09d3"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+      "size": 7938,
+      "sha256": "a7f5216b8581c24d4eed67fe69d982194a2c96cc93e94f91eb1b34e3f8c811be"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shx",
+      "size": 63492,
+      "sha256": "cbe372eda823968abeb0139a20408a85c0b6377434cd19c3fd2f8198da35a343"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.cpg",
+      "size": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.dbf",
+      "size": 1244262,
+      "sha256": "f799a5a0b3d870f73189731b40699bab3ee7528e5e6b03e41d8a445a664e4b68"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.prj",
+      "size": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.sbn",
+      "size": 74356,
+      "sha256": "98947515c8fb6952b945419c80b7c73a2f011469f5e1d7340b8d571f83ffd775"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.sbx",
+      "size": 3124,
+      "sha256": "987ddc5a5cb7f099ab6fb65ea843498c7fa51216c000b90b2ddc53ebb51975ff"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp",
+      "size": 12197964,
+      "sha256": "122a9e889a6c88711e0e02b6f01447b3a9b99376bae33615c8fcaf3de73f09d3"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+      "size": 8050,
+      "sha256": "5cbe4c2d84bddc954fcb4f3c5988caa11ffbaab48f74387a615a38c56cbe1474"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shx",
+      "size": 63492,
+      "sha256": "cbe372eda823968abeb0139a20408a85c0b6377434cd19c3fd2f8198da35a343"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.cpg",
+      "size": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.dbf",
+      "size": 664810,
+      "sha256": "9d4517ed34bc95c79bd23c06d5de040641c09c0c8f6ad3faaa5f8c049cfb6e1d"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.prj",
+      "size": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.sbn",
+      "size": 112252,
+      "sha256": "cafcf1979199e128712d5a8a1328fd7349cea3716fac345d74335671e2823092"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.sbx",
+      "size": 4444,
+      "sha256": "eb34077dcd7e4c9a150eaa4f8f9852c0ef62bd6d4215201c952b6ffc6be1f3f3"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp",
+      "size": 5720860,
+      "sha256": "f4c573671175e8170650a4d7ca82250b654ec65979486a3f202fe0090644a4ef"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+      "size": 6784,
+      "sha256": "c95ed98c757680af7260d7ba46969aff8e405eff65540f215fffab60b837c1fe"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shx",
+      "size": 91780,
+      "sha256": "862ebad74f0e1be5e680188b3ae75e9613553ff1898464447787f2059d6b1df0"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tfw",
+      "size": 82,
+      "sha256": "5397dede23d0ef338d1f64c3f8848767e4218c5ad9a1c929bc83e645bdc1c524"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif",
+      "size": 122689344,
+      "sha256": "1f1db36ca81498556f6c7be6e8635493746e5aa46dc37295d3691f9d7f748a9c"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif.aux.xml",
+      "size": 2779,
+      "sha256": "741ed7494a2798ed7b05fc687578585587724652dc1aa104badff63e7c9c7a45"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif.ovr",
+      "size": 21063039,
+      "sha256": "6bcaa70df955fe463e7dc115ed2277aa06c3aaee7846d4a3381430a4c0d1741c"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif.vat.cpg",
+      "size": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月24日SAR.tif.vat.dbf",
+      "size": 7718,
+      "sha256": "05219c78d7e84bfa97841e750b78e54ffc41ad3a9f3cac2c37cfbc4a4d3b39dc"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月6日SAR影像.tfw",
+      "size": 82,
+      "sha256": "058171336f8ffecfa463e214efda0d09cb7b1079934241bd7d288319cb5dcc63"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月6日SAR影像.tif",
+      "size": 96236375,
+      "sha256": "7a15b43ab7b9e3b393cdbf81d356066c5605e454f17c85da4a3cb0f0bad67614"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月6日SAR影像.tif.aux.xml",
+      "size": 2838,
+      "sha256": "400bdbf51131594033deec702bc60cfba235248ec8b830d52dcf2ea9ba167e98"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县8月6日SAR影像.tif.ovr",
+      "size": 16142015,
+      "sha256": "773cb308fde5fdf061cdf8f21c2e469e43a6c6b36209187812e64803d41d07ce"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.cpg",
+      "size": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.dbf",
+      "size": 3614,
+      "sha256": "e24fa7934d80f09ebd12554a9264d14b71264360b3795f5553c2643f89adbba8"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.prj",
+      "size": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.sbn",
+      "size": 180,
+      "sha256": "5ac386a935ebcdd8e234ddbc4f92f6987c514455b65ff1081bf7c5a48a7277d2"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.sbx",
+      "size": 124,
+      "sha256": "22f28e2573ab2094b591c240feac2dd7130090338e092567c4a725b49c291eeb"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp",
+      "size": 212,
+      "sha256": "0eaa3b7d3bf30bb17ee68a7fc258aebe50733768140aac76adba9ecd1850b82b"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+      "size": 9047,
+      "sha256": "27b965d24291d237b18774cc0b60941b920bd7f9ef7b753077880cd37f8d8ab1"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shx",
+      "size": 132,
+      "sha256": "741d72c7323858125f61eadd4f54864fd51e6bb5049ea6e5c61e01878ef57c5b"
+    }
+  ],
+  "legacy_project_json": {
+    "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/flood_visualization/data/processed/assets/sar/ningming_gf3_20260824.json",
+    "exists": true,
+    "sha256": "0455061e58132698f78c522683ce59d9b23f4f68bb78e36674df7319e09b109d"
+  },
+  "scenes": {
+    "before_0806": {
+      "label": "2026-08-06",
+      "n_tif": 1,
+      "file": "宁明县8月6日SAR影像.tif",
+      "size_bytes": 96236375,
+      "width": 10870,
+      "height": 8780,
+      "dtype": [
+        "uint8"
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        106.91625073326976,
+        21.76819265904294,
+        107.67111244827538,
+        22.37791536904747
+      ],
+      "nodata": null,
+      "polarization_mode": "NOT_RECORDED (single-band uint8 DN, no polarization metadata)",
+      "imaging_mode": "NOT_RECORDED",
+      "incidence_angle": "NOT_RECORDED",
+      "processing_level": "NOT_RECORDED (GeoTIFF water/backscatter product only)",
+      "radiometric_calibration": "UNKNOWN (DN 0-254, no calibration XML)",
+      "geometric_correction": "UNKNOWN (raster georeferenced to EPSG:4326)",
+      "orbit_direction": "NOT_RECORDED",
+      "time_fields_in_tiff": [],
+      "time_fields_in_sidecar": [
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11393300",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11405100",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11405100",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11121300",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11361900",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11361900",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11111800",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11372200",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11372200",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11121300",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11365500",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11365500",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        }
+      ],
+      "acquisition_start_utc": null,
+      "acquisition_end_utc": null,
+      "scene_center_time_utc": null,
+      "local_time": null,
+      "time_source": "filename date only",
+      "time_precision": "date_only",
+      "date_label": "2026-08-06",
+      "metadata_available": {
+        "meta_xml": false,
+        "incidence_xml": false,
+        "rpc": false,
+        "orbit_file": false,
+        "time_in_tiff_tags": false,
+        "time_in_sidecar": true,
+        "note": "交付目录仅含 TIFF/TFW/aux.xml(统计)/SHP；没有 *.meta.xml、incidence.xml、RPC 或轨道文件"
+      },
+      "comparable_risk": "两期均为同目录交付的单波段 uint8 DN、同 CRS/分辨率/宽度，但成像模式、极化、入射角、处理等级与轨道方向均无元数据；不能证明同模式/同极化/相近入射角，固定阈值逐像元比较强度存在可比性风险。",
+      "sar_metadata_has_acquisition_time": false
+    },
+    "after_0824": {
+      "label": "2026-08-24",
+      "n_tif": 1,
+      "file": "宁明县8月24日SAR.tif",
+      "size_bytes": 122689344,
+      "width": 10870,
+      "height": 11249,
+      "dtype": [
+        "uint8"
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        106.916250733268,
+        21.596734988559003,
+        107.671112448268,
+        22.377916169059002
+      ],
+      "nodata": null,
+      "polarization_mode": "NOT_RECORDED (single-band uint8 DN, no polarization metadata)",
+      "imaging_mode": "NOT_RECORDED",
+      "incidence_angle": "NOT_RECORDED",
+      "processing_level": "NOT_RECORDED (GeoTIFF water/backscatter product only)",
+      "radiometric_calibration": "UNKNOWN (DN 0-254, no calibration XML)",
+      "geometric_correction": "UNKNOWN (raster georeferenced to EPSG:4326)",
+      "orbit_direction": "NOT_RECORDED",
+      "time_fields_in_tiff": [],
+      "time_fields_in_sidecar": [
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11393300",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11405100",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11405100",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/宁明县水位站点信息.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "宁明县水位站点信息.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11121300",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11361900",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11361900",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6_24日水体淹没范围_宁明县.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "GF3_8月6_24日水体淹没范围_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11111800",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11372200",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11372200",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月6日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "GF3_8月6日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaDate",
+          "tag": "CreaDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/CreaTime",
+          "tag": "CreaTime",
+          "attr": {},
+          "value": "11121300",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncOnce",
+          "tag": "SyncOnce",
+          "attr": {},
+          "value": "FALSE",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/DataProperties/lineage/Process@Date",
+          "tag": "Process",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncDate",
+          "tag": "SyncDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/SyncTime",
+          "tag": "SyncTime",
+          "attr": {},
+          "value": "11365500",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModDate",
+          "tag": "ModDate",
+          "attr": {},
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/Esri/ModTime",
+          "tag": "ModTime",
+          "attr": {},
+          "value": "11365500",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt",
+          "tag": "mdDateSt",
+          "attr": {
+            "Sync": "TRUE"
+          },
+          "value": "20260904",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        },
+        {
+          "xml": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/ningming_validation/淹没深度验证数据-崇左宁明县/GF3_8月24日水体_宁明县.shp.xml",
+          "path": "metadata/mdDateSt@Sync",
+          "tag": "mdDateSt",
+          "attr": {},
+          "value": "TRUE",
+          "source_file": "GF3_8月24日水体_宁明县.shp.xml"
+        }
+      ],
+      "acquisition_start_utc": null,
+      "acquisition_end_utc": null,
+      "scene_center_time_utc": null,
+      "local_time": null,
+      "time_source": "filename date only",
+      "time_precision": "date_only",
+      "date_label": "2026-08-24",
+      "metadata_available": {
+        "meta_xml": false,
+        "incidence_xml": false,
+        "rpc": false,
+        "orbit_file": false,
+        "time_in_tiff_tags": false,
+        "time_in_sidecar": true,
+        "note": "交付目录仅含 TIFF/TFW/aux.xml(统计)/SHP；没有 *.meta.xml、incidence.xml、RPC 或轨道文件"
+      },
+      "comparable_risk": "两期均为同目录交付的单波段 uint8 DN、同 CRS/分辨率/宽度，但成像模式、极化、入射角、处理等级与轨道方向均无元数据；不能证明同模式/同极化/相近入射角，固定阈值逐像元比较强度存在可比性风险。",
+      "sar_metadata_has_acquisition_time": false
+    }
+  },
+  "time_conclusion": "两期 GF-3 均只有文件名日期；交付目录无 *.meta.xml / incidence.xml / RPC / 轨道文件；TIFF 标签、TFW、aux.xml(统计) 与 SHP 的 ArcGIS 元数据只给出2026-09-04 的处理日期，不是获取时间。精确 acquisition time 不可恢复；旧项目 2026-08-24 08:00 本地 ±6 h 仅为不确定性假设（非观测精度），本轮以日期级时间窗处理，不选择使 CSI 最高的时刻。",
+  "original_modified": false,
+  "legacy_difference_shp_copy": true,
+  "legacy_difference_shp_note": "GF3_8月6_24日水体淹没范围 与 8/24 水体 SHP 由同一 Clip+Erase 链在 2026-09-04 生成；差值 SHP 的 type=second 是 8/24 水体副本，不是真差分。"
+}

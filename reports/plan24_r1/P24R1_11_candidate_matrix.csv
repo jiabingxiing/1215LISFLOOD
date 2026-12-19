@@ -1,0 +1,5 @@
+﻿case,HOO,corridor,gf3,model_run,run_status,attribution
+C0,HOO-A（当前基线）,当前基线 mask（corridor_12.5）,新审计 GF-3 掩膜（P24R1-05）,不重跑；复用 E2 基线 eval.json,reused,基准对照：无新运行
+C1,HOO-A/B/C 并列,当前基线 mask,新审计 GF-3 掩膜,不重跑；仅从 E2 快照提取不同 HOO 序列,extracted,唯一改变因素 = HOO 观测算子（模型场相同）
+C2,固定同一 HOO 集合（HOO-A）,topology candidate（corridor_topology_v1_12p5m）,新审计 GF-3 掩膜,E2 diagnostic-only replay（可选；需拓扑门禁通过）,eligible_not_run,唯一改变因素 = 河槽走廊几何（参数/强迫/GF-3 不变）
+C3,固定同一 HOO 集合（HOO-A）,topology candidate,新审计 GF-3 掩膜,E1 shadow candidate（需拓扑门禁通过 + 前置条件）,eligible_not_run,唯一改变因素 = 河槽走廊几何（冻结 E2 参数/强迫/边界不变）

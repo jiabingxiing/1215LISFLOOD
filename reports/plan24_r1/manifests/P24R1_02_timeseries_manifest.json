@@ -1,0 +1,116 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_02_extract_hoo_timeseries.py",
+  "script_sha256": "c4a6ec4f006e8f6280185d9972530f421338a8adc5df8bf48f92a663c3a2c07e",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_02_extract_hoo_timeseries.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T02:14:54+00:00",
+  "created_local": "2026-12-19T10:14:54+08:00",
+  "inputs": [
+    {
+      "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+      "exists": true,
+      "size_bytes": 450560,
+      "sha256": "231a1cd8ae17215a5dbe70831fceae5dd0af718b85bc62eac9d27413651f819a"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/dem.asc",
+      "exists": true,
+      "size_bytes": 11015650,
+      "sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/stage_probes.json",
+      "exists": true,
+      "size_bytes": 7000,
+      "sha256": "edd6119aa4b5af3e64ba384b932d4340b0af831badca5fbe77a6ac2d9ebc59c1"
+    },
+    {
+      "path": "data/processed/channel/corridor_12.5.tif",
+      "exists": true,
+      "size_bytes": 118270,
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/run.log",
+      "exists": true,
+      "size_bytes": 13856140,
+      "sha256": "91ea2306dddea1d8864a0ae1cf9e517785731dcc3dd75e2231e0190981282974"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/res-0000.wd",
+      "exists": true,
+      "size_bytes": 9579813,
+      "sha256": "987102738ff0ca07a3a04f73c5f7d25d4592973695299ea7a6d9cfdacf507e57"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/processed/plan24_r1/hoo_station_timeseries.parquet",
+      "exists": true,
+      "size_bytes": 883834,
+      "sha256": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_section_flux.parquet",
+      "exists": true,
+      "size_bytes": 163579,
+      "sha256": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_flux_band.csv",
+      "exists": true,
+      "size_bytes": 616,
+      "sha256": "58bad94b3787137de6672070292abd2df3b122bcaae4c701af6d1b387cb41b76"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_01_HOO_method_validation.csv",
+      "exists": true,
+      "size_bytes": 1676,
+      "sha256": "53c60ce3408002ab7047c3b8d2961c4223641ecb433edeb28fdec20ea6459ad6"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "n_frames": 481,
+    "n_stage_rows": 19240,
+    "n_flux_rows": 5772,
+    "flux_units": "m3/s (unit-width Qx/Qy m2/s x section length)",
+    "sign_convention": "Qx east-positive; Qy array south-positive; Qn=sum(qx*tx - qy*ty)*dl",
+    "stage_operator": "wet main-channel cells only (corridor>=0.25, h>0.05 m)",
+    "wet_threshold_m": 0.05,
+    "corridor_fraction_threshold": 0.25,
+    "base_time_h": 48.0,
+    "q_not_independent_of_z": true
+  }
+}

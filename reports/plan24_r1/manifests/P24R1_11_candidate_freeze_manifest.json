@@ -1,0 +1,182 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_11_candidate_freeze.py",
+  "script_sha256": "c658552ae9039547f35c4c0d86de5a05ea5844dcb0546bfb3c674214e0cfc2eb",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_11_candidate_freeze.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T07:20:04+00:00",
+  "created_local": "2026-12-19T15:20:04+08:00",
+  "inputs": [
+    {
+      "path": "data/processed/plan24_r1/hoo_candidate_metrics.csv",
+      "exists": true,
+      "size_bytes": 16312,
+      "sha256": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008"
+    },
+    {
+      "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+      "exists": true,
+      "size_bytes": 450560,
+      "sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa"
+    },
+    {
+      "path": "data/processed/channel/corridor_12.5.tif",
+      "exists": true,
+      "size_bytes": 118270,
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b"
+    },
+    {
+      "path": "data/derived/plan24_r1/gf3/gf3_common_valid_mask.tif",
+      "exists": true,
+      "size_bytes": 48116,
+      "sha256": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/eval.json",
+      "exists": true,
+      "size_bytes": 3088,
+      "sha256": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/manifest.json",
+      "exists": true,
+      "size_bytes": 7412,
+      "sha256": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9"
+    },
+    {
+      "path": "/data/xiongjiabing/Projects/1215LISFLOOD/reports/plan24_r1/P24R1_09_topology_gate.json",
+      "exists": false
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_BASELINE/base/run_manifest.json",
+      "exists": true,
+      "size_bytes": 322,
+      "sha256": "8fed1c2a07be0ceb3893b58501a2edf5d8beab474c951bab0b14ce7b60b5d0c9"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/run_manifest.json",
+      "exists": true,
+      "size_bytes": 320,
+      "sha256": "e646d18acadb8f3205f25c7745a5da770ca39b444363186324abd32c4fae0855"
+    },
+    {
+      "path": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base/manifest.json",
+      "exists": true,
+      "size_bytes": 1123,
+      "sha256": "f14d42d5c2c8a2ce626fa2f6ed673efb187fea39dc146cedad2b3830900c09d5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_11_candidate_freeze.md",
+      "exists": true,
+      "size_bytes": 4428,
+      "sha256": "0ed1ef66e18342f03ccb8c4eec0b44c79048157860d39a8c4d64a10de30e7014"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_11_candidate_matrix.csv",
+      "exists": true,
+      "size_bytes": 914,
+      "sha256": "1c92ea0d0eeaeaec6f887c54fefbe0ca472693e2e75ff3d0416ef8034c185a99"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_11_candidate_versions.json",
+      "exists": true,
+      "size_bytes": 9689,
+      "sha256": "edcec6d7d3d80a3c9f77e5cfac37c986e854d485b9c8c550ad66ef14f2f9b7ff"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "cases": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "topology_gate": {
+      "found": true,
+      "path": "data/processed/plan24_r1/P24R1_09_topology_gate.json",
+      "result": {
+        "passed": true,
+        "roi_shortcut_edges_baseline": 12,
+        "roi_shortcut_edges_candidate": 0,
+        "global_shortcut_edges_candidate": 0,
+        "centerline_preserved": true,
+        "centerline_cells_lost": 0,
+        "true_confluences_total": 83,
+        "true_confluences_preserved": 76,
+        "true_confluences_baseline_total": 83,
+        "true_confluences_baseline_preserved": 76,
+        "true_confluences_lost_pairs": [],
+        "n_adjacent_pairs": 23348,
+        "same_reach_chainage_m": 100.0,
+        "confluence_dist_m": 250.0,
+        "collision_cells_explicit": 601,
+        "collision_cells_roi": 7,
+        "reaches_multi_component": 14,
+        "non_adjacency_rule": "非相邻 = 不在允许邻接集合（同 reach 相邻 50m chainage bin 或 D8 汇流上下游）且 4-邻域共享边；ROI 固定；1.9 km 是 ROI 长度，不是 chainage 阈值",
+        "note": "ROI 内非相邻跨腿 shortcut 为 0，全图非相邻 4-邻域 shortcut 也为 0；中心线格全部保留，D8 真实汇流接触数 76/83（基线同为 76/83，未丢失）；cell collision 601 格已显式输出（不掩盖其不可表示性）；候选只作为诊断候选，不覆盖正式 DEM。"
+      }
+    },
+    "topology_gate_passed": true,
+    "c2_c3_run": false,
+    "single_factor_rule": "C0 基线；C1 只换 HOO；C2/C3 只换 corridor 几何。参数 n_c/k_c/k_f/dscale、rain/source、solver binary、E1 边界均冻结不变。",
+    "versions": {
+      "hoo_candidates_gpkg": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "hoo_candidate_metrics": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008",
+      "hoo_station_timeseries": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9",
+      "hoo_section_flux": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568",
+      "station_decision_register": "5b0c991fec6b5e0ab21fc698eb1b7355d0db557a9ca98eb70536a4e52c453f28",
+      "baseline_corridor_12p5m": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+      "baseline_centerline_12p5m": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+      "baseline_width_12p5m": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa",
+      "gf3_common_valid": "e91201d88a2476da638833a6cf742a3ef13dd022c70ca2ed117a99279701bdba",
+      "gf3_0824_primary": "0164c07f6356b78f9b419796f69754e96f36d44d183567f5dac0ef9b03c4fba5",
+      "gf3_new_primary": "647e3aa4c48330a45658c7d9d41affe0d6b1ead1521d703f53c33120a8d7124f",
+      "topology_corridor_v1": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "topology_segment_id": "8ab169acd1304b8b56e6741ec709875f67ea4cbd74fb58833be477fe083f2c7b",
+      "topology_collision": "c7e943d013ad0cd1da51e3fcf8fc887fe486e75818f43171b69b89a41b1737b9",
+      "topology_graph_edges": "5c7c8f48bf507c38a9556406c4ade47bbd96d0634cfa24b7d362d07fa8ea5ce9",
+      "burn_candidate_12p5m": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+      "burn_candidate_50m": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e",
+      "e2_baseline_manifest": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+      "e2_baseline_eval": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd",
+      "e1_shadow_baseline_run_manifest": "8fed1c2a07be0ceb3893b58501a2edf5d8beab474c951bab0b14ce7b60b5d0c9",
+      "e1_shadow_full_baseline_run_manifest": "e646d18acadb8f3205f25c7745a5da770ca39b444363186324abd32c4fae0855",
+      "e1_shadow_full_baseline_manifest": "f14d42d5c2c8a2ce626fa2f6ed673efb187fea39dc146cedad2b3830900c09d5",
+      "e1_shadow_full_spinbase_run_manifest": "6aff679233792ba6d9b21dc79e58504e625ddd2449da4204f187b5cabef3de38",
+      "e1_shadow_full_spinbase_manifest": "04748970092cca73aa16a74baffd42e0955d5810a92073ac5c44b474c3ec3c4d"
+    }
+  }
+}

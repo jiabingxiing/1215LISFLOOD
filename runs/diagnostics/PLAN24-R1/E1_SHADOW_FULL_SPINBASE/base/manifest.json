@@ -1,0 +1,51 @@
+{
+  "event": "E1",
+  "built_by": "scripts/plan24_r1/24r1_08b_e1_full_baseline.py",
+  "terrain_aggregation": "旧 builder：DEM=12.5m dem_channel 均值（dscale=0.75 施加后）",
+  "manning_aggregation": "旧 builder：12.5m manning max（n_c=0.03,k_c=1.0,k_f=0.8）",
+  "dem_source": "dem_smooth - 0.75*clip(dem_smooth-dem_channel,0,None)；4x4 均值",
+  "manning_source": "where(channel_mask_12.5, 0.03, manning_floodplain*0.8)；4x4 max",
+  "params": {
+    "n_c": 0.03,
+    "k_c": 1.0,
+    "k_f": 0.8,
+    "dscale": 0.75
+  },
+  "initial_condition": "稳态预热末态（scripts/09b_spinup.py 144h 恒定低流量，drift 0.0022 m/day）",
+  "boundary": "原始 E1 model.bci/model.bdy（东边界设计出口）",
+  "rainfall": "原始 E1 net_rain.rain",
+  "qoutput_added": true,
+  "stage_probes_from": "E1_SHADOW_BASELINE/base/stage_probes.json（仅评估探针）",
+  "grid": {
+    "ny": 1075,
+    "nx": 658
+  },
+  "diff_vs_original": {
+    "dem_cells_different": 532520,
+    "manning_cells_different": 707350,
+    "dem_max_abs_diff": 2.8852,
+    "manning_max_abs_diff": 0.03
+  },
+  "resolution_m": 50.0,
+  "tag": "full_base",
+  "spinup_dir": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPIN/E1_SHADOW_FULL_SPIN-spin",
+  "spinup_manifest": {
+    "hours": 144.0,
+    "bdy_const": {
+      "upstream": 4.8,
+      "zuojiang": 9.36
+    },
+    "drift": {
+      "80704100": {
+        "name": "宁明县城",
+        "h_start": 7.741,
+        "h_end": 7.744,
+        "drift_m_per_day": 0.0022
+      }
+    },
+    "steady": true,
+    "drift_tol_m_per_day": 0.01,
+    "source_snapshot": "res-0288.wd",
+    "note": "PLAN §12.4 恒定低流量稳态预热；末态 res-*.wd 作为事件算例 startfile"
+  }
+}

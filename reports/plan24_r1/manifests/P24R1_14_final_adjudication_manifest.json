@@ -1,0 +1,281 @@
+{
+  "plan": "PLAN24-R1",
+  "diagnostic_only": true,
+  "shadow_diagnostic": true,
+  "formal_s11_gate_modified": false,
+  "formal_s12_unlocked": false,
+  "e1_used_for_parameter_tuning": false,
+  "official_dem_overwritten": false,
+  "official_config_overwritten": false,
+  "script": "scripts/plan24_r1/24r1_14_final_adjudication.py",
+  "script_sha256": "8714308eae89344ff78d20bdc5ce45d4ecb92d87a5e0be7fe9f5adc7b31bd009",
+  "command": "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python scripts/plan24_r1/24r1_14_final_adjudication.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.1",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "git_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "git_status_porcelain": "?? PLAN_24_R1.md\n?? config/experiments/plan24_r1/\n?? data/derived/\n?? figures/\n?? pid.txt\n?? pid_swot.txt\n?? reports/plan24/\n?? reports/plan24_r1/\n?? runs/diagnostics/PLAN24-R1/\n?? scripts/01c_swot_download.sh\n?? scripts/plan24/\n?? scripts/plan24_r1/\n?? scripts/swot_check_progress.sh\n?? scripts/swot_download.py\n?? scripts/swot_extract_ningming.py\n?? scripts/swot_probe_ningming.py\n?? scripts/swot_probe_passes.py\n?? scripts/swot_wait_all.sh\n?? scripts/swot_wait_ningming.sh\n?? src/lfp/diagnostics/\n?? tests/plan24_r1/\n?? tests/test_plan24.py",
+  "created_utc": "2026-12-19T07:21:00+00:00",
+  "created_local": "2026-12-19T15:21:00+08:00",
+  "inputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_00_manifest.json",
+      "exists": true,
+      "size_bytes": 11695,
+      "sha256": "07243e0ba636c05a4de8781980292703420e2e8901f6407c2bf067ce3db0eea6"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_shadow_run_manifest.json",
+      "exists": true,
+      "size_bytes": 7689,
+      "sha256": "0e0ca82c44bc5698271246f06755918f5e2bd2bd17374b90f2317fb5c0027185"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_original_replay_manifest.json",
+      "exists": true,
+      "size_bytes": 5322,
+      "sha256": "3e4846b1c08b8d8bc1c74ba50ee9a4304c40d13e80dfcce388b3db481f523e01"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_full_baseline_manifest.json",
+      "exists": true,
+      "size_bytes": 5137,
+      "sha256": "a2570c09b301a0cacf0c28ab521566ed13dadc5f23a84868a9ff3c929f1ef98d"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_06_E1_full_spinbase_manifest.json",
+      "exists": true,
+      "size_bytes": 5300,
+      "sha256": "69b919b80b86cd7f7b4da4f182b72809cb41374993c524f1abaa5df47001b0ae"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_11_candidate_versions.json",
+      "exists": true,
+      "size_bytes": 9689,
+      "sha256": "edcec6d7d3d80a3c9f77e5cfac37c986e854d485b9c8c550ad66ef14f2f9b7ff"
+    },
+    {
+      "path": "reports/plan24_r1/P24R1_13_gate_isolation_audit.json",
+      "exists": true,
+      "size_bytes": 2205,
+      "sha256": "cd154e3d58aa219792299de09d24b8df4899eeed01a635cc8b5db8f1250a4931"
+    },
+    {
+      "path": "reports/plan24_r1/manifests/P24R1_SWOT_audit_manifest.json",
+      "exists": true,
+      "size_bytes": 31228,
+      "sha256": "28f29a47c166656dd208d37eaa63a6f8be26fca9208987811e928bca25e79581"
+    },
+    {
+      "path": "data/processed/plan24_r1/P24R1_09_topology_gate.json",
+      "exists": true,
+      "size_bytes": 1105,
+      "sha256": "97575c3a2e1437c130f1ed051f313222332994e691a5fa2f2a3efbdcef3c1e42"
+    },
+    {
+      "path": "runs/E2/50m-s11best-imerg/eval.json",
+      "exists": true,
+      "size_bytes": 3088,
+      "sha256": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/plan24_r1/P24R1_14_final_adjudication.md",
+      "exists": true,
+      "size_bytes": 15619,
+      "sha256": "10ff76f8bae96ca1c5b52b866ebc4a4be4b4e11e2976b263dcee8a9037259025"
+    }
+  ],
+  "gate_isolation": {
+    "plan": "PLAN24-R1",
+    "diagnostic_only": true,
+    "shadow_diagnostic": true,
+    "formal_s11_gate_modified": false,
+    "formal_s12_unlocked": false,
+    "e1_used_for_parameter_tuning": false,
+    "official_dem_overwritten": false,
+    "official_config_overwritten": false
+  },
+  "extra": {
+    "verdict": "P24R1_COMPLETE_DIAGNOSTIC_ONLY",
+    "verdict_allowed": [
+      "P24R1_COMPLETE_DIAGNOSTIC_ONLY",
+      "P24R1_PARTIAL_BLOCKED_DATA",
+      "P24R1_BLOCKED_GEOMETRY",
+      "P24R1_BLOCKED_TIME_METADATA",
+      "P24R1_BLOCKED_TOPOLOGY"
+    ],
+    "pytest_tail": "132 passed in 5.47s",
+    "wp_status": [
+      {
+        "wp": "P24R1-00",
+        "状态": "PASS",
+        "关键产物": "P24R1_00_inventory.md / manifest / hashes",
+        "证据": "Hash 冻结；正式输入只读复核；E2/E1/GF-3/SWOT 清单与版本；HOO/GF-3/topology/SWOT 输入哈希一致",
+        "测试": "0 新增（基线 freeze）",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-01",
+        "状态": "PASS",
+        "关键产物": "hoo_candidates.gpkg / P24R1_01_HOO_method.md",
+        "证据": "A/B/C/D 四类候选 19 几何、40 候选；官方坐标未改；并列保存",
+        "测试": "join test_hoo.py 22",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-02",
+        "状态": "PASS",
+        "关键产物": "hoo_station_timeseries.parquet / hoo_section_flux.parquet",
+        "证据": "5×5 窗口基准复现 E2 NSE（差 <=0.0002）；局部法向 Q_n；Qx/Qy 单宽 m²/s 已核实；全部候选保留",
+        "测试": "test_hoo.py",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-03",
+        "状态": "PASS",
+        "关键产物": "P24R1_01_HOO_results.md / 测试",
+        "证据": "40 候选全部指标、峰时、KGE、plateau、退水；不按 RMSE 选；HOO-A 复现 E2；B/C/D 离散度报告",
+        "测试": "test_hoo.py 22 全过",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-04",
+        "状态": "PASS（含限制）",
+        "关键产物": "P24R1_04_GF3_acquisition_time_audit.md / gf3_product_inventory.csv",
+        "证据": "只找到 TIFF/TFW/aux.xml/ovr/vat + SHP；无 meta.xml/RPC/orbit；时间只能到日期；差异 SHP 是 8/24 副本",
+        "测试": "test_gf3.py",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-05",
+        "状态": "PASS（含限制）",
+        "关键产物": "gf3/*.tif、area_accounting、registration_report、mask_review.png",
+        "证据": "30 m 目标网格 2643×2923；共同有效 2758.27 km²；三档阈值得 water/new_water；永久水体用 GRWL；城区/植被/阴影独立",
+        "测试": "test_gf3.py 11 全过",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-06",
+        "状态": "PASS（SHADOW_DIAGNOSTIC）",
+        "关键产物": "E1 shadow protocol + baseline run + original-input replay + E1_SHADOW_FULL_BASE（旧地形+冻结 E2 参数）",
+        "证据": "完整 baseline E1_SHADOW_FULL_BASE（旧 builder 地形/糙率+冻结 E2 参数+原始初场，E_mass 1.2e-4）；另两次运行各缺一项（冻结参数诊断 / 原始算例复现）；时间窗 13 个、阈值 4 个、分类 3 档；不选 CSI 最优时刻",
+        "测试": "test_manifest_gate.py（6 项）+ test_gf3.py",
+        "允许下一包": "是（诊断）"
+      },
+      {
+        "wp": "P24R1-07",
+        "状态": "PASS",
+        "关键产物": "P24R1_07_topology_baseline_audit.md / metrics / gpkg / 图",
+        "证据": "ROI 2,174 走廊格、145 中心线格、1 个 reach；ROI shortcut 12→0；collision 601 格（ROI 7）；全图 1974→0",
+        "测试": "test_topology.py 14 全过",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-08",
+        "状态": "PASS",
+        "关键产物": "P24R1_08_topology_algorithm.md / corridor_topology_v1_12p5m.tif",
+        "证据": "segment-aware 标签化；4-邻域面邻接；Voronoi gap 移除；中心线零丢失；真实汇流 76/83 与基线一致",
+        "测试": "test_topology.py",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-09",
+        "状态": "PASS（几何门禁通过；未运行模型）",
+        "关键产物": "P24R1_09_topology_gate.json / burn candidates / variant ledger",
+        "证据": "gate passed=True；ROI/全图 shortcut=0；中心线丢失 0；D8 汇流 76/83；collision 601 显式；50 m 三变体账本；正式 DEM 未改",
+        "测试": "test_topology.py",
+        "允许下一包": "是（可选模型对照）"
+      },
+      {
+        "wp": "P24R1-10",
+        "状态": "PASS",
+        "关键产物": "tests/plan24_r1/test_topology.py（14 项）",
+        "证据": "直线/曲流/平行河/汇流/ROI/端点/4-邻域/collision/宽度/NoData/半像元/50m 聚合/烧槽/正式 DEM 不变",
+        "测试": "14 全过",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-11",
+        "状态": "PASS",
+        "关键产物": "P24R1_11_candidate_freeze.md / matrix / versions",
+        "证据": "C0/C1 复用；C2/C3 几何门禁已通过但按可选未运行；版本哈希全部登记",
+        "测试": "test_manifest_gate.py",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-12",
+        "状态": "PASS",
+        "关键产物": "P24R1_12_diagnostic_comparison.md + 8 个 CSV",
+        "证据": "HOO 40 候选；Q_n/峰时；横断面 WSE；质量账本；GF-3 时间窗/阈值/分类分布；不选最优",
+        "测试": "test_hoo.py / test_gf3.py",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-13",
+        "状态": "PASS",
+        "关键产物": "P24R1_13_gate_isolation_audit.md/json",
+        "证据": "all_ok=True；16 个 manifest 门禁字段检查；正式路径哈希不变；allow_e1_execution=false；无 S11_PASS/S12_PASS/MODEL_VALIDATED 字串；E1 原目录无运行输出",
+        "测试": "test_manifest_gate.py",
+        "允许下一包": "是"
+      },
+      {
+        "wp": "P24R1-14",
+        "状态": "PASS",
+        "关键产物": "P24R1_14_final_adjudication.md",
+        "证据": "本报告",
+        "测试": "132 passed in 5.47s",
+        "允许下一包": "不适用（收尾）"
+      },
+      {
+        "wp": "SWOT（§8）",
+        "状态": "PASS",
+        "关键产物": "P24R1_SWOT_field_audit.md / crosswalk / quality / profiles / catalog",
+        "证据": "34 个 Ming reach ID（23+11 AOI 差异可解释）；无 wse_qual；三档质量；UTC+本地时间；不插值；垂向基准矛盾已记录",
+        "测试": "test_swot.py 8 全过",
+        "允许下一包": "是（仅 P24-R2 设计）"
+      }
+    ],
+    "n_manifests": 16,
+    "gate_audit_all_ok": true,
+    "s11_gate": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "shadow_diagnostic_only": true,
+    "e1_used_for_parameter_tuning": false,
+    "model_topology_candidate_run": false,
+    "unconfirmed_issues": 9,
+    "e1_baseline_definition_met": true,
+    "e1_baseline_run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_BASE/base",
+    "e1_baseline_spinup_sensitivity": {
+      "run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE/base",
+      "emass": 0.000189,
+      "county_wse": 105.52,
+      "note": "与 E1_SHADOW_FULL_BASE 只差初场（无预热 vs 144h 预热）"
+    },
+    "e1_baseline_components": {
+      "frozen_param_diagnostic": {
+        "meets_frozen_e2_params": true,
+        "meets_original_e1_terrain": false
+      },
+      "original_case_replay": {
+        "meets_frozen_e2_params": false,
+        "meets_original_e1_terrain": true
+      },
+      "full_baseline": {
+        "meets_frozen_e2_params": true,
+        "meets_original_e1_terrain": true
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "gpu": 2,
+  "wall_s": 109.89241576194763,
+  "returncode": 0,
+  "started": "2026-12-19T11:55:37",
+  "argv": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+    "-v",
+    "run.par"
+  ]
+}
