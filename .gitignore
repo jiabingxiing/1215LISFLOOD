@@ -103,6 +103,9 @@ runs/diagnostics/PLAN23/**/model.bdy
 # PLAN23 独立源码副本（用 models/patches/plan23 的 patch 复现）与构建目录
 models/lisflood-fp-8.3-p23/
 models/build-plan23-*/
+# PLAN24-R2：P24R2-01 数值修复的隔离源码副本与构建目录（补丁入库 models/patches/plan24_r2）
+models/lisflood-fp-8.3-p24r2/
+models/build-plan24r2-*/
 # PLAN23 扩展栅格的中间产物（大体积；可由 02/03/06/07 重建）
 data/interim/plan23_ext/imerg/*.npy
 # 测试夹具：短时/合成账本保留在仓库（完整 240 h 账本仍忽略）
@@ -154,3 +157,20 @@ data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif
 # 运行时 PID 文件
 /pid.txt
 /pid_swot.txt
+
+# PLAN24-R2：运行目录只保留轻量元数据（求解器输入/输出/日志/sanitizer 工具体积大，可由脚本重建；哈希见 manifest）
+runs/plan24_r2/**
+!runs/plan24_r2/**/
+!runs/plan24_r2/**/*_manifest.json
+!runs/plan24_r2/**/eval*.json
+!runs/plan24_r2/**/p24r2_run.json
+!runs/plan24_r2/**/scan.json
+!runs/plan24_r2/**/plan23_mass_summary_cpp.json
+# P24R2-01 干湿邻接最小算例：输入与 res.mass 入库（测试配置和输出），栅格快照不入库
+!runs/plan24_r2/P24R2_01_DRYWET/*/input/run.par
+!runs/plan24_r2/P24R2_01_DRYWET/*/input/dem.dem
+!runs/plan24_r2/P24R2_01_DRYWET/*/input/start.wd
+!runs/plan24_r2/P24R2_01_DRYWET/*/input/rain.rain
+!runs/plan24_r2/P24R2_01_DRYWET/*/input/model.bci
+!runs/plan24_r2/P24R2_01_DRYWET/*/input/model.bdy
+!runs/plan24_r2/P24R2_01_DRYWET/*/*/res.mass

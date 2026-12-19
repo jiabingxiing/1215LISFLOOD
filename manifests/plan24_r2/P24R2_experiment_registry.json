@@ -1,0 +1,89 @@
+{
+  "note": "预注册实验编号：每个 run 一个独立目录 runs/plan24_r2/<RUN_ID>/；单因素门禁=除因子文件外求解器输入 SHA-256 与 C0 逐位一致",
+  "runs": [
+    {
+      "run_id": "P24R2-C0-E2-BASE",
+      "wp": "P24R2-02",
+      "factor": "none（C0 冻结输入原样复制）",
+      "changed_files": [],
+      "binary": "prod",
+      "purpose": "C0 基线重现"
+    },
+    {
+      "run_id": "P24R2-C2-E2-GEOM",
+      "wp": "P24R2-04",
+      "factor": "河槽几何（拓扑候选，冻结构建器口径）",
+      "changed_files": [
+        "dem.asc"
+      ],
+      "binary": "prod",
+      "purpose": "几何单因素对照"
+    },
+    {
+      "run_id": "P24R2-C3-E2-GEOM",
+      "wp": "P24R2-04",
+      "factor": "—",
+      "changed_files": [],
+      "binary": "prod",
+      "purpose": "C3 与 C2 共用同一走廊栅格（R1 冻结矩阵：C2=E2 事件、C3=E1 影子事件）；E2 输入与 C2 逐位相同，不重复运行；E1 影子在 P24R2-12 处理",
+      "status": "NOT_DISTINCT_GEOMETRY_FOR_E2"
+    },
+    {
+      "run_id": "P24R2-R0-E2-BASE",
+      "wp": "P24R2-10",
+      "factor": "none（冻结几何 + 基准糙率）",
+      "changed_files": [],
+      "binary": "prod",
+      "purpose": "糙率阶段基准"
+    },
+    {
+      "run_id": "P24R2-R1-E2-CLCD",
+      "wp": "P24R2-10",
+      "factor": "漫滩 Manning n（CLCD 面积分数等效 n）",
+      "changed_files": [
+        "manning.asc"
+      ],
+      "binary": "prod",
+      "purpose": "单源 A"
+    },
+    {
+      "run_id": "P24R2-R2-E2-ESRI",
+      "wp": "P24R2-10",
+      "factor": "漫滩 Manning n（Esri 面积分数等效 n）",
+      "changed_files": [
+        "manning.asc"
+      ],
+      "binary": "prod",
+      "purpose": "单源 B"
+    },
+    {
+      "run_id": "P24R2-R3-E2-FUSION",
+      "wp": "P24R2-10",
+      "factor": "漫滩 Manning n（融合）",
+      "changed_files": [
+        "manning.asc"
+      ],
+      "binary": "prod",
+      "purpose": "仅在融合条件成立时生成",
+      "status": "CONDITIONAL"
+    }
+  ],
+  "numerical_robustness": {
+    "note": "P24R2-01 修复二进制（逐面唯一 dry-check limiter）上的同输入重复矩阵：检验几何/糙率结论不依赖 R02；不是新的物理因子",
+    "suffix": "-FIXAB",
+    "binary": "fixAB",
+    "run_ids": [
+      "P24R2-C0-E2-BASE-FIXAB",
+      "P24R2-C2-E2-GEOM-FIXAB",
+      "P24R2-R1-E2-CLCD-FIXAB",
+      "P24R2-R2-E2-ESRI-FIXAB"
+    ]
+  },
+  "decision_rules": [
+    "几何：C2/C3 无可重复、局部合理且多指标一致的变化 → 保留 C0；改善一站显著恶化另一站且机制解释不足 → 不选；RMSE 改善但质量账本/河段通量/峰时/淹没面积异常 → 不选",
+    "几何：两站都改善但真实测验断面 UNKNOWN → 只能表述为“在现有观测算子体系下表现更一致”",
+    "正式 E_mass 未达 1e-3 → 所有候选为诊断结果，S11 不改为通过",
+    "糙率：提升不稳定、依赖数据填补或对 n prior 极端敏感 → 暂不替代 R0；多源融合不如单源清晰 → 不把融合当默认先进方案",
+    "不以 E1 GF-3 CSI 调参；不移动测站；不改观测口径；不放宽门限"
+  ]
+}

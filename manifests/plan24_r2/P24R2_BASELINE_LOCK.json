@@ -1,0 +1,477 @@
+{
+  "plan": "PLAN24-R2",
+  "wp": "P24R2-00",
+  "created_utc": "2026-12-19T16:02:49+00:00",
+  "formal_gate_status": "S11_FAIL_UNCHANGED; S12_LOCKED; E1_SHADOW_ONLY; allow_e1_execution=false",
+  "diagnostic_only": true,
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "a61a244 (HEAD -> plan24-r2, origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1\ne47a426 (origin/plan24-r1, plan24-r1) PLAN24 R1: 水文观测算子、GF-3 水体掩膜与河曲拓扑诊断（P24R1-00~14）及 PLAN24 前置审计\n1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs\nfcc72da PLAN23: audit v2 full fields, gap decomposition, FV1 synthetic benchmarks, efficiency, manifests, tests\n853da28 PLAN23: 更新最终测试输出（49 passed）\nc9814fb PLAN23: 报告状态行与 §18 模板对照索引\n200092a PLAN23: 保留短时/合成账本测试夹具；补充 P23-09 输入哈希与停止条件\nb0cdf4e PLAN23: CUDA ACC mass-ledger diagnosis, solver comparison and +5 km domain extension",
+    "status_short": "## plan24-r2...origin/master\nM  .gitignore\nAM manifests/plan24_r2/P24R2_01_kernel_manifest.json\nAM manifests/plan24_r2/P24R2_BASELINE_LOCK.json\nAM plans/PLAN24_R2.md\nAM reports/merge_audit/MERGE01_audit.md\nA  reports/merge_audit/MERGE01_file_inventory.csv\nA  reports/merge_audit/MERGE01_hash_check.csv\nA  reports/merge_audit/MERGE01_summary.json\nA  reports/merge_audit/MERGE01_test.log\nAM reports/plan24_r2/P24R2_00_initialization.md\nAM reports/plan24_r2/P24R2_01_cuda_kernel_audit.md\nAM reports/plan24_r2/P24R2_01_kernel_matrix.csv\nAM reports/plan24_r2/P24R2_DECISION_LOG.md\nAM reports/plan24_r2/STATUS.md\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-A/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-B/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M01-C/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/input/rain.rain\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-A/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/input/rain.rain\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M02-C/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/input/model.bci\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/input/model.bdy\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-A/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/input/model.bci\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/input/model.bdy\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-C/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/input/model.bci\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/input/model.bdy\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M03-D/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-A/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-B/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M04-C/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/input/model.bci\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/input/model.bdy\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-A/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/input/model.bci\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/input/model.bdy\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/M05-B/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N1_drywet_interior/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N2_block_edge/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N3_domain_boundary/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N4_wetwet_drydry/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N4b_wetwet_thresh0/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N5_chain_block_edge/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N6_checkerboard/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/input/model.bci\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N7_free_outlet/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/cpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/cpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_audit/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_audit/plan23_mass_summary_cpp.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_audit/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_fixA/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_fixA/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_fixAB/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_fixAB/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_prod/p24r2_run.json\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/gpu_prod/res.mass\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/input/rain.rain\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/N8_rain_on_dry/input/start.wd\nA  runs/plan24_r2/P24R2_01_DRYWET/S1_sanitizer_min/input/dem.dem\nA  runs/plan24_r2/P24R2_01_DRYWET/S1_sanitizer_min/input/run.par\nA  runs/plan24_r2/P24R2_01_DRYWET/S1_sanitizer_min/input/start.wd\nA  runs/plan24_r2/P24R2_01_E2_6H/gpu_fixAB/run_manifest.json\nA  runs/plan24_r2/P24R2_01_E2_6H/gpu_prod/run_manifest.json\nA  scripts/merge_audit/merge01_audit.py\nAM scripts/plan24_r2/24r2_00_init.py\nAM scripts/plan24_r2/24r2_01_kernel_audit.py\nA  src/lfp/plan24_r2/__init__.py\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? manifests/plan24_r2/P24R2_00_init_status.json\n?? manifests/plan24_r2/P24R2_01_kernel_audit_result.json\n?? manifests/plan24_r2/P24R2_experiment_registry.json\n?? models/patches/plan24_r2/\n?? reports/plan24_r2/P24R2_01_cpu_gpu_compare.csv\n?? reports/plan24_r2/P24R2_01_drywet_cases.csv\n?? reports/plan24_r2/P24R2_01_drywet_matrix.csv\n?? reports/plan24_r2/P24R2_01_sanitizer/\n?? reports/plan24_r2/P24R2_01_sanitizer_summary.csv\n?? scripts/plan24_r2/24r2_01_build_solver_fixes.sh\n?? scripts/plan24_r2/24r2_01_sanitizer_env.sh\n?? src/lfp/plan24_r2/common.py\n?? src/lfp/plan24_r2/hoo_extract.py\n?? src/lfp/plan24_r2/pipeline.py\n?? tests/plan24_r2/",
+    "merge_note": "P24-R1 PR #1 已由人工合并：merge commit a61a24481f05c34ae127a74b35a90b5cf007b054（origin/plan24-r1 e47a4263c5e78318054ba64f5eaa99664010828a 为其祖先）",
+    "r1_merged_into_head": true,
+    "head_equals_origin_master": true
+  },
+  "gates": {
+    "allow_e1_execution": false,
+    "allow_overwrite": false,
+    "s11_pass": false,
+    "pass_flag": false,
+    "allow_s12": false,
+    "e_mass": 0.002465,
+    "hard_gates": {
+      "e_mass_max": 0.001,
+      "nse_rise_min": 0.7,
+      "rmse_rise_max_m": 0.3,
+      "peak_lag_abs_max_h": 3.0,
+      "nan_count": 0,
+      "negative_depth_count": 0
+    }
+  },
+  "gates_ok": true,
+  "model_domain": {
+    "event": "E2",
+    "resolution_m": 50.0,
+    "crs": "EPSG:32648",
+    "grid": {
+      "ny": 1075,
+      "nx": 1485
+    },
+    "extent": {
+      "xll": 695514.844,
+      "yll": 2431397.62,
+      "xur": 769764.844,
+      "yur": 2485147.62
+    },
+    "sim_start": "2026-07-01 00:00:00+08:00",
+    "event_start": "2026-07-03 00:00:00+08:00",
+    "event_end": "2026-07-10 23:00:00+08:00",
+    "n_hours": 240,
+    "spinup_hours": 48,
+    "frozen_params": {
+      "n_c": 0.03,
+      "k_c": 1.0,
+      "k_f": 0.8,
+      "dscale": 0.75,
+      "rain": "imerg/net_scs"
+    }
+  },
+  "timestep_sampling": {
+    "initial_tstep_s": 1.8,
+    "cfl": 0.7,
+    "saveint_s": 1800,
+    "massint_s": 60,
+    "sim_time_s": 864000,
+    "output_precision": 3,
+    "stage_interval_s": 60
+  },
+  "solver": {
+    "production": "models/lisflood-fp-8.3/build/lisflood",
+    "production_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+    "cpu": "models/lisflood-fp-8.3/build-cpu/lisflood",
+    "cpu_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+    "run_command": "models/lisflood-fp-8.3/build/lisflood -v run.par  (CUDA_VISIBLE_DEVICES=<实时空闲设备>)",
+    "precision": "float32 (_NUMERIC_MODE=0), CUDA arch sm_90 + compute_90 PTX, JIT 到 cc 12.0"
+  },
+  "gpu": {
+    "available": true,
+    "cuda_runtime_available": true,
+    "device_nodes": [
+      "nvidia-caps",
+      "nvidia-modeset",
+      "nvidia-uvm",
+      "nvidia-uvm-tools",
+      "nvidia0",
+      "nvidia1",
+      "nvidia2",
+      "nvidia3",
+      "nvidiactl"
+    ],
+    "snapshot": [
+      {
+        "index": 0,
+        "uuid": "GPU-cac37e1c-6672-cf8d-e495-5ce7cdfcc978",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 67406,
+        "mem_total_mib": 73415,
+        "util_pct": 100,
+        "driver": "620.73.04"
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-4786cfce-fa31-9f8d-096d-c93da8960772",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 65728,
+        "mem_total_mib": 73415,
+        "util_pct": 100,
+        "driver": "620.73.04"
+      },
+      {
+        "index": 2,
+        "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 98,
+        "mem_total_mib": 73415,
+        "util_pct": 0,
+        "driver": "620.73.04"
+      },
+      {
+        "index": 3,
+        "uuid": "GPU-827f7463-1fab-f5f4-e5be-fd41d68d56b6",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 90,
+        "mem_total_mib": 73415,
+        "util_pct": 0,
+        "driver": "620.73.04"
+      }
+    ],
+    "compute_apps": [
+      "GPU-cac37e1c-6672-cf8d-e495-5ce7cdfcc978, 537502, /home/ubuntu/miniforge3/envs/GPT/bin/python, 67382 MiB",
+      "GPU-4786cfce-fa31-9f8d-096d-c93da8960772, 537503, /home/ubuntu/miniforge3/envs/GPT/bin/python, 65704 MiB"
+    ]
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "formal_inputs_vs_r1_freeze": {
+    "n_compared": 28,
+    "n_mismatch": 0,
+    "mismatches": [],
+    "files": {
+      "PLAN.md": {
+        "sha256": "da22e14f9ae2993f845cb783bbfe1fa4670cdae85956aa61222847e47868ae7c",
+        "r1_frozen_sha256": "da22e14f9ae2993f845cb783bbfe1fa4670cdae85956aa61222847e47868ae7c",
+        "matches_r1": true
+      },
+      "PLAN22_S11_1.md": {
+        "sha256": "ef7f9fae70d6f02edbad88b160559d0055e09ecc14139c63e667d58af6058dfa",
+        "r1_frozen_sha256": "ef7f9fae70d6f02edbad88b160559d0055e09ecc14139c63e667d58af6058dfa",
+        "matches_r1": true
+      },
+      "PLAN23.md": {
+        "sha256": "b72c7fec50fc182105ae55b0f37fb9f1ba3287587db983ba050d0f61c762a122",
+        "r1_frozen_sha256": "b72c7fec50fc182105ae55b0f37fb9f1ba3287587db983ba050d0f61c762a122",
+        "matches_r1": true
+      },
+      "config/boundary.yaml": {
+        "sha256": "17b804d30dbf1b922d5876684bd00c2508f7caa2acf6a024b7065b4a116b1c7a",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "config/channel.yaml": {
+        "sha256": "997db64b3bb963ba07ab1753e51b2a9ff990e0fdb4dd2e23e4a663c32b98491d",
+        "r1_frozen_sha256": "997db64b3bb963ba07ab1753e51b2a9ff990e0fdb4dd2e23e4a663c32b98491d",
+        "matches_r1": true
+      },
+      "config/datum.yaml": {
+        "sha256": "e428328d25e9fc550c9855e2201a381fe9be3781aeede0c24f7a26ce750a2573",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "config/events.yaml": {
+        "sha256": "5c89aa93ceadc7b28c39bc7357bdf0817098fa56cb320ee5e02a1cb286b47738",
+        "r1_frozen_sha256": "5c89aa93ceadc7b28c39bc7357bdf0817098fa56cb320ee5e02a1cb286b47738",
+        "matches_r1": true
+      },
+      "config/grid.yaml": {
+        "sha256": "ea8d498e02a33e701b97b9e54ad2174046435c8aa22d5ae554013f06ef71846d",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "config/plan22.yaml": {
+        "sha256": "97f12a89156076b7d602e025535ed5b007e7a7b9fc06ed1b892282805cb4a645",
+        "r1_frozen_sha256": "97f12a89156076b7d602e025535ed5b007e7a7b9fc06ed1b892282805cb4a645",
+        "matches_r1": true
+      },
+      "config/plan23.yaml": {
+        "sha256": "21b57cef696ee95b07f393ebbedf5715e35df25f091ab1e4527544e7a3afcea5",
+        "r1_frozen_sha256": "21b57cef696ee95b07f393ebbedf5715e35df25f091ab1e4527544e7a3afcea5",
+        "matches_r1": true
+      },
+      "config/roughness.yaml": {
+        "sha256": "69080ccb5b7b75c8971f4ae1ebd1cdafde8ce6e9fc5edde0d493df2a75d8c0d4",
+        "r1_frozen_sha256": "69080ccb5b7b75c8971f4ae1ebd1cdafde8ce6e9fc5edde0d493df2a75d8c0d4",
+        "matches_r1": true
+      },
+      "config/sites.yaml": {
+        "sha256": "2ab97284afc9f9e5df91cb27f423c0e762919174aaf0f9a017a867a2b7ca6c64",
+        "r1_frozen_sha256": "2ab97284afc9f9e5df91cb27f423c0e762919174aaf0f9a017a867a2b7ca6c64",
+        "matches_r1": true
+      },
+      "reports/plan22/P22_10_S11_gate.json": {
+        "sha256": "567ce201ee5ecfee7325c5fe5e073cbd28f51b572f8ffaf90f222e6396d94643",
+        "r1_frozen_sha256": "567ce201ee5ecfee7325c5fe5e073cbd28f51b572f8ffaf90f222e6396d94643",
+        "matches_r1": true
+      },
+      "data/processed/terrain/dem_smooth.tif": {
+        "sha256": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440",
+        "r1_frozen_sha256": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440",
+        "matches_r1": true
+      },
+      "data/processed/channel/dem_channel_12.5.tif": {
+        "sha256": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4",
+        "r1_frozen_sha256": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4",
+        "matches_r1": true
+      },
+      "data/processed/channel/corridor_12.5.tif": {
+        "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+        "r1_frozen_sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+        "matches_r1": true
+      },
+      "data/processed/channel/centerline_12.5.tif": {
+        "sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+        "r1_frozen_sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+        "matches_r1": true
+      },
+      "data/processed/roughness/manning_floodplain_12.5.tif": {
+        "sha256": "b411f158dd8753c1318e5b6b89f55597ce3093bd122c9b4817b81a9d907f62e2",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/processed/roughness/manning_12.5.tif": {
+        "sha256": "4bdcc91d9f71e38e01c92a2d672f56d29a10c1b3cd6ab33220171dfa2bcbd03a",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "runs/E2/50m-s11best-imerg/dem.asc": {
+        "sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "r1_frozen_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/manning.asc": {
+        "sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+        "r1_frozen_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/start.wd": {
+        "sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "r1_frozen_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/model.bci": {
+        "sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "r1_frozen_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/model.bdy": {
+        "sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "r1_frozen_sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/net_rain.rain": {
+        "sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "r1_frozen_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/run.par": {
+        "sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "r1_frozen_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/stage.stage": {
+        "sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+        "r1_frozen_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/manifest.json": {
+        "sha256": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+        "r1_frozen_sha256": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/eval.json": {
+        "sha256": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd",
+        "r1_frozen_sha256": "d9ec2cf4b0cd4fcc61792374333013f59f91f656dec205b4826d17fa52b145fd",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/stage_probes.json": {
+        "sha256": "edd6119aa4b5af3e64ba384b932d4340b0af831badca5fbe77a6ac2d9ebc59c1",
+        "r1_frozen_sha256": "edd6119aa4b5af3e64ba384b932d4340b0af831badca5fbe77a6ac2d9ebc59c1",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/res.stage": {
+        "sha256": "788d6223516643a9ed90f911645929afc9606c54ea3bc97b420657fa8007e10d",
+        "r1_frozen_sha256": "788d6223516643a9ed90f911645929afc9606c54ea3bc97b420657fa8007e10d",
+        "matches_r1": true
+      },
+      "runs/E2/50m-s11best-imerg/res.mass": {
+        "sha256": "700d5f2d194dff2f8ff01b1547a1811b02791a65c1f62ea7ee1cd4d309f87a08",
+        "r1_frozen_sha256": "700d5f2d194dff2f8ff01b1547a1811b02791a65c1f62ea7ee1cd4d309f87a08",
+        "matches_r1": true
+      },
+      "models/lisflood-fp-8.3/build/lisflood": {
+        "sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "r1_frozen_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "matches_r1": true
+      },
+      "models/lisflood-fp-8.3/build-cpu/lisflood": {
+        "sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/processed/plan24_r1/hoo_candidates.gpkg": {
+        "sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/processed/plan24_r1/hoo_candidate_metrics.csv": {
+        "sha256": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/processed/plan24_r1/hoo_station_timeseries.parquet": {
+        "sha256": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/processed/plan24_r1/hoo_section_flux.parquet": {
+        "sha256": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/processed/plan24_r1/P24R1_09_topology_gate.json": {
+        "sha256": "97575c3a2e1437c130f1ed051f313222332994e691a5fa2f2a3efbdcef3c1e42",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif": {
+        "sha256": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif": {
+        "sha256": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      },
+      "data/derived/plan24_r1/topology/channel_burn_candidate_50m.tif": {
+        "sha256": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e",
+        "r1_frozen_sha256": null,
+        "matches_r1": null
+      }
+    }
+  },
+  "r2_inputs": {
+    "models/build-plan23-cuda-acc-audit/lisflood": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+    "models/build-plan24r2-acc-A0/lisflood": "05c77aa462f443a06d66c0dfffd47ea534f976dc69535910ec0e842b62b87f6f",
+    "models/build-plan24r2-acc-A/lisflood": "4e7bafabbab80447244085424fe819aef93c2e820039b92337b61b85d0248194",
+    "models/build-plan24r2-acc-AB/lisflood": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b",
+    "models/patches/plan24_r2/0001-acc-zero-init-dt-field.patch": "8eda5ea680e9c7135f063817faf754c48ac5b2b3416ef9da474f60c8bf7828c2",
+    "models/patches/plan24_r2/0002-acc-face-unique-drycheck-limiter.patch": "9a32f7ea03b0bf09e484f1234fbe9ccb197fee2342cf61ecdc31fb96d4c723e8"
+  },
+  "landcover_candidates": {
+    "clcd": "/data/xiongjiabing/Datasets/洪涝相关数据/CLCD",
+    "esri": "/data/xiongjiabing/Datasets/洪涝相关数据/Esri_Annu_LULC",
+    "note": "同目录下 Dynamics_world/ 与 DynamicWorld_2026_* 不在本计划指定的两个候选目录内，本轮不纳入"
+  },
+  "experiment_registry": {
+    "note": "预注册实验编号：每个 run 一个独立目录 runs/plan24_r2/<RUN_ID>/；单因素门禁=除因子文件外求解器输入 SHA-256 与 C0 逐位一致",
+    "runs": [
+      {
+        "run_id": "P24R2-C0-E2-BASE",
+        "wp": "P24R2-02",
+        "factor": "none（C0 冻结输入原样复制）",
+        "changed_files": [],
+        "binary": "prod",
+        "purpose": "C0 基线重现"
+      },
+      {
+        "run_id": "P24R2-C2-E2-GEOM",
+        "wp": "P24R2-04",
+        "factor": "河槽几何（拓扑候选，冻结构建器口径）",
+        "changed_files": [
+          "dem.asc"
+        ],
+        "binary": "prod",
+        "purpose": "几何单因素对照"
+      },
+      {
+        "run_id": "P24R2-C3-E2-GEOM",
+        "wp": "P24R2-04",
+        "factor": "—",
+        "changed_files": [],
+        "binary": "prod",
+        "purpose": "C3 与 C2 共用同一走廊栅格（R1 冻结矩阵：C2=E2 事件、C3=E1 影子事件）；E2 输入与 C2 逐位相同，不重复运行；E1 影子在 P24R2-12 处理",
+        "status": "NOT_DISTINCT_GEOMETRY_FOR_E2"
+      },
+      {
+        "run_id": "P24R2-R0-E2-BASE",
+        "wp": "P24R2-10",
+        "factor": "none（冻结几何 + 基准糙率）",
+        "changed_files": [],
+        "binary": "prod",
+        "purpose": "糙率阶段基准"
+      },
+      {
+        "run_id": "P24R2-R1-E2-CLCD",
+        "wp": "P24R2-10",
+        "factor": "漫滩 Manning n（CLCD 面积分数等效 n）",
+        "changed_files": [
+          "manning.asc"
+        ],
+        "binary": "prod",
+        "purpose": "单源 A"
+      },
+      {
+        "run_id": "P24R2-R2-E2-ESRI",
+        "wp": "P24R2-10",
+        "factor": "漫滩 Manning n（Esri 面积分数等效 n）",
+        "changed_files": [
+          "manning.asc"
+        ],
+        "binary": "prod",
+        "purpose": "单源 B"
+      },
+      {
+        "run_id": "P24R2-R3-E2-FUSION",
+        "wp": "P24R2-10",
+        "factor": "漫滩 Manning n（融合）",
+        "changed_files": [
+          "manning.asc"
+        ],
+        "binary": "prod",
+        "purpose": "仅在融合条件成立时生成",
+        "status": "CONDITIONAL"
+      }
+    ],
+    "numerical_robustness": {
+      "note": "P24R2-01 修复二进制（逐面唯一 dry-check limiter）上的同输入重复矩阵：检验几何/糙率结论不依赖 R02；不是新的物理因子",
+      "suffix": "-FIXAB",
+      "binary": "fixAB",
+      "run_ids": [
+        "P24R2-C0-E2-BASE-FIXAB",
+        "P24R2-C2-E2-GEOM-FIXAB",
+        "P24R2-R1-E2-CLCD-FIXAB",
+        "P24R2-R2-E2-ESRI-FIXAB"
+      ]
+    },
+    "decision_rules": [
+      "几何：C2/C3 无可重复、局部合理且多指标一致的变化 → 保留 C0；改善一站显著恶化另一站且机制解释不足 → 不选；RMSE 改善但质量账本/河段通量/峰时/淹没面积异常 → 不选",
+      "几何：两站都改善但真实测验断面 UNKNOWN → 只能表述为“在现有观测算子体系下表现更一致”",
+      "正式 E_mass 未达 1e-3 → 所有候选为诊断结果，S11 不改为通过",
+      "糙率：提升不稳定、依赖数据填补或对 n prior 极端敏感 → 暂不替代 R0；多源融合不如单源清晰 → 不把融合当默认先进方案",
+      "不以 E1 GF-3 CSI 调参；不移动测站；不改观测口径；不放宽门限"
+    ]
+  }
+}

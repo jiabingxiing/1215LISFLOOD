@@ -1,0 +1,22 @@
+# PLAN24-R2 状态（合并后执行；每个 WP 完成时更新）
+
+来源计划：仓库根 `PLAN24-R2：河槽拓扑水动力验证与土地覆盖驱动的糙率重构.md`（用户输入，未入库）。执行摘要：`plans/PLAN24_R2.md`。决策：`P24R2_DECISION_LOG.md`。
+
+| WP | 状态 | 证据 / 备注 |
+|---|---|---|
+| MERGE-01 | DONE（PR #1 已由人工合并） | 预合并审查 `reports/merge_audit/`；merge commit `a61a244` |
+| P24R2-00 | PASS | `P24R2_00_initialization.md`；`P24R2_BASELINE_LOCK.json`（28 正式文件哈希一致）；`P24R2_experiment_registry.json` |
+| P24R2-01 | PASS（修复已验证）；生产路径 R02 复现 | `P24R2_01_cuda_kernel_audit.md`；22 算例 × 5 二进制；sanitizer 4 工具；E2 6 h；`tests/plan24_r2/test_kernel_audit.py` 12 passed |
+| P24R2-02 | PENDING | |
+| P24R2-03 | PENDING | |
+| P24R2-04 | PENDING | |
+| P24R2-05 | PENDING | |
+| P24R2-06 | PENDING | |
+| P24R2-07 | PENDING | |
+| P24R2-08 | PENDING | |
+| P24R2-09 | PENDING | |
+| P24R2-10 | PENDING | |
+| P24R2-11 | PENDING | |
+| P24R2-12 | PENDING（可选） | |
+
+正式门禁（全程不变）：S11 **FAIL**（E_mass 2.465e-3 > 1e-3）；S12 **LOCKED**；`allow_e1_execution=false`；E1 仅影子诊断。本阶段全部水动力结果为 `DIAGNOSTIC_ONLY`。

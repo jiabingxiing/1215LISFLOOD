@@ -1,0 +1,22 @@
+{
+  "base_commit": "1c889d75694ff598c10299018dd8554eb69a0411",
+  "head_commit": "e47a4263c5e78318054ba64f5eaa99664010828a",
+  "local_head": "e47a4263c5e78318054ba64f5eaa99664010828a",
+  "remote_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+  "n_files": 188,
+  "n_binary": 31,
+  "n_sensitive_hits": 0,
+  "n_hash_checked": 45,
+  "n_hash_bad": 0,
+  "gate_ok": {
+    "master_unchanged_local": true,
+    "allow_e1_false_in_plan22_plan23": true,
+    "s11_gate_json_unchanged": true,
+    "formal_thresholds_unchanged": true
+  },
+  "pr_status": "BLOCKED_NO_GITHUB_AUTH_CLI",
+  "has_gh": false,
+  "test_cmd": ".venv/bin/python -m pytest tests -q",
+  "test_passed": 132,
+  "generated_by": "scripts/merge_audit/merge01_audit.py"
+}
