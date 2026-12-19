@@ -1,0 +1,11 @@
+{
+  "variant": "gpu_audit",
+  "binary": "models/build-plan23-cuda-acc-audit/lisflood",
+  "binary_sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+  "returncode": 0,
+  "wall_s": 45.32,
+  "CUDA_VISIBLE_DEVICES": "2",
+  "PLAN23_AUDIT_DIR": ".",
+  "OMP_NUM_THREADS": null,
+  "run_par_sha256": "64b43d42d450b6e0384c520e6ce2431f06481b07314d47bfc717d0beba7099a9"
+}

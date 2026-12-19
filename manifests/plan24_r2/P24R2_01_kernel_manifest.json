@@ -1,0 +1,725 @@
+{
+  "wp": "P24R2-01",
+  "created_utc": "2026-12-19T16:05:48+00:00",
+  "status": "PASS",
+  "production_path_conservation_pass": false,
+  "evidence_level": "OBSERVED（GPU 实跑）/ REPRODUCED（PLAN23 回归值）/ DIAGNOSTIC（修复二进制对照）",
+  "binaries": {
+    "prod": {
+      "path": "models/lisflood-fp-8.3/build/lisflood",
+      "sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+    },
+    "cpu": {
+      "path": "models/lisflood-fp-8.3/build-cpu/lisflood",
+      "sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab"
+    },
+    "audit": {
+      "path": "models/build-plan23-cuda-acc-audit/lisflood",
+      "sha256": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16"
+    },
+    "fixA0": {
+      "path": "models/build-plan24r2-acc-A0/lisflood",
+      "sha256": "05c77aa462f443a06d66c0dfffd47ea534f976dc69535910ec0e842b62b87f6f"
+    },
+    "fixA": {
+      "path": "models/build-plan24r2-acc-A/lisflood",
+      "sha256": "4e7bafabbab80447244085424fe819aef93c2e820039b92337b61b85d0248194"
+    },
+    "fixAB": {
+      "path": "models/build-plan24r2-acc-AB/lisflood",
+      "sha256": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b"
+    }
+  },
+  "patches": {
+    "p0001": {
+      "sha256": "8eda5ea680e9c7135f063817faf754c48ac5b2b3416ef9da474f60c8bf7828c2",
+      "files": [
+        "source/cuda/cuda_solver.templates.cu"
+      ],
+      "memset_dt_field": [
+        12
+      ]
+    },
+    "p0002": {
+      "sha256": "9a32f7ea03b0bf09e484f1234fbe9ccb197fee2342cf61ecdc31fb96d4c723e8",
+      "files": [
+        "source/cuda/cuda_boundary.cu"
+      ],
+      "limiter_coeff": [
+        36
+      ],
+      "face_set_x": [
+        105
+      ],
+      "face_set_y": [
+        138
+      ],
+      "max_refine": [
+        "+#define P24R2_MAX_REFINE 4096"
+      ],
+      "stream_sync": [
+        283
+      ],
+      "removed_WDweight": [
+        184,
+        215,
+        216,
+        217,
+        218,
+        219
+      ]
+    },
+    "applies_in_sequence": true
+  },
+  "source": {
+    "prod_cuda_boundary": {
+      "path": "models/lisflood-fp-8.3/source/cuda/cuda_boundary.cu",
+      "sha256": "623f028bc40e8e8880b9274ee109d93d13837764187d819527acbec83ef2d6eb",
+      "update_H": [
+        219
+      ],
+      "WDweight": [
+        251
+      ],
+      "local_scale": {
+        "if (qxptr0 < C(0.0)) qxptr0 *= WDweight;": 252,
+        "if (qyptr1 > C(0.0)) qyptr1 *= WDweight;": 255
+      },
+      "clip": [
+        261
+      ]
+    },
+    "prod_util_drycheck": {
+      "path": "models/lisflood-fp-8.3/source/util.cpp",
+      "sha256": "cadcbc9ae4502b39d819fe69cde7f7a049c40e11ba36d6a89e92e6d587cc2599",
+      "DryCheck": [
+        17
+      ],
+      "WDweight": [
+        47
+      ]
+    },
+    "prod_dt_field": {
+      "path": "models/lisflood-fp-8.3/source/cuda/cuda_solver.templates.cu",
+      "sha256": "8791663c0e94b37fad70894313de43ec1481cdfcba01595d881722ba809c505f",
+      "alloc": [
+        68
+      ],
+      "memset_zero": [],
+      "kernel": "cuda/acc/cuda_acc_solver.cu::update_dt_per_element"
+    },
+    "fix_patches": {
+      "p0001": {
+        "sha256": "8eda5ea680e9c7135f063817faf754c48ac5b2b3416ef9da474f60c8bf7828c2",
+        "files": [
+          "source/cuda/cuda_solver.templates.cu"
+        ],
+        "memset_dt_field": [
+          12
+        ]
+      },
+      "p0002": {
+        "sha256": "9a32f7ea03b0bf09e484f1234fbe9ccb197fee2342cf61ecdc31fb96d4c723e8",
+        "files": [
+          "source/cuda/cuda_boundary.cu"
+        ],
+        "limiter_coeff": [
+          36
+        ],
+        "face_set_x": [
+          105
+        ],
+        "face_set_y": [
+          138
+        ],
+        "max_refine": [
+          "+#define P24R2_MAX_REFINE 4096"
+        ],
+        "stream_sync": [
+          283
+        ],
+        "removed_WDweight": [
+          184,
+          215,
+          216,
+          217,
+          218,
+          219
+        ]
+      },
+      "applies_in_sequence": true
+    },
+    "base_tree_equals_prod_source": {
+      "cuda/cuda_boundary.cu": true,
+      "cuda/cuda_solver.templates.cu": true,
+      "util.cpp": true,
+      "cuda/acc/cuda_acc_solver.cu": true
+    },
+    "patches": {
+      "0001-acc-zero-init-dt-field.patch": "8eda5ea680e9c7135f063817faf754c48ac5b2b3416ef9da474f60c8bf7828c2",
+      "0002-acc-face-unique-drycheck-limiter.patch": "9a32f7ea03b0bf09e484f1234fbe9ccb197fee2342cf61ecdc31fb96d4c723e8"
+    },
+    "binaries": {
+      "models/lisflood-fp-8.3/build/lisflood": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "models/lisflood-fp-8.3/build-cpu/lisflood": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+      "models/build-plan23-cuda-acc-audit/lisflood": "7290c6cd73fefe0b21e5cb6836140cddf069eaec379cbad614a9d87035f69a16",
+      "models/build-plan24r2-acc-A/lisflood": "4e7bafabbab80447244085424fe819aef93c2e820039b92337b61b85d0248194",
+      "models/build-plan24r2-acc-AB/lisflood": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b"
+    }
+  },
+  "commands": [
+    "bash scripts/plan24_r2/24r2_01_build_solver_fixes.sh            # rc=0（隔离树 models/lisflood-fp-8.3-p24r2，生产二进制未动）",
+    "bash scripts/plan24_r2/24r2_01_sanitizer_env.sh                 # rc=0（compute-sanitizer 2025.2.1.0 私有目录）",
+    ".venv/bin/python scripts/plan24_r2/24r2_01_kernel_audit.py      # rc=0",
+    ".venv/bin/python -m pytest tests/plan24_r2 -q -k kernel        # 见报告第 6 项"
+  ],
+  "outputs": {
+    "drywet_cases": "reports/plan24_r2/P24R2_01_drywet_cases.csv",
+    "kernel_matrix": "reports/plan24_r2/P24R2_01_kernel_matrix.csv",
+    "cpu_gpu_compare": "reports/plan24_r2/P24R2_01_cpu_gpu_compare.csv",
+    "sanitizer_summary": "reports/plan24_r2/P24R2_01_sanitizer_summary.csv",
+    "sanitizer_logs": "reports/plan24_r2/P24R2_01_sanitizer/*.log",
+    "run_dirs": "runs/plan24_r2/P24R2_01_DRYWET/<case>/<variant>/（不入库；逐变体输出哈希见 runmeta）",
+    "e2_6h": "runs/plan24_r2/P24R2_01_E2_6H/{gpu_prod,gpu_fixAB}（不入库）"
+  },
+  "checks": {
+    "no_nan_inf": {
+      "pass_": true,
+      "criterion": "全部算例 × 全部二进制：快照 NaN=0、Inf=0"
+    },
+    "no_negative_depth": {
+      "pass_": true,
+      "criterion": "全部算例：快照负水深=0（裁剪属于既有格式步骤，裁剪体积另列 audit_V_negative_clip_correction）"
+    },
+    "closed_domain_conservation": {
+      "prod": {
+        "pass_": false,
+        "failed": [
+          "N1_drywet_interior",
+          "N2_block_edge",
+          "N3_domain_boundary",
+          "N4_wetwet_drydry",
+          "N4b_wetwet_thresh0",
+          "N5_chain_block_edge",
+          "N6_checkerboard",
+          "M04-B",
+          "M04-C"
+        ]
+      },
+      "fixAB": {
+        "pass_": true,
+        "failed": []
+      },
+      "cpu": {
+        "pass_": true,
+        "failed": []
+      },
+      "criterion": "闭域（无 NoData、dry-check 开）：求解器逐 massint 自报 Vol 的 |V(t)−V0(start.wd)−累计降雨| ≤ max(1e-3 m³, 1e-4·V)（float32 统计噪声）；降雨算例改为 |偏差−CPU 偏差| ≤ 同一容差；快照外部复算列仅作对照。开域/NoData/drycheckoff 记 N/A"
+    },
+    "shared_face_flux": {
+      "prod_mismatch_m3": {
+        "N1_drywet_interior": 87307.3797084,
+        "N2_block_edge": 87306.6422088,
+        "N3_domain_boundary": 143693.519356,
+        "N4_wetwet_drydry": 52512.2355239,
+        "N4b_wetwet_thresh0": 52511.6170393,
+        "N5_chain_block_edge": 149763.227322,
+        "N6_checkerboard": 3106.80899039,
+        "N8_rain_on_dry": 0,
+        "M01-A": 0,
+        "M02-A": 0,
+        "M02-C": 0,
+        "M04-B": 112320.395859,
+        "M04-C": 112320.395859
+      },
+      "prod_drycheck_delta_m3": {
+        "N1_drywet_interior": 150054.318247,
+        "N2_block_edge": 150053.001542,
+        "N3_domain_boundary": 327789.630143,
+        "N4_wetwet_drydry": 198702.641602,
+        "N4b_wetwet_thresh0": 198702.016602,
+        "N5_chain_block_edge": 289874.362373,
+        "N6_checkerboard": 14381.4013062,
+        "N8_rain_on_dry": 0,
+        "M01-A": 0,
+        "M02-A": 0,
+        "M02-C": 0,
+        "M04-B": 217407.022548,
+        "M04-C": 217407.022548
+      },
+      "nodata_cases_mismatch_m3": {
+        "M01-B": 0,
+        "M01-C": 15.1049473413,
+        "M05-A": 0.380776436539,
+        "M05-B": 0.556104383295
+      },
+      "criterion": "PLAN23 audit 二进制：V_internal_face_mismatch 与 V_drycheck_delta 应为 0（生产二进制在薄水膜算例非零=R02 复现）"
+    },
+    "fixA_bitwise_identical_to_prod": {
+      "pass_": true,
+      "criterion": "补丁 0001 数值中性：全部算例快照与生产逐位一致"
+    },
+    "cpu_gpu_regression_vs_plan23": {
+      "pass_": true,
+      "cases": {
+        "M01-A": {
+          "p24r2": 2.0000000000131024e-05,
+          "plan23": 2.0000000000131024e-05,
+          "reproduced": true
+        },
+        "M01-B": {
+          "p24r2": 980.65185,
+          "plan23": 980.65185,
+          "reproduced": true
+        },
+        "M01-C": {
+          "p24r2": 0.42376,
+          "plan23": 0.42376,
+          "reproduced": true
+        },
+        "M02-A": {
+          "p24r2": 0.0,
+          "plan23": 0.0,
+          "reproduced": true
+        },
+        "M02-C": {
+          "p24r2": 0.0,
+          "plan23": 0.0,
+          "reproduced": true
+        },
+        "M03-A": {
+          "p24r2": 1.0000000000065512e-05,
+          "plan23": 1.0000000000065512e-05,
+          "reproduced": true
+        },
+        "M03-C": {
+          "p24r2": 1.0000000000065512e-05,
+          "plan23": 1.0000000000065512e-05,
+          "reproduced": true
+        },
+        "M03-D": {
+          "p24r2": 0.00069,
+          "plan23": 0.00069,
+          "reproduced": true
+        },
+        "M04-A": {
+          "p24r2": 0.0,
+          "plan23": 0.0,
+          "reproduced": true
+        },
+        "M04-B": {
+          "p24r2": 2.87278,
+          "plan23": 2.87278,
+          "reproduced": true
+        },
+        "M04-C": {
+          "p24r2": 2.87046,
+          "plan23": 2.87046,
+          "reproduced": true
+        },
+        "M05-A": {
+          "p24r2": 3.13476,
+          "plan23": 3.13476,
+          "reproduced": true
+        },
+        "M05-B": {
+          "p24r2": 5.309880000000001,
+          "plan23": 5.309880000000001,
+          "reproduced": true
+        }
+      },
+      "criterion": "生产二进制 CPU/GPU 末快照 max|Δh| 与 PLAN23 P23-04 逐项一致（≤1e-5 m）"
+    },
+    "e2_6h": {
+      "prod_vs_cpu_max_abs_dh": 0.0002319999999995659,
+      "plan23_value": 0.0002319999999995659,
+      "reproduced": true,
+      "fixAB_vs_cpu_max_abs_dh": 0.0002319999999995659,
+      "fixAB_bitwise_identical_to_prod": true,
+      "cpu_reference_inputs_identical": true,
+      "runpar_identical_except_cuda": true
+    },
+    "sanitizer": {
+      "memcheck_synccheck_zero_errors": true,
+      "racecheck_zero_hazards": true,
+      "racecheck_scope": "仅共享内存；ACC 内核不使用共享内存 → 通过为空真，不构成全局内存竞争证明",
+      "initcheck_errors": {
+        "prod": 2,
+        "fixAB": 0
+      },
+      "initcheck_note": "生产：首步 update_dt_per_element 读未初始化 dt_field（湿格）；补丁 0001 后为 0"
+    },
+    "fixAB_cpu_gap": {
+      "pass_": true,
+      "cases": {
+        "N1_drywet_interior": {
+          "prod": 2.165662,
+          "fixAB": 1.0000000000001327e-06,
+          "ratio": 4.617525726545198e-07
+        },
+        "N2_block_edge": {
+          "prod": 1.680036,
+          "fixAB": 0.0,
+          "ratio": 0.0
+        },
+        "N3_domain_boundary": {
+          "prod": 4.337011,
+          "fixAB": 0.0,
+          "ratio": 0.0
+        },
+        "N4_wetwet_drydry": {
+          "prod": 1.0308339999999998,
+          "fixAB": 1.037156,
+          "ratio": 1.0061328982163957
+        },
+        "N4b_wetwet_thresh0": {
+          "prod": 1.0308339999999998,
+          "fixAB": 1.037156,
+          "ratio": 1.0061328982163957
+        },
+        "N5_chain_block_edge": {
+          "prod": 2.882329,
+          "fixAB": 0.0017539999999999986,
+          "ratio": 0.0006085356668166607
+        },
+        "N6_checkerboard": {
+          "prod": 0.026649,
+          "fixAB": 0.011662,
+          "ratio": 0.43761491988442347
+        },
+        "M01-A": {
+          "prod": 2.0000000000131024e-05,
+          "fixAB": 2.0000000000131024e-05,
+          "ratio": 1.0
+        },
+        "M03-A": {
+          "prod": 1.0000000000065512e-05,
+          "fixAB": 1.0000000000065512e-05,
+          "ratio": 1.0
+        },
+        "M03-C": {
+          "prod": 1.0000000000065512e-05,
+          "fixAB": 1.0000000000065512e-05,
+          "ratio": 1.0
+        },
+        "M03-D": {
+          "prod": 0.00069,
+          "fixAB": 0.00069,
+          "ratio": 1.0
+        },
+        "M04-B": {
+          "prod": 2.87278,
+          "fixAB": 0.00078,
+          "ratio": 0.0002715140038568912
+        },
+        "M04-C": {
+          "prod": 2.87046,
+          "fixAB": 0.0,
+          "ratio": 0.0
+        }
+      },
+      "excluded_nodata_cases": [
+        "M01-B",
+        "M01-C",
+        "M05-A",
+        "M05-B"
+      ],
+      "not_applicable": {
+        "N7_free_outlet/cpu_prod": {
+          "V_last": 6000.0,
+          "cpu_V_last": 6000.0,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "N7_free_outlet/gpu_prod": {
+          "V_last": 6000.0,
+          "cpu_V_last": 6000.0,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "N7_free_outlet/gpu_fixA": {
+          "V_last": 6000.0,
+          "cpu_V_last": 6000.0,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "N7_free_outlet/gpu_fixAB": {
+          "V_last": 6000.0,
+          "cpu_V_last": 6000.0,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "N7_free_outlet/gpu_audit": {
+          "V_last": 6000.0,
+          "cpu_V_last": 6000.0,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M01-B/cpu_prod": {
+          "V_last": 2520000.5,
+          "cpu_V_last": 2520000.5,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M01-B/gpu_prod": {
+          "V_last": 41742000.0,
+          "cpu_V_last": 2520000.5,
+          "end_volume_ratio_vs_cpu": 16.56428242772174
+        },
+        "M01-B/gpu_fixA": {
+          "V_last": 41742000.0,
+          "cpu_V_last": 2520000.5,
+          "end_volume_ratio_vs_cpu": 16.56428242772174
+        },
+        "M01-B/gpu_fixAB": {
+          "V_last": 2520000.0,
+          "cpu_V_last": 2520000.5,
+          "end_volume_ratio_vs_cpu": 0.9999998015873409
+        },
+        "M01-B/gpu_audit": {
+          "V_last": 41742000.0,
+          "cpu_V_last": 2520000.5,
+          "end_volume_ratio_vs_cpu": 16.56428242772174
+        },
+        "M01-C/cpu_prod": {
+          "V_last": 742895.0,
+          "cpu_V_last": 742895.0,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M01-C/gpu_prod": {
+          "V_last": 751180.0,
+          "cpu_V_last": 742895.0,
+          "end_volume_ratio_vs_cpu": 1.0111523162761897
+        },
+        "M01-C/gpu_fixA": {
+          "V_last": 751180.0,
+          "cpu_V_last": 742895.0,
+          "end_volume_ratio_vs_cpu": 1.0111523162761897
+        },
+        "M01-C/gpu_fixAB": {
+          "V_last": 750760.0,
+          "cpu_V_last": 742895.0,
+          "end_volume_ratio_vs_cpu": 1.0105869604722066
+        },
+        "M01-C/gpu_audit": {
+          "V_last": 751180.0,
+          "cpu_V_last": 742895.0,
+          "end_volume_ratio_vs_cpu": 1.0111523162761897
+        },
+        "M03-A/cpu_prod": {
+          "V_last": 194000.0156,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M03-A/gpu_prod": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-A/gpu_fixA": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-A/gpu_fixAB": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-A/gpu_audit": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-C/cpu_prod": {
+          "V_last": 194000.0156,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M03-C/gpu_prod": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-C/gpu_fixA": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-C/gpu_fixAB": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-C/gpu_audit": {
+          "V_last": 194000.0,
+          "cpu_V_last": 194000.0156,
+          "end_volume_ratio_vs_cpu": 0.9999999195876352
+        },
+        "M03-D/cpu_prod": {
+          "V_last": 22318.459,
+          "cpu_V_last": 22318.459,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M03-D/gpu_prod": {
+          "V_last": 22339.0,
+          "cpu_V_last": 22318.459,
+          "end_volume_ratio_vs_cpu": 1.0009203592416485
+        },
+        "M03-D/gpu_fixA": {
+          "V_last": 22339.0,
+          "cpu_V_last": 22318.459,
+          "end_volume_ratio_vs_cpu": 1.0009203592416485
+        },
+        "M03-D/gpu_fixAB": {
+          "V_last": 22339.0,
+          "cpu_V_last": 22318.459,
+          "end_volume_ratio_vs_cpu": 1.0009203592416485
+        },
+        "M03-D/gpu_audit": {
+          "V_last": 22339.0,
+          "cpu_V_last": 22318.459,
+          "end_volume_ratio_vs_cpu": 1.0009203592416485
+        },
+        "M04-A/cpu_prod": {
+          "V_last": 218307.0156,
+          "cpu_V_last": 218307.0156,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M04-A/gpu_prod": {
+          "V_last": 218310.0,
+          "cpu_V_last": 218307.0156,
+          "end_volume_ratio_vs_cpu": 1.0000136706554839
+        },
+        "M04-A/gpu_fixA": {
+          "V_last": 218310.0,
+          "cpu_V_last": 218307.0156,
+          "end_volume_ratio_vs_cpu": 1.0000136706554839
+        },
+        "M04-A/gpu_fixAB": {
+          "V_last": 218310.0,
+          "cpu_V_last": 218307.0156,
+          "end_volume_ratio_vs_cpu": 1.0000136706554839
+        },
+        "M04-A/gpu_audit": {
+          "V_last": 218310.0,
+          "cpu_V_last": 218307.0156,
+          "end_volume_ratio_vs_cpu": 1.0000136706554839
+        },
+        "M05-A/cpu_prod": {
+          "V_last": 1036000.0625,
+          "cpu_V_last": 1036000.0625,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M05-A/gpu_prod": {
+          "V_last": 2391900.0,
+          "cpu_V_last": 1036000.0625,
+          "end_volume_ratio_vs_cpu": 2.3087836444990564
+        },
+        "M05-A/gpu_fixA": {
+          "V_last": 2391900.0,
+          "cpu_V_last": 1036000.0625,
+          "end_volume_ratio_vs_cpu": 2.3087836444990564
+        },
+        "M05-A/gpu_fixAB": {
+          "V_last": 1036000.0,
+          "cpu_V_last": 1036000.0625,
+          "end_volume_ratio_vs_cpu": 0.9999999396718183
+        },
+        "M05-A/gpu_audit": {
+          "V_last": 2391900.0,
+          "cpu_V_last": 1036000.0625,
+          "end_volume_ratio_vs_cpu": 2.3087836444990564
+        },
+        "M05-B/cpu_prod": {
+          "V_last": 670508.625,
+          "cpu_V_last": 670508.625,
+          "end_volume_ratio_vs_cpu": 1.0
+        },
+        "M05-B/gpu_prod": {
+          "V_last": 737170.0,
+          "cpu_V_last": 670508.625,
+          "end_volume_ratio_vs_cpu": 1.0994191163461917
+        },
+        "M05-B/gpu_fixA": {
+          "V_last": 737170.0,
+          "cpu_V_last": 670508.625,
+          "end_volume_ratio_vs_cpu": 1.0994191163461917
+        },
+        "M05-B/gpu_fixAB": {
+          "V_last": 670640.0,
+          "cpu_V_last": 670508.625,
+          "end_volume_ratio_vs_cpu": 1.0001959333483592
+        },
+        "M05-B/gpu_audit": {
+          "V_last": 737170.0,
+          "cpu_V_last": 670508.625,
+          "end_volume_ratio_vs_cpu": 1.0994191163461917
+        }
+      },
+      "criterion": "无 NoData 且生产差异>0 的算例：|fixAB−CPU| ≤ 1.05·|prod−CPU|（逐算例）；NoData 算例另列"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "gpu_snapshot": [
+    {
+      "index": 0,
+      "uuid": "GPU-cac37e1c-6672-cf8d-e495-5ce7cdfcc978",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 67406,
+      "mem_total_mib": 73415,
+      "util_pct": 95,
+      "driver": "620.73.04"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-4786cfce-fa31-9f8d-096d-c93da8960772",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 65728,
+      "mem_total_mib": 73415,
+      "util_pct": 100,
+      "driver": "620.73.04"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 90,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-827f7463-1fab-f5f4-e5be-fd41d68d56b6",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 90,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    }
+  ],
+  "git": {
+    "branch": "plan24-r2",
+    "head": "cfa5a1cfab5cae4b0e042a715f210934cc57805a",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "cfa5a1c (HEAD -> plan24-r2) PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本\na61a244 (origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1\ne47a426 (origin/plan24-r1, plan24-r1) PLAN24 R1: 水文观测算子、GF-3 水体掩膜与河曲拓扑诊断（P24R1-00~14）及 PLAN24 前置审计\n1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs\nfcc72da PLAN23: audit v2 full fields, gap decomposition, FV1 synthetic benchmarks, efficiency, manifests, tests\n853da28 PLAN23: 更新最终测试输出（49 passed）\nc9814fb PLAN23: 报告状态行与 §18 模板对照索引",
+    "status_short": "## plan24-r2...origin/master [领先 2]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? manifests/plan24_r2/P24R2_01_kernel_audit_result.json\n?? manifests/plan24_r2/P24R2_01_kernel_manifest.json\n?? reports/plan24_r2/P24R2_01_cpu_gpu_compare.csv\n?? reports/plan24_r2/P24R2_01_cuda_kernel_audit.md\n?? reports/plan24_r2/P24R2_01_drywet_cases.csv\n?? reports/plan24_r2/P24R2_01_drywet_matrix.csv\n?? reports/plan24_r2/P24R2_01_kernel_matrix.csv\n?? reports/plan24_r2/P24R2_01_sanitizer/\n?? reports/plan24_r2/P24R2_01_sanitizer_summary.csv\n?? runs/plan24_r2/\n?? scripts/plan24_r2/24r2_01_kernel_audit.py\n?? src/lfp/plan24_r2/hoo_extract.py\n?? src/lfp/plan24_r2/pipeline.py\n?? tests/plan24_r2/"
+  }
+}

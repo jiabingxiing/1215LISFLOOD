@@ -1,0 +1,11 @@
+{
+  "variant": "gpu_prod",
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "returncode": 0,
+  "wall_s": 1.0,
+  "CUDA_VISIBLE_DEVICES": "2",
+  "PLAN23_AUDIT_DIR": null,
+  "OMP_NUM_THREADS": null,
+  "run_par_sha256": "100d11bb5e2d2bd170e019c357971382fd8437ea5170973121389de5f9c87068"
+}

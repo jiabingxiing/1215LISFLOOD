@@ -1,0 +1,9 @@
+binary,binary_sha256,tool,sanitizer_rc,summary,n_error_lines,first_error,error_kinds,app_completed,wall_s,log
+prod,e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16,memcheck,0,ERROR SUMMARY: 0 errors,0,,,True,1.3,reports/plan24_r2/P24R2_01_sanitizer/prod_memcheck.log
+prod,e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16,racecheck,0,"RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",0,,,True,29.4,reports/plan24_r2/P24R2_01_sanitizer/prod_racecheck.log
+prod,e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16,initcheck,0,ERROR SUMMARY: 2 errors,2,Uninitialized __global__ memory read of size 4 bytes,Uninitialized __global__ memory read,True,1.6,reports/plan24_r2/P24R2_01_sanitizer/prod_initcheck.log
+prod,e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16,synccheck,0,ERROR SUMMARY: 0 errors,0,,,True,1.2,reports/plan24_r2/P24R2_01_sanitizer/prod_synccheck.log
+fixAB,f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b,memcheck,0,ERROR SUMMARY: 0 errors,0,,,True,1.3,reports/plan24_r2/P24R2_01_sanitizer/fixAB_memcheck.log
+fixAB,f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b,racecheck,0,"RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",0,,,True,43.0,reports/plan24_r2/P24R2_01_sanitizer/fixAB_racecheck.log
+fixAB,f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b,initcheck,0,ERROR SUMMARY: 0 errors,0,,,True,1.2,reports/plan24_r2/P24R2_01_sanitizer/fixAB_initcheck.log
+fixAB,f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b,synccheck,0,ERROR SUMMARY: 0 errors,0,,,True,1.3,reports/plan24_r2/P24R2_01_sanitizer/fixAB_synccheck.log

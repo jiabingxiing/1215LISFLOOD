@@ -1,0 +1,12 @@
+========= COMPUTE-SANITIZER
+***************************
+ LISFLOOD-FP 8.3
+CUDA supported
+Rectangular channels only.
+_CALCULATE_Q_MODE 1.
+***************************
+
+Using ascii raster output
+loop time 41.000000
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+

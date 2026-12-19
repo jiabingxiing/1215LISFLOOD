@@ -1,0 +1,11 @@
+{
+  "variant": "gpu_fixAB",
+  "binary": "models/build-plan24r2-acc-AB/lisflood",
+  "binary_sha256": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b",
+  "returncode": 0,
+  "wall_s": 1.04,
+  "CUDA_VISIBLE_DEVICES": "2",
+  "PLAN23_AUDIT_DIR": null,
+  "OMP_NUM_THREADS": null,
+  "run_par_sha256": "100d11bb5e2d2bd170e019c357971382fd8437ea5170973121389de5f9c87068"
+}

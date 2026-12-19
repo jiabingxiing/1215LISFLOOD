@@ -1,0 +1,18 @@
+# P24R2-01 synthetic dry/wet adjacency case
+DEMfile	dem.dem
+resroot	res
+dirroot	.
+initial_tstep	20
+cfl	0.7
+massint	10
+nodata_elevation	-9999.0
+drain_nodata
+acceleration
+cuda
+ascii_out
+output_precision	6
+sim_time	600
+saveint	300
+maxint	600
+startfile	start.wd
+depththresh	1e-3

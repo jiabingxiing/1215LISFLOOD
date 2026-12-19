@@ -1,0 +1,11 @@
+{
+  "variant": "cpu_prod",
+  "binary": "models/lisflood-fp-8.3/build-cpu/lisflood",
+  "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+  "returncode": 0,
+  "wall_s": 0.04,
+  "CUDA_VISIBLE_DEVICES": null,
+  "PLAN23_AUDIT_DIR": null,
+  "OMP_NUM_THREADS": "16",
+  "run_par_sha256": "14e2b24c7b334ae4c812971dc9b48ee7cca68d934df412ebd046b61639529b72"
+}

@@ -1,0 +1,36 @@
+========= COMPUTE-SANITIZER
+========= Uninitialized __global__ memory read of size 4 bytes
+=========     at lis::cuda::acc::update_dt_per_element(float *, lis::cuda::acc::Flow)+0x280 in cuda_acc_solver.cu:121
+=========     by thread (8,8,0) in block (0,0,0)
+=========     Address 0x1001c811260
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x44261a] in libcuda.so.1
+=========         Host Frame: __cudart798 [0x122a9a] in lisflood
+=========         Host Frame: cudaLaunchKernel [0x17e99a] in lisflood
+=========         Host Frame: lis::cuda::acc::Solver::update_dt_per_element(float*) const [0x63f56] in lisflood
+=========         Host Frame: lis::cuda::acc::Simulation::run(Fnames&, States&, Pars&, Solver&, int) [0x5d157] in lisflood
+=========         Host Frame: main [0x1f501] in lisflood
+========= 
+========= Uninitialized __global__ memory read of size 4 bytes
+=========     at lis::cuda::acc::update_dt_per_element(float *, lis::cuda::acc::Flow)+0x280 in cuda_acc_solver.cu:121
+=========     by thread (9,9,0) in block (0,0,0)
+=========     Address 0x1001c8112ec
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x44261a] in libcuda.so.1
+=========         Host Frame: __cudart798 [0x122a9a] in lisflood
+=========         Host Frame: cudaLaunchKernel [0x17e99a] in lisflood
+=========         Host Frame: lis::cuda::acc::Solver::update_dt_per_element(float*) const [0x63f56] in lisflood
+=========         Host Frame: lis::cuda::acc::Simulation::run(Fnames&, States&, Pars&, Solver&, int) [0x5d157] in lisflood
+=========         Host Frame: main [0x1f501] in lisflood
+========= 
+***************************
+ LISFLOOD-FP 8.3
+CUDA supported
+Rectangular channels only.
+_CALCULATE_Q_MODE 1.
+***************************
+
+Using ascii raster output
+loop time 1.000000
+========= ERROR SUMMARY: 2 errors
+
