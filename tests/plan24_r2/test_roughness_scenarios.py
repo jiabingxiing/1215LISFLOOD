@@ -42,7 +42,8 @@ def test_n_prior_table_complete():
     df = pd.read_csv(C.REP / "n_prior.csv")
     assert {"forest", "crop", "built", "bare", "water"} <= set(df.unified)
     assert (df.n_low > 0).all() and (df.n_high >= df.n_mid).all() and (df.n_mid >= df.n_low).all()
-    assert df.source.str.contains("PLAN").all()          # 每个值有来源，非率定
+    assert df.source.str.contains("PLAN|ADR").all()          # 每个值有 PLAN/ADR 来源引用
+    assert df.source.str.contains("§|同 wetland").all()      # 或显式同源说明
     assert set(df.confidence) <= {"high", "medium", "low"}
 
 
@@ -92,5 +93,5 @@ def test_report_and_diff_figure():
     _skip_unless(C.REP / "P24R2_09_roughness_scenarios.md")
     txt = (C.REP / "P24R2_09_roughness_scenarios.md").read_text(encoding="utf-8")
     assert "`PASS`" in txt and "R3 已生成" in txt
-    assert "不填补" in txt and "禁止设为 Bare/Water" in txt
+    assert "保持 R0 原值" in txt and "禁止设为 Bare/Water" in txt
     assert (C.ROOT / "figures/plan24_r2/P24R2_09_roughness_diff.png").exists()

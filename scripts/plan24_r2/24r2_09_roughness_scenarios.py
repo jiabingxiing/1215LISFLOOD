@@ -49,10 +49,10 @@ N_PRIOR_ROWS = [
     ("crop", 0.035, 0.050, 0.050, "PLAN §10.1 0.035–0.050 上界", "耕地/农田", "生长季", "50 m 格等效", "medium", ""),
     ("built", 0.100, 0.150, 0.150, "PLAN §10.1 0.100–0.150 上界（ADR-0005 障碍近似）", "建成区/人工地表", "全年", "50 m 格等效", "medium", ""),
     ("bare", 0.025, 0.025, 0.035, "PLAN §10.1 0.025–0.035 下界", "裸地/稀疏覆盖", "全年", "50 m 格等效", "medium", ""),
-    ("wetland", 0.040, 0.070, 0.080, "PLAN §10.1 wetland 0.070；区间取 0.040–0.080", "湿地/洪泛植被（CLCD Wetland）", "生长季", "50 m 格等效", "low", "区间端点为经验扩展，需人工核验"),
+    ("wetland", 0.040, 0.070, 0.080, "PLAN §10.1 wetland 0.070；区间 0.040–0.080 为 PLAN 区间外经验扩展（ADR-0005 精神）", "湿地/洪泛植被（CLCD Wetland）", "生长季", "50 m 格等效", "low", "区间端点为经验扩展，需人工核验"),
     ("snow", 0.030, 0.030, 0.030, "PLAN §10.1 0.030；AOI 内不存在", "雪/冰", "—", "—", "low", "域内未出现（WP07 raw_hist=0）"),
-    ("flooded_veg", 0.040, 0.070, 0.080, "同 wetland（语义最近；Esri 单列）", "洪泛植被（Esri Flooded vegetation）", "生长季", "50 m 格等效", "low", "Esri 语义需人工核验（WP06/07）"),
-    ("rangeland", 0.035, 0.050, 0.060, "CLCD 无对应类；按 grass–shrub 之间取值", "灌草混合地（Esri Rangeland）", "生长季", "50 m 格等效", "low", "Esri 语义需人工核验"),
+    ("flooded_veg", 0.040, 0.070, 0.080, "PLAN §10.1 wetland 0.070 同源（语义最近；Esri 单列）", "洪泛植被（Esri Flooded vegetation）", "生长季", "50 m 格等效", "low", "Esri 语义需人工核验（WP06/07）"),
+    ("rangeland", 0.035, 0.050, 0.060, "PLAN §10.1 grass 0.040–0.060 与 crop 0.035–0.050 区间内取值（CLCD 无对应类）", "灌草混合地（Esri Rangeland）", "生长季", "50 m 格等效", "low", "Esri 语义需人工核验"),
 ]
 N_LUT = {r[0]: (r[1], r[2], r[3]) for r in N_PRIOR_ROWS}
 # 融合语义置信度（WP07 crosswalk；高=1.0 中=0.7 低=0.4）
@@ -79,7 +79,7 @@ def write_man(path: Path, arr: np.ndarray, hdr: dict) -> None:
          f"cellsize      {hdr['cellsize']:.3f}\nNODATA_value  {nodata:.3f}\n")
     with open(path, "w") as f:
         f.write(h)
-        np.savetxt(f, arr[::-1], fmt="%.3f")
+        np.savetxt(f, arr, fmt="%.3f")   # 项目约定：内存 row0 = 文件第一数据行（北端）；不翻转
 
 
 def bands_of(path: Path) -> dict[str, np.ndarray]:

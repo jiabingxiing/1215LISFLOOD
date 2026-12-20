@@ -1,6 +1,6 @@
 {
   "wp": "P24R2-09",
-  "created_utc": "2026-12-20T05:33:42+00:00",
+  "created_utc": "2026-12-20T05:37:31+00:00",
   "registry": "P24R2-10 固定几何 = C0（geometry_freeze.json）；唯一允许变化文件 = manning.asc",
   "r0_source": "runs/E2/50m-s11best-imerg/manning.asc（逐位复用）",
   "r0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
@@ -82,15 +82,15 @@
   },
   "outputs": {
     "R2_ESRI_n.asc": {
-      "sha256": "820df95b1f9f5258cd52238650f2eefb18f610dea6d6f3781a71c69a4edcbece",
+      "sha256": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
       "size_mb": 9.58
     },
     "R3_FUSION_n.asc": {
-      "sha256": "6a5b4a97652bb8bc722d19c091f6e39e26547c1dc26ccd206e750c7cf303d36b",
+      "sha256": "9b89e1e1c92325c8d46cbccc30572c51a4ee2b66aaab45aabd836479745eff52",
       "size_mb": 9.58
     },
     "R1_CLCD_n.asc": {
-      "sha256": "69eecab00c2f225e7dea26fc257ad9b9f2a232027fc8f66f52983f847bf90669",
+      "sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
       "size_mb": 9.58
     },
     "R0_n.asc": {
@@ -98,7 +98,7 @@
       "size_mb": 9.58
     }
   },
-  "script_sha256": "0931c298a60f4a6f0a017291852ef86340888abffce3914288bc4e7237988bac",
+  "script_sha256": "e87939935c94c08fe1e87185eb7fefd56c19316912699e1d8ad71ac64ce55b06",
   "software": {
     "python": "3.12.3",
     "platform": "linux",
@@ -120,14 +120,14 @@
   },
   "git": {
     "branch": "plan24-r2",
-    "head": "f89045458de46a2afd608011fb63a2f15e182ada",
+    "head": "75d2bcd0a0e1715b87c5badf450869845cddb557",
     "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
     "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
     "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
     "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
     "r1_is_ancestor_of_head": true,
-    "log": "f890454 (HEAD -> plan24-r2) PLAN24 R2: 更新 STATUS 与决策日志（P24R2-08）\n5c02ca1 PLAN24 R2 P24R2-08: ACC 摩阻审计（compute_q.cu 面平均 0.5(n0+n1)、LoadManningsn、non_uniform_n）+ 6 场景×3 公式微基准（10m 真值 vs 50m 聚合，3600s GPU 实跑）——经验最优 PAR=rms/SER=harmonic（与稳态理论偏差如实报告），主方法=harmonic+对照=rms 组成不确定性包络；8 项单元测试\n28a86ac PLAN24 R2 P24R2-07: 统一分类 crosswalk + 50 m 面积分数（对齐 10 m 子格 5×5 精确计数，守恒 ≤1.2e-7；CLCD valid 1.0/Esri 云 8.3e-5；两源主类一致率 73.5%；主槽保护叠加）\nae2c72f PLAN24 R2 P24R2-06: 修正 JSON int 键字符串化的测试断言\n8bf6a28 PLAN24 R2 P24R2-06: CLCD/Esri 本地数据审计——递归清单+SHA-256+zip 完整性、逐图幅元数据（跨 UTM 带按真实 CRS 判定域覆盖，仅 48Q 全含）、CLCD 分类表(OBSERVED)/Esri 语义(INFERRED)/许可 UNKNOWN、静态代理声明\n555f1c5 PLAN24 R2 P24R2-05: 几何决策与冻结——保留 C0（规则1/2/5 命中，拒绝 C2/C2a），geometry_freeze.json、Pareto 表与 6 项回归测试\nd30f0d8 PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试\nee90e6e PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试",
-    "status_short": "## plan24-r2...origin/master [领先 10]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? data/derived/plan24_r2/roughness/\n?? figures/plan24_r2/P24R2_09_roughness_diff.png\n?? manifests/plan24_r2/P24R2_09_roughness_manifest.json\n?? reports/plan24_r2/P24R2_09_roughness_scenarios.md\n?? reports/plan24_r2/n_prior.csv\n?? runs/plan24_r2/P24R2_08_microbenchmark/\n?? scripts/plan24_r2/24r2_09_roughness_scenarios.py"
+    "log": "75d2bcd (HEAD -> plan24-r2) PLAN24 R2 P24R2-09: R0 逐位复用+R1/R2/R3 土地覆盖糙率场（harmonic 部分覆盖正确式 n=Σwf/Σ(wf/n)，主槽保护、无效覆盖保持原值不填补、n 先验 PLAN§10.1+ADR-0005、R3 语义融合预注册条件触发）\nf890454 PLAN24 R2: 更新 STATUS 与决策日志（P24R2-08）\n5c02ca1 PLAN24 R2 P24R2-08: ACC 摩阻审计（compute_q.cu 面平均 0.5(n0+n1)、LoadManningsn、non_uniform_n）+ 6 场景×3 公式微基准（10m 真值 vs 50m 聚合，3600s GPU 实跑）——经验最优 PAR=rms/SER=harmonic（与稳态理论偏差如实报告），主方法=harmonic+对照=rms 组成不确定性包络；8 项单元测试\n28a86ac PLAN24 R2 P24R2-07: 统一分类 crosswalk + 50 m 面积分数（对齐 10 m 子格 5×5 精确计数，守恒 ≤1.2e-7；CLCD valid 1.0/Esri 云 8.3e-5；两源主类一致率 73.5%；主槽保护叠加）\nae2c72f PLAN24 R2 P24R2-06: 修正 JSON int 键字符串化的测试断言\n8bf6a28 PLAN24 R2 P24R2-06: CLCD/Esri 本地数据审计——递归清单+SHA-256+zip 完整性、逐图幅元数据（跨 UTM 带按真实 CRS 判定域覆盖，仅 48Q 全含）、CLCD 分类表(OBSERVED)/Esri 语义(INFERRED)/许可 UNKNOWN、静态代理声明\n555f1c5 PLAN24 R2 P24R2-05: 几何决策与冻结——保留 C0（规则1/2/5 命中，拒绝 C2/C2a），geometry_freeze.json、Pareto 表与 6 项回归测试\nd30f0d8 PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试",
+    "status_short": "## plan24-r2...origin/master [领先 11]\n M manifests/plan24_r2/P24R2_09_roughness_manifest.json\n M reports/plan24_r2/n_prior.csv\n M scripts/plan24_r2/24r2_09_roughness_scenarios.py\n M tests/plan24_r2/test_roughness_scenarios.py\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? data/derived/plan24_r2/roughness/\n?? runs/plan24_r2/P24R2_08_microbenchmark/"
   },
-  "wall_s": 2.0
+  "wall_s": 2.2
 }
