@@ -1,0 +1,1287 @@
+{
+  "wp": "P24R2-06",
+  "created_utc": "2026-12-20T04:50:36+00:00",
+  "domain": {
+    "crs": "EPSG:32648",
+    "ncols": 1485,
+    "nrows": 1075,
+    "res": 50.0,
+    "xll": 695514.84,
+    "yll": 2431397.62,
+    "xur": 769764.84,
+    "yur": 2485147.62
+  },
+  "provenance": {
+    "clcd": {
+      "files": [
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_classificationsystem.xlsx",
+          "file_name": "CLCD_classificationsystem.xlsx",
+          "suffix": ".xlsx",
+          "size_bytes": 9440,
+          "mtime_utc": "2026-12-18T23:37:45+00:00",
+          "sha256": "77072c4f35a0b43f6aeed119ad1c04956eca7d0982b61241910563f720b63e56",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert.tif",
+          "file_name": "CLCD_v01_2025_albert.tif",
+          "suffix": ".tif",
+          "size_bytes": 795945432,
+          "mtime_utc": "2026-12-19T00:48:56+00:00",
+          "sha256": "184427e7334c3ea3994582bd2bf1f84b304ca3bd3f7d7c68fb15347d1ae7ffa3",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_anhui.tif",
+          "file_name": "CLCD_v01_2025_albert_anhui.tif",
+          "suffix": ".tif",
+          "size_bytes": 14614439,
+          "mtime_utc": "2026-01-07T13:19:34+00:00",
+          "sha256": "2dcbb852b393e5a166eb0039f1eafc5eeee3385d0afae59d3a08681bfe626278",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_beijing.tif",
+          "file_name": "CLCD_v01_2025_albert_beijing.tif",
+          "suffix": ".tif",
+          "size_bytes": 2066737,
+          "mtime_utc": "2026-01-07T13:18:54+00:00",
+          "sha256": "c0b27c08ece0ef7ddf563d80237d579929b895b0ad7801106558bbb0a0a98ca2",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_chongqing.tif",
+          "file_name": "CLCD_v01_2025_albert_chongqing.tif",
+          "suffix": ".tif",
+          "size_bytes": 9754951,
+          "mtime_utc": "2026-01-07T13:19:06+00:00",
+          "sha256": "79a0d90517a1ae9d55f7917075ec2f985528a953aa6dd0447a5b595a59ea2726",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_fujian.tif",
+          "file_name": "CLCD_v01_2025_albert_fujian.tif",
+          "suffix": ".tif",
+          "size_bytes": 10377915,
+          "mtime_utc": "2026-01-07T13:19:14+00:00",
+          "sha256": "d1d15baa108c25d17837e05ee6ac16924b9618380f3301bdd6cb93517a992136",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_ganshu.tif",
+          "file_name": "CLCD_v01_2025_albert_ganshu.tif",
+          "suffix": ".tif",
+          "size_bytes": 39244496,
+          "mtime_utc": "2026-01-07T13:19:24+00:00",
+          "sha256": "6bac47c38598b8b59aea6ba84b75d55d3ea02a8d30b52b4e262d5da30cc58f7b",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_guangxi.tif",
+          "file_name": "CLCD_v01_2025_albert_guangxi.tif",
+          "suffix": ".tif",
+          "size_bytes": 24330464,
+          "mtime_utc": "2026-01-07T13:19:40+00:00",
+          "sha256": "b645dbe5b1f5d192e321e17da0715d0fafe833a09609b44b253415a5fae02c29",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_guangzhou.tif",
+          "file_name": "CLCD_v01_2025_albert_guangzhou.tif",
+          "suffix": ".tif",
+          "size_bytes": 19792794,
+          "mtime_utc": "2026-01-07T13:19:52+00:00",
+          "sha256": "69355a103db3205a1cccbe5ab8a8d002215132113d5aefa5aff36afbfb1c8a07",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_guizhou.tif",
+          "file_name": "CLCD_v01_2025_albert_guizhou.tif",
+          "suffix": ".tif",
+          "size_bytes": 24907767,
+          "mtime_utc": "2026-01-07T13:19:12+00:00",
+          "sha256": "7423a6aed910a0cef20abb016f3d7d8d800d04e037b646a13c36b73ddca12eb5",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_hainan.tif",
+          "file_name": "CLCD_v01_2025_albert_hainan.tif",
+          "suffix": ".tif",
+          "size_bytes": 3717814,
+          "mtime_utc": "2026-01-07T13:19:14+00:00",
+          "sha256": "cea9d785d4aa6905bcb450d5a8164e71f3ca45d3d7c0783e99dc3b51dcb1703b",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_hebei.tif",
+          "file_name": "CLCD_v01_2025_albert_hebei.tif",
+          "suffix": ".tif",
+          "size_bytes": 26227845,
+          "mtime_utc": "2026-01-07T13:19:28+00:00",
+          "sha256": "8116c692aef11d795e05bd25e048e153df8d31362a34b1a524c30f93603ca91e",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_heilongjiang.tif",
+          "file_name": "CLCD_v01_2025_albert_heilongjiang.tif",
+          "suffix": ".tif",
+          "size_bytes": 35295654,
+          "mtime_utc": "2026-01-07T13:19:26+00:00",
+          "sha256": "a2f0d8cd0be42a62487f7ca6132b9611908134da83777bb6cd6f5d339ffcaca9",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_henan.tif",
+          "file_name": "CLCD_v01_2025_albert_henan.tif",
+          "suffix": ".tif",
+          "size_bytes": 18430458,
+          "mtime_utc": "2026-01-07T13:19:36+00:00",
+          "sha256": "007fdcfca08698b665d4c6e82796888650683f3c0cf79f4a37e66bf7bc8fe82c",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_hongkong.tif",
+          "file_name": "CLCD_v01_2025_albert_hongkong.tif",
+          "suffix": ".tif",
+          "size_bytes": 191683,
+          "mtime_utc": "2026-01-07T13:19:36+00:00",
+          "sha256": "a44adf594ecf2149f082ad876ca363f5ee464ae8ebc64a1bdb90b5d57e575ad7",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_hubei.tif",
+          "file_name": "CLCD_v01_2025_albert_hubei.tif",
+          "suffix": ".tif",
+          "size_bytes": 18755851,
+          "mtime_utc": "2026-01-07T13:19:22+00:00",
+          "sha256": "cd001f2c684776ffaa30521d2d2c2feffde8cf084c6035232121e712fceb5dd5",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_hunan.tif",
+          "file_name": "CLCD_v01_2025_albert_hunan.tif",
+          "suffix": ".tif",
+          "size_bytes": 22392038,
+          "mtime_utc": "2026-01-07T13:19:34+00:00",
+          "sha256": "50b2317d0769329f9408cd3b303424755ea15bc5607d66345fa053dcc89601f1",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_jiangsu.tif",
+          "file_name": "CLCD_v01_2025_albert_jiangsu.tif",
+          "suffix": ".tif",
+          "size_bytes": 12466070,
+          "mtime_utc": "2026-01-07T13:19:42+00:00",
+          "sha256": "658799b293792bebdec7c29600d48f5443f8a3b5f987a774cdd5bd97cbc9eab3",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_jiangxi.tif",
+          "file_name": "CLCD_v01_2025_albert_jiangxi.tif",
+          "suffix": ".tif",
+          "size_bytes": 17824673,
+          "mtime_utc": "2026-01-07T13:19:22+00:00",
+          "sha256": "9d0fc691244ab14f265334cc3732e69dedb04742e368326847435898ce73b609",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_jining.tif",
+          "file_name": "CLCD_v01_2025_albert_jining.tif",
+          "suffix": ".tif",
+          "size_bytes": 18064440,
+          "mtime_utc": "2026-01-07T13:19:36+00:00",
+          "sha256": "606b35569395a10529e3cace560971cb948bcdb62cffdbe107dd8f82141db4ca",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_macao.tif",
+          "file_name": "CLCD_v01_2025_albert_macao.tif",
+          "suffix": ".tif",
+          "size_bytes": 7966,
+          "mtime_utc": "2026-01-07T13:19:36+00:00",
+          "sha256": "df20ab4c96fcb3d5f3023ba8066c86897c1268204d9e1a4b049a415c290c5185",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_neimeng.tif",
+          "file_name": "CLCD_v01_2025_albert_neimeng.tif",
+          "suffix": ".tif",
+          "size_bytes": 85888212,
+          "mtime_utc": "2026-01-07T13:20:26+00:00",
+          "sha256": "1d925893d1f1e0586eeb60132bdaa65ef1db4e667bfa01eb6be5f2b53aa7ec03",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_niaoning.tif",
+          "file_name": "CLCD_v01_2025_albert_niaoning.tif",
+          "suffix": ".tif",
+          "size_bytes": 19621306,
+          "mtime_utc": "2026-01-07T13:20:34+00:00",
+          "sha256": "84c36b97fa5401b89eed50a438dbbab1c4cc628e95a8d54d6a913bf6f56d3d06",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_ningxia.tif",
+          "file_name": "CLCD_v01_2025_albert_ningxia.tif",
+          "suffix": ".tif",
+          "size_bytes": 5680811,
+          "mtime_utc": "2026-01-07T13:20:38+00:00",
+          "sha256": "afa18598098ba4e39a4195807d6f4166b5f9c798910bb5ff93228a5f3b6bbf9c",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_qinghai.tif",
+          "file_name": "CLCD_v01_2025_albert_qinghai.tif",
+          "suffix": ".tif",
+          "size_bytes": 37716748,
+          "mtime_utc": "2026-01-07T13:19:50+00:00",
+          "sha256": "2f0953351f99e506812aeea9b39389040fa49bf64c9a9efafa391ada7f436f70",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_shaanxi.tif",
+          "file_name": "CLCD_v01_2025_albert_shaanxi.tif",
+          "suffix": ".tif",
+          "size_bytes": 23050773,
+          "mtime_utc": "2026-01-07T13:20:04+00:00",
+          "sha256": "f17935c511cd5519a6bf118ba8631f3a2ecf85b87e6a6769a7cbecc1423293f1",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_shandong.tif",
+          "file_name": "CLCD_v01_2025_albert_shandong.tif",
+          "suffix": ".tif",
+          "size_bytes": 20118021,
+          "mtime_utc": "2026-01-07T13:20:14+00:00",
+          "sha256": "968a462ed7ea06470d06d1b343563c993534a541981aaf8e0a13952740dfa247",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_shanghai.tif",
+          "file_name": "CLCD_v01_2025_albert_shanghai.tif",
+          "suffix": ".tif",
+          "size_bytes": 967246,
+          "mtime_utc": "2026-01-07T13:19:36+00:00",
+          "sha256": "26656cf6658743ffbad7ee70f3586613c08be0e6b093e20b78476c7f112a1beb",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_shanxi.tif",
+          "file_name": "CLCD_v01_2025_albert_shanxi.tif",
+          "suffix": ".tif",
+          "size_bytes": 24870164,
+          "mtime_utc": "2026-01-07T13:19:48+00:00",
+          "sha256": "a883b33b058a264325d49a65a9984fcbfe1ab5500fa1b75fd8969d61275c7b1b",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_sichuang.tif",
+          "file_name": "CLCD_v01_2025_albert_sichuang.tif",
+          "suffix": ".tif",
+          "size_bytes": 48840065,
+          "mtime_utc": "2026-01-07T13:20:12+00:00",
+          "sha256": "b358fde0f85f68b9f2fef0f911f39038f62aebd428daac57432926753f52ce96",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_taiwan.tif",
+          "file_name": "CLCD_v01_2025_albert_taiwan.tif",
+          "suffix": ".tif",
+          "size_bytes": 3344417,
+          "mtime_utc": "2026-01-07T13:19:40+00:00",
+          "sha256": "e05ea104c1738838b6bb527becfadf3b23e6fc94b84b30d64ef913cc976a028e",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_tianjin.tif",
+          "file_name": "CLCD_v01_2025_albert_tianjin.tif",
+          "suffix": ".tif",
+          "size_bytes": 1565408,
+          "mtime_utc": "2026-01-07T13:19:42+00:00",
+          "sha256": "e1ec07b28978f29dee25b714bc1639b340ded752aa77d3870733b3722428e767",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_xinjiang.tif",
+          "file_name": "CLCD_v01_2025_albert_xinjiang.tif",
+          "suffix": ".tif",
+          "size_bytes": 95156689,
+          "mtime_utc": "2026-01-07T13:20:34+00:00",
+          "sha256": "dc69688042598db86789a56e9ed9796dcf2e3010a0477bba9ff16933bed1281d",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_xizang.tif",
+          "file_name": "CLCD_v01_2025_albert_xizang.tif",
+          "suffix": ".tif",
+          "size_bytes": 73577289,
+          "mtime_utc": "2026-01-07T13:20:20+00:00",
+          "sha256": "27d0ebec89c7bc19c6859b8535d619a19c79527d3098bf5f2fa1fdae822f28ae",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_yunnan.tif",
+          "file_name": "CLCD_v01_2025_albert_yunnan.tif",
+          "suffix": ".tif",
+          "size_bytes": 49100249,
+          "mtime_utc": "2026-01-07T13:20:38+00:00",
+          "sha256": "e3c4c58fb2bdbdf2c24e583022c3f202e1f459cef1d1ea92d5eb7603a06b49e3",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_zhejiang.tif",
+          "file_name": "CLCD_v01_2025_albert_zhejiang.tif",
+          "suffix": ".tif",
+          "size_bytes": 10615544,
+          "mtime_utc": "2026-01-07T13:20:42+00:00",
+          "sha256": "45bf2a287b8125abe89309da76f4f92553a1fe0b9006283280661cfd4fc502fc",
+          "is_zip": false,
+          "zip_integrity": "",
+          "zip_n_entries": NaN
+        },
+        {
+          "source": "CLCD",
+          "relative_path": "CLCD_v01_2025_albert_province.zip",
+          "file_name": "CLCD_v01_2025_albert_province.zip",
+          "suffix": ".zip",
+          "size_bytes": 818581771,
+          "mtime_utc": "2026-12-19T00:54:16+00:00",
+          "sha256": "07f3d9856c1045e9e8418a3183fba809ae53ecb4f2308e40d0e6dcd3e6a5925e",
+          "is_zip": true,
+          "zip_integrity": "OK",
+          "zip_n_entries": 34.0
+        }
+      ],
+      "class_table": "CLCD_classificationsystem.xlsx（随附，本地 OBSERVED）",
+      "classes": {
+        "0": "NoData",
+        "1": "Cropland",
+        "2": "Forest",
+        "3": "Shrub",
+        "4": "Grassland",
+        "5": "Water",
+        "6": "Snow/Ice",
+        "7": "Barren",
+        "8": "Impervious",
+        "9": "Wetland"
+      },
+      "version": "v01（文件名）；无内嵌元数据 → 详细版本 UNKNOWN",
+      "year": "2025（文件名）；无内嵌元数据 → 实际观测年份 UNKNOWN",
+      "resolution_m": 30,
+      "license": "UNKNOWN（本地无许可文件；使用前须人工核对来源许可与再分发条款）"
+    },
+    "esri": {
+      "files": [
+        {
+          "source": "Esri",
+          "relative_path": "47Q_20250101-20251231.tif",
+          "file_name": "47Q_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 211845205,
+          "mtime_utc": "2026-12-19T00:05:11+00:00",
+          "sha256": "805f46accc0c76cfbc8a3508dca7356e045701a2903a9c659e406e59dbbc7028",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "47R_20250101-20251231.tif",
+          "file_name": "47R_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 200377819,
+          "mtime_utc": "2026-12-18T23:52:10+00:00",
+          "sha256": "b73cb82f5a1bbf2bcaeaea9b84107237573dfad6db2aafd8f6425ace4e0099f8",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "48Q_20250101-20251231.tif",
+          "file_name": "48Q_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 231968195,
+          "mtime_utc": "2026-12-19T00:07:19+00:00",
+          "sha256": "982077b89e6bc948176eaaca811150b21e6677055ab8b8796decf586ac53e2db",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "48R_20250101-20251231.tif",
+          "file_name": "48R_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 335345980,
+          "mtime_utc": "2026-12-19T00:15:04+00:00",
+          "sha256": "7a84debd7ef9b7324875386da5a16c2558371fb7329a810016451666fdc9973b",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "49Q_20250101-20251231.tif",
+          "file_name": "49Q_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 136217448,
+          "mtime_utc": "2026-12-18T23:59:54+00:00",
+          "sha256": "8188a102f7ab2d131b74f74c22da2b5f1a63a977132e696684abb4aa514bdc90",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "49R_20250101-20251231.tif",
+          "file_name": "49R_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 258137071,
+          "mtime_utc": "2026-12-19T00:10:17+00:00",
+          "sha256": "773bc1fc92b200d95adddfb2afbad07a098509204446af292f70ab6de050a1f9",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "50Q_20250101-20251231.tif",
+          "file_name": "50Q_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 47878998,
+          "mtime_utc": "2026-12-18T23:48:29+00:00",
+          "sha256": "7025aa94eb7dceea313a15b1bc400b5cf409cdd3e48c62dc60b1ade534a92c36",
+          "is_zip": false,
+          "zip_integrity": ""
+        },
+        {
+          "source": "Esri",
+          "relative_path": "50R_20250101-20251231.tif",
+          "file_name": "50R_20250101-20251231.tif",
+          "suffix": ".tif",
+          "size_bytes": 244006233,
+          "mtime_utc": "2026-12-19T00:09:34+00:00",
+          "sha256": "f2d9b0c700f90298a7a344da3fcedd2f1f4ea77492ad4ccb0e974014f099471e",
+          "is_zip": false,
+          "zip_integrity": ""
+        }
+      ],
+      "classes": {
+        "0": "NoData",
+        "1": "Water",
+        "2": "Trees",
+        "4": "Flooded vegetation",
+        "5": "Crops",
+        "7": "Built area",
+        "8": "Bare ground",
+        "9": "Snow/ice",
+        "10": "Clouds",
+        "11": "Rangeland"
+      },
+      "class_semantics_source": "公开产品文档（本地无 README/元数据；INFERRED，需人工核验）",
+      "year": "2025（文件名窗口 20250101-20251231）；无内嵌元数据 → UNKNOWN",
+      "license": "UNKNOWN（本地无许可文件；Esri/JSW 使用条款须人工核对）"
+    }
+  },
+  "raster_meta": {
+    "CLCD_full": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 161378,
+      "height": 135079,
+      "res_x": 30.0,
+      "res_y": 30.0,
+      "crs": "PROJCS[\"unknown\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",0],PARAMETER[\"longitude_of_center\",105],PARAMETER[\"standard_parallel_1\",25],PARAMETER[\"standard_parallel_2\",47],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "transform": [
+        -2629624.7830456714,
+        5924251.5596752735,
+        30.0,
+        -30.0
+      ],
+      "bounds": [
+        -2629624.7830456714,
+        1871881.5596752735,
+        2211715.2169543286,
+        5924251.5596752735
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          -2629624.7830456714,
+          1871881.5596752735,
+          2211715.2169543286,
+          5924251.5596752735
+        ],
+        "domain_box_src": [
+          197163.00589492542,
+          2282563.7298508286,
+          272468.1301244646,
+          2336419.271209281
+        ],
+        "corners_inside_all": true,
+        "corners_inside": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n_inside": 4
+      }
+    },
+    "CLCD_guangxi": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 25760,
+      "height": 20464,
+      "res_x": 30.0,
+      "res_y": 30.0,
+      "crs": "PROJCS[\"unknown\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",0],PARAMETER[\"longitude_of_center\",105],PARAMETER[\"standard_parallel_1\",25],PARAMETER[\"standard_parallel_2\",47],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "transform": [
+        -55962.43290887764,
+        2786294.5076030586,
+        30.0,
+        -30.0
+      ],
+      "bounds": [
+        -55962.43290887764,
+        2172374.5076030586,
+        716837.5670911224,
+        2786294.5076030586
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          -55962.43290887764,
+          2172374.5076030586,
+          716837.5670911224,
+          2786294.5076030586
+        ],
+        "domain_box_src": [
+          197163.00589492542,
+          2282563.7298508286,
+          272468.1301244646,
+          2336419.271209281
+        ],
+        "corners_inside_all": true,
+        "corners_inside": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n_inside": 4
+      }
+    }
+  },
+  "esri_raster_meta": {
+    "47Q_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 64218,
+      "height": 88853,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32647",
+      "transform": [
+        178910.0,
+        2657470.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        178910.0,
+        1768940.0,
+        821090.0,
+        2657470.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          178910.0,
+          1768940.0,
+          821090.0,
+          2657470.0
+        ],
+        "domain_box_src": [
+          1314630.2515146146,
+          2451335.7539811423,
+          1391602.2573095583,
+          2508478.220128661
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    },
+    "47R_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 61044,
+      "height": 89013,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32647",
+      "transform": [
+        194780.0,
+        3544360.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        194780.0,
+        2654230.0,
+        805220.0,
+        3544360.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          194780.0,
+          2654230.0,
+          805220.0,
+          3544360.0
+        ],
+        "domain_box_src": [
+          1314630.2515146146,
+          2451335.7539811423,
+          1391602.2573095583,
+          2508478.220128661
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    },
+    "48Q_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 64218,
+      "height": 88853,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32648",
+      "transform": [
+        178910.0,
+        2657470.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        178910.0,
+        1768940.0,
+        821090.0,
+        2657470.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          178910.0,
+          1768940.0,
+          821090.0,
+          2657470.0
+        ],
+        "domain_box_src": [
+          695514.84,
+          2431397.62,
+          769764.84,
+          2485147.62
+        ],
+        "corners_inside_all": true,
+        "corners_inside": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n_inside": 4
+      }
+    },
+    "48R_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 61044,
+      "height": 89013,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32648",
+      "transform": [
+        194780.0,
+        3544360.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        194780.0,
+        2654230.0,
+        805220.0,
+        3544360.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          194780.0,
+          2654230.0,
+          805220.0,
+          3544360.0
+        ],
+        "domain_box_src": [
+          695514.84,
+          2431397.62,
+          769764.84,
+          2485147.62
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    },
+    "49Q_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 64218,
+      "height": 88853,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32649",
+      "transform": [
+        178910.0,
+        2657470.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        178910.0,
+        1768940.0,
+        821090.0,
+        2657470.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          178910.0,
+          1768940.0,
+          821090.0,
+          2657470.0
+        ],
+        "domain_box_src": [
+          75797.27220644476,
+          2432969.0629436714,
+          152207.969368049,
+          2489684.944341572
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    },
+    "49R_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 61044,
+      "height": 89013,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32649",
+      "transform": [
+        194780.0,
+        3544360.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        194780.0,
+        2654230.0,
+        805220.0,
+        3544360.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          194780.0,
+          2654230.0,
+          805220.0,
+          3544360.0
+        ],
+        "domain_box_src": [
+          75797.27220644476,
+          2432969.0629436714,
+          152207.969368049,
+          2489684.944341572
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    },
+    "50Q_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 64218,
+      "height": 88853,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32650",
+      "transform": [
+        178910.0,
+        2657470.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        178910.0,
+        1768940.0,
+        821090.0,
+        2657470.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          178910.0,
+          1768940.0,
+          821090.0,
+          2657470.0
+        ],
+        "domain_box_src": [
+          -547303.2329586688,
+          2459080.1573440456,
+          -468076.1672793458,
+          2519281.4142917925
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    },
+    "50R_20250101-20251231.tif": {
+      "driver": "GTiff",
+      "n_bands": 1,
+      "width": 61044,
+      "height": 89013,
+      "res_x": 10.0,
+      "res_y": 10.0,
+      "crs": "EPSG:32650",
+      "transform": [
+        194780.0,
+        3544360.0,
+        10.0,
+        -10.0
+      ],
+      "bounds": [
+        194780.0,
+        2654230.0,
+        805220.0,
+        3544360.0
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "compress": "lzw",
+      "overviews": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "color_table": true,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "domain_coverage": {
+        "bounds_src": [
+          194780.0,
+          2654230.0,
+          805220.0,
+          3544360.0
+        ],
+        "domain_box_src": [
+          -547303.2329586688,
+          2459080.1573440456,
+          -468076.1672793458,
+          2519281.4142917925
+        ],
+        "corners_inside_all": false,
+        "corners_inside": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n_inside": 0
+      }
+    }
+  },
+  "domain_class_hist": {
+    "CLCD_guangxi": {
+      "n_px": 4505450,
+      "hist": {
+        "0": 8,
+        "1": 1792760,
+        "2": 2607898,
+        "3": 8354,
+        "4": 1955,
+        "5": 56584,
+        "7": 38,
+        "8": 37853
+      },
+      "frac": {
+        "0": 1.7756272958306052e-06,
+        "1": 0.3979091988591595,
+        "2": 0.5788318591927555,
+        "3": 0.0018541988036711095,
+        "4": 0.0004339189204186041,
+        "5": 0.01255901186340987,
+        "7": 8.434229655195374e-06,
+        "8": 0.008401602503634488
+      },
+      "nodata_frac": 1.7756272958306052e-06,
+      "unknown_classes": []
+    },
+    "Esri/48Q_20250101-20251231.tif": {
+      "n_px": 39909375,
+      "hist": {
+        "1": 993522,
+        "2": 23182776,
+        "4": 145970,
+        "5": 8443049,
+        "7": 2696760,
+        "8": 13443,
+        "10": 3308,
+        "11": 4430547
+      },
+      "frac": {
+        "1": 0.024894451491660793,
+        "2": 0.5808854686398872,
+        "4": 0.0036575366063738156,
+        "5": 0.2115555304987863,
+        "7": 0.06757209302325581,
+        "8": 0.0003368381489311722,
+        "10": 8.288779265523452e-05,
+        "11": 0.11101519379844961
+      },
+      "nodata_frac": 0.0,
+      "unknown_classes": []
+    }
+  },
+  "full_tile_hist": {
+    "Esri/48Q_20250101-20251231.tif": {
+      "n_px": 5705961954,
+      "hist": {
+        "0": 847726074,
+        "1": 274949583,
+        "2": 2891811542,
+        "4": 15846831,
+        "5": 814471038,
+        "7": 304796067,
+        "8": 2541591,
+        "10": 704512,
+        "11": 553079753,
+        "9": 34963
+      },
+      "frac": {
+        "0": 0.14856847641714926,
+        "1": 0.048186368085972694,
+        "2": 0.5068052618144043,
+        "4": 0.0027772409153361136,
+        "5": 0.14274035553795422,
+        "7": 0.053417122206069305,
+        "8": 0.000445427260204266,
+        "10": 0.00012346945277230987,
+        "11": 0.09693015085953725,
+        "9": 6.127450600242821e-06
+      },
+      "nodata_frac": 0.14856847641714926,
+      "unknown_classes": []
+    }
+  },
+  "consistency": {
+    "same_year": "两源文件名均为 2025（CLCD v01 2025 / Esri 窗口 20250101-20251231）；内嵌元数据缺 → 均标 UNKNOWN",
+    "same_season": "均为年度合成/年度产品，无季节子场；不能表示 2026-07 洪水事件的瞬时地表状态（静态代理）",
+    "semantic_overlap": "两者类别语义不同（CLCD 9 类 vs Esri 10 类 + Clouds）；映射在 P24R2-07 crosswalk 处理",
+    "both_are_static_proxy": true
+  },
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "555f1c5fbcce9bb2b7ebf9590e775c91406e7621",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "555f1c5 (HEAD -> plan24-r2) PLAN24 R2 P24R2-05: 几何决策与冻结——保留 C0（规则1/2/5 命中，拒绝 C2/C2a），geometry_freeze.json、Pareto 表与 6 项回归测试\nd30f0d8 PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试\nee90e6e PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试\ncfa5a1c PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本\na61a244 (origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1\ne47a426 (origin/plan24-r1, plan24-r1) PLAN24 R1: 水文观测算子、GF-3 水体掩膜与河曲拓扑诊断（P24R1-00~14）及 PLAN24 前置审计\n1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs",
+    "status_short": "## plan24-r2...origin/master [领先 5]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? figures/plan24_r2/P24R2_06_coverage_nodata.png\n?? manifests/plan24_r2/landcover_source_manifest.json\n?? reports/plan24_r2/clcd_inventory.csv\n?? reports/plan24_r2/esri_inventory.csv\n?? scripts/plan24_r2/24r2_06_landcover_inventory.py"
+  },
+  "wall_s": 68.3
+}
