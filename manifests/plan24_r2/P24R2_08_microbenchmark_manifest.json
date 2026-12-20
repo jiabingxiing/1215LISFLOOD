@@ -1,0 +1,211 @@
+{
+  "wp": "P24R2-08",
+  "created_utc": "2026-12-20T05:29:12+00:00",
+  "gpu": 2,
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "audit": {
+    "face_avg": "0.5*(n_owner+n_nghbr)（compute_q.cu:133-141）",
+    "friction": "q_new=(θq−g·dt·h·Sf)/(1+g·dt·h·n²·|q|/h^(10/3))·length（compute_q.cu:237）",
+    "load": "LoadManningsn（input.cpp:914）；NoData→FPn；non_uniform_n=nfilename 非空（cuda_acc_nugrid_simulate.cu:110-112）"
+  },
+  "formulas": {
+    "harmonic": "并联输水能力守恒：n_eff=1/Σ(f_i/n_i)（主方法）",
+    "rms": "串联阻力：n_eff=√(Σ f_i n_i²)（对照方法）",
+    "arithmetic": "面积平均（工程惯例，参考）"
+  },
+  "assumptions": "单位宽度、坡度一致；粗格内斑块共享 h 与 Sf；ACC 面平均为两格算术平均（模型既有语义，不修改）",
+  "uniform_kept": {
+    "UNI_LOW": {
+      "expected": 0.03,
+      "coarse_unique": [
+        0.03
+      ],
+      "kept": true
+    },
+    "UNI_HIGH": {
+      "expected": 0.15,
+      "coarse_unique": [
+        0.15
+      ],
+      "kept": true
+    }
+  },
+  "permutation_invariant": true,
+  "runs": {
+    "fine_UNI_LOW": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 3.9,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "fine_UNI_HIGH": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 3.8,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "fine_PAR": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 3.8,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "fine_SER": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 3.8,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "fine_MOSAIC": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 3.8,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "fine_CHAN_FP": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 3.8,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_UNI_LOW_harmonic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_UNI_LOW_rms": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_UNI_LOW_arithmetic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_UNI_HIGH_harmonic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_UNI_HIGH_rms": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_UNI_HIGH_arithmetic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_PAR_harmonic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_PAR_rms": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_PAR_arithmetic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_SER_harmonic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_SER_rms": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_SER_arithmetic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_MOSAIC_harmonic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_MOSAIC_rms": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_MOSAIC_arithmetic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_CHAN_FP_harmonic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.6,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_CHAN_FP_rms": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    },
+    "coarse_CHAN_FP_arithmetic": {
+      "tag": "run",
+      "returncode": 0,
+      "wall_s": 1.5,
+      "binary": "models/lisflood-fp-8.3/build/lisflood"
+    }
+  },
+  "wall_s": 0.6,
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "28a86ac3d9686bddb316080a0b96f82bd931c79c",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "28a86ac (HEAD -> plan24-r2) PLAN24 R2 P24R2-07: 统一分类 crosswalk + 50 m 面积分数（对齐 10 m 子格 5×5 精确计数，守恒 ≤1.2e-7；CLCD valid 1.0/Esri 云 8.3e-5；两源主类一致率 73.5%；主槽保护叠加）\nae2c72f PLAN24 R2 P24R2-06: 修正 JSON int 键字符串化的测试断言\n8bf6a28 PLAN24 R2 P24R2-06: CLCD/Esri 本地数据审计——递归清单+SHA-256+zip 完整性、逐图幅元数据（跨 UTM 带按真实 CRS 判定域覆盖，仅 48Q 全含）、CLCD 分类表(OBSERVED)/Esri 语义(INFERRED)/许可 UNKNOWN、静态代理声明\n555f1c5 PLAN24 R2 P24R2-05: 几何决策与冻结——保留 C0（规则1/2/5 命中，拒绝 C2/C2a），geometry_freeze.json、Pareto 表与 6 项回归测试\nd30f0d8 PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试\nee90e6e PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试\ncfa5a1c PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本",
+    "status_short": "## plan24-r2...origin/master [领先 8]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? manifests/plan24_r2/P24R2_08_microbenchmark_manifest.json\n?? reports/plan24_r2/P24R2_08_roughness_homogenization.md\n?? reports/plan24_r2/roughness_microbenchmark_results.csv\n?? runs/plan24_r2/P24R2_08_microbenchmark/\n?? scripts/plan24_r2/24r2_08_microbenchmark.py\n?? tests/plan24_r2/test_roughness_aggregation.py"
+  }
+}
