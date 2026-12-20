@@ -1,0 +1,209 @@
+{
+  "created_utc": "2026-12-20T08:46:40+00:00",
+  "wp": "WP02",
+  "run": "runs/plan24_r2/P24R2-C0-E2-BASE",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "method": {
+    "fr": "Fr = q/sqrt(g h^3)（q=单元中心单位宽流量模长 hypot(Qx,Qy) 面平均；u=q/h；P23-01 审计语义：快照为未缩放原始面通量）",
+    "depth_min_m": 0.05,
+    "thin_water_m": 0.1,
+    "fr_transitional": 0.85,
+    "sections": 109,
+    "band": "reach_definition band_lo/hi + |along|<=25 m",
+    "phases": {
+      "base_48h": [
+        48
+      ],
+      "rise": [
+        84,
+        108
+      ],
+      "peak": [
+        144,
+        150,
+        156
+      ],
+      "recession": [
+        192,
+        216
+      ]
+    }
+  },
+  "fr_gt1_census": {
+    "peak_144h": {
+      "n_total": 24,
+      "n_channel": 21,
+      "n_deep_h_ge_0p3": 12,
+      "n_thin_h_lt_0p3": 12,
+      "deep_attributed_to_boundary_element": {
+        "north_free": 6,
+        "interior_>500m": 6
+      },
+      "deep_nearest_element_any_distance": {
+        "north_free": 6,
+        "zuojiang": 6
+      },
+      "depth_range_m": [
+        0.051,
+        5.309
+      ],
+      "q_range_m2s": [
+        0.04432268042436062,
+        40.368087179107214
+      ]
+    },
+    "recession_216h": {
+      "n_total": 107,
+      "n_channel": 41,
+      "n_deep_h_ge_0p3": 17,
+      "n_thin_h_lt_0p3": 90,
+      "deep_attributed_to_boundary_element": {
+        "north_free": 5,
+        "interior_>500m": 12
+      },
+      "deep_nearest_element_any_distance": {
+        "north_free": 11,
+        "zuojiang": 6
+      },
+      "depth_range_m": [
+        0.05,
+        2.703
+      ],
+      "q_range_m2s": [
+        0.039915535822534064,
+        21.257072758260957
+      ]
+    },
+    "boundary_elements": [
+      {
+        "x1": 769739.84,
+        "y1": 2444372.62,
+        "x2": 769739.84,
+        "y2": 2444372.62,
+        "type": "QVAR",
+        "name": "upstream"
+      },
+      {
+        "x1": 695539.84,
+        "y1": 2471072.62,
+        "x2": 695539.84,
+        "y2": 2471072.62,
+        "type": "QVAR",
+        "name": "zuojiang"
+      },
+      {
+        "x1": 726564.84,
+        "y1": 2485147.62,
+        "x2": 726664.84,
+        "y2": 2485147.62,
+        "type": "FREE",
+        "name": "north_free"
+      },
+      {
+        "x1": 743414.84,
+        "y1": 2485147.62,
+        "x2": 743664.84,
+        "y2": 2485147.62,
+        "type": "FREE",
+        "name": "north_free"
+      },
+      {
+        "x1": 744164.84,
+        "y1": 2485147.62,
+        "x2": 744514.84,
+        "y2": 2485147.62,
+        "type": "FREE",
+        "name": "north_free"
+      },
+      {
+        "x1": 744664.84,
+        "y1": 2485147.62,
+        "x2": 745864.84,
+        "y2": 2485147.62,
+        "type": "FREE",
+        "name": "north_free"
+      }
+    ],
+    "interpretation": "分层裁定：h>=0.3 m 的深水急流格集中在 (a) zuojiang（左江 695539,2471072）QVAR 入流点下游约 2.3 km 河道（u 8–9 m/s、Fr 1.7–2.1，入流射流未充分消能）与 (b) 北侧 FREE 出口段 25–276 m 跌水带；其余 Fr>1 格（峰 12/退 90）为 h<0.3 m 干湿前锋薄水膜，属 ACC 逐面 dry-check limiter 已处理的形态，且 P23-07 S2 显示该区 ACC 与 FV1 结构分歧最大 → 列为需谨慎区证据。宁明→县城研究河段走廊内部主槽 p95 Fr≈0.28 亚临界，仅 k=64 孤立格 1–4 个（CAUTION_LOCAL）。退水期另有西部河道孤立深水急流格（距最近边界 >2 km，h 0.3–0.5 m、u 2–3 m/s，nearest_any 归 north_free 系几何最近而非物理因果）。zuojiang 入流射流的持续超临界是 WP04（支流边界审计）与 WP05（若其影响站点时序）的必查对象。过程记录：此前两轮临时分析把 N 段坐标当 (x,y) 点并误用 GeoTIFF 顶边 Y 作 yll（+13.75 km 偏移），结论均错误、未进入正式产物；本 manifest 以 dem.asc 头部坐标 + 线段距离 + 深水/薄水分层为准。"
+  },
+  "acc_resistance_semantics": "ACC compute_q.cu 面平均阻力 0.5(n0+n1)（P24R2-08 审计 OBSERVED）",
+  "evidence_solver_compare": {
+    "p23_07_full_domain": {
+      "source": "reports/plan23/P23_07_solver_comparison.md",
+      "inputs_identical": true,
+      "acc_station_metrics": {
+        "80704100": {
+          "nse_rise": 0.87,
+          "rmse_rise_m": 1.0103,
+          "peak_timing_h": 8.05
+        },
+        "80704000": {
+          "nse_rise": 0.8755,
+          "rmse_rise_m": 1.2348,
+          "peak_timing_h": 1.47
+        }
+      },
+      "fv1_station_metrics": {
+        "80704100": {
+          "nse_rise": -1.0108,
+          "rmse_rise_m": 3.9736,
+          "peak_timing_h": 37.63
+        },
+        "80704000": {
+          "nse_rise": 0.2972,
+          "rmse_rise_m": 2.9343,
+          "peak_timing_h": 12.6
+        }
+      },
+      "storage_last": {
+        "acc_m3": null
+      },
+      "binary_same_as_current": true,
+      "verdict": "全域 E2 中 FV1 与 ACC 出现量级级差异（县城 NSE −1.01 vs 0.87，末储量 1005.85 vs 695.80 Mm³，快照 max|Δh| 最高 28.99 m）；该对照先于 P24R2-01 数值修复，且两求解器均未达到观测一致性 → 不能单独归因 ACC 结构误差，需在 WP05/WP08 结合边界与几何解释；已列入局部不适用/待解释证据"
+    },
+    "p23_07_synthetic": {
+      "cases": {
+        "S1": {
+          "solvers": [
+            "acc",
+            "fv1"
+          ],
+          "wd_max_abs_diff_m": 0.222891,
+          "storage_ratio_fv1_over_acc": 0.9999997636004629,
+          "negative": 0,
+          "status": "ok"
+        },
+        "S2": {
+          "solvers": [
+            "acc",
+            "fv1"
+          ],
+          "wd_max_abs_diff_m": 2.882351,
+          "storage_ratio_fv1_over_acc": 0.02420445759236226,
+          "negative": 0,
+          "status": "ok"
+        },
+        "S3": {
+          "solvers": [
+            "acc",
+            "fv1"
+          ],
+          "wd_max_abs_diff_m": 0.61311,
+          "storage_ratio_fv1_over_acc": 0.9254580832833794,
+          "negative": 0,
+          "status": "ok"
+        }
+      },
+      "binary_same_as_current": true,
+      "verdict": "S1 直道回水 ACC/FV1 储量一致（比率 1.000，max|Δh| 0.22 m）；S2 陡坡薄水膜干湿前锋两者储量比 0.024（FV1 基本排空 vs ACC 滞水，max|Δh| 2.88 m）→ 干湿前锋/薄水膜是 ACC 与 FV1 结构分歧主区；S3 NoData 孔洞排放两者同数量级"
+    },
+    "decision": "不重复全域 GPU 对照（P23-07 已在同二进制同输入完成；重跑无新信息）。WP05 C0 vs C2a 沿用 ACC（正式求解器）；FV1 差异作为结构误差不确定性包络的解释上限，不进入正式对照轴。"
+  },
+  "outputs": [
+    "reports/plan24_r2/wp02/FROUDE_REACH_PROFILE.csv",
+    "reports/plan24_r2/wp02/FROUDE_PHASE_SUMMARY.csv",
+    "reports/plan24_r2/wp02/REACH_RISK_CLASSES.csv",
+    "reports/plan24_r2/ACC_APPLICABILITY_REPORT.md"
+  ],
+  "git_head": "8154f9b1effc1232708de58d9273684ecce5359f"
+}
