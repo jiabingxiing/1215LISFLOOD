@@ -1,6 +1,6 @@
 {
-  "definition_sha256": "51a46c03f688d08d585b6bb1b3b835ceb555a32a49a6ab2e21c58fa0ee8cc983",
-  "created_utc": "2026-12-20T07:00:27+00:00",
+  "definition_sha256": "83512a2f5c9be94f9e9c898cca55b21a98942b2ecaca7d38c0840f53582ef1c3",
+  "created_utc": "2026-12-20T09:45:49+00:00",
   "endpoints": {
     "upstream": "80704000",
     "downstream": "80704100",

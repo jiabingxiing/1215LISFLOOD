@@ -1,11 +1,11 @@
 {
   "wp": "P24R2-04",
-  "created_utc": "2026-12-20T04:27:05+00:00",
+  "created_utc": "2026-12-20T10:01:39+00:00",
   "registry": {
     "registered": true,
     "missing": [],
     "n_registry": 13,
-    "n_cases": 6
+    "n_cases": 11
   },
   "gates": {
     "runs": {
@@ -113,7 +113,7 @@
       "corr_dist_m": 200.0,
       "rule": "走廊占比≥0.25 的河槽格 ∩ 距 D8 路径 ≤ corr_dist_m"
     },
-    "definition_sha256": "55c067769c4a65a98fcbb53e30ea491db15cce32f37c76120ba087ec288443bd",
+    "definition_sha256": "83512a2f5c9be94f9e9c898cca55b21a98942b2ecaca7d38c0840f53582ef1c3",
     "vector_file": "data/derived/plan24_r2/reach/reach_sections.gpkg"
   },
   "emass": {
@@ -15502,19 +15502,19 @@
   },
   "git": {
     "branch": "plan24-r2",
-    "head": "ee90e6ec4f7ac7590e578616824d571025f66b45",
+    "head": "912f419036d9f59845fedbf29e185e681c0871a2",
     "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
     "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
     "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
     "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
     "r1_is_ancestor_of_head": true,
-    "log": "ee90e6e (HEAD -> plan24-r2) PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试\ncfa5a1c PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本\na61a244 (origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1\ne47a426 (origin/plan24-r1, plan24-r1) PLAN24 R1: 水文观测算子、GF-3 水体掩膜与河曲拓扑诊断（P24R1-00~14）及 PLAN24 前置审计\n1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs\nfcc72da PLAN23: audit v2 full fields, gap decomposition, FV1 synthetic benchmarks, efficiency, manifests, tests\n853da28 PLAN23: 更新最终测试输出（49 passed）",
-    "status_short": "## plan24-r2...origin/master [领先 3]\n M manifests/plan24_r2/P24R2_experiment_registry.json\n M src/lfp/plan24_r2/common.py\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/\n?? figures/plan24_r2/\n?? manifests/plan24_r2/C0_run_manifest.json\n?? manifests/plan24_r2/P24R2_02_C0_frozen_outputs_digest.json\n?? manifests/plan24_r2/P24R2_03_geometry_manifest.json\n?? manifests/plan24_r2/P24R2_03_segment_adjacency.json\n?? manifests/plan24_r2/P24R2_04_geometry_hydro_manifest.json\n?? reports/plan24_r2/P24R2_02_C0_eval_reproduced.json\n?? reports/plan24_r2/P24R2_02_C0_reproduction.md\n?? reports/plan24_r2/P24R2_02_boundary_ledger_fixAB.csv\n?? reports/plan24_r2/P24R2_02_boundary_ledger_prod.csv\n?? reports/plan24_r2/P24R2_02_hoo_class_summary_fixAB.csv\n?? reports/plan24_r2/P24R2_02_hoo_class_summary_prod.csv\n?? reports/plan24_r2/P24R2_02_hoo_metrics_fixAB.csv\n?? reports/plan24_r2/P24R2_02_hoo_metrics_prod.csv\n?? reports/plan24_r2/P24R2_02_hoo_qpeak_fixAB.csv\n?? reports/plan24_r2/P24R2_02_hoo_qpeak_prod.csv\n?? reports/plan24_r2/P24R2_02_station_timeseries_fixAB.csv\n?? reports/plan24_r2/P24R2_02_station_timeseries_prod.csv\n?? reports/plan24_r2/P24R2_03_cross_sections.csv\n?? reports/plan24_r2/P24R2_03_geometry_candidate_audit.md\n?? reports/plan24_r2/P24R2_03_geometry_diff_stats.csv\n?? reports/plan24_r2/P24R2_03_profile_flags.csv\n?? reports/plan24_r2/P24R2_03_profile_reach18357045.csv\n?? reports/plan24_r2/P24R2_03_profile_reach18626533.csv\n?? reports/plan24_r2/P24R2_03_profile_reach19688401.csv\n?? reports/plan24_r2/P24R2_03_profile_reach20474949.csv\n?? reports/plan24_r2/P24R2_03_profile_reach20624659.csv\n?? reports/plan24_r2/P24R2_03_profile_reach20774877.csv\n?? reports/plan24_r2/P24R2_03_topology_50m.csv\n?? reports/plan24_r2/P24R2_03_topology_metrics.csv\n?? reports/plan24_r2/P24R2_03_volume_ledger.csv\n?? reports/plan24_r2/P24R2_04_expected_sections_C2.csv\n?? reports/plan24_r2/P24R2_04_expected_sections_C2a.csv\n?? reports/plan24_r2/P24R2_04_hoo_delta.csv\n?? reports/plan24_r2/P24R2_04_hoo_delta_summary.csv\n?? reports/plan24_r2/P24R2_04_hoo_metrics.csv\n?? reports/plan24_r2/P24R2_04_hoo_section_flux.csv\n?? reports/plan24_r2/P24R2_04_hoo_stage_series.csv\n?? reports/plan24_r2/P24R2_04_inundation.csv\n?? reports/plan24_r2/P24R2_04_inundation_compare.csv\n?? reports/plan24_r2/P24R2_04_key_section_Qn.csv\n?? reports/plan24_r2/P24R2_04_output_diff.csv\n?? reports/plan24_r2/P24R2_04_reach_ledger_C0_fixAB.csv\n?? reports/plan24_r2/P24R2_04_reach_ledger_C0_prod.csv\n?? reports/plan24_r2/P24R2_04_reach_ledger_C2_fixAB.csv\n?? reports/plan24_r2/P24R2_04_reach_ledger_C2_prod.csv\n?? reports/plan24_r2/P24R2_04_reach_ledger_C2a_fixAB.csv\n?? reports/plan24_r2/P24R2_04_reach_ledger_C2a_prod.csv\n?? reports/plan24_r2/P24R2_04_reach_summary.csv\n?? reports/plan24_r2/P24R2_04_section_peaks.csv\n?? reports/plan24_r2/P24R2_04_station_deltas.csv\n?? reports/plan24_r2/P24R2_04_station_metrics.csv\n?? reports/plan24_r2/geometry_candidate_ledger.csv\n?? runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/\n?? runs/plan24_r2/P24R2-C0-E2-BASE/\n?? runs/plan24_r2/P24R2-C2-E2-GEOM-FIXAB/\n?? runs/plan24_r2/P24R2-C2-E2-GEOM/\n?? runs/plan24_r2/P24R2-C2A-E2-GEOM-FIXAB/\n?? runs/plan24_r2/P24R2-C2A-E2-GEOM/\n?? scripts/plan24_r2/24r2_02_c0_reproduce.py\n?? scripts/plan24_r2/24r2_03_geometry_audit.py\n?? scripts/plan24_r2/24r2_04_geometry_hydro.py\n?? src/lfp/plan24_r2/compare.py\n?? src/lfp/plan24_r2/hoo_extract.py\n?? src/lfp/plan24_r2/pipeline.py\n?? src/lfp/plan24_r2/reach.py\n?? src/lfp/plan24_r2/scenarios.py\n?? tests/plan24_r2/test_c0_reproduction.py\n?? tests/plan24_r2/test_geometry_audit.py\n?? tests/plan24_r2/test_geometry_hydro.py"
+    "log": "912f419 (HEAD -> plan24-r2) PLAN24 R2: STATUS 登记 WP04\n053baa0 PLAN24 R2 新路线图 WP04: 边界/支流/测站观测算子审计——5 分量强迫档案（明江上游 1270 km² 无实测站为 UNKNOWN 主导项、外推未启用）、HOO 40 候选并列且 R1 冻结哈希重核一致（宁明坐标距河槽 460 m）、E_mass 对账（外部 0.002465 主归因记账口径+时钟漂移 0.443%、内部恒等式 1e-7）、E2_BOUNDARY_UNCERTAINTY.yaml 预注册\ne4dedbe PLAN24 R2: STATUS 登记 WP03\n6a205b2 PLAN24 R2 新路线图 WP03: 河宽/断面/河槽几何审计——109 固定 chainage 断面（108 有效）、河宽中位 147.5 m≈3 格、22.2% 断面 <3 格触发 SGC 评估建议、纵剖面 38 逆坡与 P24R2-03 一致、C2a 95 格全抬升且 thalweg 0 差异、bankfull 储水 Δ −0.22 Mm³（−0.012%）、无洪泛区意外改动\n24170a2 PLAN24 R2: STATUS 登记 WP02\n1082197 PLAN24 R2 新路线图 WP02: ACC 适用性诊断——109 断面 Fr 剖面（走廊 p95 0.28 亚临界、洪泛区 ≤0.12）、全域 Fr>1 普查分层（深水 12/17 归属 zuojiang 入流射流与北侧出口跌水、薄水膜 12/90 为干湿前锋）、风险分区 OK 32/FRONT 76/CAUTION_LOCAL 1、P23-07 ACC vs FV1 证据重核（哈希一致）、DG2 不可用如实记录、正式对照轴沿用 ACC\n8154f9b PLAN24 R2 新路线图 WP01: C0/C2a 实验契约与基线复现——单因素门禁闭合（8 输入仅 dem.asc 不同，现场重算核验）、run.par/二进制/评分/HOO 算子锁定、C2a 派生谱系 4 文件哈希闭合（预备版 C2a_bed UNKNOWN）、6h 重复性当前 GPU 环境逐位一致（REP6H 13/13 vs 历史锚点）、全事件重复性引用 P24R2-02（1443/1443）\n567c710 PLAN24 R2 WP00: 分支审查——master...plan24-r2 完整 diff 审计（624 文件/44.4 万行）、四类资产分类（A 36/B 112/C 476/D 0）、215 项测试复测、42+6+2+1 哈希重建核验、S11 FAIL/S12 LOCKED/E1 锁未变、凭据/路径/体积/许可扫描；裁定不整体合并（CLCD/Esri 派生许可 UNKNOWN + S11 FAIL + 路线图接力）；PR 拆分 A 类 P24R2-ENG 可整理、B 类待矩阵冻结、C 类不推公开 GitHub",
+    "status_short": "## plan24-r2...origin/plan24-r2 [领先 8]\n M data/derived/plan24_r2/reach/reach_definition.json\n M data/derived/plan24_r2/reach/reach_sections.gpkg\n M manifests/plan24_r2/P24R2_04_geometry_hydro_manifest.json\n M runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/derived/reach_manifest.json\n M runs/plan24_r2/P24R2-C0-E2-BASE/derived/reach_manifest.json\n M runs/plan24_r2/P24R2-C2-E2-GEOM-FIXAB/derived/reach_manifest.json\n M runs/plan24_r2/P24R2-C2-E2-GEOM/derived/reach_manifest.json\n M runs/plan24_r2/P24R2-C2A-E2-GEOM-FIXAB/derived/reach_manifest.json\n M runs/plan24_r2/P24R2-C2A-E2-GEOM/derived/reach_manifest.json\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? PLAN24_R2_next_algorithm_roadmap.md\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? runs/plan24_r2/P24R2-WP01-REP6H/\n?? runs/plan24_r2/P24R2-WP05-C2A-REP6H/\n?? scripts/plan24_r2/24r2_wp05_geometry_comparison.py"
   },
   "scripts": {
     "scripts/plan24_r2/24r2_04_geometry_hydro.py": "5ae025b20f794dc43761f90d854e195e52b8a653714a3e70d006cd440429fb19",
     "scripts/12_evaluate.py": "23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36",
-    "src/lfp/plan24_r2/scenarios.py": "7f78845eae8eaea1b3013e58e722ac755a1bdc73d345e4c11cb3fae68aca18b3",
+    "src/lfp/plan24_r2/scenarios.py": "6d61ed711e6ee54afdbd159a026e57e96270f2d892c738fed2f261c4dad70a5f",
     "src/lfp/plan24_r2/compare.py": "13d8810301c65b19d43dab95ca8d9d402127d5b49292483ea34a260defecf72e",
     "src/lfp/plan24_r2/reach.py": "0ab3f3c61d214028fec02550e917086a9199956296e9ff17ad25aac50553a7a4",
     "src/lfp/plan24_r2/hoo_extract.py": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",

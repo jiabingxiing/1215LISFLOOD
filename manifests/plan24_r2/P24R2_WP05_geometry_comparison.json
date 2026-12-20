@@ -1,0 +1,214 @@
+{
+  "created_utc": "2026-12-20T10:01:48+00:00",
+  "wp": "WP05",
+  "runner": {
+    "script": "scripts/plan24_r2/24r2_04_geometry_hydro.py",
+    "returncode": 0,
+    "tail": "  \"P24R2-C2-E2-GEOM-FIXAB\": 0.002616,\n  \"P24R2-C2A-E2-GEOM\": 0.002466,\n  \"P24R2-C2A-E2-GEOM-FIXAB\": 0.00261\n },\n \"wall_s\": 953.1\n}"
+  },
+  "rep6h": {
+    "run_id": "P24R2-WP05-C2A-REP6H",
+    "rc": 0,
+    "gpu": "2",
+    "n_snapshots": 13,
+    "nan_in_log": 0,
+    "vs_6h_C0": {
+      "n_snapshots_compared": 13,
+      "max_abs_dh_m": 2.988305,
+      "n_cells_diff": 201415
+    }
+  },
+  "metrics": {
+    "80704000": {
+      "name": "宁明",
+      "nse": {
+        "C0": 0.8755,
+        "C2a": 0.8757,
+        "delta": 0.000200000000000089
+      },
+      "rmse_rise_m": {
+        "C0": 1.2348,
+        "C2a": 1.2342,
+        "delta": -0.0005999999999999339
+      },
+      "peak_timing_h": {
+        "C0": 1.47,
+        "C2a": 1.52,
+        "delta": 0.050000000000000044
+      },
+      "emass": {
+        "C0": 0.002465,
+        "C2a": 0.002466
+      }
+    },
+    "80704100": {
+      "name": "宁明县城",
+      "nse": {
+        "C0": 0.87,
+        "C2a": 0.8696,
+        "delta": -0.00039999999999995595
+      },
+      "rmse_rise_m": {
+        "C0": 1.0103,
+        "C2a": 1.0118,
+        "delta": 0.0015000000000000568
+      },
+      "peak_timing_h": {
+        "C0": 8.05,
+        "C2a": 7.98,
+        "delta": -0.07000000000000028
+      },
+      "emass": {
+        "C0": 0.002465,
+        "C2a": 0.002466
+      }
+    }
+  },
+  "verdict": {
+    "decision": "KEEP_BOTH_NO_DISTINCTION",
+    "rationale": "C2a 两站官方指标变化 ≤0.002（NSE ±0.0004、RMSE ≤0.0016 m、峰时差 ≤0.07 h 且 fixAB 反号），全部远小于数值包络 0.499–0.575 m 与观测/输入不确定性（垂向基准 ±0.26 m 仅为下界；明江上游来水 UNKNOWN 主导）；max|Δh| 变化局限在改造格附近且幅度 ≈ 包络 → 差异不可归因",
+    "per_metric": [
+      {
+        "label": "C2a",
+        "station_id": 80704000,
+        "metric": "nse_rise",
+        "better": "↑",
+        "envelope": 0.0,
+        "base_fixAB": 0.8755,
+        "base_prod": 0.8755,
+        "cand_fixAB": 0.8757,
+        "cand_prod": 0.8757,
+        "delta_fixAB": 0.000200000000000089,
+        "delta_prod": 0.000200000000000089,
+        "robust": true,
+        "verdict": "improved",
+        "delta": 0.000200000000000089
+      },
+      {
+        "label": "C2a",
+        "station_id": 80704000,
+        "metric": "peak_timing_h",
+        "better": "|.|↓",
+        "envelope": 0.0,
+        "base_fixAB": 1.47,
+        "base_prod": 1.47,
+        "cand_fixAB": 1.5,
+        "cand_prod": 1.52,
+        "delta_fixAB": 0.030000000000000027,
+        "delta_prod": 0.050000000000000044,
+        "robust": true,
+        "verdict": "worsened",
+        "delta": 0.050000000000000044
+      },
+      {
+        "label": "C2a",
+        "station_id": 80704000,
+        "metric": "rmse_rise_m",
+        "better": "↓",
+        "envelope": 0.0,
+        "base_fixAB": 1.2348,
+        "base_prod": 1.2348,
+        "cand_fixAB": 1.2342,
+        "cand_prod": 1.2342,
+        "delta_fixAB": -0.0005999999999999339,
+        "delta_prod": -0.0005999999999999339,
+        "robust": true,
+        "verdict": "improved",
+        "delta": -0.0005999999999999339
+      },
+      {
+        "label": "C2a",
+        "station_id": 80704100,
+        "metric": "nse_rise",
+        "better": "↑",
+        "envelope": 0.0,
+        "base_fixAB": 0.87,
+        "base_prod": 0.87,
+        "cand_fixAB": 0.8696,
+        "cand_prod": 0.8696,
+        "delta_fixAB": -0.00039999999999995595,
+        "delta_prod": -0.00039999999999995595,
+        "robust": true,
+        "verdict": "worsened",
+        "delta": -0.00039999999999995595
+      },
+      {
+        "label": "C2a",
+        "station_id": 80704100,
+        "metric": "peak_timing_h",
+        "better": "|.|↓",
+        "envelope": 0.07000000000000028,
+        "base_fixAB": 7.98,
+        "base_prod": 8.05,
+        "cand_fixAB": 8.05,
+        "cand_prod": 7.98,
+        "delta_fixAB": 0.07000000000000028,
+        "delta_prod": -0.07000000000000028,
+        "robust": false,
+        "verdict": "within_envelope",
+        "delta": -0.07000000000000028
+      },
+      {
+        "label": "C2a",
+        "station_id": 80704100,
+        "metric": "rmse_rise_m",
+        "better": "↓",
+        "envelope": 9.999999999998899e-05,
+        "base_fixAB": 1.0102,
+        "base_prod": 1.0103,
+        "cand_fixAB": 1.0118,
+        "cand_prod": 1.0118,
+        "delta_fixAB": 0.0016000000000000458,
+        "delta_prod": 0.0015000000000000568,
+        "robust": true,
+        "verdict": "worsened",
+        "delta": 0.0015000000000000568
+      }
+    ],
+    "vs_envelope": {
+      "fixAB_full_event_max_abs_dh_m": 0.499,
+      "geometry_freeze_numeric_envelope_m": 0.575,
+      "obs_uncertainty_vertical_m": 0.26,
+      "obs_uncertainty_note": "真实断面/绝对水位不确定性更大（WP04）；此处为可辩护下界"
+    },
+    "propagation": {
+      "n_sections": 109,
+      "d_peak_time_h": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.4999479166666845,
+        "n_nonzero": 3
+      }
+    },
+    "reach_exchange": {
+      "transect_in_cum_Mm3": {
+        "C0": 607.4017423892844,
+        "C2a": 607.3991353507782
+      },
+      "face_closure_max_pct": {
+        "C0": 0.11386574635388896,
+        "C2a": 0.11344040197490429
+      },
+      "S_max_delta_Mm3": {
+        "C0": 30.7821925,
+        "C2a": 30.78291
+      },
+      "side_net_cum_Mm3": {
+        "C0": 1.3677465739304473,
+        "C2a": 1.3600973866990256
+      }
+    },
+    "s11_implication": "无：C0 与 C2a 的 E_mass 均为 0.002465/0.002466 > 1e-3，NSE 达标但 RMSE/峰时未达，S11 保持 FAIL；不以相对改善代替绝对达标",
+    "r1r2_gate": "几何裁定=保留 C0（预注册参考几何，C2a 留作稳健性候选）。按用户指令与路线图，R1/R2 全尺度糙率对照本轮不启动；且 WP06 二维等效性未验证前不得宣称等效糙率普适水力意义（既有 P24R2-10 五个 run 为 DIAGNOSTIC 先例，供 WP07 复用）"
+  },
+  "inputs": {
+    "station_metrics": "reports/plan24_r2/P24R2_04_station_metrics.csv",
+    "station_deltas": "reports/plan24_r2/P24R2_04_station_deltas.csv",
+    "section_peaks": "reports/plan24_r2/P24R2_04_section_peaks.csv",
+    "inundation_compare": "reports/plan24_r2/P24R2_04_inundation_compare.csv",
+    "reach_summary": "reports/plan24_r2/P24R2_04_reach_summary.csv",
+    "output_diff": "reports/plan24_r2/P24R2_04_output_diff.csv"
+  },
+  "contract": "manifests/plan24_r2/C0_C2a_EXPERIMENT_CONTRACT.json",
+  "git_head": "912f419036d9f59845fedbf29e185e681c0871a2"
+}
