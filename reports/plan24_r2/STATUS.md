@@ -17,7 +17,7 @@
 | P24R2-09 | PASS | `P24R2_09_roughness_scenarios.md`；R0 逐位复用；R1/R2/R3 n∈[0.025,0.15]、主槽保护、无效保持原值；R3 融合预注册条件触发；`test_roughness_scenarios.py` 7 passed |
 | P24R2-10 | PASS | `P24R2_10_landcover_roughness_e2_comparison.md`；R1/R2/R3(+FIXAB) 5 run GPU 2 串行 rc=0；单因素门禁+主槽保护通过；R1 两站微幅改善、R2/R3 峰时提前但宁明 RMSE 恶化（站点权衡）；`test_roughness_e2.py` 6 passed |
 | P24R2-11 | PASS | `P24R2_11_final_adjudication.md`；11 WP 全 PASS；几何保留 C0、糙率暂不替代 R0（R2/R3 站点权衡）、融合不设为默认；S11 FAIL/S12 LOCKED/E1 影子不变 |
-| P24R2-12 | PENDING（可选） | |
+| P24R2-12 | NOT_RUN（可选） | E1 输入域 1075×658 与 C0 几何 1075×1485 不兼容，重跑不成立；以 R1 冻结影子一致性为准（E_mass 0.001297 修正口径）；`P24R2_12_e1_shadow.md` |
 
 正式门禁（全程不变）：S11 **FAIL**（E_mass 2.465e-3 > 1e-3）；S12 **LOCKED**；`allow_e1_execution=false`；E1 仅影子诊断。本阶段全部水动力结果为 `DIAGNOSTIC_ONLY`。
 
