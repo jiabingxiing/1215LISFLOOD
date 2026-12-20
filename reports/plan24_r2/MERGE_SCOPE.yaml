@@ -1,0 +1,208 @@
+# PLAN24-R2 WP00 合并范围声明（MERGE_SCOPE）
+# 生成：2026-12-20，Agent 按 PLAN24_R2_next_algorithm_roadmap.md WP00 执行
+# 依据：reports/plan24_r2/BRANCH_AUDIT.md（同轮生成，事实与哈希证据见彼处）
+
+audit:
+  generated_utc: "2026-12-20T08:10:18+00:00"   # 北京时间 2026-12-20 16:10
+  plan: PLAN24_R2_next_algorithm_roadmap.md
+  plan_version: "1.0"
+  executor: agent
+  host_role: remote_gpu_server
+  reviewed_diff: master...plan24-r2
+  merge_base: a61a24481f05c34ae127a74b35a90b5cf007b054
+  master_head: a61a24481f05c34ae127a74b35a90b5cf007b054
+  plan24_r2_head: 6263759
+  rev_left_right_count: {master_only: 0, plan24_r2_only: 22}
+  fast_forward_possible: true
+  total_changed_files: 624
+  total_insertions: 443507
+  tracked_changed_size_mb: 89.02
+
+classification:
+  A:   # 通用代码、单元测试、数据分类/栅格预处理工具、CUDA 修复补丁
+    count: 36
+    size_mb: 0.50
+    paths:
+      - src/lfp/plan24_r2/            # 7 modules
+      - tests/plan24_r2/              # 10 files, 83 tests
+      - scripts/plan24_r2/            # 14 pipeline scripts
+      - scripts/merge_audit/
+      - models/patches/plan24_r2/     # 0001 acc zero-init dt_field; 0002 face unique dry-check limiter
+      - .gitignore                    # modified: p24r2 ignores + runs metadata whitelist
+    depends_on_experiment_results: false
+  B:   # 实验矩阵、参数映射、研究配置、manifests、报告
+    count: 112
+    size_mb: 31.35
+    paths:
+      - manifests/plan24_r2/          # 19 (baseline lock, registry, geometry freeze, WP manifests)
+      - reports/plan24_r2/            # 92 (STATUS, DECISION_LOG, WP reports, metric CSVs)
+      - reports/merge_audit/
+      - plans/PLAN24_R2.md
+    depends_on_experiment_results: true
+  C:   # 派生栅格、run 元数据、图表
+    count: 476
+    size_mb: 57.17
+    paths:
+      - data/derived/plan24_r2/       # geometry tif x3, roughness ASC x4 (9.13 MB each), fractions, reach gpkg
+      - runs/plan24_r2/               # 439 metadata-only files (manifest/eval/scan json, 2.12 MB total)
+      - figures/plan24_r2/            # 22 PNG, 7.5 MB
+    depends_on_experiment_results: true
+  D:   # 外部原始数据、许可受限文件、凭据、个人路径
+    count: 0
+    size_mb: 0.0
+    note: >
+      未发现 D 类文件入库。原始 DEM/GF-3/SWOT/CLCD/Esri 位于
+      data/processed/ 与 /data/xiongjiabing/Datasets/（.gitignore 覆盖）。
+      P24R2_BASELINE_LOCK.json 内含 /home/ubuntu/miniforge3 GPU 进程快照
+      元数据（低风险个人路径，见 BRANCH_AUDIT §7）。
+
+merge_decision:
+  direct_full_branch_merge: false
+  reasons:
+    - CLCD/Esri 派生产品（C 类）许可 UNKNOWN，推公开 GitHub 构成再分发
+    - 11 个正式 run E_mass 全部 > 1e-3（0.00244-0.00262），S11 FAIL 未变；
+      整体合并会被误读为水动力验证完成
+    - 新路线图 WP01-WP05 将重建实验契约并可能产生新 run；整体合并会把
+      未完成新一轮验证的实验方案与候选场带入 master
+  pr_split:
+    - id: P24R2-ENG
+      status: READY_TO_PREPARE   # 准备工作可做；实际推送/开 PR 由负责人执行
+      includes: A
+      size_mb: 0.50
+      test_note: >
+        CI 环境（无本地大文件）下 83 项 plan24_r2 测试中依赖 C 类文件的
+        断言会 skip（设计行为）；本地全量复测为 215 passed（132 既有 + 83）。
+        PR 描述必须注明 skipped != 全量断言通过。
+      preconditions: []
+    - id: P24R2-RECORDS
+      status: DEFERRED
+      includes: B
+      size_mb: 31.35
+      preconditions:
+        - 新路线图 WP01-WP05 完成
+        - 新实验矩阵冻结（C0_C2a_EXPERIMENT_CONTRACT.json + 新 run manifest）
+    - id: DERIVED_DATA
+      status: DO_NOT_PUBLISH
+      includes: C
+      size_mb: 57.17
+      reasons: CLCD/Esri 派生（粗糙度 ASC、面积分数、crosswalk）许可 UNKNOWN
+
+gates_verified:
+  s11:
+    status: FAIL            # 未变
+    e_mass: 0.002465
+    thresholds_unchanged:
+      e_mass_max: 1.0e-3
+      nse_rise_min: 0.70
+      rmse_rise_max_m: 0.30
+      peak_lag_abs_max_h: 3.0
+      nan_count: 0
+      negative_depth_count: 0
+    source: reports/plan22/P22_10_S11_gate.json
+  s12: {status: LOCKED, allow_s12: false}
+  e1:
+    execution_lock: false
+    shadow_only: true
+    window_unchanged: true
+    note: P24R2-12 如实记录 NOT_RUN_DOMAIN_INCOMPATIBLE（E1 输入域 1075x658 vs C0 1075x1485），
+          以 R1 冻结影子一致性为准（E_mass 0.001297 修正口径）
+  event_windows:
+    E2: ["2026-07-03T00:00:00+08:00", "2026-07-10T23:00:00+08:00"]
+    unchanged: true
+
+hashes_reverified:
+  formal_inputs_vs_r1_freeze: {expected: 28, records: 42, match: 42, missing: 0, mismatch: 0}
+  r2_solver_and_patches: {expected: 6, match: 6, missing: 0, mismatch: 0}
+  solver_production_and_cpu: {match: 2, mismatch: 0}
+  geometry_freeze_c0_dem: {sha256_head: "38910793c9fd2a30", match: true}
+  c2a_bed_50m_e2_tif:
+    path: data/processed/plan24_r2/geometry/C2a_bed_50m_e2.tif
+    tracked: false
+    gitignored: true
+    sha256: b958763663de55487c94e17990fdddaf3ed940c9cfa36e4577a032880e293e3c
+    hash_recorded_in_manifest: false     # ⚠️ WP01 契约必须先补录
+    note: 路线图点名的 C2a 河床文件本地存在但未入库且无 manifest 哈希记录
+
+tests:
+  command: ".venv/bin/python -m pytest tests/ -q"
+  full_suite: {passed: 215, failed: 0, duration_s: 16.64, exit: 0}
+  plan24_r2_subset: {passed: 83, files: 10, duration_s: 4.15}
+  commit_under_test: 6263759
+  environment:
+    python: 3.12.3
+    venv_manager: uv        # venv 内无 pip；无 uv.lock/requirements.lock（见建议）
+    pytest: 9.2.0
+    numpy: 2.5.5
+    scipy: 1.18.1
+    pandas: 3.1.2
+    rasterio: 1.5.2
+    geopandas: 1.2.1
+    numba: 0.68.1
+    cuda: "12.0 (nvcc Build cuda_12.0.r12.0 compiler.32267302_0)"
+    gpus: "4x RTX PRO 5000 72GB; GPU0/1 busy 100%, GPU2/3 idle（与汇报一致）"
+  clean_room_reproduction_note: >
+    大文件依赖断言缺失即 skip（测试头注明）；83 passed 的完整语义需要本地 C 类文件。
+    test_landcover_inventory.py 硬编码 /data/xiongjiabing/Datasets 外部路径（缺失即 skip）。
+
+security_scans:
+  git_diff_check: clean   # 仅 2 个 patch 文件内部尾随空格（引用上游源码格式），不阻塞
+  credential_scan: {files_scanned: 624, true_positives: 0, benign_hits: 4}
+  path_scan: {files_flagged: 1, detail: "P24R2_BASELINE_LOCK.json GPU 进程快照 /home/ubuntu/miniforge3"}
+  size_audit: {max_file_mb: 9.58, files_over_100mb: 0, lfs_needed: false}
+  dependency_audit: {distributions: 63, duplicates: 0, declared_deps_importable: true,
+                     lockfile_present: false}
+
+data_licenses:
+  clcd: {status: UNKNOWN, note: 本地无许可文件；使用前须人工核对来源许可与再分发条款}
+  esri: {status: UNKNOWN, note: 本地无许可文件；Esri/JSW 使用条款须人工核对}
+  derived_products_redistributable: false
+
+plan_vs_repository_discrepancies:   # 路线图 §0 与仓库实证的差异，须人工知悉
+  - id: D1
+    roadmap_claim: "尚未看到 C0 vs C2a、R0 vs R1/R2 的完整全尺度 GPU 水动力对照结果"
+    repository_evidence: >
+      P24R2-04 已完成 C0/C2/C2a x prod/fixAB 全尺度 E2 对照（6 run rc=0，
+      单因素门禁通过）；P24R2-05 已裁定保留 C0、拒绝 C2/C2a（geometry_freeze.json）；
+      P24R2-10 已完成 R1/R2/R3 全尺度 E2 对照（5 run rc=0）；
+      P24R2-11 阶段总结 11 WP 全 PASS。时间戳均早于路线图写入（2026-12-20 15:57）。
+    impact_on_roadmap: >
+      WP05 的"运行"已有合格先例：WP01 应核验既有 run 是否满足新契约
+      （同一 binary/forcing/采样/输出哈希），再裁定复用或重跑。
+      WP07 结论已有 DIAGNOSTIC 级先例，其有效性按新框架与 WP06 挂钩。
+      P24R2-10（糙率对照）相对新路线图的执行顺序属于既有偏差，
+      系路线图起草前发生，非本次执行所致。
+  - id: D2
+    roadmap_claim: "144 项自动化测试通过"
+    repository_evidence: >
+      144 对应 P24R2-00 时点（132 既有 + 12 kernel_audit）；分支最终状态
+      83 plan24_r2 + 132 既有 = 215，STATUS.md 记录一致。本次复测 215 passed。
+  - id: D3
+    roadmap_claim: "P24R2-03 生成 C2a_bed_50m_e2.tif"
+    repository_evidence: >
+      文件存在于 data/processed/plan24_r2/geometry/（3.1 MB）但被 .gitignore
+      忽略、未入库，且哈希未记录于任何 manifest（入库的是
+      data/derived/plan24_r2/geometry/C2a_builder_50m_E2.tif，哈希已锁）。
+    impact_on_roadmap: WP01 生成输入 manifest 时必须补录该文件哈希或声明其
+      与 C2a_builder_50m_E2.tif 的派生关系，否则 C0/C2a 契约无法闭合。
+
+prohibited_actions_this_round:   # 全部遵守
+  - 未 push master / 未强推 / 未创建或合并 PR
+  - 未修改 S11 门限、事件时间窗、质量审计定义
+  - 未解锁 S12 / E1
+  - 未修改 P24R2_BASELINE_LOCK.json 及任何正式输入
+  - 未覆盖任何既有裁定或重跑既有 run
+
+outputs:
+  - reports/plan24_r2/BRANCH_AUDIT.md
+  - reports/plan24_r2/MERGE_SCOPE.yaml
+  - reports/plan24_r2/wp00/diff_name_status.txt
+  - reports/plan24_r2/wp00/diff_stat.txt
+  - reports/plan24_r2/wp00/class_A_files.txt
+  - reports/plan24_r2/wp00/class_B_files.txt
+  - reports/plan24_r2/wp00/class_C_files.txt
+  - reports/plan24_r2/wp00/hash_recheck.json
+  - reports/plan24_r2/wp00/test_log_full.txt
+  - reports/plan24_r2/wp00/test_log_plan24_r2.txt
+  - reports/plan24_r2/wp00/env_snapshot.txt
+
+next_step: 等待人工审查本文件与 BRANCH_AUDIT.md；WP00 通过后按路线图单 WP 串行执行 WP01。

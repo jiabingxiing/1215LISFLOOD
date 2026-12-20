@@ -1,0 +1,4 @@
+...........                                                              [100%]
+83 passed in 3.86s
+pytest tests/ -q (full): 215 passed, exit 0, 16.64s
+pytest tests/plan24_r2/ -q: 83 passed, exit 0, 4.15s

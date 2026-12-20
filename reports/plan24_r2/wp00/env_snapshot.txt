@@ -1,0 +1,42 @@
+# 环境快照（WP00）2026-12-20 (+08:00)
+
+## GPU (nvidia-smi)
+index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA RTX PRO 5000 72GB Blackwell, 67406 MiB, 73415 MiB, 100 %
+1, NVIDIA RTX PRO 5000 72GB Blackwell, 65728 MiB, 73415 MiB, 100 %
+2, NVIDIA RTX PRO 5000 72GB Blackwell, 74 MiB, 73415 MiB, 0 %
+3, NVIDIA RTX PRO 5000 72GB Blackwell, 78 MiB, 73415 MiB, 0 %
+
+## Python / 工具链
+Python 3.12.3
+
+## 关键包版本
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+rasterio==1.5.2
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+matplotlib==3.11.2
+pyyaml==6.0.5
+pyarrow==26.0.1
+numba==0.68.1
+pytest==9.2.0
+
+## CUDA
+Cuda compilation tools, release 12.0, V12.0.140
+Build cuda_12.0.r12.0/compiler.32267302_0
+
+## git
+62637593257ceba4c1b23f2b516f09396c2bae5f
+## plan24-r2...origin/plan24-r2
+?? .workbuddy/
+?? "PLAN24-R2\357\274\232\346\262\263\346\247\275\346\213\223\346\211\221\346\260\264\345\212\250\345\212\233\351\252\214\350\257\201\344\270\216\345\234\237\345\234\260\350\246\206\347\233\226\351\251\261\345\212\250\347\232\204\347\263\231\347\216\207\351\207\215\346\236\204.md"
+?? PLAN24_R2_next_algorithm_roadmap.md
+?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc
+?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc
+?? data/derived/plan24_r2/landcover/
+?? reports/plan24_r2/BRANCH_AUDIT.md
+?? reports/plan24_r2/MERGE_SCOPE.yaml
+?? reports/plan24_r2/wp00/

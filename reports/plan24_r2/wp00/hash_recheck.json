@@ -1,0 +1,234 @@
+{
+ "generated": "2026-12-20T08:20:00+00:00",
+ "method": "local sha256 recompute",
+ "formal_inputs_vs_r1_freeze": {
+  "n_records": 42,
+  "match": 42,
+  "missing": 0,
+  "mismatch": 0,
+  "detail": [
+   {
+    "path": "PLAN.md",
+    "status": "MATCH"
+   },
+   {
+    "path": "PLAN22_S11_1.md",
+    "status": "MATCH"
+   },
+   {
+    "path": "PLAN23.md",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/boundary.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/channel.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/datum.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/events.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/grid.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/plan22.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/plan23.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/roughness.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "config/sites.yaml",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/derived/plan24_r1/topology/channel_burn_candidate_50m.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/channel/centerline_12.5.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/channel/corridor_12.5.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/channel/dem_channel_12.5.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/plan24_r1/P24R1_09_topology_gate.json",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/plan24_r1/hoo_candidate_metrics.csv",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/plan24_r1/hoo_section_flux.parquet",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/plan24_r1/hoo_station_timeseries.parquet",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/roughness/manning_12.5.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/roughness/manning_floodplain_12.5.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "data/processed/terrain/dem_smooth.tif",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/lisflood-fp-8.3/build-cpu/lisflood",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/lisflood-fp-8.3/build/lisflood",
+    "status": "MATCH"
+   },
+   {
+    "path": "reports/plan22/P22_10_S11_gate.json",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/dem.asc",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/eval.json",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/manifest.json",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/manning.asc",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/model.bci",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/model.bdy",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/net_rain.rain",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/res.mass",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/res.stage",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/run.par",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/stage.stage",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/stage_probes.json",
+    "status": "MATCH"
+   },
+   {
+    "path": "runs/E2/50m-s11best-imerg/start.wd",
+    "status": "MATCH"
+   }
+  ]
+ },
+ "r2_solver_and_patches": {
+  "n": 6,
+  "match": 6,
+  "missing": 0,
+  "mismatch": 0,
+  "detail": [
+   {
+    "path": "models/build-plan23-cuda-acc-audit/lisflood",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/build-plan24r2-acc-A/lisflood",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/build-plan24r2-acc-A0/lisflood",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/build-plan24r2-acc-AB/lisflood",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/patches/plan24_r2/0001-acc-zero-init-dt-field.patch",
+    "status": "MATCH"
+   },
+   {
+    "path": "models/patches/plan24_r2/0002-acc-face-unique-drycheck-limiter.patch",
+    "status": "MATCH"
+   }
+  ]
+ },
+ "geometry_freeze_c0_dem": {
+  "path": "runs/E2/50m-s11best-imerg/dem.asc",
+  "expected": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+  "actual": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+  "match": true
+ },
+ "solver": {
+  "production": {
+   "path": "models/lisflood-fp-8.3/build/lisflood",
+   "match": true
+  },
+  "cpu": {
+   "path": "models/lisflood-fp-8.3/build-cpu/lisflood",
+   "match": true
+  }
+ },
+ "c2a_bed_50m_e2_tif": {
+  "path": "data/processed/plan24_r2/geometry/C2a_bed_50m_e2.tif",
+  "tracked": false,
+  "sha256": "b958763663de55487c94e17990fdddaf3ed940c9cfa36e4577a032880e293e3c",
+  "hash_recorded_in_manifest": false
+ }
+}
