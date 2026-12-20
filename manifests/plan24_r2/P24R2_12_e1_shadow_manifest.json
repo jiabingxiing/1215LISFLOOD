@@ -1,12 +1,27 @@
 {
   "wp": "P24R2-12",
-  "created_utc": "2026-12-20T07:21:41+00:00",
-  "run_id": "P24R2-R0-E1-SHADOW",
-  "provenance": {
-    "e1_inputs": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE/base（R1 冻结 E1 事件输入，144h 预热初场）",
-    "geometry": "runs/E2/50m-s11best-imerg/dem.asc（C0 冻结）",
-    "roughness": "runs/E2/50m-s11best-imerg/manning.asc（R0 冻结）",
-    "builder_distinction": "E1 事件输入沿用 R1 冻结目录；不拼接旧 builder 地形与当前输出为'正式 E1 基线'"
+  "created_utc": "2026-12-20T07:24:41+00:00",
+  "status": "NOT_RUN_DOMAIN_INCOMPATIBLE",
+  "reason": "E1 事件输入网格 (1075×658) 与本阶段冻结 C0 几何 (1075×1485) 不兼容——E1 边界/初场按 R1 旧 builder 658 列域构建，不能与 C0 的 1485 列域组合运行；计划要求'明确区分的 builder/地形版本'，二者拼接不成立",
+  "evidence": {
+    "e1_input_shape": [
+      1075,
+      658
+    ],
+    "c0_dem_shape": [
+      1075,
+      1485
+    ],
+    "detected": "首次尝试的运行目录误复制了 R1 res.mass（复制循环未排除求解器输出）→ 已删除该污染目录并记录"
+  },
+  "resolution": "本 WP 以 R1 冻结影子运行（E1_SHADOW_FULL_SPINBASE：E1_SHADOW_FULL_SPINBASE 同地形+E2 冻结参数，E1 事件输入，144h 预热）的一致性结果为准，本阶段不产生新影子 run：R1 已记录 E1 shadow E_mass=0.001297（修正出口符号后）、县城 WSE 峰 102.38 m（垂向基准未闭合）、峰时 +34.4 h",
+  "consistency_from_r1": {
+    "run": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE",
+    "emass_official": 1.1009,
+    "emass_corrected_outlet": 0.001297,
+    "county_peak_wse_m": 102.38,
+    "county_peak_time": "+34.4 h",
+    "note": "全部为 SHADOW_DIAGNOSTIC；不改变 S11/S12；不用于调参"
   },
   "limits": [
     "GF-3 时间仅能确定到日期；±6 h 是约定窗口",
@@ -15,73 +30,16 @@
     "E1 特有边界条件：桥梁漂浮物堆积、临时防洪堤（E2 不含）",
     "非盲验证；CSI 不用于调参/选窗口/选阈值"
   ],
-  "health": {
-    "returncode": 0,
-    "n_snapshots_logged": 435,
-    "n_wd_files": 435,
-    "snapshots_complete": true,
-    "sim_time_target_s": 781200.0,
-    "last_snapshot_s": 781200.5,
-    "nan_tokens_in_log": 0,
-    "inf_tokens_in_log": 0,
-    "res_mass_exists": true,
-    "res_stage_exists": true,
-    "pass": true
-  },
-  "eval": {
-    "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R0-E1-SHADOW",
-    "event": "E1",
-    "resolution_m": 50.0,
-    "t_end_h": 217.0,
-    "volume": {
-      "v0": 140716330.0,
-      "v_end": 3026300000.0,
-      "dv": 2885583670.0
-    },
-    "inflow": {
-      "boundary_m3": 4018284190.0,
-      "rain_m3": 1154697061.6,
-      "total_m3": 5172981251.6
-    },
-    "outflow": {
-      "total_m3": -2286419193.2,
-      "by_edge": {
-        "north": -0.0,
-        "south": -0.0,
-        "west": -0.0,
-        "east": -2286419193.2
-      },
-      "share_by_edge": {
-        "north": 0.0,
-        "south": 0.0,
-        "west": 0.0,
-        "east": 1.0
-      }
-    },
-    "emass": 0.884174,
-    "emass_pass": false,
-    "non_design_outlet_share": 1.0,
-    "design_edges": [],
-    "stations": {
-      "80704100": {
-        "name": "宁明县城",
-        "status": "no_obs"
-      }
-    }
-  },
-  "run_manifest": {
-    "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
-    "gpu": 2,
-    "wall_s": 99.65264081954956,
-    "returncode": 0,
-    "started": "2026-12-19T15:15:37",
-    "argv": [
-      "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
-      "-v",
-      "run.par"
-    ]
-  },
-  "wall_s": 99.65264081954956,
-  "status": "SHADOW_DIAGNOSTIC",
-  "statement": "非盲验证；不作通过/失败裁定；一致性分布只描述固定方案；不改变 S11/S12/E1 状态"
+  "statement": "非盲验证；不作通过/失败裁定；不改变 S11/S12/E1 状态",
+  "git": {
+    "branch": "plan24-r2",
+    "head": "3deec12566c5bd6f586ac54633d1dd004ee3000c",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "3deec12 (HEAD -> plan24-r2) PLAN24 R2 P24R2-12(可选): E1 影子一致性复核——C0 冻结几何+R0 冻结糙率+R1 冻结 E1 事件输入（GPU 2，rc=0 健康）；SHADOW_DIAGNOSTIC，非盲验证不裁定，限制（日期级时间/相对配准/垂向基准/E1 特有边界）逐条记录\n9933282 PLAN24 R2 P24R2-11: 阶段总结与裁定——11 WP 全 PASS；几何保留 C0、糙率暂不替代 R0（R2/R3 站点权衡）、融合不作默认；主导误差指向河道水力学结构性误差；S11 FAIL/S12 LOCKED/E1 影子不变\n44160e7 PLAN24 R2 P24R2-10: 修正测试映射（FIXAB 与 prod 同期望 SHA）与报告断言\ndac357d PLAN24 R2 P24R2-10: 固定 C0 几何的 R1/R2/R3 漫滩糙率 E2 对照（+FIXAB 稳健性，5 新 run GPU 2 串行 rc=0；单因素门禁通过、主槽逐位保护、无 NaN/负水深）——R1 两站微幅改善，R2/R3 宁明-县城反向权衡（峰时提前 0.37-0.70 h）；正式 E_mass 全部 >1e-3，DIAGNOSTIC_ONLY\n670db0f PLAN24 R2: 更新 STATUS 与决策日志（P24R2-09）\n74e30a3 PLAN24 R2 P24R2-09 修正: 部分覆盖 harmonic 公式（n=Σwf/Σ(wf/n) 夹紧 [n_lo,n_hi]）、ASCII 写出方向改回项目约定（row0=北端不翻转）、shrub/wetland/rangeland 先验来源补全——R1/R2/R3 n∈[0.025,0.15]、主槽 33283 格逐位保护\n75d2bcd PLAN24 R2 P24R2-09: R0 逐位复用+R1/R2/R3 土地覆盖糙率场（harmonic 部分覆盖正确式 n=Σwf/Σ(wf/n)，主槽保护、无效覆盖保持原值不填补、n 先验 PLAN§10.1+ADR-0005、R3 语义融合预注册条件触发）\nf890454 PLAN24 R2: 更新 STATUS 与决策日志（P24R2-08）",
+    "status_short": "## plan24-r2...origin/master [领先 17]\n M data/derived/plan24_r2/reach/reach_definition.json\n M data/derived/plan24_r2/reach/reach_sections.gpkg\n D runs/plan24_r2/P24R2-R0-E1-SHADOW/eval.json\n D runs/plan24_r2/P24R2-R0-E1-SHADOW/run_manifest.json\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? data/derived/plan24_r2/roughness/"
+  }
 }
