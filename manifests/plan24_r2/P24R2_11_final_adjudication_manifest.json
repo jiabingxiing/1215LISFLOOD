@@ -1,0 +1,175 @@
+{
+  "wp": "P24R2-11",
+  "created_utc": "2026-12-20T07:13:54+00:00",
+  "wp_status": {
+    "P24R2_00_initialization": "PASS",
+    "P24R2_01_cuda_kernel_audit": "PASS",
+    "P24R2_02_C0_reproduction": "PASS",
+    "P24R2_03_geometry_candidate_audit": "PASS",
+    "P24R2_04_geometry_hydrodynamic_comparison": "PASS",
+    "P24R2_05_geometry_decision": "PASS",
+    "P24R2_06_landcover_inventory": "PASS",
+    "P24R2_07_landcover_crosswalk": "PASS",
+    "P24R2_08_roughness_homogenization": "PASS",
+    "P24R2_09_roughness_scenarios": "PASS",
+    "P24R2_10_landcover_roughness_e2_comparison": "PASS"
+  },
+  "all_wp_pass": true,
+  "gate_check": {
+    "E_mass_le_1e_3": false,
+    "emass_values": {
+      "P24R2-C0-E2-BASE": 0.002465,
+      "P24R2-C0-E2-BASE-FIXAB": 0.002614,
+      "P24R2-R1-E2-CLCD": 0.002492,
+      "P24R2-R1-E2-CLCD-FIXAB": 0.002612,
+      "P24R2-R2-E2-ESRI": 0.002488,
+      "P24R2-R2-E2-ESRI-FIXAB": 0.002613,
+      "P24R2-R3-E2-FUSION": 0.00249
+    },
+    "NSE_ge_070": false,
+    "RMSE_le_030m": false,
+    "peak_abs_le_3h": false,
+    "NaN_0": true,
+    "negative_depth_0": true,
+    "note": "NSE_rise 两站达标；RMSE_rise 与县城峰时差未达；E_mass 未达 → S11 维持 FAIL"
+  },
+  "decisions": {
+    "geometry": {
+      "kept": "C0",
+      "rejected": [
+        "C2",
+        "C2a"
+      ],
+      "reason": "C2 站点权衡（规则2）+ C2a 无多指标一致改善（规则1）+ 正式 E_mass 未达（规则5）；详见 P24R2-05",
+      "hydro_supported": false,
+      "note": "C2a 证明纯走廊几何对两站指标的净影响接近数值噪声（Δ≤0.002/包络 0.5 m）；几何不是 RMSE/峰时误差的主导因子"
+    },
+    "roughness": {
+      "adopted": null,
+      "kept": [
+        "R0"
+      ],
+      "rejected": [],
+      "candidates": {
+        "R1": {
+          "宁明": {
+            "d_nse": 0.0005,
+            "d_rmse": -0.0023,
+            "d_abs_peak": -0.05,
+            "nse_improved": true,
+            "rmse_improved": true
+          },
+          "宁明县城": {
+            "d_nse": 0.0025,
+            "d_rmse": -0.0099,
+            "d_abs_peak": -0.07,
+            "nse_improved": true,
+            "rmse_improved": true
+          },
+          "tradeoff": false,
+          "both_improved_rmse": true
+        },
+        "R2": {
+          "宁明": {
+            "d_nse": -0.0071,
+            "d_rmse": 0.035,
+            "d_abs_peak": -0.7,
+            "nse_improved": false,
+            "rmse_improved": false
+          },
+          "宁明县城": {
+            "d_nse": 0.006,
+            "d_rmse": -0.0234,
+            "d_abs_peak": -0.67,
+            "nse_improved": true,
+            "rmse_improved": true
+          },
+          "tradeoff": true,
+          "both_improved_rmse": false
+        },
+        "R3": {
+          "宁明": {
+            "d_nse": -0.0036,
+            "d_rmse": 0.018,
+            "d_abs_peak": -0.39,
+            "nse_improved": false,
+            "rmse_improved": false
+          },
+          "宁明县城": {
+            "d_nse": 0.0044,
+            "d_rmse": -0.0172,
+            "d_abs_peak": -0.37,
+            "nse_improved": true,
+            "rmse_improved": true
+          },
+          "tradeoff": true,
+          "both_improved_rmse": false
+        }
+      },
+      "reason_undecided": "R1 两站 RMSE 微幅改善（−0.002/−0.010 m）但量级在数值包络边缘（C0-FIXAB ΔE_mass=1.5e-4、ΔRMSE≈1e-4）；R2/R3 站点间反向权衡（宁明恶化 +0.035/+0.018 m、县城改善 −0.023/−0.017 m）且峰时提前 0.37–0.70 h 改善两站——峰时改善与 RMSE 权衡并存，无多目标一致优势；按计划规则'提升不稳定/存在站点间权衡 → 暂不替代 R0'",
+      "note": "R1/R2/R3 峰时提前是系统性信号（生产与 FIXAB 同号）但幅度（0.05–0.70 h）不足以修复县城 8 h 峰时误差；n 先验与 Esri 语义折扣均为先验设定"
+    },
+    "fusion": {
+      "generated": true,
+      "condition": "预注册条件（同年/语义覆盖≥0.95/有效率≥0.99）数据审计触发；不依赖模型表现",
+      "verdict": "R3 与 R2 同样存在站点权衡，融合未优于单源清晰度 → 不作为默认先进方案"
+    },
+    "numerical": {
+      "prod_r02_reproduced": true,
+      "fix_used_as_envelope": true,
+      "note": "R02 生产路径复现（9 算例）；0001/0002 修复隔离提交；全事件 C0 vs C0-FIXAB 包络 max|Δh|≈0.5 m/ΔE_mass=1.5e-4；所有候选对照要求 prod/fixAB 同号且超包络"
+    },
+    "evidence_gaps": {
+      "true_gauge_section": "UNKNOWN（HOO 候选并列，未选优）",
+      "vertical_datum": "未闭合（P24-R1 SWOT 审计）",
+      "e1_gf3": "仅日期级时间、±6 h 约定窗、相对配准 dx=−240 m/dy=0、绝对定位未知；仅影子诊断",
+      "e2_independent_inundation_obs": "无（淹没统计为描述性）",
+      "swot": "版本/质量字段/垂向基准问题，未入本阶段"
+    },
+    "formal_state": {
+      "S11": "FAIL",
+      "S12": "LOCKED",
+      "allow_e1_execution": false,
+      "e1": "仅影子诊断",
+      "e3": "未来独立验证事件（本阶段未触碰）"
+    }
+  },
+  "manifests_sha256": {
+    "00": "4f0d93e307ea8a8d262156dd9d6a49a113cdf66131421198ea4927af14179aa3",
+    "04": "21d7b9a37a30b739ba71eb2a8eacf711dae768d00b5fb3c5d977f71b61a2ae45",
+    "05": "9208eea09bec78d490e19a41028e3da8f24938ab7e273336de0f7caa59b35c10",
+    "09": "d1d5b7aef6c27ef804ef6532314c17be180866a614f87e36e25a24a7e528f010",
+    "10": "f6800e8a13ff88af8bc620ee3a7fcd3e792bc788b3e03bec8723e74be20a7e29"
+  },
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "44160e72c964e0f20037921ad3884645185f3234",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "44160e7 (HEAD -> plan24-r2) PLAN24 R2 P24R2-10: 修正测试映射（FIXAB 与 prod 同期望 SHA）与报告断言\ndac357d PLAN24 R2 P24R2-10: 固定 C0 几何的 R1/R2/R3 漫滩糙率 E2 对照（+FIXAB 稳健性，5 新 run GPU 2 串行 rc=0；单因素门禁通过、主槽逐位保护、无 NaN/负水深）——R1 两站微幅改善，R2/R3 宁明-县城反向权衡（峰时提前 0.37-0.70 h）；正式 E_mass 全部 >1e-3，DIAGNOSTIC_ONLY\n670db0f PLAN24 R2: 更新 STATUS 与决策日志（P24R2-09）\n74e30a3 PLAN24 R2 P24R2-09 修正: 部分覆盖 harmonic 公式（n=Σwf/Σ(wf/n) 夹紧 [n_lo,n_hi]）、ASCII 写出方向改回项目约定（row0=北端不翻转）、shrub/wetland/rangeland 先验来源补全——R1/R2/R3 n∈[0.025,0.15]、主槽 33283 格逐位保护\n75d2bcd PLAN24 R2 P24R2-09: R0 逐位复用+R1/R2/R3 土地覆盖糙率场（harmonic 部分覆盖正确式 n=Σwf/Σ(wf/n)，主槽保护、无效覆盖保持原值不填补、n 先验 PLAN§10.1+ADR-0005、R3 语义融合预注册条件触发）\nf890454 PLAN24 R2: 更新 STATUS 与决策日志（P24R2-08）\n5c02ca1 PLAN24 R2 P24R2-08: ACC 摩阻审计（compute_q.cu 面平均 0.5(n0+n1)、LoadManningsn、non_uniform_n）+ 6 场景×3 公式微基准（10m 真值 vs 50m 聚合，3600s GPU 实跑）——经验最优 PAR=rms/SER=harmonic（与稳态理论偏差如实报告），主方法=harmonic+对照=rms 组成不确定性包络；8 项单元测试\n28a86ac PLAN24 R2 P24R2-07: 统一分类 crosswalk + 50 m 面积分数（对齐 10 m 子格 5×5 精确计数，守恒 ≤1.2e-7；CLCD valid 1.0/Esri 云 8.3e-5；两源主类一致率 73.5%；主槽保护叠加）",
+    "status_short": "## plan24-r2...origin/master [领先 15]\n M data/derived/plan24_r2/reach/reach_definition.json\n M data/derived/plan24_r2/reach/reach_sections.gpkg\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? data/derived/plan24_r2/roughness/\n?? manifests/plan24_r2/P24R2_11_final_adjudication_manifest.json\n?? reports/plan24_r2/P24R2_11_final_adjudication.md\n?? scripts/plan24_r2/24r2_11_final_adjudication.py"
+  },
+  "wall_s": 0.5
+}
