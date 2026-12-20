@@ -1,0 +1,6 @@
+﻿component,name,station,kind,unit,n_records,dt_s,t_range_h,q_min_m3s,q_max_m3s,q_first_m3s,q_last_m3s,coverage_gaps,declared_uncertainty,note
+上游边界（明江）,upstream,80703500 那堪,QVAR（实测逐时流量）,m³/s（.bdy 存 Q/dx）,240.0,3600.0,"[0.0, 239.0]",35.199999999999996,5760.0,206.0,54.400000000000006,QC：0 缺测 / 插值（E2 qc_summary；那堪 80703500 无缺测）,实测站精度；未计入站点代表性/面积权重（见 E2_BOUNDARY_UNCERTAINTY.yaml）,实测逐时 Q（QVAR PS_value=Q/dx，dx=50 m）
+左江入流（西边界）,zuojiang,80702200 龙州,QVAR（实测逐时流量）,m³/s（.bdy 存 Q/dx）,240.0,3600.0,"[0.0, 239.0]",584.0,1380.0,1140.0,1270.0,QC：0 缺测 / 插值（E2 qc_summary；那堪 80703500 无缺测）,实测站精度；未计入站点代表性/面积权重（见 E2_BOUNDARY_UNCERTAINTY.yaml）,实测逐时 Q（QVAR）；站距边界 0.1 km
+明江上游（东边界外推）,(not injected),—（80703400 在妙按面积比外推候选）,未注入（E2 域东边界 closed；上游汇水区并入降雨/初场）,—,0.0,,,,,,,数据缺口：明江上游 1270 km² 无实测站（boundary.yaml east_inflow_method）,"外推带 α∈{1.0,0.7}×Q(在妙)∈[35.2,2560] m³/s——若启用须单因素；E2 未启用",boundary.yaml 记录的候选方法；E2 正式 run 的 bci 无 east P 边界（见下方核验）
+净降雨（均匀面雨）,net_rain.rain,—（IMERG Late v07 面平均）,净降雨（SCS 扣损后），均匀时序,mm/h,241.0,3600.0,"[0.0, 240.0]",,,,,241 小时（0–240 h）；卫星反演；AOI 12 点面平均（events.yaml 修正后）,IMERG 卫星雨量误差；净雨方法（SCS）参数；无实测雨量站校核（见 UNCERTAINTY）,kind=net_scs——已扣损失，不再扣产流；eval 账本 Rain 496.07 Mm³
+初始场,start.wd,—,48 h 恒定低流稳态预热结果,m 水深,,,,,,,,—,稳态近似；无独立观测约束,E2 spinup 48 h（events.yaml/manifest n_hours=240 + spinup 48）

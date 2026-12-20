@@ -1,0 +1,49 @@
+# E2 边界与强迫不确定性（预注册；WP04 生成）
+# 状态标注：UNKNOWN=未量化；OBSERVED=有数据；INFERRED=推算。
+# 本文件只登记可辩护范围，不得当作可调参数区间（路线图 WP04 op9）。
+forcing:
+  upstream_q_nakan_80703500:
+    status: OBSERVED
+    q_range_m3s: [35.2, 5760.0]
+    station_upa_km2: 3087.4
+    rating_curve_uncertainty: UNKNOWN   # 未获得测验方法/误差元数据
+    time_zone: Asia/Shanghai
+    dt_s: 3600
+  zuojiang_q_longzhou_80702200:
+    status: OBSERVED
+    q_range_m3s: [584.0, 1380.0]
+    station_upa_km2: 12465.0
+    note: 站距西边界 0.1 km；WP02 发现其射流下游 ~2.3 km 持续 Fr>1（见 WP02 manifest）
+    rating_curve_uncertainty: UNKNOWN
+  mingjiang_headwater_1270km2:
+    status: UNKNOWN
+    method_recorded: area_scaling(Q_在妙, alpha in {1.0, 0.7})
+    injected_in_E2: false      # 东边界 closed；汇水并入净雨/初场假定
+    dominance: 主导未解项 —— 任何宁明-县城传播/水量偏差归因必须先对此声明
+  net_rain_imerg_scs:
+    status: UNKNOWN_quantified
+    source: IMERG Late v07, AOI 面平均（12 点），net_scs 已扣损
+    gauge_check: 无实测雨量站校核
+    aoi_note: events.yaml 已修正旧 AOI（4/12 点曾落境外）
+  initial_field:
+    status: OBSERVED
+    method: 48h 恒定低流稳态预热
+    sha256: 74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a
+gauge_observation:
+  real_cross_section: UNKNOWN
+  hoo_candidates: [A, B, C, D]   # 并列，禁止按 RMSE 选
+  vertical_datum:
+    mode: delta_low_manning_inversion
+    absolute_reportable: false
+    stations:
+      "80703500": {delta_m: 26.38, uncertainty_m: 0.26}
+      "80703400": {delta_m: 19.77, uncertainty_m: 0.26}
+      "80704000": {delta_m: 21.73, uncertainty_m: 0.26}
+      "80704100": {exempt: true, reason: "S≈1e-5 左江回水不可识别", only_relative: true}
+    delta_interp_along_reach: forbidden   # datum.yaml：沿河插值会产生伪坡降
+mass_budget:
+  external_emass: 0.002465
+  gate: 1.0e-3
+  status: FAIL_UNCHANGED
+  main_attribution: 记账口径（solver.t float 时钟漂移 0.443% + 边界插值口径），R02 数值仅 ~6%（P23-05）
+  internal_ledger_identity_residual_m3: 1.0e-7   # 恒等式闭合，不等于外部通过

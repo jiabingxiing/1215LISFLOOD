@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-12-20T09:01:53+00:00",
+  "wp": "WP04",
+  "forcing_audit_rows": 5,
+  "bci_matches_frozen_manifest": true,
+  "hoo_asset_hashes": {
+    "hoo_candidates_gpkg": {
+      "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+      "sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "matches_r1": true
+    },
+    "hoo_candidate_metrics": {
+      "path": "data/processed/plan24_r1/hoo_candidate_metrics.csv",
+      "sha256": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008",
+      "matches_r1": true
+    },
+    "hoo_station_timeseries": {
+      "path": "data/processed/plan24_r1/hoo_station_timeseries.parquet",
+      "sha256": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9",
+      "matches_r1": true
+    },
+    "hoo_section_flux": {
+      "path": "data/processed/plan24_r1/hoo_section_flux.parquet",
+      "sha256": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568",
+      "matches_r1": true
+    },
+    "station_decision_register": {
+      "path": "data/processed/plan24_r1/station_decision_register.csv",
+      "sha256": "5b0c991fec6b5e0ab21fc698eb1b7355d0db557a9ca98eb70536a4e52c453f28",
+      "matches_r1": true
+    }
+  },
+  "hoo_all_match_r1": true,
+  "reconciliation": {
+    "period": "0–240 h（模拟时轴）",
+    "initial_storage_Mm3": 212.5250175,
+    "final_storage_Mm3": 695.57,
+    "delta_storage_Mm3": 483.0449825,
+    "boundary_inflow_Mm3": 1498.0906510999998,
+    "rain_Mm3": 496.0703385,
+    "total_in_Mm3": 1994.1609896,
+    "outflow_total_Mm3": 1506.2004543,
+    "outflow_by_edge": {
+      "north": 1506200454.3,
+      "south": -0.0,
+      "west": -0.0,
+      "east": -0.0
+    },
+    "non_design_outlet_share": 0.0,
+    "emass_external": 0.002465,
+    "emass_definition": "E_mass = |V_end − (V_0 + ΣQ_in + ΣRain − ΣQ_out)| / ΣIn（scripts/12_evaluate.py 正式口径）",
+    "ledger_last_row": {
+      "t_h": 240.00006944444445,
+      "V_mass_Mm3": 695.57,
+      "Qin_cum_Mm3": 1498.0906510999998,
+      "Rain_cum_Mm3": 496.07033849999993,
+      "Qout_cum_Mm3": 1506.2004542643963,
+      "residual_m3": -4920535.335603714,
+      "emass_cum": 0.002467471463570603
+    },
+    "internal_ledger_p23": {
+      "n_steps": 477873,
+      "dV_valid_storage_m3": 483041575.5473145,
+      "R_step_total_m3": null,
+      "face_mismatch_m3": 249705.0693094927,
+      "drycheck_m3": 289026.43405139114,
+      "clock_drift_s": 3828.8618935999693
+    },
+    "interpretation": null
+  },
+  "outputs": [
+    "reports/plan24_r2/wp04/E2_FORCING_AUDIT.csv",
+    "reports/plan24_r2/GAUGE_OBSERVATION_OPERATOR.md",
+    "reports/plan24_r2/E2_MASS_BUDGET_RECONCILIATION.md",
+    "reports/plan24_r2/E2_BOUNDARY_UNCERTAINTY.yaml"
+  ],
+  "git_head": "e4dedbee9dff6b2dc05d93d8f0f09a10cd7c9f70"
+}
