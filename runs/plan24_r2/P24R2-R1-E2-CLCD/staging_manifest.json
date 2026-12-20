@@ -1,0 +1,64 @@
+{
+  "run_id": "P24R2-R1-E2-CLCD",
+  "files": {
+    "dem.asc": {
+      "c0_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "run_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "identical": true,
+      "is_factor": false
+    },
+    "manning.asc": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+      "identical": false,
+      "is_factor": true
+    },
+    "start.wd": {
+      "c0_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "run_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "identical": true,
+      "is_factor": false
+    },
+    "model.bci": {
+      "c0_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "run_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "identical": true,
+      "is_factor": false
+    },
+    "model.bdy": {
+      "c0_sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+      "run_sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+      "identical": true,
+      "is_factor": false
+    },
+    "net_rain.rain": {
+      "c0_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "run_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "identical": true,
+      "is_factor": false
+    },
+    "run.par": {
+      "c0_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "run_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "identical": true,
+      "is_factor": false
+    },
+    "stage.stage": {
+      "c0_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+      "run_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+      "identical": true,
+      "is_factor": false
+    }
+  },
+  "factor_file": "manning.asc",
+  "replacement": "/data/xiongjiabing/Projects/1215LISFLOOD/data/derived/plan24_r2/roughness/R1_CLCD_n.asc",
+  "replacement_sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+  "all_other_inputs_identical": true,
+  "passed": true,
+  "meta": {
+    "wp": "P24R2-10",
+    "label": "R1",
+    "binary": "prod",
+    "role": "糙率：CLCD 面积分数等效 n（harmonic 主方法；几何=C0 冻结）"
+  }
+}

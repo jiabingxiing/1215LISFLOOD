@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB",
+    "--event",
+    "E2",
+    "--out",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/eval_official.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "eeb08764ea1a05e77a4338ed8e24421c52f24e5a84dc874c37154b538f2fe639",
+  "stdout_file": "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/eval_official.stdout.txt",
+  "eval_official_sha256": "105518dbb1837ea7227e589439acef440afde44670fd67c7cc171c46477bcaa8",
+  "equals_fast_eval": true,
+  "stderr_tail": "",
+  "created_utc": "2026-12-20T06:06:31+00:00"
+}

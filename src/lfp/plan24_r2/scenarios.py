@@ -17,6 +17,7 @@ from . import pipeline as P
 
 ROOT = C.ROOT
 GEOM = "data/derived/plan24_r2/geometry"
+ROUGH = "data/derived/plan24_r2/roughness"
 CASES: dict[str, dict] = {
     "P24R2-C0-E2-BASE": dict(label="C0", binary="prod", factor=None, replacement=None, wp="P24R2-02",
                              role="C0 基线（冻结输入原样）"),
@@ -30,6 +31,16 @@ CASES: dict[str, dict] = {
                               role="几何：R1 候选走廊 12.5 m + C0 同一构建器聚合规则（新版本 C2a，P24R2-03 审计）= 单因素"),
     "P24R2-C2A-E2-GEOM-FIXAB": dict(label="C2a", binary="fixAB", factor="dem.asc", replacement=f"{GEOM}/C2a_dem_50m_E2.asc", wp="P24R2-04",
                                     role="几何：同上，修复二进制稳健性"),
+    "P24R2-R1-E2-CLCD": dict(label="R1", binary="prod", factor="manning.asc", replacement=f"{ROUGH}/R1_CLCD_n.asc", wp="P24R2-10",
+                             role="糙率：CLCD 面积分数等效 n（harmonic 主方法；几何=C0 冻结）"),
+    "P24R2-R2-E2-ESRI": dict(label="R2", binary="prod", factor="manning.asc", replacement=f"{ROUGH}/R2_ESRI_n.asc", wp="P24R2-10",
+                             role="糙率：Esri 面积分数等效 n（同上）"),
+    "P24R2-R3-E2-FUSION": dict(label="R3", binary="prod", factor="manning.asc", replacement=f"{ROUGH}/R3_FUSION_n.asc", wp="P24R2-10",
+                               role="糙率：CLCD×Esri 语义融合（P24R2-09 预注册条件触发后生成）"),
+    "P24R2-R1-E2-CLCD-FIXAB": dict(label="R1", binary="fixAB", factor="manning.asc", replacement=f"{ROUGH}/R1_CLCD_n.asc", wp="P24R2-10",
+                                   role="糙率：同 R1，修复二进制稳健性"),
+    "P24R2-R2-E2-ESRI-FIXAB": dict(label="R2", binary="fixAB", factor="manning.asc", replacement=f"{ROUGH}/R2_ESRI_n.asc", wp="P24R2-10",
+                                   role="糙率：同 R2，修复二进制稳健性"),
 }
 BINARIES = dict(prod=C.SOLVER_PROD, fixAB=C.SOLVER_FIX_AB)
 REGISTRY = C.MAN / "P24R2_experiment_registry.json"

@@ -1,0 +1,6 @@
+{
+ "tag": "run",
+ "returncode": 0,
+ "wall_s": 1.5,
+ "binary": "models/lisflood-fp-8.3/build/lisflood"
+}

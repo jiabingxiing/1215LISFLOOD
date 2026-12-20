@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R1-E2-CLCD",
+    "--event",
+    "E2",
+    "--out",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R1-E2-CLCD/eval_official.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "15a53c68a033c5613eee71f1bd9eaba87c9b2ad1a5525b6299a26e5a797b8664",
+  "stdout_file": "runs/plan24_r2/P24R2-R1-E2-CLCD/eval_official.stdout.txt",
+  "eval_official_sha256": "c99e6d043521ed6b4d56a17a4ce4bf0a5f66bf3d9fd608ba4ed20a0c55a7787e",
+  "equals_fast_eval": true,
+  "stderr_tail": "",
+  "created_utc": "2026-12-20T05:47:44+00:00"
+}

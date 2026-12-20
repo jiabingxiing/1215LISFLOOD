@@ -1,0 +1,975 @@
+{
+  "wp": "P24R2-10",
+  "created_utc": "2026-12-20T07:09:42+00:00",
+  "registry": {
+    "registered": true,
+    "missing": [],
+    "n_registry": 13,
+    "n_cases": 11
+  },
+  "gates": {
+    "P24R2-C0-E2-BASE": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": null,
+      "manning_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "channel_protected": null,
+      "emass": 0.002465,
+      "healthy": true
+    },
+    "P24R2-C0-E2-BASE-FIXAB": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": null,
+      "manning_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "channel_protected": true,
+      "emass": 0.002614,
+      "healthy": true
+    },
+    "P24R2-R1-E2-CLCD": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": "manning.asc",
+      "manning_sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+      "channel_protected": true,
+      "emass": 0.002492,
+      "healthy": true
+    },
+    "P24R2-R1-E2-CLCD-FIXAB": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": "manning.asc",
+      "manning_sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+      "channel_protected": true,
+      "emass": 0.002612,
+      "healthy": true
+    },
+    "P24R2-R2-E2-ESRI": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": "manning.asc",
+      "manning_sha256": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
+      "channel_protected": true,
+      "emass": 0.002488,
+      "healthy": true
+    },
+    "P24R2-R2-E2-ESRI-FIXAB": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": "manning.asc",
+      "manning_sha256": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
+      "channel_protected": true,
+      "emass": 0.002613,
+      "healthy": true
+    },
+    "P24R2-R3-E2-FUSION": {
+      "staging_passed": true,
+      "other_inputs_identical": true,
+      "factor_file": "manning.asc",
+      "manning_sha256": "9b89e1e1c92325c8d46cbccc30572c51a4ee2b66aaab45aabd836479745eff52",
+      "channel_protected": true,
+      "emass": 0.00249,
+      "healthy": true
+    }
+  },
+  "checks": {
+    "registry_consistent": true,
+    "only_roughness_differs": true,
+    "channel_protected": true,
+    "healthy": true,
+    "r0_equals_baseline": true
+  },
+  "emass": {
+    "P24R2-C0-E2-BASE": 0.002465,
+    "P24R2-C0-E2-BASE-FIXAB": 0.002614,
+    "P24R2-R1-E2-CLCD": 0.002492,
+    "P24R2-R1-E2-CLCD-FIXAB": 0.002612,
+    "P24R2-R2-E2-ESRI": 0.002488,
+    "P24R2-R2-E2-ESRI-FIXAB": 0.002613,
+    "P24R2-R3-E2-FUSION": 0.00249
+  },
+  "station_metrics": [
+    {
+      "run_id": "P24R2-C0-E2-BASE",
+      "label": "C0",
+      "binary": "prod",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.87,
+      "rmse_rise_m": 1.0103,
+      "peak_timing_h": 8.05,
+      "sim_peak_m": 14.802,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.451,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.002465,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.518,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-C0-E2-BASE",
+      "label": "C0",
+      "binary": "prod",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.8755,
+      "rmse_rise_m": 1.2348,
+      "peak_timing_h": 1.47,
+      "sim_peak_m": 12.384,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.149,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.002465,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.518,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-C0-E2-BASE-FIXAB",
+      "label": "C0",
+      "binary": "fixAB",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.87,
+      "rmse_rise_m": 1.0102,
+      "peak_timing_h": 7.98,
+      "sim_peak_m": 14.802,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.451,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.002614,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.518,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-C0-E2-BASE-FIXAB",
+      "label": "C0",
+      "binary": "fixAB",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.8755,
+      "rmse_rise_m": 1.2348,
+      "peak_timing_h": 1.47,
+      "sim_peak_m": 12.384,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.149,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.002614,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.518,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R1-E2-CLCD",
+      "label": "R1",
+      "binary": "prod",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.8725,
+      "rmse_rise_m": 1.0004,
+      "peak_timing_h": 7.98,
+      "sim_peak_m": 14.778,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.428,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.002492,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.514,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R1-E2-CLCD",
+      "label": "R1",
+      "binary": "prod",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.876,
+      "rmse_rise_m": 1.2325,
+      "peak_timing_h": 1.42,
+      "sim_peak_m": 12.38,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.145,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.002492,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.514,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R1-E2-CLCD-FIXAB",
+      "label": "R1",
+      "binary": "fixAB",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.8726,
+      "rmse_rise_m": 1.0004,
+      "peak_timing_h": 8.05,
+      "sim_peak_m": 14.778,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.428,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.002612,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.514,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R1-E2-CLCD-FIXAB",
+      "label": "R1",
+      "binary": "fixAB",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.876,
+      "rmse_rise_m": 1.2325,
+      "peak_timing_h": 1.42,
+      "sim_peak_m": 12.38,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.145,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.002612,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.514,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R2-E2-ESRI",
+      "label": "R2",
+      "binary": "prod",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.876,
+      "rmse_rise_m": 0.9869,
+      "peak_timing_h": 7.38,
+      "sim_peak_m": 14.793,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.442,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.002488,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.523,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R2-E2-ESRI",
+      "label": "R2",
+      "binary": "prod",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.8684,
+      "rmse_rise_m": 1.2698,
+      "peak_timing_h": 0.77,
+      "sim_peak_m": 12.344,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.111,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.002488,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.523,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R2-E2-ESRI-FIXAB",
+      "label": "R2",
+      "binary": "fixAB",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.876,
+      "rmse_rise_m": 0.9869,
+      "peak_timing_h": 7.38,
+      "sim_peak_m": 14.793,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.442,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.002613,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.523,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R2-E2-ESRI-FIXAB",
+      "label": "R2",
+      "binary": "fixAB",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.8684,
+      "rmse_rise_m": 1.2698,
+      "peak_timing_h": 0.78,
+      "sim_peak_m": 12.344,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.111,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.002613,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.523,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R3-E2-FUSION",
+      "label": "R3",
+      "binary": "prod",
+      "station_id": "80704100",
+      "name": "宁明县城",
+      "nse_rise": 0.8744,
+      "rmse_rise_m": 0.9931,
+      "peak_timing_h": 7.68,
+      "sim_peak_m": 14.787,
+      "obs_peak_m": 116.57,
+      "sim_rise_m": 9.436,
+      "obs_rise_m": 7.33,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": false,
+      "emass": 0.00249,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.52,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    },
+    {
+      "run_id": "P24R2-R3-E2-FUSION",
+      "label": "R3",
+      "binary": "prod",
+      "station_id": "80704000",
+      "name": "宁明",
+      "nse_rise": 0.8719,
+      "rmse_rise_m": 1.2528,
+      "peak_timing_h": 1.08,
+      "sim_peak_m": 12.361,
+      "obs_peak_m": 120.03,
+      "sim_rise_m": 8.128,
+      "obs_rise_m": 9.34,
+      "gate_nse": true,
+      "gate_rmse": false,
+      "gate_peak": true,
+      "emass": 0.00249,
+      "non_design_outlet_share": 0.0,
+      "wd_max_m": 37.52,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0
+    }
+  ],
+  "inundation_compare": {
+    "R1|prod": {
+      "label": "R1",
+      "binary": "prod",
+      "a": "P24R2-C0-E2-BASE",
+      "b": "P24R2-R1-E2-CLCD",
+      "max_depth_a": 37.518,
+      "max_depth_b": 37.514,
+      "max_abs_dh": 0.5870000629425047,
+      "mean_signed_dh_all": 0.000293076453774329,
+      "n_cells_abs_dh_gt_thr": 1161,
+      "area_abs_dh_gt_thr_km2": 2.9025,
+      "n_raised_gt_thr": 580,
+      "n_lowered_gt_thr": 581,
+      "rms_dh_wet_either": 0.026957289012553915,
+      "h_gt_0.1": {
+        "area_a_km2": 438.655,
+        "area_b_km2": 439.873,
+        "newly_wet_cells": 1152,
+        "newly_dry_cells": 665,
+        "jaccard": 0.98971,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 98.98968750000071
+      },
+      "h_gt_0.3": {
+        "area_a_km2": 388.545,
+        "area_b_km2": 388.805,
+        "newly_wet_cells": 568,
+        "newly_dry_cells": 464,
+        "jaccard": 0.99338,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 85.49109375000062
+      },
+      "h_gt_0.5": {
+        "area_a_km2": 349.933,
+        "area_b_km2": 350.105,
+        "newly_wet_cells": 474,
+        "newly_dry_cells": 405,
+        "jaccard": 0.99374,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 117.98770833333418
+      }
+    },
+    "R2|prod": {
+      "label": "R2",
+      "binary": "prod",
+      "a": "P24R2-C0-E2-BASE",
+      "b": "P24R2-R2-E2-ESRI",
+      "max_depth_a": 37.518,
+      "max_depth_b": 37.52299880981445,
+      "max_abs_dh": 0.8620000572204589,
+      "mean_signed_dh_all": 7.788080682622182e-05,
+      "n_cells_abs_dh_gt_thr": 4270,
+      "area_abs_dh_gt_thr_km2": 10.675,
+      "n_raised_gt_thr": 1166,
+      "n_lowered_gt_thr": 3104,
+      "rms_dh_wet_either": 0.036349529455237874,
+      "h_gt_0.1": {
+        "area_a_km2": 438.655,
+        "area_b_km2": 441.123,
+        "newly_wet_cells": 1633,
+        "newly_dry_cells": 646,
+        "jaccard": 0.98713,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 107.98875000000078
+      },
+      "h_gt_0.3": {
+        "area_a_km2": 388.545,
+        "area_b_km2": 389.18,
+        "newly_wet_cells": 735,
+        "newly_dry_cells": 481,
+        "jaccard": 0.99221,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 114.48807291666749
+      },
+      "h_gt_0.5": {
+        "area_a_km2": 349.933,
+        "area_b_km2": 350.03,
+        "newly_wet_cells": 584,
+        "newly_dry_cells": 545,
+        "jaccard": 0.99197,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 97.4898437500007
+      }
+    },
+    "R3|prod": {
+      "label": "R3",
+      "binary": "prod",
+      "a": "P24R2-C0-E2-BASE",
+      "b": "P24R2-R3-E2-FUSION",
+      "max_depth_a": 37.518,
+      "max_depth_b": 37.52000045776367,
+      "max_abs_dh": 0.6700000629425049,
+      "mean_signed_dh_all": 9.998713529529713e-05,
+      "n_cells_abs_dh_gt_thr": 884,
+      "area_abs_dh_gt_thr_km2": 2.21,
+      "n_raised_gt_thr": 296,
+      "n_lowered_gt_thr": 588,
+      "rms_dh_wet_either": 0.0251350508351931,
+      "h_gt_0.1": {
+        "area_a_km2": 438.655,
+        "area_b_km2": 440.25,
+        "newly_wet_cells": 1201,
+        "newly_dry_cells": 563,
+        "jaccard": 0.99001,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 95.99000000000069
+      },
+      "h_gt_0.3": {
+        "area_a_km2": 388.545,
+        "area_b_km2": 388.87,
+        "newly_wet_cells": 531,
+        "newly_dry_cells": 401,
+        "jaccard": 0.99402,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 90.49057291666732
+      },
+      "h_gt_0.5": {
+        "area_a_km2": 349.933,
+        "area_b_km2": 349.983,
+        "newly_wet_cells": 420,
+        "newly_dry_cells": 400,
+        "jaccard": 0.99416,
+        "median_d_arrival_h": 0.0,
+        "median_d_duration_h": 0.0,
+        "max_abs_d_arrival_h": 97.98979166666737
+      }
+    }
+  },
+  "output_diff": {
+    "R1|prod": {
+      "a": "P24R2-C0-E2-BASE",
+      "b": "P24R2-R1-E2-CLCD",
+      "n_compared": 13,
+      "max_abs_dh": 1.408,
+      "cells_dh_diff": 2150740,
+      "cells_compared": 20752875,
+      "frac_cells_dh_diff": 0.10363576131017992,
+      "max_abs_dQx": 7.859999999999999,
+      "max_abs_dQy": 7.858999999999998,
+      "bitwise_identical": false
+    },
+    "R2|prod": {
+      "a": "P24R2-C0-E2-BASE",
+      "b": "P24R2-R2-E2-ESRI",
+      "n_compared": 13,
+      "max_abs_dh": 3.7990000000000004,
+      "cells_dh_diff": 2368323,
+      "cells_compared": 20752875,
+      "frac_cells_dh_diff": 0.11412023635279449,
+      "max_abs_dQx": 7.371,
+      "max_abs_dQy": 6.841000000000001,
+      "bitwise_identical": false
+    },
+    "R3|prod": {
+      "a": "P24R2-C0-E2-BASE",
+      "b": "P24R2-R3-E2-FUSION",
+      "n_compared": 13,
+      "max_abs_dh": 2.474,
+      "cells_dh_diff": 2153820,
+      "cells_compared": 20752875,
+      "frac_cells_dh_diff": 0.1037841744818489,
+      "max_abs_dQx": 7.2620000000000005,
+      "max_abs_dQy": 5.902999999999999,
+      "bitwise_identical": false
+    }
+  },
+  "input_hashes": {
+    "P24R2-C0-E2-BASE": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "identical": true,
+      "is_factor": false
+    },
+    "P24R2-C0-E2-BASE-FIXAB": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "identical": true,
+      "is_factor": false
+    },
+    "P24R2-R1-E2-CLCD": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+      "identical": false,
+      "is_factor": true
+    },
+    "P24R2-R1-E2-CLCD-FIXAB": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+      "identical": false,
+      "is_factor": true
+    },
+    "P24R2-R2-E2-ESRI": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
+      "identical": false,
+      "is_factor": true
+    },
+    "P24R2-R2-E2-ESRI-FIXAB": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
+      "identical": false,
+      "is_factor": true
+    },
+    "P24R2-R3-E2-FUSION": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "9b89e1e1c92325c8d46cbccc30572c51a4ee2b66aaab45aabd836479745eff52",
+      "identical": false,
+      "is_factor": true
+    }
+  },
+  "run_manifests": {
+    "P24R2-C0-E2-BASE": {
+      "run_dir": "runs/plan24_r2/P24R2-C0-E2-BASE",
+      "binary": "models/lisflood-fp-8.3/build/lisflood",
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C0-E2-BASE",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 50,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 123.95,
+      "started": "2026-12-20T00:10:13",
+      "finished": "2026-12-20T00:12:17",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-C0-E2-BASE/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-C0-E2-BASE/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-C0-E2-BASE",
+      "meta": {
+        "wp": "P24R2-02",
+        "role": "C0 复现"
+      }
+    },
+    "P24R2-C0-E2-BASE-FIXAB": {
+      "run_dir": "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB",
+      "binary": "models/build-plan24r2-acc-AB/lisflood",
+      "binary_sha256": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/build-plan24r2-acc-AB/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 46,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 153.91,
+      "started": "2026-12-20T00:12:18",
+      "finished": "2026-12-20T00:14:51",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-C0-E2-BASE-FIXAB",
+      "meta": {
+        "wp": "P24R2-02",
+        "role": "C0 数值稳健性（修复二进制）"
+      }
+    },
+    "P24R2-R1-E2-CLCD": {
+      "run_dir": "runs/plan24_r2/P24R2-R1-E2-CLCD",
+      "binary": "models/lisflood-fp-8.3/build/lisflood",
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R1-E2-CLCD",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 26,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 126.07,
+      "started": "2026-12-20T13:42:51",
+      "finished": "2026-12-20T13:44:57",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/manning.asc": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-R1-E2-CLCD",
+      "meta": {
+        "wp": "P24R2-10",
+        "label": "R1",
+        "binary": "prod",
+        "role": "糙率：CLCD 面积分数等效 n（harmonic 主方法；几何=C0 冻结）"
+      }
+    },
+    "P24R2-R1-E2-CLCD-FIXAB": {
+      "run_dir": "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB",
+      "binary": "models/build-plan24r2-acc-AB/lisflood",
+      "binary_sha256": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/build-plan24r2-acc-AB/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 22,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 155.26,
+      "started": "2026-12-20T13:48:46",
+      "finished": "2026-12-20T13:51:21",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/manning.asc": "4f149f62b3844f3ccbee534c24e18489e5596ab062fb435b8d2d86e0d787a76c",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-R1-E2-CLCD-FIXAB",
+      "meta": {
+        "wp": "P24R2-10",
+        "label": "R1",
+        "binary": "fixAB",
+        "role": "糙率：同 R1，修复二进制稳健性"
+      }
+    },
+    "P24R2-R2-E2-ESRI": {
+      "run_dir": "runs/plan24_r2/P24R2-R2-E2-ESRI",
+      "binary": "models/lisflood-fp-8.3/build/lisflood",
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R2-E2-ESRI",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 18,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 125.78,
+      "started": "2026-12-20T13:55:12",
+      "finished": "2026-12-20T13:57:18",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/manning.asc": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-R2-E2-ESRI",
+      "meta": {
+        "wp": "P24R2-10",
+        "label": "R2",
+        "binary": "prod",
+        "role": "糙率：Esri 面积分数等效 n（同上）"
+      }
+    },
+    "P24R2-R2-E2-ESRI-FIXAB": {
+      "run_dir": "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB",
+      "binary": "models/build-plan24r2-acc-AB/lisflood",
+      "binary_sha256": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/build-plan24r2-acc-AB/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 142,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 152.75,
+      "started": "2026-12-20T14:01:09",
+      "finished": "2026-12-20T14:03:42",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/manning.asc": "30e4f6371c86fc4fa42bb734178adeafe2e1c3f76f2f1eb2568d259547803e34",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-R2-E2-ESRI-FIXAB",
+      "meta": {
+        "wp": "P24R2-10",
+        "label": "R2",
+        "binary": "fixAB",
+        "role": "糙率：同 R2，修复二进制稳健性"
+      }
+    },
+    "P24R2-R3-E2-FUSION": {
+      "run_dir": "runs/plan24_r2/P24R2-R3-E2-FUSION",
+      "binary": "models/lisflood-fp-8.3/build/lisflood",
+      "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "argv": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+        "-v",
+        "run.par"
+      ],
+      "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R3-E2-FUSION",
+      "CUDA_VISIBLE_DEVICES": "2",
+      "env_extra": {},
+      "gpu_index": 2,
+      "gpu_snapshot": [
+        {
+          "index": 2,
+          "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+          "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+          "mem_used_mib": 138,
+          "mem_total_mib": 73415,
+          "util_pct": 0,
+          "driver": "620.73.04"
+        }
+      ],
+      "returncode": 0,
+      "wall_s": 126.09,
+      "started": "2026-12-20T14:07:33",
+      "finished": "2026-12-20T14:09:39",
+      "solver_input_sha256": {
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/manning.asc": "9b89e1e1c92325c8d46cbccc30572c51a4ee2b66aaab45aabd836479745eff52",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "runs/plan24_r2/P24R2-R3-E2-FUSION/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run_id": "P24R2-R3-E2-FUSION",
+      "meta": {
+        "wp": "P24R2-10",
+        "label": "R3",
+        "binary": "prod",
+        "role": "糙率：CLCD×Esri 语义融合（P24R2-09 预注册条件触发后生成）"
+      }
+    }
+  },
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "670db0f170fdd81775a5c386943601537dac115a",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "670db0f (HEAD -> plan24-r2) PLAN24 R2: 更新 STATUS 与决策日志（P24R2-09）\n74e30a3 PLAN24 R2 P24R2-09 修正: 部分覆盖 harmonic 公式（n=Σwf/Σ(wf/n) 夹紧 [n_lo,n_hi]）、ASCII 写出方向改回项目约定（row0=北端不翻转）、shrub/wetland/rangeland 先验来源补全——R1/R2/R3 n∈[0.025,0.15]、主槽 33283 格逐位保护\n75d2bcd PLAN24 R2 P24R2-09: R0 逐位复用+R1/R2/R3 土地覆盖糙率场（harmonic 部分覆盖正确式 n=Σwf/Σ(wf/n)，主槽保护、无效覆盖保持原值不填补、n 先验 PLAN§10.1+ADR-0005、R3 语义融合预注册条件触发）\nf890454 PLAN24 R2: 更新 STATUS 与决策日志（P24R2-08）\n5c02ca1 PLAN24 R2 P24R2-08: ACC 摩阻审计（compute_q.cu 面平均 0.5(n0+n1)、LoadManningsn、non_uniform_n）+ 6 场景×3 公式微基准（10m 真值 vs 50m 聚合，3600s GPU 实跑）——经验最优 PAR=rms/SER=harmonic（与稳态理论偏差如实报告），主方法=harmonic+对照=rms 组成不确定性包络；8 项单元测试\n28a86ac PLAN24 R2 P24R2-07: 统一分类 crosswalk + 50 m 面积分数（对齐 10 m 子格 5×5 精确计数，守恒 ≤1.2e-7；CLCD valid 1.0/Esri 云 8.3e-5；两源主类一致率 73.5%；主槽保护叠加）\nae2c72f PLAN24 R2 P24R2-06: 修正 JSON int 键字符串化的测试断言\n8bf6a28 PLAN24 R2 P24R2-06: CLCD/Esri 本地数据审计——递归清单+SHA-256+zip 完整性、逐图幅元数据（跨 UTM 带按真实 CRS 判定域覆盖，仅 48Q 全含）、CLCD 分类表(OBSERVED)/Esri 语义(INFERRED)/许可 UNKNOWN、静态代理声明",
+    "status_short": "## plan24-r2...origin/master [领先 13]\n M data/derived/plan24_r2/reach/reach_definition.json\n M data/derived/plan24_r2/reach/reach_sections.gpkg\n M manifests/plan24_r2/P24R2_experiment_registry.json\n M runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/derived/reach_manifest.json\n M runs/plan24_r2/P24R2-C0-E2-BASE/derived/reach_manifest.json\n M src/lfp/plan24_r2/scenarios.py\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? data/derived/plan24_r2/roughness/\n?? figures/plan24_r2/P24R2_10_along_reach.png\n?? figures/plan24_r2/P24R2_10_hydrographs.png\n?? figures/plan24_r2/P24R2_10_inundation_diff.png\n?? figures/plan24_r2/P24R2_10_key_section_Qn.png\n?? figures/plan24_r2/P24R2_10_reach_ledger.png\n?? manifests/plan24_r2/P24R2_10_roughness_e2_manifest.json\n?? reports/plan24_r2/P24R2_10_hoo_delta.csv\n?? reports/plan24_r2/P24R2_10_inundation.csv\n?? reports/plan24_r2/P24R2_10_key_section_Qn.csv\n?? reports/plan24_r2/P24R2_10_landcover_roughness_e2_comparison.md\n?? reports/plan24_r2/P24R2_10_pareto_table.csv\n?? reports/plan24_r2/P24R2_10_reach_summary.csv\n?? reports/plan24_r2/P24R2_10_section_peaks.csv\n?? reports/plan24_r2/P24R2_10_station_metrics.csv\n?? runs/plan24_r2/P24R2-R1-E2-CLCD-FIXAB/\n?? runs/plan24_r2/P24R2-R1-E2-CLCD/\n?? runs/plan24_r2/P24R2-R2-E2-ESRI-FIXAB/\n?? runs/plan24_r2/P24R2-R2-E2-ESRI/\n?? runs/plan24_r2/P24R2-R3-E2-FUSION/\n?? runs/plan24_r2/P24R2_08_microbenchmark/\n?? scripts/plan24_r2/24r2_10_roughness_e2.py"
+  },
+  "scripts": {
+    "scripts/plan24_r2/24r2_10_roughness_e2.py": "9f7af4da94f34e2bfc5022eadddc20333110e80f9501e91f783a9673cc115b37",
+    "src/lfp/plan24_r2/scenarios.py": "6d61ed711e6ee54afdbd159a026e57e96270f2d892c738fed2f261c4dad70a5f"
+  },
+  "status": "PASS"
+}

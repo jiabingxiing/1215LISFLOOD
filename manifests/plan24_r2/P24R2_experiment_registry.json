@@ -1,5 +1,5 @@
 {
-  "note": "预注册实验编号：每个 run 一个独立目录 runs/plan24_r2/<RUN_ID>/；单因素门禁=除因子文件外求解器输入 SHA-256 与 C0 逐位一致；C2a 为 P24R2-03 按“任何修正创建新版本”规则派生的新候选（非替换 C2）",
+  "note": "预注册实验编号：每个 run 一个独立目录 runs/plan24_r2/<RUN_ID>/；单因素门禁=除因子文件外求解器输入 SHA-256 与 C0 逐位一致；C2a 为 P24R2-03 按“任何修正创建新版本”规则派生的新候选（非替换 C2）；R3 融合条件已在 P24R2-09 数据审计触发（同年+语义覆盖+有效率），先于模型表现预注册",
   "runs": [
     {
       "run_id": "P24R2-C0-E2-BASE",
@@ -77,7 +77,7 @@
       ],
       "binary": "prod",
       "purpose": "仅在融合条件成立时生成",
-      "status": "CONDITIONAL"
+      "status": "REGISTERED_FUSION_CONDITION_MET"
     }
   ],
   "numerical_robustness": {
