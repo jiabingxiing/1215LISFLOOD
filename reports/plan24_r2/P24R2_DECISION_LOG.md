@@ -159,3 +159,5 @@
 - **S11 含义：** 不变——两几何 E_mass 0.002465/0.002466 均 >1e-3，RMSE_rise 与县城峰时同在 FAIL 域；不以相对改善代替绝对达标。
 - **R1/R2 边界：** 本轮不启动（用户指令与路线图 WP06 门禁）；既有 P24R2-10 五 run 为 DIAGNOSTIC 先例，WP07 启动时复用/核验，WP06 二维等效性未验证前不宣称普适。
 - **过程更正：** runner 幂等重跑刷新 reach_definition 自哈希与时间戳（内容逐字段一致，109 断面零移动，如实入库）；station_id 需 dtype=str 读取（int64 索引曾致 KeyError）；官方 deltas 表无 delta 列（用 delta_prod 别名）。
+
+- **冻结链保护更正（WP05 后）：** 官方 runner 幂等重跑刷新了 P24R2_04_geometry_hydro_manifest.json / reach_definition.json / reach_sections.gpkg / 6 个 run 的 derived/reach_manifest.json 的时间戳与自哈希（内容逐字段一致），破坏 geometry_freeze.json（P24R2-05 冻结，不可改）登记的 wp04_manifest_sha256=21d7b9a37a30… 审计链 → 已全部恢复到 24170a2 冻结版本，回归测试 215 passed 恢复。教训：幂等 runner 的"重算自哈希"会污染冻结链，后续重跑前须先冻结派生链文件或让 runner 保留原时间戳。
