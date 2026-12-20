@@ -1,0 +1,87 @@
+{
+  "wp": "P24R2-12",
+  "created_utc": "2026-12-20T07:21:41+00:00",
+  "run_id": "P24R2-R0-E1-SHADOW",
+  "provenance": {
+    "e1_inputs": "runs/diagnostics/PLAN24-R1/E1_SHADOW_FULL_SPINBASE/base（R1 冻结 E1 事件输入，144h 预热初场）",
+    "geometry": "runs/E2/50m-s11best-imerg/dem.asc（C0 冻结）",
+    "roughness": "runs/E2/50m-s11best-imerg/manning.asc（R0 冻结）",
+    "builder_distinction": "E1 事件输入沿用 R1 冻结目录；不拼接旧 builder 地形与当前输出为'正式 E1 基线'"
+  },
+  "limits": [
+    "GF-3 时间仅能确定到日期；±6 h 是约定窗口",
+    "相对配准 dx=-240 m, dy=0 而绝对定位未知",
+    "垂向基准未闭合（WSE 绝对差不具物理意义）",
+    "E1 特有边界条件：桥梁漂浮物堆积、临时防洪堤（E2 不含）",
+    "非盲验证；CSI 不用于调参/选窗口/选阈值"
+  ],
+  "health": {
+    "returncode": 0,
+    "n_snapshots_logged": 435,
+    "n_wd_files": 435,
+    "snapshots_complete": true,
+    "sim_time_target_s": 781200.0,
+    "last_snapshot_s": 781200.5,
+    "nan_tokens_in_log": 0,
+    "inf_tokens_in_log": 0,
+    "res_mass_exists": true,
+    "res_stage_exists": true,
+    "pass": true
+  },
+  "eval": {
+    "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-R0-E1-SHADOW",
+    "event": "E1",
+    "resolution_m": 50.0,
+    "t_end_h": 217.0,
+    "volume": {
+      "v0": 140716330.0,
+      "v_end": 3026300000.0,
+      "dv": 2885583670.0
+    },
+    "inflow": {
+      "boundary_m3": 4018284190.0,
+      "rain_m3": 1154697061.6,
+      "total_m3": 5172981251.6
+    },
+    "outflow": {
+      "total_m3": -2286419193.2,
+      "by_edge": {
+        "north": -0.0,
+        "south": -0.0,
+        "west": -0.0,
+        "east": -2286419193.2
+      },
+      "share_by_edge": {
+        "north": 0.0,
+        "south": 0.0,
+        "west": 0.0,
+        "east": 1.0
+      }
+    },
+    "emass": 0.884174,
+    "emass_pass": false,
+    "non_design_outlet_share": 1.0,
+    "design_edges": [],
+    "stations": {
+      "80704100": {
+        "name": "宁明县城",
+        "status": "no_obs"
+      }
+    }
+  },
+  "run_manifest": {
+    "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+    "gpu": 2,
+    "wall_s": 99.65264081954956,
+    "returncode": 0,
+    "started": "2026-12-19T15:15:37",
+    "argv": [
+      "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+      "-v",
+      "run.par"
+    ]
+  },
+  "wall_s": 99.65264081954956,
+  "status": "SHADOW_DIAGNOSTIC",
+  "statement": "非盲验证；不作通过/失败裁定；一致性分布只描述固定方案；不改变 S11/S12/E1 状态"
+}
