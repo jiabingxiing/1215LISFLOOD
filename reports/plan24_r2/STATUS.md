@@ -20,6 +20,7 @@
 | P24R2-12 | NOT_RUN（可选） | E1 输入域 1075×658 与 C0 几何 1075×1485 不兼容，重跑不成立；以 R1 冻结影子一致性为准（E_mass 0.001297 修正口径）；`P24R2_12_e1_shadow.md` |
 | 新路线图 WP00 | PASS（等人工审查） | `BRANCH_AUDIT.md` + `MERGE_SCOPE.yaml`：624 文件 diff 审计、A/B/C/D 分类、215 测试、42+6+2+1 哈希重建、门禁未变；裁定**不整体合并**（A 类可整理 P24R2-ENG PR，C 类许可 UNKNOWN 不推 GitHub）；发现路线图 §0 与仓库进度差异（D1–D3） |
 | 新路线图 WP01 | PASS | `P24R2_WP01_experiment_contract.md` + `manifests/plan24_r2/C0_C2a_EXPERIMENT_CONTRACT.json` + `C0_C2a_INPUT_DIFF.csv`：单因素门禁（仅 dem.asc 不同）、run.par/二进制/评分/算子锁定、C2a 派生谱系闭合、6h 重复性逐位一致（REP6H 13/13）+ 全事件引用 P24R2-02（1443/1443） |
+| 新路线图 WP02 | PASS | `ACC_APPLICABILITY_REPORT.md` + `wp02/FROUDE_REACH_PROFILE.csv` 等：走廊主槽 p95 Fr≈0.28 亚临界、全域 Fr>1 分层归属（zuojiang 射流 + 北出口跌水 + 干湿前锋）、109 断面风险分区（OK 32/FRONT 76/CAUTION_LOCAL 1）、P23-07 ACC-FV1 证据重核、DG2 不可用记录 |
 
 正式门禁（全程不变）：S11 **FAIL**（E_mass 2.465e-3 > 1e-3）；S12 **LOCKED**；`allow_e1_execution=false`；E1 仅影子诊断。本阶段全部水动力结果为 `DIAGNOSTIC_ONLY`。
 
