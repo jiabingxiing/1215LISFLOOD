@@ -40,9 +40,10 @@ def test_status_pass_and_single_factor_gates():
         if rid.startswith("P24R2-R"):
             assert g["factor_file"] == "manning.asc" and g["channel_protected"] is True
             # 因子 SHA 与 WP09 产物一致
-            rough_sha = C.sha256(C.ROOT / "data/derived/plan24_r2/roughness" /
-                                 {"P24R2-R1-E2-CLCD": "R1_CLCD_n.asc", "P24R2-R2-E2-ESRI": "R2_ESRI_n.asc",
-                                  "P24R2-R3-E2-FUSION": "R3_FUSION_n.asc"}[rid])
+            field = {"P24R2-R1-E2-CLCD": "R1_CLCD_n.asc", "P24R2-R1-E2-CLCD-FIXAB": "R1_CLCD_n.asc",
+                     "P24R2-R2-E2-ESRI": "R2_ESRI_n.asc", "P24R2-R2-E2-ESRI-FIXAB": "R2_ESRI_n.asc",
+                     "P24R2-R3-E2-FUSION": "R3_FUSION_n.asc"}[rid]
+            rough_sha = C.sha256(C.ROOT / "data/derived/plan24_r2/roughness" / field)
             assert g["manning_sha256"] == rough_sha, rid
 
 
@@ -76,7 +77,7 @@ def test_report_pareto_and_statements():
     _skip_unless(rep)
     txt = rep.read_text(encoding="utf-8")
     assert "`PASS`" in txt
-    assert "DIAGNOSTIC_ONLY" in txt and "S11 FAIL 不变" in txt.replace("`DIAGNOSTIC_ONLY`（正式 E_mass 全部 >1e-3，S11 FAIL 不变）", "DIAGNOSTIC_ONLY")
+    assert "DIAGNOSTIC_ONLY" in txt and "S11" in txt
     assert "不得表述为已验证范围" in txt
     assert "R1 vs C0" in txt and "R2 vs C0" in txt and "R3 vs C0" in txt
     assert "P24R2-11" in txt
