@@ -1,0 +1,321 @@
+{
+  "created_utc": "2026-12-20T08:22:14+00:00",
+  "plan": "PLAN24_R2_next_algorithm_roadmap.md WP01",
+  "git": {
+    "head": null
+  },
+  "declared_single_factor": {
+    "file": "dem.asc",
+    "semantics": "C2a = R1 冻结 12.5 m 走廊/床面 + C0 冻结构建器聚合规则（P24R2-03 派生并审计）",
+    "allowed_derived_outputs": [
+      "diff_C2a_minus_C0_50m_E2.tif 等审计差值栅格（不入求解器）"
+    ]
+  },
+  "single_factor_gate": {
+    "passed": true,
+    "non_factor_diff_files": [],
+    "factor_file_differs": true,
+    "manifest_matches_live": true
+  },
+  "input_diff_csv": "reports/plan24_r2/C0_C2a_INPUT_DIFF.csv",
+  "solver": {
+    "binary": "models/lisflood-fp-8.3/build/lisflood",
+    "sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+    "same_across_runs": true,
+    "fixAB_sha256": "f79f719bdd8451baeacd28b260951edababe1866db4f755308d26023fe003b2b",
+    "fixAB_matches_lock": true,
+    "fixAB_role": "数值稳健性轴（修复二进制 0001+0002）；不是正式对照轴",
+    "argv": [
+      "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+      "-v",
+      "run.par"
+    ],
+    "device_policy": "启动前 nvidia-smi 实时探测，仅使用空闲设备；本次记录 CUDA_VISIBLE_DEVICES",
+    "watchdog_timeout_s": 7200,
+    "log": "run.log，退出码记录于 run_manifest.json"
+  },
+  "run_config": {
+    "params_c0": {
+      "resroot": "res",
+      "dirroot": ".",
+      "DEMfile": "dem.asc",
+      "manningfile": "manning.asc",
+      "startfile": "start.wd",
+      "bcifile": "model.bci",
+      "bdyfile": "model.bdy",
+      "rainfall": "net_rain.rain",
+      "sim_time": "864000",
+      "initial_tstep": "1.8",
+      "cfl": "0.7",
+      "depththresh": "1e-3",
+      "massint": "60",
+      "saveint": "1800",
+      "maxint": "864000",
+      "nodata_elevation": "-9999.0",
+      "drain_nodata": null,
+      "ascii_out": null,
+      "output_precision": "3",
+      "acceleration": null,
+      "cuda": null,
+      "stagefile": "stage.stage",
+      "qoutput": null,
+      "elevoff": null
+    },
+    "params_identical": true,
+    "sim_time_s": "864000",
+    "initial_tstep_s": "1.8",
+    "cfl": "0.7",
+    "saveint_s": "1800",
+    "massint_s": "60",
+    "output_precision": "3",
+    "grid": {
+      "ny": 1075,
+      "nx": 1485,
+      "cellsize_m": 50.0
+    },
+    "crs": "EPSG:32648"
+  },
+  "output_sampling_rule": {
+    "snapshot_interval_s": "1800",
+    "snapshot_times": "res-XXXX 自模拟起点 t=1800*k s（k=0..240，sim 864000 s）；时间戳来自 run.log（快照完成时刻），评价按 stage.stage 观测序列对齐",
+    "stage_interval_s": 60,
+    "mass_interval_s": "60"
+  },
+  "evaluation": {
+    "official_script": "scripts/12_evaluate.py",
+    "official_script_sha256": "23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36",
+    "metrics_module_sha256": "fa718edf08f2df1a42186bcea53d80fa4378546233f87ddd007a56ac31a38b5c",
+    "hoo_extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+    "hoo_operator_versions": {
+      "hoo_candidates_gpkg": {
+        "path": "data/processed/plan24_r1/hoo_candidates.gpkg",
+        "sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+        "matches_r1": true
+      },
+      "hoo_candidate_metrics": {
+        "path": "data/processed/plan24_r1/hoo_candidate_metrics.csv",
+        "sha256": "50774464b61b5661fa0bbe65efff36813fc4550c1a7e5495cadf0611e3b2b008",
+        "matches_r1": true
+      },
+      "hoo_station_timeseries": {
+        "path": "data/processed/plan24_r1/hoo_station_timeseries.parquet",
+        "sha256": "70a167a00cca6f8245ce23be2a0e9c13f9a39c3695a9355da82b95847a6b13a9",
+        "matches_r1": true
+      },
+      "hoo_section_flux": {
+        "path": "data/processed/plan24_r1/hoo_section_flux.parquet",
+        "sha256": "e4580f5b1314ccd3a0c66670db3283bcc5523e8ac3dbfbcd6deca59e45658568",
+        "matches_r1": true
+      },
+      "station_decision_register": {
+        "path": "data/processed/plan24_r1/station_decision_register.csv",
+        "sha256": "5b0c991fec6b5e0ab21fc698eb1b7355d0db557a9ca98eb70536a4e52c453f28",
+        "matches_r1": true
+      }
+    },
+    "hoo_versions_match_r1": true,
+    "eval_rule": "eval.json 由官方评分函数生成（读取换等价快速实现，等价性有测试）；HOO-A/B/C/D 并列不选优"
+  },
+  "c2a_derivation_chain": {
+    "C2a_dem_50m_E2.asc": {
+      "path": "data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc",
+      "sha256_manifest": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+      "equals_run_input": true,
+      "role": "C2a 求解器输入 dem.asc 的派生源（入库派生文件）",
+      "sha256_live": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+      "manifest_matches_live": true,
+      "exists": true
+    },
+    "C2a_builder_50m_E2.tif": {
+      "path": "data/derived/plan24_r2/geometry/C2a_builder_50m_E2.tif",
+      "sha256_manifest": "5b4365e8614b725dedbf2efa338e71a29778e0b3812f65578d4639e7e9356885",
+      "role": "C2a 构建器 50 m 输出（GeoTIFF）",
+      "sha256_live": "5b4365e8614b725dedbf2efa338e71a29778e0b3812f65578d4639e7e9356885",
+      "manifest_matches_live": true,
+      "exists": true
+    },
+    "corridor_topology_v1_12p5m.tif": {
+      "path": "data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif",
+      "sha256_manifest": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "role": "R1 冻结 12.5 m 走廊（C2a 上游）",
+      "sha256_live": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "manifest_matches_live": true,
+      "exists": true
+    },
+    "channel_burn_candidate_12p5m.tif": {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif",
+      "sha256_manifest": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+      "role": "R1 冻结 12.5 m 候选床面（C2a 上游）",
+      "sha256_live": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+      "manifest_matches_live": true,
+      "exists": true
+    },
+    "C2a_bed_50m_e2.tif": {
+      "path": "data/processed/plan24_r2/geometry/C2a_bed_50m_e2.tif",
+      "sha256_manifest": null,
+      "tracked": false,
+      "sha256_live": "b958763663de55487c94e17990fdddaf3ed940c9cfa36e4577a032880e293e3c",
+      "role": "路线图点名的 C2a 河床文件：本地存在（2026-12-19 21:13 预备版），未入库、无 manifest 哈希、数值量化/仿射与正式 C2a_builder_50m_E2.tif 不同，未被任何 run 引用 → 谱系 UNKNOWN，不作为 C2a 正式派生文件（正式谱系 = C2a_builder_50m_E2.tif + C2a_dem_50m_E2.asc）",
+      "exists": true
+    }
+  },
+  "repetition": {
+    "full_event_reference": {
+      "source": "P24R2-02（2026-12-20 00:10，run P24R2-C0-E2-BASE）",
+      "bitwise_snapshots": "1443/1443 与冻结 C0 逐位一致",
+      "eval_equals_frozen": true,
+      "emass": 0.002465
+    },
+    "short_window_new": {
+      "run_dir": "runs/plan24_r2/P24R2-WP01-REP6H",
+      "health": {
+        "returncode": 0,
+        "n_wd_files": 13,
+        "res_mass_exists": true,
+        "res_stage_exists": true,
+        "note": "P24R2-01/01b 6h 配方不带 -v，run.log 无快照时间行；快照数按文件计数"
+      },
+      "run_manifest": {
+        "run_dir": "runs/plan24_r2/P24R2-WP01-REP6H",
+        "binary": "models/lisflood-fp-8.3/build/lisflood",
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "argv": [
+          "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+          "run.par"
+        ],
+        "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP01-REP6H",
+        "CUDA_VISIBLE_DEVICES": "2",
+        "env_extra": {},
+        "gpu_index": 2,
+        "gpu_snapshot": [
+          {
+            "index": 2,
+            "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+            "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+            "mem_used_mib": 74,
+            "mem_total_mib": 73415,
+            "util_pct": 0,
+            "driver": "620.73.04"
+          }
+        ],
+        "returncode": 0,
+        "wall_s": 4.98,
+        "started": "2026-12-20T16:16:05",
+        "finished": "2026-12-20T16:16:10",
+        "solver_input_sha256": {
+          "runs/plan24_r2/P24R2-WP01-REP6H/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+          "runs/plan24_r2/P24R2-WP01-REP6H/manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+          "runs/plan24_r2/P24R2-WP01-REP6H/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+          "runs/plan24_r2/P24R2-WP01-REP6H/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+          "runs/plan24_r2/P24R2-WP01-REP6H/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+          "runs/plan24_r2/P24R2-WP01-REP6H/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+          "runs/plan24_r2/P24R2-WP01-REP6H/run.par": "fb8587a15828c78b2258d71d758683456d978c4e63a16bc9e56af50d3b930816",
+          "runs/plan24_r2/P24R2-WP01-REP6H/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+        },
+        "run_id": "P24R2-WP01-REP6H",
+        "meta": {
+          "wp": "WP01",
+          "role": "C0 6h 重复性（当前 GPU 环境）",
+          "historical_anchor": "runs/plan24_r2/P24R2_01_E2_6H/gpu_prod"
+        }
+      },
+      "new_vs_historical": {
+        "n_compared": 13,
+        "wd": {
+          "max_abs_diff": 0.0,
+          "n_cells_diff": 0,
+          "n_cells_compared": 20752875,
+          "bitwise_identical": true
+        },
+        "qx": {
+          "max_abs_diff": 0.0,
+          "n_cells_diff": 0,
+          "n_cells_compared": 20766850,
+          "bitwise_identical": true
+        },
+        "qy": {
+          "max_abs_diff": 0.0,
+          "n_cells_diff": 0,
+          "n_cells_compared": 20772180,
+          "bitwise_identical": true
+        }
+      },
+      "historical_prod_vs_fixAB": {
+        "n_compared": 13,
+        "wd": {
+          "max_abs_diff": 0.0,
+          "n_cells_diff": 0,
+          "n_cells_compared": 20752875,
+          "bitwise_identical": true
+        },
+        "qx": {
+          "max_abs_diff": 0.0,
+          "n_cells_diff": 0,
+          "n_cells_compared": 20766850,
+          "bitwise_identical": true
+        },
+        "qy": {
+          "max_abs_diff": 0.0,
+          "n_cells_diff": 0,
+          "n_cells_compared": 20772180,
+          "bitwise_identical": true
+        }
+      },
+      "bitwise_equal": true
+    },
+    "float_tolerance": {
+      "same_binary_same_gpu_expectation": "逐位一致（float32 确定性内核；P24R2-02 全事件实证）",
+      "fixAB_vs_prod_envelope_max_abs_dh_m": 0.5750000000000002,
+      "envelope_note": "修复二进制 vs 生产的全事件包络 0.499–0.575 m 为 R02 数值差异量级；任何候选−C0 差异须小于该包络才可归因物理因子"
+    }
+  },
+  "gpu_env": {
+    "snapshot": [
+      {
+        "index": 0,
+        "uuid": "GPU-cac37e1c-6672-cf8d-e495-5ce7cdfcc978",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 67406,
+        "mem_total_mib": 73415,
+        "util_pct": 82,
+        "driver": "620.73.04"
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-4786cfce-fa31-9f8d-096d-c93da8960772",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 65728,
+        "mem_total_mib": 73415,
+        "util_pct": 91,
+        "driver": "620.73.04"
+      },
+      {
+        "index": 2,
+        "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 70,
+        "mem_total_mib": 73415,
+        "util_pct": 0,
+        "driver": "620.73.04"
+      },
+      {
+        "index": 3,
+        "uuid": "GPU-827f7463-1fab-f5f4-e5be-fd41d68d56b6",
+        "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+        "mem_used_mib": 78,
+        "mem_total_mib": 73415,
+        "util_pct": 0,
+        "driver": "620.73.04"
+      }
+    ],
+    "driver": "620.73.04"
+  },
+  "pass_criteria": {
+    "non_geometry_inputs_identical": true,
+    "run_config_and_sampling_identical": true,
+    "eval_and_observation_scripts_identical": true,
+    "c0_repetition_reproduces_baseline": true
+  },
+  "pass_all": true,
+  "git_head": "567c7101c0d9ec1e426bce0502bfaf71437b02e8"
+}
