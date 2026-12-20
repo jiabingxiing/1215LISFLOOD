@@ -1,0 +1,22 @@
+﻿source,year,raw_id,raw_name,unified,mapping_basis,confidence,needs_review,note
+CLCD,2025,0,NoData,UNKNOWN,随附工作簿 NoData=0；有效性掩膜，不参与糙率,high,False,nodata
+CLCD,2025,1,Cropland,crop,工作簿 Cropland → 耕地,high,False,
+CLCD,2025,2,Forest,forest,工作簿 Forest → 林地/乔木,high,False,
+CLCD,2025,3,Shrub,shrub,工作簿 Shrub → 灌木/稀疏植被,high,False,
+CLCD,2025,4,Grassland,grass,工作簿 Grassland → 草地/草本,high,False,
+CLCD,2025,5,Water,water,工作簿 Water → 水体（非主槽永久水体；与主槽掩膜分开）,high,False,不覆盖主槽糙率
+CLCD,2025,6,Snow/Ice,snow,工作簿 Snow/Ice → 雪/冰,medium,False,域内未观测到则分数恒 0
+CLCD,2025,7,Barren,bare,工作簿 Barren → 裸地/稀疏覆盖,high,False,
+CLCD,2025,8,Impervious,built,工作簿 Impervious → 建成区/人工地表,high,False,
+CLCD,2025,9,Wetland,wetland,工作簿 Wetland → 湿地/洪泛植被（单列）,high,False,
+Esri,2025,0,NoData,UNKNOWN,产品 nodata=0；有效性掩膜，不参与糙率,medium,True,nodata；语义依公开文档转写
+Esri,2025,1,Water,water,公开文档 Water → 水体,medium,True,不覆盖主槽糙率
+Esri,2025,2,Trees,forest,公开文档 Trees → 林地/乔木,medium,True,
+Esri,2025,3,(undefined),UNKNOWN,产品未定义值；出现即报 UNKNOWN，不自动归类,high,False,域内未出现
+Esri,2025,4,Flooded vegetation,flooded_veg,公开文档 Flooded vegetation → 洪泛植被（单列，不并入 wetland）,low,True,与 CLCD Wetland 语义边界需人工核验
+Esri,2025,5,Crops,crop,公开文档 Crops → 耕地,medium,True,
+Esri,2025,7,Built area,built,公开文档 Built area → 建成区,medium,True,
+Esri,2025,8,Bare ground,bare,公开文档 Bare ground → 裸地,medium,True,
+Esri,2025,9,Snow/ice,snow,公开文档 Snow/ice → 雪/冰,medium,True,域内未出现
+Esri,2025,10,Clouds,UNKNOWN,云 = 无效观测；有效性掩膜；禁止设为 Bare/Water/默认 n,high,False,cloud
+Esri,2025,11,Rangeland,rangeland,公开文档 Rangeland → 灌草混合地（单列；CLCD 无对应类）,low,True,融合时按质量权重处理

@@ -11,8 +11,8 @@
 | P24R2-03 | PASS | `P24R2_03_geometry_candidate_audit.md`；C2a 派生（95 格、全回填）；拓扑指标与 R1 门禁逐项一致；`test_geometry_audit.py` 9 passed |
 | P24R2-04 | PASS | `P24R2_04_geometry_hydrodynamic_comparison.md`；C0/C2/C2a × {prod, fixAB} 6 run（GPU 2 串行，rc=0）；单因素门禁全部通过；C2 两站反向权衡，C2a 变化限于预期断面附近；`test_geometry_hydro.py` 10 passed |
 | P24R2-05 | PASS | `P24R2_05_geometry_decision.md`；保留 C0（拒绝 C2/C2a，C3 无独立对象）；`geometry_freeze.json`；`test_geometry_decision.py` 6 passed |
-| P24R2-06 | PENDING | |
-| P24R2-07 | PENDING | |
+| P24R2-06 | PASS | `P24R2_06_landcover_inventory.md`；37+8 文件 SHA-256 清单；域覆盖=48Q（跨带按真实 CRS 判定）；CLCD 表 OBSERVED/Esri 语义 INFERRED/许可 UNKNOWN；`test_landcover_inventory.py` 4 passed |
+| P24R2-07 | PASS | `P24R2_07_landcover_crosswalk.md`；10 m 对齐子格 5×5 计数，守恒 ≤1.2e-7；两源主类一致率 73.5%；主槽保护叠加已记录；`test_landcover_fraction.py` 6 passed |
 | P24R2-08 | PENDING | |
 | P24R2-09 | PENDING | |
 | P24R2-10 | PENDING | |

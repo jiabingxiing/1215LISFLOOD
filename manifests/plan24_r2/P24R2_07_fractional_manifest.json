@@ -1,0 +1,193 @@
+{
+  "wp": "P24R2-07",
+  "created_utc": "2026-12-20T04:58:01+00:00",
+  "method": "最近邻重投影到 50 m 网格对齐的 10 m 子格（GDAL warp，处理 Albers↔UTM 旋转与 Esri 带内偏移）→ 5×5 子格精确计数；面积守恒按构造成立；子格分类=最近邻（边界不确定度 ≤5 m）",
+  "grid": {
+    "nrows": 1075,
+    "ncols": 1485,
+    "dx": 50.0,
+    "xll": 695514.84,
+    "yll": 2431397.62,
+    "dem_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806"
+  },
+  "unified_categories": [
+    "water",
+    "forest",
+    "shrub",
+    "grass",
+    "crop",
+    "built",
+    "bare",
+    "wetland",
+    "snow",
+    "flooded_veg",
+    "rangeland"
+  ],
+  "sub": 5,
+  "crosswalk_csv": "reports/plan24_r2/landcover_crosswalk.csv",
+  "warp_info": {
+    "clcd": {
+      "source": "CLCD_v01_2025_albert_guangxi.tif",
+      "kind": "clcd",
+      "src_nodata": 0,
+      "dst_nodata": 255,
+      "src_window": [
+        8437,
+        14995,
+        2510,
+        1795
+      ],
+      "src_crs": "PROJCS[\"unknown\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Albers_Conic_Equal_Area\"],PARAMETER[\"latitude_of_center\",0],PARAMETER[\"longitude_of_center\",105],PARAMETER[\"standard_parallel_1\",25],PARAMETER[\"standard_parallel_2\",47],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]"
+    },
+    "esri": {
+      "source": "48Q_20250101-20251231.tif",
+      "kind": "esri",
+      "src_nodata": 0,
+      "dst_nodata": 255,
+      "src_window": [
+        51660,
+        17232,
+        7425,
+        5375
+      ],
+      "src_crs": "EPSG:32648"
+    }
+  },
+  "checks": {
+    "clcd": {
+      "conservation_max_abs": 5.960464477539063e-08,
+      "sum_equals_valid": true,
+      "src_cover_frac": 0.9999777245321432,
+      "valid_mean": 0.9999777674674988,
+      "nodata_mean": 2.2275471565080807e-05,
+      "cloud_mean": 0.0,
+      "area_valid_km2": 3990.848876953125,
+      "unknown_class_ids": [],
+      "raw_hist": {
+        "1": 15950840,
+        "2": 23023959,
+        "3": 72474,
+        "4": 17449,
+        "5": 504945,
+        "7": 320,
+        "8": 338499
+      },
+      "edge_valid_mean": 0.9928593635559082,
+      "inner_valid_mean": 1.0
+    },
+    "esri": {
+      "conservation_max_abs": 1.1920928955078125e-07,
+      "sum_equals_valid": true,
+      "src_cover_frac": 1.0,
+      "valid_mean": 0.9999170899391174,
+      "nodata_mean": 0.0,
+      "cloud_mean": 8.288778917631134e-05,
+      "area_valid_km2": 3990.606689453125,
+      "unknown_class_ids": [],
+      "raw_hist": {
+        "1": 993522,
+        "2": 23182776,
+        "4": 145970,
+        "5": 8443049,
+        "7": 2696760,
+        "8": 13443,
+        "10": 3308,
+        "11": 4430547
+      },
+      "edge_valid_mean": 0.9993046522140503,
+      "inner_valid_mean": 0.9999204874038696
+    }
+  },
+  "protection": {
+    "clcd": {
+      "prot_cells": 33283,
+      "prot_valid_mean": 0.9999759197235107,
+      "prot_dominant_hist": {
+        "0": 15436,
+        "1": 4536,
+        "2": 2,
+        "3": 8,
+        "4": 12983,
+        "5": 318
+      }
+    },
+    "esri": {
+      "prot_cells": 33283,
+      "prot_valid_mean": 0.9998521208763123,
+      "prot_dominant_hist": {
+        "0": 21958,
+        "1": 3972,
+        "4": 4262,
+        "5": 876,
+        "6": 6,
+        "9": 415,
+        "10": 1794
+      }
+    }
+  },
+  "agreement": {
+    "overall_frac": 0.7353967582804792,
+    "disagree_frac": 0.26460324171952077,
+    "prot_disagree_frac": 0.3358471291650392
+  },
+  "confusion_csv": "reports/plan24_r2/landcover_confusion_50m.csv",
+  "outputs": {
+    "landcover_valid_fraction_50m.tif": {
+      "sha256": "af29a0165e98ce34d8c613560bdb0e75411ef8b393979d9109f88df29f2f80b3",
+      "size_mb": 0.06
+    },
+    "esri_fraction_50m.tif": {
+      "sha256": "cbb943718d1c69c77f3ccdcf6d172019df3987039c0446d316f23c327c78053e",
+      "size_mb": 2.31
+    },
+    "clcd_fraction_50m.tif": {
+      "sha256": "df1627c567a47e5c44cf218425a641a26bcba9d0e87a2cd7e426f8e52e92c8e7",
+      "size_mb": 1.66
+    },
+    "landcover_disagreement_50m.tif": {
+      "sha256": "c3d0255bd972755075a29d44a636af473b3af383dfb4a0a7cf8502ea5f54f80b",
+      "size_mb": 0.63
+    }
+  },
+  "sources": {
+    "clcd": {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/CLCD/CLCD_v01_2025_albert_province/CLCD_v01_2025_albert_guangxi.tif",
+      "sha256": "b645dbe5b1f5d192e321e17da0715d0fafe833a09609b44b253415a5fae02c29"
+    },
+    "esri": {
+      "path": "/data/xiongjiabing/Datasets/洪涝相关数据/Esri_Annu_LULC/48Q_20250101-20251231.tif",
+      "sha256": "982077b89e6bc948176eaaca811150b21e6677055ab8b8796decf586ac53e2db"
+    }
+  },
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "ae2c72fda15d1005e06bda0f983bc3d946b7f1e8",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "ae2c72f (HEAD -> plan24-r2) PLAN24 R2 P24R2-06: 修正 JSON int 键字符串化的测试断言\n8bf6a28 PLAN24 R2 P24R2-06: CLCD/Esri 本地数据审计——递归清单+SHA-256+zip 完整性、逐图幅元数据（跨 UTM 带按真实 CRS 判定域覆盖，仅 48Q 全含）、CLCD 分类表(OBSERVED)/Esri 语义(INFERRED)/许可 UNKNOWN、静态代理声明\n555f1c5 PLAN24 R2 P24R2-05: 几何决策与冻结——保留 C0（规则1/2/5 命中，拒绝 C2/C2a），geometry_freeze.json、Pareto 表与 6 项回归测试\nd30f0d8 PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试\nee90e6e PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试\ncfa5a1c PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本\na61a244 (origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1",
+    "status_short": "## plan24-r2...origin/master [领先 7]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? figures/plan24_r2/P24R2_07_disagreement.png\n?? figures/plan24_r2/P24R2_07_landcover_fractions.png\n?? reports/plan24_r2/landcover_confusion_50m.csv\n?? reports/plan24_r2/landcover_crosswalk.csv\n?? scripts/plan24_r2/24r2_07_fractional.py"
+  },
+  "wall_s": 7.9
+}
