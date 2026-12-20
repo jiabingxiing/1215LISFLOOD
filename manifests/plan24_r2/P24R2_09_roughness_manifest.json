@@ -1,0 +1,133 @@
+{
+  "wp": "P24R2-09",
+  "created_utc": "2026-12-20T05:33:42+00:00",
+  "registry": "P24R2-10 固定几何 = C0（geometry_freeze.json）；唯一允许变化文件 = manning.asc",
+  "r0_source": "runs/E2/50m-s11best-imerg/manning.asc（逐位复用）",
+  "r0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+  "r0_bitwise_equal": true,
+  "fusion_condition": {
+    "same_year": true,
+    "semantic_coverage_frac": 0.9999329731422755,
+    "valid_frac_mean": 0.9999171122009132,
+    "esri_cloud_mean": 8.288779166131038e-05,
+    "fused": true,
+    "reason": ""
+  },
+  "n_prior_csv": "reports/plan24_r2/n_prior.csv",
+  "weights": {
+    "CLCD": {
+      "coverage": 0.9999777245331497,
+      "semantic": "crosswalk confidence"
+    },
+    "Esri": {
+      "coverage": 0.8999254009808219,
+      "semantic": "×0.9 整体折扣（flooded_veg/rangeland 置信 low）"
+    }
+  },
+  "harmonization": {
+    "formula": "n_eff = 1/Σ w_k f_k/n_k（P24R2-08 主方法 harmonic；对照 rms 不生成场，只在敏感性包络使用）",
+    "n_mid_source": "config/roughness.yaml（PLAN §10.1 + ADR-0005）",
+    "invalid_policy": "面积分数全 0 的格保持 R0 原值；云/NoData/UNKNOWN 不参与加权、不填补"
+  },
+  "checks": {
+    "R0": {
+      "channel_protected": true,
+      "n_changed_cells": 0,
+      "bitwise_equal_R0": true,
+      "sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "n_min": 0.02,
+      "n_max": 0.12,
+      "p01": 0.028,
+      "p50": 0.078,
+      "p99": 0.11,
+      "d_mean_changed": 0.0,
+      "finite_positive": true
+    },
+    "R1": {
+      "n_cells": 1563092,
+      "n_min": 0.027258566904801593,
+      "n_max": 0.15,
+      "p01": 0.05,
+      "p50": 0.09708737868291402,
+      "p99": 0.1,
+      "n_changed_cells": 1549336,
+      "d_mean_changed": 0.020101643048105102,
+      "channel_protected": true,
+      "finite_positive": true
+    },
+    "R2": {
+      "n_cells": 1563090,
+      "n_min": 0.025,
+      "n_max": 0.15,
+      "p01": 0.038659793564998095,
+      "p50": 0.1,
+      "p99": 0.15,
+      "n_changed_cells": 1551663,
+      "d_mean_changed": 0.02364760792934671,
+      "channel_protected": true,
+      "finite_positive": true
+    },
+    "R3": {
+      "n_cells": 1563092,
+      "n_min": 0.027691478791654407,
+      "n_max": 0.15,
+      "p01": 0.04535306230747713,
+      "p50": 0.09047594300615748,
+      "p99": 0.10251705402311213,
+      "n_changed_cells": 1547233,
+      "d_mean_changed": 0.019091942233292577,
+      "channel_protected": true,
+      "finite_positive": true
+    }
+  },
+  "outputs": {
+    "R2_ESRI_n.asc": {
+      "sha256": "820df95b1f9f5258cd52238650f2eefb18f610dea6d6f3781a71c69a4edcbece",
+      "size_mb": 9.58
+    },
+    "R3_FUSION_n.asc": {
+      "sha256": "6a5b4a97652bb8bc722d19c091f6e39e26547c1dc26ccd206e750c7cf303d36b",
+      "size_mb": 9.58
+    },
+    "R1_CLCD_n.asc": {
+      "sha256": "69eecab00c2f225e7dea26fc257ad9b9f2a232027fc8f66f52983f847bf90669",
+      "size_mb": 9.58
+    },
+    "R0_n.asc": {
+      "sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "size_mb": 9.58
+    }
+  },
+  "script_sha256": "0931c298a60f4a6f0a017291852ef86340888abffce3914288bc4e7237988bac",
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "f89045458de46a2afd608011fb63a2f15e182ada",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "f890454 (HEAD -> plan24-r2) PLAN24 R2: 更新 STATUS 与决策日志（P24R2-08）\n5c02ca1 PLAN24 R2 P24R2-08: ACC 摩阻审计（compute_q.cu 面平均 0.5(n0+n1)、LoadManningsn、non_uniform_n）+ 6 场景×3 公式微基准（10m 真值 vs 50m 聚合，3600s GPU 实跑）——经验最优 PAR=rms/SER=harmonic（与稳态理论偏差如实报告），主方法=harmonic+对照=rms 组成不确定性包络；8 项单元测试\n28a86ac PLAN24 R2 P24R2-07: 统一分类 crosswalk + 50 m 面积分数（对齐 10 m 子格 5×5 精确计数，守恒 ≤1.2e-7；CLCD valid 1.0/Esri 云 8.3e-5；两源主类一致率 73.5%；主槽保护叠加）\nae2c72f PLAN24 R2 P24R2-06: 修正 JSON int 键字符串化的测试断言\n8bf6a28 PLAN24 R2 P24R2-06: CLCD/Esri 本地数据审计——递归清单+SHA-256+zip 完整性、逐图幅元数据（跨 UTM 带按真实 CRS 判定域覆盖，仅 48Q 全含）、CLCD 分类表(OBSERVED)/Esri 语义(INFERRED)/许可 UNKNOWN、静态代理声明\n555f1c5 PLAN24 R2 P24R2-05: 几何决策与冻结——保留 C0（规则1/2/5 命中，拒绝 C2/C2a），geometry_freeze.json、Pareto 表与 6 项回归测试\nd30f0d8 PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试\nee90e6e PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试",
+    "status_short": "## plan24-r2...origin/master [领先 10]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? data/derived/plan24_r2/landcover/\n?? data/derived/plan24_r2/roughness/\n?? figures/plan24_r2/P24R2_09_roughness_diff.png\n?? manifests/plan24_r2/P24R2_09_roughness_manifest.json\n?? reports/plan24_r2/P24R2_09_roughness_scenarios.md\n?? reports/plan24_r2/n_prior.csv\n?? runs/plan24_r2/P24R2_08_microbenchmark/\n?? scripts/plan24_r2/24r2_09_roughness_scenarios.py"
+  },
+  "wall_s": 2.0
+}

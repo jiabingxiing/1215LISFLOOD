@@ -1,0 +1,12 @@
+﻿unified,n_low,n_mid,n_high,source,surface_definition,season,scale,confidence,note
+water,0.03,0.03,0.035,PLAN §10.1 0.030–0.035；ADR-0005 取下界,河槽外静水/湖库（非主槽永久水体）,全年,50 m 格等效,medium,主槽掩膜内不得使用
+forest,0.08,0.1,0.12,PLAN §10.1 0.080–0.120；ADR-0005 中值,乔木/林地（WorldCover tree≈CLCD Forest≈Esri Trees）,生长季,50 m 格等效,high,
+shrub,0.04,0.08,0.08,PLAN §10.1 0.040–0.060；ADR-0005/config 采用 0.080（高值扩展）,灌木/稀疏木,生长季,50 m 格等效,medium,n_high 扩展到采用值 0.080
+grass,0.035,0.035,0.06,PLAN §10.1 0.040–0.060 下界（ADR-0005）,草地/草本,生长季,50 m 格等效,medium,
+crop,0.035,0.05,0.05,PLAN §10.1 0.035–0.050 上界,耕地/农田,生长季,50 m 格等效,medium,
+built,0.1,0.15,0.15,PLAN §10.1 0.100–0.150 上界（ADR-0005 障碍近似）,建成区/人工地表,全年,50 m 格等效,medium,
+bare,0.025,0.025,0.035,PLAN §10.1 0.025–0.035 下界,裸地/稀疏覆盖,全年,50 m 格等效,medium,
+wetland,0.04,0.07,0.08,PLAN §10.1 wetland 0.070；区间取 0.040–0.080,湿地/洪泛植被（CLCD Wetland）,生长季,50 m 格等效,low,区间端点为经验扩展，需人工核验
+snow,0.03,0.03,0.03,PLAN §10.1 0.030；AOI 内不存在,雪/冰,—,—,low,域内未出现（WP07 raw_hist=0）
+flooded_veg,0.04,0.07,0.08,同 wetland（语义最近；Esri 单列）,洪泛植被（Esri Flooded vegetation）,生长季,50 m 格等效,low,Esri 语义需人工核验（WP06/07）
+rangeland,0.035,0.05,0.06,CLCD 无对应类；按 grass–shrub 之间取值,灌草混合地（Esri Rangeland）,生长季,50 m 格等效,low,Esri 语义需人工核验
