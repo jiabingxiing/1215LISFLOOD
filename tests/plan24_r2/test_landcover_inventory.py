@@ -35,8 +35,8 @@ def _skip_unless(*paths: Path):
 def test_status_provenance_recorded():
     m = _man()
     prov = m["provenance"]
-    assert prov["clcd"]["classes"][1] == "Cropland" and prov["clcd"]["classes"][9] == "Wetland"
-    assert prov["esri"]["classes"][10] == "Clouds"
+    assert prov["clcd"]["classes"]["1"] == "Cropland" and prov["clcd"]["classes"]["9"] == "Wetland"
+    assert prov["esri"]["classes"]["10"] == "Clouds"
     assert "UNKNOWN" in prov["clcd"]["license"] and "UNKNOWN" in prov["esri"]["license"]
     assert prov["esri"]["class_semantics_source"].startswith("公开产品文档")
     assert m["consistency"]["both_are_static_proxy"] is True
@@ -65,7 +65,7 @@ def test_domain_tiles_and_nodata_cloud():
     ch = m["domain_class_hist"]["CLCD_guangxi"]
     assert ch["nodata_frac"] < 1e-4
     # CLCD 域内类别值域合法（不得有超出 0–9 的编码被静默吞并）
-    assert set(ch["hist"]) <= set(m["provenance"]["clcd"]["classes"])
+    assert set(map(str, ch["hist"])) <= set(m["provenance"]["clcd"]["classes"])
 
 
 def test_report_and_figure_exist():
