@@ -83,3 +83,10 @@
 - **事实（OBSERVED）：** CLCD 域内 valid=1.0000（NoData 仅边缘 1.8e-6）；Esri valid=0.99991、Cloud=8.3e-5；有效面积 3990.8/3990.6 km²。两源 50 m 主类一致率 73.5%（主槽内 66.4%）——主要系统性差异为 CLCD crop/grass 细分 vs Esri rangeland 广义类。
 - **决策：** crosswalk 显式保留 UNKNOWN（NoData/Clouds/未定义类）；Esri `Flooded vegetation` 与 `Rangeland` 单列（置信 low、needs_review=true），不并入 wetland/bare；R3 融合只能在语义层按质量权重处理，不得按类 ID 平均。
 - **人工确认点：** 低置信映射（flooded_veg/rangeland）在进入 R3 前需人工核验。
+
+## 2026-12-20 / P24R2-08 等效糙率算法与微基准
+- **ACC 摩阻审计（OBSERVED）：** 面上 n=0.5(n_owner+n_nghbr)（compute_q.cu:133-141）；摩阻项 q_new=(θq−g·dt·h·Sf)/(1+g·dt·h·n²|q|/h^(10/3))·length（:237）；LoadManningsn（input.cpp:914，NoData→FPn）；non_uniform_n=nfilename 非空（cuda_acc_nugrid_simulate.cu:110-112）。结论：等效 n 聚合作用于格尺度 n 场，面平均语义不修改。
+- **微基准（REPRODUCED）：** 10 m 细网格真值 vs 50 m 聚合（3600 s、恒定 2 m³/s 入流、GPU 实跑 18 run）：PAR=rms(0.0174)＜arithmetic(0.0292)＜harmonic(0.0971)；SER=harmonic(0.0320)＜arith(0.0848)＜rms(0.1007)；MOSAIC=harmonic(0.0070)；CHAN_FP/均匀场对公式不敏感（<0.8%）。均匀保持/置换不变/NoData 不参与/n∈[n_min,n_max] 全部通过单元测试。
+- **与经典理论的偏差（INFERRED，如实报告）：** 稳态等深理论预测并联→harmonic 最优、串联→rms 最优；瞬态 ACC 实测相反。机制候选：瞬态波前分段阻力、ACC 面平均算术语义、斑块水深不等。不构成选优依据，只构成不确定性。
+- **决策：** 主方法=harmonic（并联输水能力守恒；E2 洪泛区为非组织化斑块镶嵌，该情形经验最优且物理可解释），对照方法=rms（串联阻力）。两法构成 R1/R2/R3 的不确定性包络；若两法结论不同则按计划保留不确定性、不进入精细率定。
+- **人工确认点：** 无（方法选择有微基准与物理解释双重依据）。
