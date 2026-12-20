@@ -1,0 +1,62 @@
+{
+  "created_utc": "2026-12-20T08:54:30+00:00",
+  "wp": "WP03",
+  "grid": {
+    "nx": 1485,
+    "ny": 1075,
+    "dx": 50.0
+  },
+  "sections_total": 109,
+  "sections_valid": 108,
+  "width": {
+    "W_median_m": 147.5,
+    "W_p10_m": 97.5,
+    "W_p90_m": 172.99999999999997,
+    "W_min_m": 62.5,
+    "W_max_m": 227.5,
+    "n_cells_50m_median": 3.0,
+    "frac_sections_lt3cells": 0.2222222222222222,
+    "frac_sections_lt2cells": 0.037037037037037035
+  },
+  "longitudinal": {
+    "mean_slope": -0.0003014537677714992,
+    "n_adverse_C0": 38,
+    "max_adverse_slope": 0.0038175012722551885,
+    "max_jump_m": 1.0987979245439448,
+    "d_thalweg_max_m": 0.0,
+    "n_d_thalweg_nonzero": 0
+  },
+  "storage": {
+    "corridor_cells": 33283,
+    "bankfull_storage_C0_Mm3": 1919.787875,
+    "bankfull_storage_C2a_Mm3": 1919.565825,
+    "delta_Mm3": -0.22205,
+    "incision_ledger_reference": {
+      "C0": 545.21,
+      "C2a": 544.86,
+      "source": "P24R2_03_volume_ledger.csv（烧槽口径，不同定义并列报告）"
+    }
+  },
+  "c2a_diff": {
+    "n_changed": 95,
+    "n_changed_in_corridor": 87,
+    "n_changed_outside_corridor": 8,
+    "n_raised": 95,
+    "n_lowered": 0,
+    "max_abs_d_m": 34.290000000000006,
+    "net_volume_Mm3": 0.35447500000000004,
+    "p24r2_03_reference": {
+      "n_changed": 95,
+      "K0_outside_design": 0,
+      "K1_lost_all_corridor": 4,
+      "K2_kept_corridor": 91,
+      "K3_added_corridor": 0
+    }
+  },
+  "sgc_assessment": {
+    "median_cells_per_section": 3.0,
+    "rule": "W/Δx < 3（横断面 <3 个 50 m 单元）的断面比例见 width.frac_sections_lt3cells",
+    "note": "路线路线图 §1.2：宽度不足以形成多单元断面时优先评估 SGC/1D 耦合，不做正式门限"
+  },
+  "git_head": "24170a266ec5cf359570b3f8251b97ff784a74d9"
+}
