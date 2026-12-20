@@ -1,0 +1,92 @@
+{
+  "wp": "P24R2-05",
+  "created_utc": "2026-12-20T04:34:09+00:00",
+  "decision": {
+    "adopted": null,
+    "kept": "C0",
+    "rejected": [
+      "C2",
+      "C2a"
+    ],
+    "C3_note": "C3 与 C2 同一走廊栅格（R1 冻结矩阵 C2=E2/C3=E1 影子），对 E2 不是独立几何，无独立裁定对象",
+    "reasons": [
+      "规则2命中：C2 改善宁明（RMSE −0.086 m）但显著恶化县城（NSE −0.024、RMSE +0.090 m、|峰时差| +0.72 h）；机制可解释部分为 partitioned 聚合规则（第二因子，非走廊拓扑）：C2 与 C2a 在规则格外逐位相同（P24R2-03），C2 相对 C2a 的全部指标增量均来自该规则，解释成立但说明该'改善'不可归因于河槽拓扑候选本身",
+      "规则1命中：C2a（纯走廊几何单因素）两站官方指标变化 ≤0.002，方向不一致（宁明 NSE 微升/县城 NSE 微降），HOO 候选中 82 恶化 / 61 改善 / 57 包络内，无多指标一致改善；max|Δh| 集中在改造格附近（0.152 km²），变化局部可解释但幅度接近数值包络（0.499 m）与噪声",
+      "规则5：全部 run 正式 E_mass > 0.001，裁定为 'DIAGNOSTIC_ONLY'，S11 保持 FAIL，S12 不解锁"
+    ],
+    "rules": {
+      "rule2_tradeoff_reject_C2": true,
+      "rule1_no_consistent_multimetric_gain_C2a": true,
+      "rule5_formal_emass_above_gate": true
+    }
+  },
+  "frozen_geometry": {
+    "candidate": "C0",
+    "dem": "runs/E2/50m-s11best-imerg/dem.asc",
+    "dem_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "corridor12": "data/processed/channel/corridor_12.5.tif",
+    "corridor12_sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+    "builder": "scripts/09_case.py（冻结构建器；P24R2-03 已验证原样重建 C0 全部输出逐位一致）",
+    "builder_outputs_bitwise_equal_C0": true,
+    "note": "只读复用冻结 E2 正式目录，不做任何修正；后续糙率实验唯一允许变化文件 = manning.asc"
+  },
+  "channel_protection": {
+    "mask": "data/derived/plan24_r2/geometry/channel_protection_mask_50m_C0.tif",
+    "rule": "糙率主槽 = 走廊占比≥0.25（manning.asc==n_c·k_c=0.03）；地形河槽 = 任一走廊子格。两者口径不同，差异如实报告",
+    "roughness_channel_cells": 33283,
+    "note": "主槽糙率格（manning.asc==0.03）；后续土地覆盖糙率不得覆盖"
+  },
+  "audit_basis": {
+    "wp04_status": "PASS",
+    "wp04_manifest_sha256": "21d7b9a37a30b739ba71eb2a8eacf711dae768d00b5fb3c5d977f71b61a2ae45",
+    "wp03_status": "PASS",
+    "wp03_manifest_sha256": "88ba6138cc27001be3000ed2ea9a3551f6405f756b55a47055a85ab3cd19edc6",
+    "runs": [
+      "P24R2-C0-E2-BASE",
+      "P24R2-C0-E2-BASE-FIXAB",
+      "P24R2-C2-E2-GEOM",
+      "P24R2-C2-E2-GEOM-FIXAB",
+      "P24R2-C2A-E2-GEOM",
+      "P24R2-C2A-E2-GEOM-FIXAB"
+    ],
+    "numeric_envelope_max_abs_dh_m": 0.5750000000000002,
+    "baseline_lock_dem_sha": null
+  },
+  "formal_state": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "allow_e1_execution": false,
+    "all_candidates": "DIAGNOSTIC_ONLY"
+  },
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "d30f0d87f39db3e4be46202b99fcdc8cadd1d4c6",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "d30f0d8 (HEAD -> plan24-r2) PLAN24 R2 P24R2-02/03/04: E2 C0 基线逐位重现与锁定；C2/C2a 几何候选审计与 C2a 派生；几何单因素水动力对照（C0/C2/C2a × prod/fixAB，GPU 2 串行）——C2 暴露 partitioned 聚合规则站点权衡，C2a 净影响接近包络；状态/决策日志/46 项测试\nee90e6e PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试\ncfa5a1c PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本\na61a244 (origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1\ne47a426 (origin/plan24-r1, plan24-r1) PLAN24 R1: 水文观测算子、GF-3 水体掩膜与河曲拓扑诊断（P24R1-00~14）及 PLAN24 前置审计\n1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs\nfcc72da PLAN23: audit v2 full fields, gap decomposition, FV1 synthetic benchmarks, efficiency, manifests, tests",
+    "status_short": "## plan24-r2...origin/master [领先 4]\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/geometry/C2_R1frozen_dem_50m_E2.asc\n?? data/derived/plan24_r2/geometry/C2a_dem_50m_E2.asc\n?? manifests/plan24_r2/P24R2_05_geometry_decision_manifest.json\n?? manifests/plan24_r2/geometry_freeze.json\n?? reports/plan24_r2/geometry_pareto_table.csv\n?? scripts/plan24_r2/24r2_05_geometry_decision.py"
+  },
+  "decision_script_sha256": "40559fefb185aadaf85d2e37a0bb67d5d8882bccccfebf7af8938b203443bc75"
+}

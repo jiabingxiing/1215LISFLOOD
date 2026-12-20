@@ -10,7 +10,7 @@
 | P24R2-02 | PASS | `P24R2_02_C0_reproduction.md`；C0 逐位复现（1443/1443 快照）；E_mass prod 0.002465 / fixAB 0.002614；无 NaN/负水深；`test_c0_reproduction.py` 15 passed |
 | P24R2-03 | PASS | `P24R2_03_geometry_candidate_audit.md`；C2a 派生（95 格、全回填）；拓扑指标与 R1 门禁逐项一致；`test_geometry_audit.py` 9 passed |
 | P24R2-04 | PASS | `P24R2_04_geometry_hydrodynamic_comparison.md`；C0/C2/C2a × {prod, fixAB} 6 run（GPU 2 串行，rc=0）；单因素门禁全部通过；C2 两站反向权衡，C2a 变化限于预期断面附近；`test_geometry_hydro.py` 10 passed |
-| P24R2-05 | PENDING | |
+| P24R2-05 | PASS | `P24R2_05_geometry_decision.md`；保留 C0（拒绝 C2/C2a，C3 无独立对象）；`geometry_freeze.json`；`test_geometry_decision.py` 6 passed |
 | P24R2-06 | PENDING | |
 | P24R2-07 | PENDING | |
 | P24R2-08 | PENDING | |
