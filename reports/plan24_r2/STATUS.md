@@ -21,4 +21,4 @@
 
 正式门禁（全程不变）：S11 **FAIL**（E_mass 2.465e-3 > 1e-3）；S12 **LOCKED**；`allow_e1_execution=false`；E1 仅影子诊断。本阶段全部水动力结果为 `DIAGNOSTIC_ONLY`。
 
-测试合计：`tests/plan24_r2/` 46 passed（2026-12-20，P24R2-04 完成后）。
+测试合计：`tests/plan24_r2/` **83 passed**（2026-12-20 15:35，P24R2-12 后最终全量；9 个测试文件：c0_reproduction 15 / kernel_audit 12 / geometry_audit 9 / geometry_hydro 10 / geometry_decision 6 / landcover_inventory 4 / landcover_fraction 6 / roughness_aggregation 8 / roughness_scenarios 7 / roughness_e2 6）。
