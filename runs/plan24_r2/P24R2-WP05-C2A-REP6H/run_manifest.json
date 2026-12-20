@@ -1,0 +1,45 @@
+{
+  "run_dir": "runs/plan24_r2/P24R2-WP05-C2A-REP6H",
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "argv": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+    "run.par"
+  ],
+  "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP05-C2A-REP6H",
+  "CUDA_VISIBLE_DEVICES": "2",
+  "env_extra": {},
+  "gpu_index": 2,
+  "gpu_snapshot": [
+    {
+      "index": 2,
+      "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 70,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    }
+  ],
+  "returncode": 0,
+  "wall_s": 5.38,
+  "started": "2026-12-20T17:21:43",
+  "finished": "2026-12-20T17:21:49",
+  "solver_input_sha256": {
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/dem.asc": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/run.par": "fb8587a15828c78b2258d71d758683456d978c4e63a16bc9e56af50d3b930816",
+    "runs/plan24_r2/P24R2-WP05-C2A-REP6H/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+  },
+  "run_id": "P24R2-WP05-C2A-REP6H",
+  "meta": {
+    "wp": "WP05",
+    "role": "C2a 6h 现场验证（当前 GPU）",
+    "factor": "dem.asc",
+    "factor_sha256": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07"
+  }
+}

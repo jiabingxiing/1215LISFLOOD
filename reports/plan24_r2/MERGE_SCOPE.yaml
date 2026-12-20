@@ -40,8 +40,8 @@ classification:
       - plans/PLAN24_R2.md
     depends_on_experiment_results: true
   C:   # 派生栅格、run 元数据、图表
-    count: 476
-    size_mb: 57.17
+    count: 482      # 476 + landcover 4 tif + 2 个 dem asc（负责人指示后一并入库）
+    size_mb: 84.3   # 57.17 + 2×11.0 + 4.5
     paths:
       - data/derived/plan24_r2/       # geometry tif x3, roughness ASC x4 (9.13 MB each), fractions, reach gpkg
       - runs/plan24_r2/               # 439 metadata-only files (manifest/eval/scan json, 2.12 MB total)
@@ -55,6 +55,9 @@ classification:
       data/processed/ 与 /data/xiongjiabing/Datasets/（.gitignore 覆盖）。
       P24R2_BASELINE_LOCK.json 内含 /home/ubuntu/miniforge3 GPU 进程快照
       元数据（低风险个人路径，见 BRANCH_AUDIT §7）。
+      更正（2026-12-20 负责人指示后）：C2_R1frozen_dem_50m_E2.asc / C2a_dem_50m_E2.asc
+      为未跟踪文件（非 D 类、也非被 .gitignore 覆盖），系 P24R2-03 正式派生
+      run 输入副本，随分支一并入库；.workbuddy/（外部工具记忆）不入库。
 
 merge_decision:
   direct_full_branch_merge: false
@@ -117,8 +120,8 @@ hashes_reverified:
   geometry_freeze_c0_dem: {sha256_head: "38910793c9fd2a30", match: true}
   c2a_bed_50m_e2_tif:
     path: data/processed/plan24_r2/geometry/C2a_bed_50m_e2.tif
-    tracked: false
-    gitignored: true
+    tracked: false      # 预备版，保持不入库
+    gitignored: true    # data/processed/ 全目录忽略
     sha256: b958763663de55487c94e17990fdddaf3ed940c9cfa36e4577a032880e293e3c
     hash_recorded_in_manifest: false     # ⚠️ WP01 契约必须先补录
     note: 路线图点名的 C2a 河床文件本地存在但未入库且无 manifest 哈希记录

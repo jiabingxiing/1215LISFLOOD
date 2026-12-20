@@ -161,3 +161,9 @@
 - **过程更正：** runner 幂等重跑刷新 reach_definition 自哈希与时间戳（内容逐字段一致，109 断面零移动，如实入库）；station_id 需 dtype=str 读取（int64 索引曾致 KeyError）；官方 deltas 表无 delta 列（用 delta_prod 别名）。
 
 - **冻结链保护更正（WP05 后）：** 官方 runner 幂等重跑刷新了 P24R2_04_geometry_hydro_manifest.json / reach_definition.json / reach_sections.gpkg / 6 个 run 的 derived/reach_manifest.json 的时间戳与自哈希（内容逐字段一致），破坏 geometry_freeze.json（P24R2-05 冻结，不可改）登记的 wp04_manifest_sha256=21d7b9a37a30… 审计链 → 已全部恢复到 24170a2 冻结版本，回归测试 215 passed 恢复。教训：幂等 runner 的"重算自哈希"会污染冻结链，后续重跑前须先冻结派生链文件或让 runner 保留原时间戳。
+
+## 2026-12-20 / 分支推送（负责人指示）
+- **指令：** 执行 git commit 并推送到 GitHub（origin/plan24-r2）。未触碰 master；符合 WP00 禁止事项（不 push master/不强推——本分支非 master）。
+- **入库范围更正：** 原审计将 C2_R1frozen_dem_50m_E2.asc / C2a_dem_50m_E2.asc 描述为"被 .gitignore 覆盖"——实际是未跟踪；二者为 P24R2-03 正式派生的 run 输入副本（哈希已锁 7c817254…/fb989020…），按负责人指示随分支入库；data/derived/plan24_r2/landcover/ 4 个面积分数栅格按 P24R2-09 糙率场入库惯例一并入库；.workbuddy/（外部工具记忆文件）不入库。BRANCH_AUDIT/MERGE_SCOPE 已同步更正（C 类 482 文件 84.3 MB）。
+- **预备版 C2a_bed_50m_e2.tif 维持不入库**（data/processed/ 全目录忽略；谱系 UNKNOWN，见 WP00-D3/WP01）。
+- 6h 验证 run（P24R2-WP01-REP6H / P24R2-WP05-C2A-REP6H）按 .gitignore runs 元数据白名单仅入库 run_manifest.json。

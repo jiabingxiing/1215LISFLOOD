@@ -16,7 +16,7 @@
 | rev-list --left-right --count master...plan24-r2 | **0 ⟵ 22**（master 无独有提交；分支可 fast-forward） |
 | plan24-r2 HEAD | `6263759`（与 `origin/plan24-r2` 一致） |
 | master | `a61a244`（= `origin/master`） |
-| 工作区状态 | plan24-r2 干净（跟踪文件无修改）；未跟踪：本 WP 产物、`C2a_dem_50m_E2.asc`/`C2_R1frozen_dem_50m_E2.asc`（各 11 MB，被 .gitignore 覆盖）、`data/derived/plan24_r2/landcover/`（4.5 MB） |
+| 工作区状态 | plan24-r2 干净（跟踪文件无修改）；未跟踪：本 WP 产物、`C2a_dem_50m_E2.asc`/`C2_R1frozen_dem_50m_E2.asc`（各 11 MB，未跟踪、未被 .gitignore 覆盖——后经负责人指示随分支入库）、`data/derived/plan24_r2/landcover/`（4.5 MB，同上） |
 
 `https://github.com/jiabingxiing/1215LISFLOOD/pull/new/plan24-r2` 仅为 PR 创建入口。本审查基于本地完整 diff，不依赖该 URL。
 
