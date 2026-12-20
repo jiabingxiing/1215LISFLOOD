@@ -23,6 +23,7 @@
 | 新路线图 WP02 | PASS | `ACC_APPLICABILITY_REPORT.md` + `wp02/FROUDE_REACH_PROFILE.csv` 等：走廊主槽 p95 Fr≈0.28 亚临界、全域 Fr>1 分层归属（zuojiang 射流 + 北出口跌水 + 干湿前锋）、109 断面风险分区（OK 32/FRONT 76/CAUTION_LOCAL 1）、P23-07 ACC-FV1 证据重核、DG2 不可用记录 |
 | 新路线图 WP03 | PASS | `CHANNEL_GEOMETRY_AUDIT_REPORT.md` + `wp03/CHANNEL_{CROSS_SECTION,LONGITUDINAL,WIDTH_RESOLUTION}_AUDIT.csv` + 2 图：108/109 断面有效、河宽中位 147.5 m（22.2% 断面 <3 格 → SGC 评估建议）、C2a 95 格全抬升无洪泛区意外改动、bankfull 储水 Δ −0.22 Mm³、纵剖面与 P24R2-03 一致 |
 | 新路线图 WP04 | PASS | `GAUGE_OBSERVATION_OPERATOR.md` + `wp04/E2_FORCING_AUDIT.csv` + `E2_MASS_BUDGET_RECONCILIATION.md` + `E2_BOUNDARY_UNCERTAINTY.yaml`：强迫 5 分量档案（明江上游 UNKNOWN 主导）、HOO 40 候选并列（宁明距河槽 460 m）、E_mass 对账（记账口径主导、内部 1e-7）、不确定性预注册 |
+| 新路线图 WP05 | PASS | `E2_GEOMETRY_COMPARISON_REPORT.md` + `manifests/plan24_r2/P24R2_WP05_geometry_comparison.json`：前置 WP01–WP04 全 PASS、官方 runner 幂等复用 6 全事件 run + 6h C2a 现场验证（rc=0）；裁定 **KEEP_BOTH_NO_DISTINCTION**（指标变化 ≤0.002 ≪ 包络）→ 保留 C0 参考几何；S11 FAIL 不变；R1/R2 本轮不启动 |
 
 正式门禁（全程不变）：S11 **FAIL**（E_mass 2.465e-3 > 1e-3）；S12 **LOCKED**；`allow_e1_execution=false`；E1 仅影子诊断。本阶段全部水动力结果为 `DIAGNOSTIC_ONLY`。
 
