@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C0-E2-BASE",
+    "--event",
+    "E2",
+    "--out",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C0-E2-BASE/eval_official.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "23268490277a4b02f11b0cf51b00a85c8e226b63b5542be18169205e619c0312",
+  "stdout_file": "runs/plan24_r2/P24R2-C0-E2-BASE/eval_official.stdout.txt",
+  "eval_official_sha256": "0f8bb7bd12f3957b115ff9df36894a3cd80ac24e464efc6497899d92e54972b6",
+  "equals_fast_eval": true,
+  "stderr_tail": "",
+  "created_utc": "2026-12-20T02:36:24+00:00",
+  "note": "meta 由既有原样脚本输出补记（P24R2-02 首轮运行，日志记录 official rc 0）"
+}

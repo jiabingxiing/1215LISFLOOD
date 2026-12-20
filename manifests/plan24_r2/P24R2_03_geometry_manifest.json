@@ -1,0 +1,819 @@
+{
+  "wp": "P24R2-03",
+  "created_utc": "2026-12-20T02:39:37+00:00",
+  "status": "PASS",
+  "checks": {
+    "frozen_hashes_match_r1": true,
+    "builder_reproduces_C0_bitwise": true,
+    "grids_compatible": true,
+    "topology_reproduced": true,
+    "candidate_mask_reproduced": true,
+    "frozen_collision_raster_equal": true,
+    "frozen_segment_labels_consistent": true,
+    "change_footprint_within_design": true,
+    "c2_equals_c2a_outside_partition_rule": true,
+    "no_nodata_in_domain": true,
+    "no_unexplained_change": true
+  },
+  "ledger": [
+    {
+      "candidate": "C0",
+      "role": "E2 正式基线地形（冻结）",
+      "files": "runs/E2/50m-s11best-imerg/dem.asc;data/processed/channel/{corridor_12.5,dem_channel_12.5}.tif",
+      "construction": "09_case.py：走廊任一子格→走廊内最小床面，否则 16 子格均值；burn×dscale 0.75",
+      "upstream": "dem_smooth.tif + corridor_12.5.tif + dem_channel_12.5.tif（PLAN S3/S9/S11）",
+      "sha256_dem": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "sha256_corridor": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+      "status": "FROZEN",
+      "gate": "passed=True"
+    },
+    {
+      "candidate": "C2",
+      "role": "R1 冻结拓扑候选（E2 事件），50 m partitioned 聚合",
+      "files": "data/derived/plan24_r1/topology/channel_burn_candidate_50m.tif",
+      "construction": "P24R1-08/09：gap removal 走廊 + 烧槽床面×0.75；50 m：候选占比≥0.25→候选子格最小床面，否则 16 子格均值",
+      "upstream": "MERIT D8 reach/segment 图 + corridor_12.5 + dem_smooth/dem_channel",
+      "sha256_dem": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e",
+      "sha256_corridor": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "sha256_bed12": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+      "status": "FROZEN_R1",
+      "gate": "passed=True"
+    },
+    {
+      "candidate": "C3",
+      "role": "与 C2 同一走廊栅格；R1 冻结矩阵中为 E1 影子事件",
+      "files": "同 C2（corridor_topology_v1_12p5m.tif）",
+      "construction": "同 C2（事件不同，几何相同）",
+      "upstream": "同 C2",
+      "sha256_dem": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e",
+      "sha256_corridor": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "status": "NOT_DISTINCT_GEOMETRY_FOR_E2",
+      "gate": "passed=True"
+    },
+    {
+      "candidate": "C2a",
+      "role": "新版本：R1 候选走廊/床面 + C0 同一构建器聚合规则（单因素=走廊几何）",
+      "files": "data/derived/plan24_r2/geometry/C2a_builder_50m_E2.tif",
+      "construction": "09_case.py --corridor-tif corridor_topology_v1_12p5m.tif --bed-tif channel_burn_candidate_12p5m.tif --dscale 1.0（床面已×0.75）；非河槽格用候选 12.5 m 床面（=天然 dem_smooth）的 16 子格均值",
+      "upstream": "R1 冻结 12.5 m 候选 + 冻结构建器 scripts/09_case.py",
+      "status": "DERIVED_THIS_WP",
+      "gate": "同 C2 走廊（同一 12.5 m 掩膜）",
+      "sha256_dem": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+      "sha256_tif": "5b4365e8614b725dedbf2efa338e71a29778e0b3812f65578d4639e7e9356885"
+    }
+  ],
+  "frozen_hashes": {
+    "topology_corridor_v1": {
+      "path": "data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif",
+      "sha256": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "r1": "ec801b2460af444d3eaf6cc61ed8e2289086aca16b126cc6442f4eb925f25f70",
+      "matches": true
+    },
+    "topology_segment_id": {
+      "path": "data/derived/plan24_r1/topology/corridor_segment_id_12p5m.tif",
+      "sha256": "8ab169acd1304b8b56e6741ec709875f67ea4cbd74fb58833be477fe083f2c7b",
+      "r1": "8ab169acd1304b8b56e6741ec709875f67ea4cbd74fb58833be477fe083f2c7b",
+      "matches": true
+    },
+    "topology_collision": {
+      "path": "data/derived/plan24_r1/topology/corridor_cell_collision_12p5m.tif",
+      "sha256": "c7e943d013ad0cd1da51e3fcf8fc887fe486e75818f43171b69b89a41b1737b9",
+      "r1": "c7e943d013ad0cd1da51e3fcf8fc887fe486e75818f43171b69b89a41b1737b9",
+      "matches": true
+    },
+    "burn_candidate_12p5m": {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif",
+      "sha256": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+      "r1": "abd63ce88462793c98405ea0a0e07502d3c1bc09b0cd999fd2efab0340d095f5",
+      "matches": true
+    },
+    "burn_candidate_50m": {
+      "path": "data/derived/plan24_r1/topology/channel_burn_candidate_50m.tif",
+      "sha256": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e",
+      "r1": "fb9890201c097ceff27e98fa0645eb83bf2188b7fa0689908cc0904b6b30c51e",
+      "matches": true
+    },
+    "baseline_corridor_12p5m": {
+      "path": "data/processed/channel/corridor_12.5.tif",
+      "sha256": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+      "r1": "a2bcfd662e117fd73a4bf2a345a5317e467a64eda9d0fcdca08c075b7a24ab5b",
+      "matches": true
+    },
+    "baseline_centerline_12p5m": {
+      "path": "data/processed/channel/centerline_12.5.tif",
+      "sha256": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+      "r1": "c759fc6ce1af26a42beaef9a5108280551c68ec464da28b97a9e221ac6ba6ab5",
+      "matches": true
+    },
+    "all_match": true
+  },
+  "builder": {
+    "c0_rebuild": {
+      "cmd": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/09_case.py",
+        "--event",
+        "E2",
+        "--res",
+        "50",
+        "--tag",
+        "p24r2c0rebuild",
+        "--source",
+        "imerg",
+        "--rain",
+        "net_scs",
+        "--nc",
+        "0.03",
+        "--kc",
+        "1.0",
+        "--kf",
+        "0.8",
+        "--saveint",
+        "1800",
+        "--elevoff",
+        "--qoutput",
+        "--start-wd",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/runs/E2/50m-s11best-imerg/start.wd",
+        "--diagnostic-only",
+        "--unique-change",
+        "P24R2-03 p24r2c0rebuild",
+        "--out-dir",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2_03_builder/C0_rebuild",
+        "--dscale",
+        "0.75"
+      ],
+      "rc": 0,
+      "wall_s": 4.8,
+      "out_dir": "runs/plan24_r2/P24R2_03_builder/C0_rebuild"
+    },
+    "c0_reproduction": {
+      "dem.asc": {
+        "a": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "b": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806"
+      },
+      "manning.asc": {
+        "a": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+        "b": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe"
+      },
+      "start.wd": {
+        "a": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "b": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a"
+      },
+      "model.bci": {
+        "a": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "b": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4"
+      },
+      "model.bdy": {
+        "a": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "b": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0"
+      },
+      "net_rain.rain": {
+        "a": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "b": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341"
+      },
+      "stage.stage": {
+        "a": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+        "b": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      },
+      "run.par": {
+        "a": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "b": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131"
+      },
+      "manifest.json": {
+        "a": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+        "b": "2bf964d4f030748272a29ba4df935bc07125377dc03a34b9f4090d375d00e86b"
+      }
+    },
+    "c0_reproduced": true,
+    "c0_file_equal": {
+      "dem.asc": true,
+      "manning.asc": true,
+      "start.wd": true,
+      "model.bci": true,
+      "model.bdy": true,
+      "net_rain.rain": true,
+      "stage.stage": true,
+      "run.par": true
+    },
+    "c2a": {
+      "cmd": [
+        "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/09_case.py",
+        "--event",
+        "E2",
+        "--res",
+        "50",
+        "--tag",
+        "p24r2c2a",
+        "--source",
+        "imerg",
+        "--rain",
+        "net_scs",
+        "--nc",
+        "0.03",
+        "--kc",
+        "1.0",
+        "--kf",
+        "0.8",
+        "--saveint",
+        "1800",
+        "--elevoff",
+        "--qoutput",
+        "--start-wd",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/runs/E2/50m-s11best-imerg/start.wd",
+        "--diagnostic-only",
+        "--unique-change",
+        "P24R2-03 p24r2c2a",
+        "--out-dir",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2_03_builder/C2a",
+        "--channel-dir",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2_03_builder/channel_candidate",
+        "--corridor-tif",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/data/derived/plan24_r1/topology/corridor_topology_v1_12p5m.tif",
+        "--bed-tif",
+        "/data/xiongjiabing/Projects/1215LISFLOOD/data/derived/plan24_r1/topology/channel_burn_candidate_12p5m.tif",
+        "--dscale",
+        "1.0"
+      ],
+      "rc": 0,
+      "wall_s": 4.7,
+      "out_dir": "runs/plan24_r2/P24R2_03_builder/C2a"
+    },
+    "note": "C2a 用 --dscale 1.0：R1 候选床面已含 0.75 缩放（P24R1-08 第 8 条），再乘会二次缩放"
+  },
+  "alignment": {
+    "C0": {
+      "shape": [
+        1075,
+        1485
+      ],
+      "xll": 695514.84,
+      "yll": 2431397.62,
+      "cellsize": 50.0,
+      "nodata_header": null,
+      "nodata_cells": 0,
+      "dtype": "float64 (ASCII %.2f)",
+      "crs": "EPSG:32648（manifest/基线锁）"
+    },
+    "C2": {
+      "shape_full": [
+        1075,
+        1680
+      ],
+      "shape_used": [
+        1075,
+        1485
+      ],
+      "columns_outside_E2_domain": 195,
+      "crs": "EPSG:32648",
+      "transform_origin": [
+        695514.84375,
+        2485147.6201261147
+      ],
+      "res": 50.0,
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "origin_offset_vs_C0_m": [
+        0.00375000003259629,
+        0.00012611458078026772
+      ],
+      "nodata_cells_in_domain": 0,
+      "vertical_unit": "m（与 C0 同一高程基准；P24-R1 未闭合垂向基准，UNKNOWN）"
+    },
+    "C2a": {
+      "shape": [
+        1075,
+        1485
+      ],
+      "header_equal_C0": true,
+      "nodata_cells": 0
+    },
+    "resampling": "无：C2 为冻结 50 m 栅格的子集（列 0:1485），C2a 由构建器直接在目标网格生成；未做任何重采样",
+    "compatible": true
+  },
+  "diff_stats": [
+    {
+      "candidate": "C2",
+      "n_cells": 1596375,
+      "n_changed": 5951,
+      "frac_changed": 0.00373,
+      "d_min": -16.54,
+      "d_max": 57.64,
+      "d_mean": 3.466,
+      "d_p01": -2.31,
+      "d_p50": 2.54,
+      "d_p99": 19.395,
+      "n_raised": 5544,
+      "n_lowered": 407,
+      "fill_volume_Mm3": 52.798,
+      "cut_volume_Mm3": 1.228,
+      "net_volume_Mm3": 51.57,
+      "changed_bbox_rows_cols": [
+        0,
+        1074,
+        0,
+        1484
+      ],
+      "K0_outside_design": 0,
+      "K1_lost_all_corridor": 4,
+      "K2_kept_corridor": 5947,
+      "K3_added_corridor": 0,
+      "K1_sign_violations": 0,
+      "K2_sign_violations": 407,
+      "n_lowered_in_partition_rule": 407,
+      "n_lowered_outside_partition_rule": 0,
+      "n_partitioned_rule_cells": 5884,
+      "partitioned_rule_max_sill_m": 57.64,
+      "partitioned_rule_mean_d_m": 3.487,
+      "n_channel_cells": 30706
+    },
+    {
+      "candidate": "C2a",
+      "n_cells": 1596375,
+      "n_changed": 95,
+      "frac_changed": 6e-05,
+      "d_min": 0.0,
+      "d_max": 34.29,
+      "d_mean": 1.493,
+      "d_p01": 0.039,
+      "d_p50": 0.89,
+      "d_p99": 7.143,
+      "n_raised": 95,
+      "n_lowered": 0,
+      "fill_volume_Mm3": 0.354,
+      "cut_volume_Mm3": -0.0,
+      "net_volume_Mm3": 0.354,
+      "changed_bbox_rows_cols": [
+        3,
+        955,
+        66,
+        1427
+      ],
+      "K0_outside_design": 0,
+      "K1_lost_all_corridor": 4,
+      "K2_kept_corridor": 91,
+      "K3_added_corridor": 0,
+      "K1_sign_violations": 0,
+      "K2_sign_violations": 0,
+      "n_lowered_in_partition_rule": 0,
+      "n_lowered_outside_partition_rule": 0,
+      "n_partitioned_rule_cells": 5884,
+      "partitioned_rule_max_sill_m": 5.0,
+      "partitioned_rule_mean_d_m": 0.006,
+      "n_channel_cells": 36590
+    }
+  ],
+  "topology_12p5": {
+    "wall_s": 189.0,
+    "n_adjacent_pairs": 23348,
+    "roi": {
+      "shortcut_baseline": 12,
+      "shortcut_candidate": 0
+    },
+    "domain": {
+      "shortcut_baseline": 1974,
+      "shortcut_candidate": 0
+    },
+    "centerline": {
+      "total": 40860,
+      "lost": 0,
+      "preserved": true
+    },
+    "confluences": {
+      "baseline": "76/83",
+      "candidate": "76/83",
+      "baseline_total": 83,
+      "baseline_preserved": 76,
+      "total": 83,
+      "preserved": 76,
+      "lost_pairs": [
+        [
+          19515149,
+          19527151
+        ],
+        [
+          18963048,
+          18975051
+        ],
+        [
+          21243250,
+          21543246
+        ],
+        [
+          20703197,
+          21243250
+        ],
+        [
+          18608538,
+          18626533
+        ],
+        [
+          18272846,
+          18314874
+        ],
+        [
+          21093277,
+          21243250
+        ]
+      ]
+    },
+    "collision": {
+      "recomputed": 601,
+      "roi": 7,
+      "frozen": 601,
+      "frozen_equal": true,
+      "within_candidate": 10
+    },
+    "multi_component_reaches": {
+      "baseline": 11,
+      "candidate": 14
+    },
+    "components_4": {
+      "baseline": 17,
+      "candidate": 26
+    },
+    "candidate_mask_reproduction": {
+      "removed": 3120,
+      "iterations": 2,
+      "n_diff_cells": 0,
+      "n_only_repro": 0,
+      "n_only_frozen": 0,
+      "remaining_shortcuts": 0
+    },
+    "frozen_segment_ids_consistent_with_recomputed_labels": true,
+    "corridor_cells": {
+      "baseline": 436502,
+      "candidate": 433382,
+      "removed": 3120,
+      "added": 0
+    },
+    "roi_corridor_cells": {
+      "baseline": 2174,
+      "candidate": 2155
+    }
+  },
+  "topology_50m": [
+    {
+      "candidate": "C0",
+      "n_channel_cells": 36594,
+      "components_4": 8,
+      "centerline_cells": 14449,
+      "centerline_cells_not_channel": 0,
+      "unrepresentable_cells_50m": 1367,
+      "shortcut_edges_50m": 2321,
+      "shortcut_edges_50m_skip_bin": 1334.0,
+      "shortcut_edges_50m_non_adjacent": 987.0,
+      "shortcut_edges_50m_roi": 11.0
+    },
+    {
+      "candidate": "C2a",
+      "n_channel_cells": 36590,
+      "components_4": 8,
+      "centerline_cells": 14449,
+      "centerline_cells_not_channel": 0,
+      "unrepresentable_cells_50m": 1367,
+      "shortcut_edges_50m": 2317,
+      "shortcut_edges_50m_skip_bin": 1332.0,
+      "shortcut_edges_50m_non_adjacent": 985.0,
+      "shortcut_edges_50m_roi": 11.0
+    },
+    {
+      "candidate": "C2_partitioned",
+      "n_channel_cells": 30706,
+      "components_4": 1086,
+      "centerline_cells": 14449,
+      "centerline_cells_not_channel": 638,
+      "unrepresentable_cells_50m": 1334,
+      "shortcut_edges_50m": 1868,
+      "shortcut_edges_50m_skip_bin": 1122.0,
+      "shortcut_edges_50m_non_adjacent": 746.0,
+      "shortcut_edges_50m_roi": 10.0
+    }
+  ],
+  "profile_flags": [
+    {
+      "reach_id": 18357045,
+      "series": "bed_C0",
+      "n": 279,
+      "chainage_span_m": 13898.856905699602,
+      "n_adverse_slope": 69,
+      "max_adverse_rise_m": 3.92,
+      "n_isolated_pits": 3,
+      "n_abrupt_jumps": 14,
+      "bed_min": 64.38,
+      "bed_max": 81.28
+    },
+    {
+      "reach_id": 18357045,
+      "series": "bed_C2a",
+      "n": 279,
+      "chainage_span_m": 13898.856905699602,
+      "n_adverse_slope": 69,
+      "max_adverse_rise_m": 3.92,
+      "n_isolated_pits": 3,
+      "n_abrupt_jumps": 14,
+      "bed_min": 64.38,
+      "bed_max": 81.28
+    },
+    {
+      "reach_id": 18357045,
+      "series": "bed_C2",
+      "n": 279,
+      "chainage_span_m": 13898.856905699602,
+      "n_adverse_slope": 69,
+      "max_adverse_rise_m": 3.59,
+      "n_isolated_pits": 3,
+      "n_abrupt_jumps": 14,
+      "bed_min": 64.38,
+      "bed_max": 81.28
+    },
+    {
+      "reach_id": 18626533,
+      "series": "bed_C0",
+      "n": 664,
+      "chainage_span_m": 33149.340176985264,
+      "n_adverse_slope": 95,
+      "max_adverse_rise_m": 15.11,
+      "n_isolated_pits": 16,
+      "n_abrupt_jumps": 34,
+      "bed_min": 57.31,
+      "bed_max": 73.13
+    },
+    {
+      "reach_id": 18626533,
+      "series": "bed_C2a",
+      "n": 664,
+      "chainage_span_m": 33149.340176985264,
+      "n_adverse_slope": 94,
+      "max_adverse_rise_m": 15.11,
+      "n_isolated_pits": 16,
+      "n_abrupt_jumps": 34,
+      "bed_min": 57.31,
+      "bed_max": 73.13
+    },
+    {
+      "reach_id": 18626533,
+      "series": "bed_C2",
+      "n": 664,
+      "chainage_span_m": 33149.340176985264,
+      "n_adverse_slope": 94,
+      "max_adverse_rise_m": 15.11,
+      "n_isolated_pits": 16,
+      "n_abrupt_jumps": 34,
+      "bed_min": 57.31,
+      "bed_max": 73.13
+    },
+    {
+      "reach_id": 19688401,
+      "series": "bed_C0",
+      "n": 768,
+      "chainage_span_m": 38339.69427983929,
+      "n_adverse_slope": 107,
+      "max_adverse_rise_m": 4.25,
+      "n_isolated_pits": 10,
+      "n_abrupt_jumps": 3,
+      "bed_min": 71.16,
+      "bed_max": 79.46
+    },
+    {
+      "reach_id": 19688401,
+      "series": "bed_C2a",
+      "n": 768,
+      "chainage_span_m": 38339.69427983929,
+      "n_adverse_slope": 107,
+      "max_adverse_rise_m": 4.25,
+      "n_isolated_pits": 10,
+      "n_abrupt_jumps": 3,
+      "bed_min": 71.16,
+      "bed_max": 79.46
+    },
+    {
+      "reach_id": 19688401,
+      "series": "bed_C2",
+      "n": 768,
+      "chainage_span_m": 38339.69427983929,
+      "n_adverse_slope": 107,
+      "max_adverse_rise_m": 4.25,
+      "n_isolated_pits": 10,
+      "n_abrupt_jumps": 3,
+      "bed_min": 71.16,
+      "bed_max": 79.46
+    },
+    {
+      "reach_id": 20474949,
+      "series": "bed_C0",
+      "n": 568,
+      "chainage_span_m": 28328.736900587854,
+      "n_adverse_slope": 59,
+      "max_adverse_rise_m": 2.0,
+      "n_isolated_pits": 3,
+      "n_abrupt_jumps": 1,
+      "bed_min": 89.88,
+      "bed_max": 100.66
+    },
+    {
+      "reach_id": 20474949,
+      "series": "bed_C2a",
+      "n": 568,
+      "chainage_span_m": 28328.736900587854,
+      "n_adverse_slope": 59,
+      "max_adverse_rise_m": 2.0,
+      "n_isolated_pits": 3,
+      "n_abrupt_jumps": 1,
+      "bed_min": 89.88,
+      "bed_max": 100.66
+    },
+    {
+      "reach_id": 20474949,
+      "series": "bed_C2",
+      "n": 568,
+      "chainage_span_m": 28328.736900587854,
+      "n_adverse_slope": 59,
+      "max_adverse_rise_m": 2.0,
+      "n_isolated_pits": 3,
+      "n_abrupt_jumps": 1,
+      "bed_min": 89.88,
+      "bed_max": 100.66
+    },
+    {
+      "reach_id": 20624659,
+      "series": "bed_C0",
+      "n": 761,
+      "chainage_span_m": 38004.51900008502,
+      "n_adverse_slope": 47,
+      "max_adverse_rise_m": 2.0,
+      "n_isolated_pits": 1,
+      "n_abrupt_jumps": 0,
+      "bed_min": 81.97,
+      "bed_max": 89.83
+    },
+    {
+      "reach_id": 20624659,
+      "series": "bed_C2a",
+      "n": 761,
+      "chainage_span_m": 38004.51900008502,
+      "n_adverse_slope": 47,
+      "max_adverse_rise_m": 2.0,
+      "n_isolated_pits": 1,
+      "n_abrupt_jumps": 0,
+      "bed_min": 81.97,
+      "bed_max": 89.83
+    },
+    {
+      "reach_id": 20624659,
+      "series": "bed_C2",
+      "n": 761,
+      "chainage_span_m": 38004.51900008502,
+      "n_adverse_slope": 47,
+      "max_adverse_rise_m": 2.0,
+      "n_isolated_pits": 1,
+      "n_abrupt_jumps": 0,
+      "bed_min": 81.97,
+      "bed_max": 89.83
+    },
+    {
+      "reach_id": 20774877,
+      "series": "bed_C0",
+      "n": 741,
+      "chainage_span_m": 37000.69542990291,
+      "n_adverse_slope": 200,
+      "max_adverse_rise_m": 25.97,
+      "n_isolated_pits": 10,
+      "n_abrupt_jumps": 193,
+      "bed_min": 89.15,
+      "bed_max": 264.91
+    },
+    {
+      "reach_id": 20774877,
+      "series": "bed_C2a",
+      "n": 741,
+      "chainage_span_m": 37000.69542990291,
+      "n_adverse_slope": 200,
+      "max_adverse_rise_m": 25.97,
+      "n_isolated_pits": 10,
+      "n_abrupt_jumps": 193,
+      "bed_min": 89.15,
+      "bed_max": 264.91
+    },
+    {
+      "reach_id": 20774877,
+      "series": "bed_C2",
+      "n": 741,
+      "chainage_span_m": 37000.69542990291,
+      "n_adverse_slope": 203,
+      "max_adverse_rise_m": 25.97,
+      "n_isolated_pits": 12,
+      "n_abrupt_jumps": 192,
+      "bed_min": 89.15,
+      "bed_max": 264.91
+    }
+  ],
+  "volumes": [
+    {
+      "item": "burn_12p5_dscale0.75_baseline_E2cols",
+      "value_Mm3": 238.49
+    },
+    {
+      "item": "burn_12p5_dscale0.75_candidate_frozen_E2cols",
+      "value_Mm3": 237.3
+    },
+    {
+      "item": "burn_12p5_dscale0.75_candidate_frozen_full",
+      "value_Mm3": 259.15,
+      "r1_reported": 259.15
+    },
+    {
+      "item": "incision_50m_C0_E2",
+      "value_Mm3": 545.21
+    },
+    {
+      "item": "incision_50m_C2a_E2",
+      "value_Mm3": 544.86
+    },
+    {
+      "item": "incision_50m_C2_E2",
+      "value_Mm3": 493.64
+    }
+  ],
+  "masks": {
+    "roughness_channel_cells": 33283,
+    "dem_channel_cells_has_c": 36594,
+    "overlap": 30765,
+    "roughness_channel_not_in_dem_channel": 2518,
+    "dem_channel_not_in_roughness_channel": 5829,
+    "candidate_channel_cells_has_cc": 36590,
+    "candidate_partitioned_channel_cells": 30706,
+    "rule": "糙率主槽 = 走廊占比≥0.25（manning.asc==n_c·k_c=0.03）；地形河槽 = 任一走廊子格。两者口径不同，差异如实报告",
+    "protection_mask": "channel_protection_mask_50m_C0.tif = 糙率主槽格（后续土地覆盖糙率不得覆盖）"
+  },
+  "gate_r1": {
+    "passed": true,
+    "roi_shortcut_edges_baseline": 12,
+    "roi_shortcut_edges_candidate": 0,
+    "global_shortcut_edges_candidate": 0,
+    "centerline_preserved": true,
+    "centerline_cells_lost": 0,
+    "true_confluences_total": 83,
+    "true_confluences_preserved": 76,
+    "true_confluences_baseline_total": 83,
+    "true_confluences_baseline_preserved": 76,
+    "true_confluences_lost_pairs": [],
+    "n_adjacent_pairs": 23348,
+    "same_reach_chainage_m": 100.0,
+    "confluence_dist_m": 250.0,
+    "collision_cells_explicit": 601,
+    "collision_cells_roi": 7,
+    "reaches_multi_component": 14,
+    "non_adjacency_rule": "非相邻 = 不在允许邻接集合（同 reach 相邻 50m chainage bin 或 D8 汇流上下游）且 4-邻域共享边；ROI 固定；1.9 km 是 ROI 长度，不是 chainage 阈值",
+    "note": "ROI 内非相邻跨腿 shortcut 为 0，全图非相邻 4-邻域 shortcut 也为 0；中心线格全部保留，D8 真实汇流接触数 76/83（基线同为 76/83，未丢失）；cell collision 601 格已显式输出（不掩盖其不可表示性）；候选只作为诊断候选，不覆盖正式 DEM。"
+  },
+  "candidate_sha256": {
+    "C0_dem_50m_E2.tif": "a218a7bedd7675cf51640dd47860242fd3e77a5d9dbf9468b39437ec15dd7231",
+    "C2_R1frozen_50m_E2.tif": "0ac0b217fdcbd28c30625f0ba9afbf3feaa586b5a38114c8042efdad929a2aa5",
+    "C2_R1frozen_dem_50m_E2.asc": "9c4b586a350ab7a7267ca2703d409f5b51bea019e561400bb8d0ee541af31e45",
+    "C2a_builder_50m_E2.tif": "5b4365e8614b725dedbf2efa338e71a29778e0b3812f65578d4639e7e9356885",
+    "C2a_dem_50m_E2.asc": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+    "centerline_sites_12p5.parquet": "87051718896da7b362eda7a3c2305f80004b99f033a1ab88b18c784e14b8d1ac",
+    "channel_protection_mask_50m_C0.tif": "003836f5baa0f3d91d7c480b2879eea97fb46e199be1b04379cf4f345aebbd43",
+    "diff_C2_minus_C0_50m_E2.tif": "1483f2baa745e9f38bfbd2f33e2cfa0238371f95caedddfb6472ff73ff944337",
+    "diff_C2a_minus_C0_50m_E2.tif": "36f102f4bc7bd6aeec839b6cc3d4bd8ed99bd053aaa749f46f872a4bd8cc0431",
+    "segment_label_mode_50m.tif": "7b690eca46872c8e4b338c973df3928947ad9cf272ab1007651c817669d8465c",
+    "shortcut_faces_50m.csv": "bb40b15665f672bb8a9677795b25477130d49c8e99338c2050d353956c63d90a"
+  },
+  "ascii_dem_sha256": {
+    "C0": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "C2a": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+    "C2": "9c4b586a350ab7a7267ca2703d409f5b51bea019e561400bb8d0ee541af31e45"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "ee90e6ec4f7ac7590e578616824d571025f66b45",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "ee90e6e (HEAD -> plan24-r2) PLAN24 R2 P24R2-01: CUDA ACC 内核审计（R02/R09）——干湿邻接矩阵、sanitizer、CPU/GPU 与 E2 6h 对照、回归测试\ncfa5a1c PLAN24 R2 MERGE-01 后置/P24R2-00: 合并后初始化 plan24-r2、基线锁、实验登记、决策日志与状态文件\nda2456e PLAN24 R2 P24R2-01（数值修复，隔离提交）: CUDA ACC 逐面唯一 dry-check limiter（0002）与 dt_field 零初始化（0001）补丁及隔离构建/组装脚本\na61a244 (origin/master, master) Merge pull request #1 from jiabingxiing/plan24-r1\ne47a426 (origin/plan24-r1, plan24-r1) PLAN24 R1: 水文观测算子、GF-3 水体掩膜与河曲拓扑诊断（P24R1-00~14）及 PLAN24 前置审计\n1c889d7 PLAN23: record exit codes, honest unknown audit binary hash for pre-rebuild v3 runs, final test outputs\nfcc72da PLAN23: audit v2 full fields, gap decomposition, FV1 synthetic benchmarks, efficiency, manifests, tests\n853da28 PLAN23: 更新最终测试输出（49 passed）",
+    "status_short": "## plan24-r2...origin/master [领先 3]\n M manifests/plan24_r2/P24R2_experiment_registry.json\n M src/lfp/plan24_r2/common.py\n?? .workbuddy/\n?? \"PLAN24-R2\\357\\274\\232\\346\\262\\263\\346\\247\\275\\346\\213\\223\\346\\211\\221\\346\\260\\264\\345\\212\\250\\345\\212\\233\\351\\252\\214\\350\\257\\201\\344\\270\\216\\345\\234\\237\\345\\234\\260\\350\\246\\206\\347\\233\\226\\351\\251\\261\\345\\212\\250\\347\\232\\204\\347\\263\\231\\347\\216\\207\\351\\207\\215\\346\\236\\204.md\"\n?? data/derived/plan24_r2/\n?? figures/plan24_r2/\n?? manifests/plan24_r2/C0_run_manifest.json\n?? manifests/plan24_r2/P24R2_02_C0_frozen_outputs_digest.json\n?? manifests/plan24_r2/P24R2_03_geometry_manifest.json\n?? manifests/plan24_r2/P24R2_03_segment_adjacency.json\n?? reports/plan24_r2/P24R2_02_C0_eval_reproduced.json\n?? reports/plan24_r2/P24R2_02_C0_reproduction.md\n?? reports/plan24_r2/P24R2_02_boundary_ledger_fixAB.csv\n?? reports/plan24_r2/P24R2_02_boundary_ledger_prod.csv\n?? reports/plan24_r2/P24R2_02_hoo_class_summary_fixAB.csv\n?? reports/plan24_r2/P24R2_02_hoo_class_summary_prod.csv\n?? reports/plan24_r2/P24R2_02_hoo_metrics_fixAB.csv\n?? reports/plan24_r2/P24R2_02_hoo_metrics_prod.csv\n?? reports/plan24_r2/P24R2_02_hoo_qpeak_fixAB.csv\n?? reports/plan24_r2/P24R2_02_hoo_qpeak_prod.csv\n?? reports/plan24_r2/P24R2_02_station_timeseries_fixAB.csv\n?? reports/plan24_r2/P24R2_02_station_timeseries_prod.csv\n?? reports/plan24_r2/P24R2_03_cross_sections.csv\n?? reports/plan24_r2/P24R2_03_geometry_candidate_audit.md\n?? reports/plan24_r2/P24R2_03_geometry_diff_stats.csv\n?? reports/plan24_r2/P24R2_03_profile_flags.csv\n?? reports/plan24_r2/P24R2_03_profile_reach18357045.csv\n?? reports/plan24_r2/P24R2_03_profile_reach18626533.csv\n?? reports/plan24_r2/P24R2_03_profile_reach19688401.csv\n?? reports/plan24_r2/P24R2_03_profile_reach20474949.csv\n?? reports/plan24_r2/P24R2_03_profile_reach20624659.csv\n?? reports/plan24_r2/P24R2_03_profile_reach20774877.csv\n?? reports/plan24_r2/P24R2_03_topology_50m.csv\n?? reports/plan24_r2/P24R2_03_topology_metrics.csv\n?? reports/plan24_r2/P24R2_03_volume_ledger.csv\n?? reports/plan24_r2/geometry_candidate_ledger.csv\n?? runs/plan24_r2/P24R2-C0-E2-BASE-FIXAB/\n?? runs/plan24_r2/P24R2-C0-E2-BASE/\n?? scripts/plan24_r2/24r2_02_c0_reproduce.py\n?? scripts/plan24_r2/24r2_03_geometry_audit.py\n?? scripts/plan24_r2/24r2_04_geometry_hydro.py\n?? src/lfp/plan24_r2/compare.py\n?? src/lfp/plan24_r2/hoo_extract.py\n?? src/lfp/plan24_r2/pipeline.py\n?? src/lfp/plan24_r2/reach.py\n?? src/lfp/plan24_r2/scenarios.py"
+  },
+  "wall_s": 206.3
+}

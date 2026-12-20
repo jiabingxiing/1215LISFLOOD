@@ -1,5 +1,5 @@
 {
-  "note": "预注册实验编号：每个 run 一个独立目录 runs/plan24_r2/<RUN_ID>/；单因素门禁=除因子文件外求解器输入 SHA-256 与 C0 逐位一致",
+  "note": "预注册实验编号：每个 run 一个独立目录 runs/plan24_r2/<RUN_ID>/；单因素门禁=除因子文件外求解器输入 SHA-256 与 C0 逐位一致；C2a 为 P24R2-03 按“任何修正创建新版本”规则派生的新候选（非替换 C2）",
   "runs": [
     {
       "run_id": "P24R2-C0-E2-BASE",
@@ -18,6 +18,18 @@
       ],
       "binary": "prod",
       "purpose": "几何单因素对照"
+    },
+    {
+      "run_id": "P24R2-C2A-E2-GEOM",
+      "wp": "P24R2-04",
+      "factor": "河槽几何：R1 冻结候选走廊 12.5 m（corridor_topology_v1）+ C0 同一构建器聚合规则（09_case.py，dscale 0.75 已含于候选床面）= 新版本 C2a（P24R2-03 派生并审计）",
+      "changed_files": [
+        "dem.asc"
+      ],
+      "binary": "prod",
+      "purpose": "几何单因素对照（真正只改走廊几何；C2 另叠加 R1 的 partitioned 聚合规则，用于说明该规则的影响）",
+      "derived_in": "P24R2-03",
+      "status": "DERIVED_VERSION"
     },
     {
       "run_id": "P24R2-C3-E2-GEOM",
@@ -75,6 +87,7 @@
     "run_ids": [
       "P24R2-C0-E2-BASE-FIXAB",
       "P24R2-C2-E2-GEOM-FIXAB",
+      "P24R2-C2A-E2-GEOM-FIXAB",
       "P24R2-R1-E2-CLCD-FIXAB",
       "P24R2-R2-E2-ESRI-FIXAB"
     ]

@@ -1,0 +1,11 @@
+﻿metric,scope,r1_baseline,r1_candidate,r2_baseline,r2_candidate,candidate_match_r1,baseline_match_r1
+roi_shortcut_edges,ROI 1.9 km,12.0,0.0,12.0,0,True,True
+global_shortcut_edges,全模型域,,0.0,1974.0,0,True,
+centerline_cells_lost,全模型域,0.0,0.0,0.0,0,True,True
+true_confluences_preserved,全模型域,76.0,76.0,76.0,76,True,True
+true_confluences_total,全模型域,83.0,83.0,83.0,83,True,True
+collision_cells_12p5,全模型域,,601.0,,601,True,
+collision_cells_12p5_roi,ROI 1.9 km,,7.0,,7,True,
+reaches_multi_component,全模型域,11.0,14.0,11.0,14,True,True
+d8_contact_pairs (n_adjacent_pairs),全模型域,23348.0,23348.0,23348.0,23348,True,True
+channel_components_4n,全模型域,,,17.0,26,,

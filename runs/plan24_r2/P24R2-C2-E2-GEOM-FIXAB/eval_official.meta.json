@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C2-E2-GEOM-FIXAB",
+    "--event",
+    "E2",
+    "--out",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C2-E2-GEOM-FIXAB/eval_official.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "0e07d68fc12389eb5d20f6cfd04d2db75fe7884bfc11e70422c8967ca2a8f69f",
+  "stdout_file": "runs/plan24_r2/P24R2-C2-E2-GEOM-FIXAB/eval_official.stdout.txt",
+  "eval_official_sha256": "9aa47bcb3a1e5aacbf3d37dcc2303b4142c784cad57e9bfc6888a0b2ffc13c22",
+  "equals_fast_eval": true,
+  "stderr_tail": "",
+  "created_utc": "2026-12-20T03:55:31+00:00"
+}

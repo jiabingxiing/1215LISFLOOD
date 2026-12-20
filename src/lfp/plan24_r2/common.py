@@ -162,6 +162,11 @@ def snapshot_times(run_dir: Path) -> np.ndarray:
     return np.asarray(ts, float)
 
 
+def snapshot_times_h(run_dir: Path) -> np.ndarray:
+    """快照时刻（小时，自模拟起点）；求解器日志的 t 为秒。"""
+    return snapshot_times(run_dir) / 3600.0
+
+
 def run_solver(run_dir: Path, binary: Path, gpu: int | None = 2, log: str = "run.log",
                env_extra: dict | None = None, argv_tail: list[str] | None = None,
                timeout_s: float | None = 7200) -> dict:

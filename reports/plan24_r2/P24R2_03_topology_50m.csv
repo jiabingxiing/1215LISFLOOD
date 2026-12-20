@@ -1,0 +1,4 @@
+﻿candidate,n_channel_cells,components_4,centerline_cells,centerline_cells_not_channel,unrepresentable_cells_50m,shortcut_edges_50m,shortcut_edges_50m_skip_bin,shortcut_edges_50m_non_adjacent,shortcut_edges_50m_roi
+C0,36594,8,14449,0,1367,2321,1334.0,987.0,11.0
+C2a,36590,8,14449,0,1367,2317,1332.0,985.0,11.0
+C2_partitioned,30706,1086,14449,638,1334,1868,1122.0,746.0,10.0
