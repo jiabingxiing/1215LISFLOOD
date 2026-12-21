@@ -1,0 +1,15 @@
+{
+ "task": "P3_wide_5cell__D__floodwave",
+ "rc": 0,
+ "wall_s": 29.55,
+ "rss_mb": 12.5,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "907fcd5d9114693f2aef5f81708c6bf008ff7d8d39cbbdc9a3fb42168fd2f2d7",
+  "manning.asc": "3191fe484a219cbdacb7efbe5bef1062ba66ca3edf07ad4557a2fe0be495f27e",
+  "model.bci": "25d3ba44d2a354457da34d9c9cc7c05663121b8be3d7da8497271f00d3a66041",
+  "model.bdy": "ca380422d7a9fe6daa5a6e1fe9ebcdb6fa49da801067a0e5c87bfa12dc67f416",
+  "run.par": "b4867bfaa0b7b37645a497efed382fe4aa88835600d63157d31c142e89dc76ab"
+ }
+}

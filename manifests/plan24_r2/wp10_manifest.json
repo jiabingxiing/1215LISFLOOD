@@ -1,0 +1,87 @@
+{
+  "wp": "WP10",
+  "created_utc": "2026-12-21T04:20:09+00:00",
+  "status": "READONLY_AUDIT_COMPLETE__STOPPED_FOR_HUMAN_REVIEW",
+  "mode": "read_only_no_solver_no_gpu_no_cuda_edits",
+  "script": "scripts/plan24_r2/24r2_wp10_wp11_wp15_readonly_audit.py",
+  "script_sha256": "f9c00857ebd9ab111054f207e0a0f655d2f1f3fc40b69cb0879d1f95f96b6b80",
+  "inputs": {
+    "reports/plan24_r2/WP06_CRITERIA_EVALUATION.csv": "fa503093f6526a9fc4e4a81eaa4f07114ab567c7cbc0a911503d3a4ecb4ac78b",
+    "reports/plan24_r2/WP06_ROUGHNESS_BENCHMARK_RESULTS.csv": "7e8686bc4ea72c741df1f4132fbdf7bc401832ea4bdf69b708ccfc62e170a27e",
+    "reports/plan24_r2/WP06_ROUGHNESS_EQUIVALENCE_REPORT.md": "5ba7d8ad157fc802b3bec87cfadc63187bc1d255caa351bec5799cccb250f7da",
+    "reports/plan24_r2/WP06_ANGLE_DIRECTIONAL_MODEL.csv": "18c7f3295e62e2a71b29247d29c5f36c225aff91f299ae71822c57ec66a32116",
+    "reports/plan24_r2/WP06_FINE_COARSE_REFERENCE/WP06_case_registry.csv": "f89fcc509497385768a2e81805dfc05a166d1fcbd14de91bfa650f8d3bb5d9a0",
+    "reports/plan24_r2/WP06_FINE_COARSE_REFERENCE/WP06_fine_coarse_summary.csv": "593a72b44afba558c3571b9e02127d2503ca472e98e4311e45de696b76ec36fe",
+    "manifests/plan24_r2/P24R2_WP06_roughness_benchmark.json": "c9aed2da45e8c93a7dab22e84e0a60b5a40a014ce6088580c73b9ba9ff47ba65"
+  },
+  "outputs": {
+    "reports/plan24_r2/WP10_WP06_FAILURE_ATTRIBUTION.md": "3be4c0080270d81ada43641b5c9ed3986e4c962552cf71c9aa7befa3ef1d39ed",
+    "reports/plan24_r2/WP10_SCENARIO_STATUS.csv": "fdd9bc8dcd632cf9bbdb4ab494bf46eb10c20a76ed373cc3ef851b342ec25ca3",
+    "reports/plan24_r2/WP10_T50_RAW_INTERP_AUDIT.csv": "09486cbb3f9e049a8a013a1cf65ab32b978a00b3ae81b002c4b61f27518fcd57",
+    "reports/plan24_r2/WP10_RUN_EVIDENCE.csv": "ebe1bdd12c8570bc05d165fbb50990dea9bd53cbfddf625179f9e0ba3a4379aa",
+    "config/experiments/plan24_r2/wp10_closure_study.yaml": "797c14c8fd9f4e97dfa98ff0a41c8b559fcc36668efeaa93d460b0b0acfa0034"
+  },
+  "tools": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c",
+    "origin_plan24_r2": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c\trefs/heads/plan24-r2"
+  },
+  "formal_guard": {
+    "c0_unchanged": true,
+    "formal_input_hashes_unchanged": true,
+    "s11": "FAIL (E_mass=0.002465 > 1e-3)",
+    "s12": "LOCKED",
+    "e1": "LOCKED",
+    "no_wp06_promotion": true
+  },
+  "verdict": {
+    "wp06_status_preserved": "GATE_NOT_PASSED",
+    "n_runs": 63,
+    "n_rows": 44,
+    "n_scenarios": 19,
+    "n_pass_P1_P4": 25,
+    "n_pass_rows_raw_t50": 21,
+    "scenarios_any_pass": 13,
+    "scenarios_no_pass": 6,
+    "no_pass": [
+      "SER",
+      "ANGLE_A00",
+      "ANGLE_A15",
+      "ANGLE_A30",
+      "ANGLE_A45",
+      "PARTIAL_WET_Qlow"
+    ]
+  },
+  "t50": {
+    "raw_fail_rows": 12,
+    "interp_fail_rows": 5,
+    "raw_fail_interp_pass_flips": 7,
+    "interp_PASS_gain_rows": 4
+  },
+  "scenario_status": "see WP10_SCENARIO_STATUS.csv",
+  "claims_corrected": [
+    "SER/A00 long-run non-steady evidence is convergence diagnostic only; not proof of model-form inadequacy or no scalar n",
+    "WP06 P5/baseline improvement audit gap recorded without changing historical PASS",
+    "do not use NO_FEASIBLE_SCALAR_IN_DECLARED_RANGE"
+  ],
+  "stop": "no WP12/13/14/R1/R2; await human review"
+}

@@ -1,0 +1,16 @@
+{
+ "task": "P2_2cell__C__inbank",
+ "rc": 0,
+ "wall_s": 1.07,
+ "rss_mb": 12.4,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "channel.river": "90b81c25d151b328bb4a70227dcf0f766eb6527d67bc5e7db60869d04120bdde",
+  "dem.asc": "26abc91c3dd672c83f09a5f5acc14641bfc6b9e5aab395a637536093906641b6",
+  "manning.asc": "62e858efe74bd7f5822f1a79132ea72cc2b9358a8b1a994adb56025e34224ad0",
+  "model.bci": "fab2982093df1a19d5f98c82e258d418991ae5964c809557396e1748d6e8950d",
+  "model.bdy": "447e6b6116455a516de28c2efac8c1d3573de5661a6446ac5a8be354adcfd26c",
+  "run.par": "eccd1b12bc4066b6cbdb8e63c124b05a1d87d0f0cefefb9a4380fccd151c5e25"
+ }
+}

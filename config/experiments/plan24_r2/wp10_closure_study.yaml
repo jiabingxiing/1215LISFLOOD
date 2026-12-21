@@ -1,0 +1,134 @@
+wp: WP10
+status: DRAFT_PREREGISTRATION_ONLY__NO_RUNS_EXECUTED
+created_utc: '2026-12-21T04:14:44+00:00'
+purpose: Next-generation 2-D effective-resistance closure study; distinguish numerical
+  non-convergence, reference invalidity, insufficient positive search range, and model-form
+  inadequacy without changing WP06.
+preconditions:
+- Human review of WP10 audit first; no WP12/13/14 or R1/R2 GPU matrix.
+- WP06 remains GATE_NOT_PASSED; original P1-P4 and both t50_raw/t50_interp columns
+  retained.
+- No candidate may be evaluated on the six failed scenarios by reclassifying non-steady
+  states as evidence of non-existence.
+domain:
+  nx_fine: 120
+  ny_fine: 60
+  dx_fine: 10.0
+  nx_coarse: 24
+  ny_coarse: 12
+  dx_coarse: 50.0
+  length_m: 1200.0
+  width_m: 600.0
+  slope: 0.002
+n_positive_search_grid:
+  definition: Complete, pre-registered positive n grid; report every evaluated scalar
+    n, not only candidates.
+  values:
+  - 0.02
+  - 0.025
+  - 0.03
+  - 0.035
+  - 0.04
+  - 0.045
+  - 0.05
+  - 0.055
+  - 0.06
+  - 0.07
+  - 0.08
+  - 0.09
+  - 0.1
+  - 0.11
+  - 0.12
+  - 0.14
+  - 0.15
+  range_note: Positive range extends around WP06 low/mid/high and R1/R2 range; extra
+    coarse points are added only after human approval.
+  evaluate:
+  - Q_steady(n)
+  - H(x,y,n)
+  - t50(n)
+  - peak(n)
+  - closure(n)
+  candidate_selection: No selection before all grid points complete; publish full
+    response curves and interpolation uncertainty.
+convergence_contract:
+  steady_volume_relative_change_last_600s_max: 0.01
+  steady_Q_imbalance_max: 0.001
+  steady_two_window_check_required: true
+  transient_comparability: Only if a reference is non-steady, compare at identical
+    physical times; never call a moving coarse solution a steady equivalence.
+  long_run_policy: Continue until both fine and coarse meet the same convergence criteria;
+    record wall time, endpoint mass closure and last-600-s volume change.
+  nonconvergence_label: NO_CONVERGENCE_REFERENCE or NO_CONVERGENCE_COARSE until convergence;
+    do not use NO_FEASIBLE_SCALAR_IN_DECLARED_RANGE.
+reference_validity_contract:
+  required:
+  - fine steady
+  - fine mass closure <=1e-3
+  - minimum depth above wet threshold
+  - connected wet topology
+  - outlet not dry/noise dominated
+  PARTIAL_WET_Qlow: Re-run only after convergence + closure investigation; current
+    reference invalid (fine closure 0.005356, shallow water).
+t50_contract:
+  raw_definition: First snapshot whose outlet Q reaches 50% of final outlet Q; retain
+    as t50_raw.
+  interpolated_definition: Linear interpolation between adjacent snapshots around
+    the 50% crossing; retain as t50_interp.
+  snapshot_interval_s: 300.0
+  report_both: true
+  quantization_band: Report snapshot-1 bin uncertainty; do not silently replace raw
+    with interp.
+  pass_rule_for_future: Apply P1-P4 to both raw and interpolated; report both PASS
+    counts.
+criteria:
+  P1: steady Q relative error <=5% AND improvement over static n_eq baseline
+  P2: steady water depth RMSE <=0.05 m
+  P3: mass closure |Qin-Qout|/Qin <=1e-3
+  P4: t50 error <=10% and outlet peak error <=10%
+  P5: uniform-flow no degradation <=1%
+  aggregate: Evaluate a single candidate representation over all 19 scenarios and
+    all P1-P5; do not infer cross-scenario absence from per-scenario any-pass.
+  baseline_change_control: P1 baseline must be computed and exported; WP06 PASS omitted
+    P5 and baseline improvement and remains unchanged.
+model_candidates_to_test:
+- id: static_n_eq
+  status: existing
+  form: area-fraction harmonic/rms/arithmetic
+- id: n_x_eta_n_y_eta
+  status: analytic_candidate_not_implemented
+  requirements:
+  - rotation consistency test
+  - independent stripe/patch holdout
+  - x/y fitted to grid vs terrain direction diagnosis
+- id: tensor_closure
+  status: not_started
+  requirements:
+  - symmetric positive resistance tensor
+  - independent pattern holdout
+- id: subgrid_storage_channel
+  status: out_of_scope_here
+  note: WP13/WP14 only after human review
+independent_holdout:
+  required: true
+  folds: Leave-pattern-out (unseen stripe widths, patch placements, angles, slopes);
+    no random within-pattern split.
+  metrics:
+  - Q_rel_err
+  - h_rmse
+  - t50_raw
+  - t50_interp
+  - mass_closure
+sensitivity_diagnostics:
+  clock_or_sampling: WP15 contract is separate; do not mix E_mass diagnostics into
+    synthetic closure decisions.
+  long_runs: WP06 prototype long runs are convergence diagnostics only; they do not
+    establish model-form inadequacy.
+  bootstrap_uncertainty: Report parameter-grid and snapshot-quantization uncertainty,
+    not asymptotic p-values.
+stop_gates:
+- No GPU run before WP10 human review
+- No WP06 PASS overwrite
+- No CUDA edits
+- No full-scale R1/R2
+- No silent gate changes

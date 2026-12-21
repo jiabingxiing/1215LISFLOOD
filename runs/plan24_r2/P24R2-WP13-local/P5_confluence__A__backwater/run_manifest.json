@@ -1,0 +1,15 @@
+{
+ "task": "P5_confluence__A__backwater",
+ "rc": 0,
+ "wall_s": 7.23,
+ "rss_mb": 12.5,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "65021cb19b3a3dfa2b20dbdb1681c71c33f6d778c85ecc85fb01874b949180aa",
+  "manning.asc": "8acae21a1f1a3e8a0306b006c3715f222f9e81dfc287dcc849674de4dd9d93db",
+  "model.bci": "b31c87b32a8c065f6a7c730c3c15adcbf7b1b5ee4f12a8a61147c6a7ecc3868e",
+  "model.bdy": "4b57f88bb21d9ef963bc29fb9e669ef0eb6b4413506b496b3fc0d2d136f6a97f",
+  "run.par": "e4eb58d1fbc9681e05fcf7ee0aa07991f256bd2aace30d53f043127103b1fc39"
+ }
+}

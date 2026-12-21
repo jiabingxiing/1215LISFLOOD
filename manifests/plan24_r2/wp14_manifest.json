@@ -1,0 +1,39 @@
+{
+  "wp": "WP14",
+  "created_utc": "2026-12-21T08:52:46+00:00",
+  "status": "OFFLINE_CLOSURE_AUDIT_COMPLETE__DIAGNOSTIC_ONLY__STOPPED_FOR_HUMAN_REVIEW",
+  "mode": "offline_math_audit_plus_5m_convergence_gpu_diagnostic_only",
+  "scripts": {
+    "scripts/plan24_r2/24r2_wp14_closure_audit.py": "9b94a8ee93ec65fc461e55c26ebe720b8b40a2209fccd5a32a98bc0c3c3c7607",
+    "scripts/plan24_r2/24r2_wp14_manifest.py": "a638989e4b8c1e84ccdcfbd5ae63a05dfbb5a1a6f92842c9f7a3a66b2fefcd70"
+  },
+  "outputs": {
+    "reports/plan24_r2/WP14_EFFECTIVE_RESISTANCE_CLOSURE.md": "1bd4076f1a292703abbb5e83e6a40e1b840eea413fe14926a0d9fa24c4e3a921",
+    "reports/plan24_r2/WP14_ROTATION_AND_DISSIPATION_AUDIT.md": "0336be8130c4dcb85426aee84d1110bea0fd63f05d14c4ce8d24b03e9315ee46",
+    "reports/plan24_r2/WP14_FINE_CONVERGENCE.csv": "7597254045d7dcd8d3147fc0612246b741bb3b5af630318553c345c51ed375b8",
+    "reports/plan24_r2/WP14_PATTERN_FAMILY_SPLIT.csv": "fbeb3348966bae9fa673b4f61cdc05bb1f48c762c9fbbdb4580cd9ddd39804f0",
+    "config/experiments/plan24_r2/wp14_closure_matrix.yaml": "643cb0daf9a963cd485b8143a2a094261249ddb5cc3cd90b942770cc11eb4c2a",
+    "manifests/plan24_r2/P24R2_WP14_closure_audit.json": "36562a4647f1d6a454ef527b4a02ed5db2ab226e58df7a4f5a91b2c00a61ddec",
+    "manifests/plan24_r2/P24R2_WP14_discritisation_audit.json": "6b596e184c5650cc2620ddb91d61cecde8971f2316c9f0e1f09390524b6b81f3"
+  },
+  "fine_convergence_runs": 4,
+  "formal_guard": {
+    "cuda_or_any_source_modified": false,
+    "e2_unchanged": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)"
+  },
+  "claims": {
+    "no_cuda_edit": true,
+    "not_production": true,
+    "p1_p4_unchanged": true,
+    "t50_raw_and_interp_reported": true
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c"
+  },
+  "stop": "STOPPED_FOR_HUMAN_REVIEW — 未提交；离线结论不得当作 E2 改善。"
+}

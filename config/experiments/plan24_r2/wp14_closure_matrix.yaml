@@ -1,0 +1,79 @@
+# WP14 — 下一代二维亚网格粗糙度/输水能力闭合关系：闭合候选 × 图案族 矩阵（预注册）
+wp: WP14
+status: PREREGISTERED_BEFORE_RUNS__OFFLINE_ONLY__DIAGNOSTIC_ONLY
+created_utc: "2026-12-21T08:50:00+00:00"
+
+immutable_constraints:
+  - "仅离线微基准 / 算法研究；不进入正式 GPU ACC 内核，不改任何 CUDA 源码（本轮未改）。"
+  - "不改 C0 / 正式输入 / 正式评分；不调 n 声称改善 E2；S11 FAIL、S12 LOCKED、E1 shadow、WP06 GATE_NOT_PASSED 保持。"
+  - "原 P1–P4 门限保持原样（见 WP06_CRITERIA_EVALUATION.csv 的 P1_Q_rel_err_le5pct / P2_h_rmse_le0p05m / P3_mass_imbalance_le1e3 / P4_t50_le10pct_and_peak_le10pct）。新增指标为补充，不得替换原门禁。"
+  - "原始离散 t50 与插值 t50 同时报告（t50_*_snap_s 与 t50_*_s 两列并存）。"
+  - "所有 10 m 参考来自 WP06 的合成 50 m/10 m 配对；5 m 只做 4 个关键案例的收敛检查，不重跑全集。"
+
+reference_design:
+  fine_reference: "WP06 10 m (120×60@10 m =1200×600 m) 细网格参考；50 m 粗网格 24×12"
+  five_m_convergence: "同配方 dx=5 m (240×120)，4 案例：UNI_LOW, PAR, SER, ANGLE_A45"
+  fixed: ["地形（线性底坡 S0=0.002）", "边界（W/N QVAR inflow, E/S FREE）",
+          "初始（start.wd=0）", "湿干（depththresh 1e-3）", "粗糙度（n_low=0.03,n_high=0.10,n_mid=0.05；条带 75 m）"]
+  same_external_condition: "fine 与 coarse 同 Q_unit=0.5 m²/s（总 300 m³/s）、同 sim 7200 s、同 saveint 300 s"
+
+closures:
+  M0:
+    name: "当前标量 n_eq（基线/负对照）"
+    operators: ["harmonic", "rms", "arithmetic", "n_stage"]
+    status: "已有 WP06 全量结果（44 行）；STATUS = FAIL（GATE_NOT_PASSED）"
+  M1:
+    name: "对角方向闭合 n_x(h), n_y(h)（只沿网格轴）"
+    formula: "q_x=-(1/n_x(h)) h^(5/3) dη/dx, q_y=-(1/n_y(h)) h^(5/3) dη/dy"
+    derived_from: "WP06_ANGLE_DIRECTIONAL_MODEL.csv 的 K_xx,K_yy；n_x=1/K_xx, n_y=1/K_yy"
+    expected_failure: "θ=45° 的 |T_xy|/T_xx=0.231 → 对角闭包把非对角 23% 剪掉，旋转场景失败 → 不采用 M1"
+  M2:
+    name: "旋转协变 SPD 张量阻力/导度（含非对角）"
+    formula: "q = -h^(5/3) T ∇η, T = R(θ) diag(K_par, K_perp) R(θ)^T, T=SPD"
+    K_par: "f/n_par + (1-f)/n_perp"
+    K_perp: "1/sqrt(f n_par^2+(1-f) n_perp^2)"
+    properties_checked: [spd, passive_qDq, isotropic_to_manning, rotation_covariant,
+                          zero_slope_zero_flux, wet_to_zero_conductance,
+                          coefficient_continuous, face_flux_symmetric]
+  M3:
+    name: "cell-face conveyance porosity / face conductance（蓄水与输水分离）"
+    formula: "S = θ_s h dA；face flux = -θ_c h^(5/3)/n · (Δη)；θ_s≠θ_c"
+    rationale: "把‘可蓄水’与‘可输水’两个分数分开表达（如被阻隔/死区、部分湿）"
+  M4:
+    name: "多通道/多孔隙闭合（并联通道、串联阻力、局部连通交换）"
+    formula: "并联: K_eff=Σ_k K_k；串联: 1/K_eff=Σ_k 1/K_k；局部交换: 相邻 por 之间加交换项"
+    rationale: "显式保留并联通道/串联阻力/局部连通交换（SER、MOSAIC 的失败正是缺这些）"
+
+pattern_family_split:
+  train: [UNI_LOW, UNI_HIGH, PAR, ROT90, OFFSET, SLOPE_S001, SLOPE_S005]
+  validation: [ANGLE_A00, ANGLE_A15, ANGLE_A30, ANGLE_A60, ANGLE_A75, ANGLE_A90,
+               PARTIAL_WET_Qlow, PARTIAL_WET_Qmid, PARTIAL_WET_Qhigh]
+  holdout: [ANGLE_A45, SER, MOSAIC]
+  rule: "同一条带结构的角度族整体归 validation（不拆到 train/test）；holdout=未见过的斜向(45°)/串联/棋盘"
+  leakage_guard: "训练集不含任何 ANGLE_* 与 PARTIAL_WET_* 场景"
+
+scenarios_covered:
+  - "并联条带 PAR / ROT90 / OFFSET（0–90°）"
+  - "串联条带 SER / 斜条带 ANGLE 0–90° / 棋盘 MOSAIC / 混合连通"
+  - "水深处/坡度：SLOPE_S001/S005；部分湿：PARTIAL_WET_Qlow/mid/high；低/高流量：UNI_LOW/UNI_HIGH"
+
+metrics:
+  primary_unchanged: ["P1_Q_rel_err_le5pct", "P2_h_rmse_le0p05m", "P3_mass_imbalance_le1e3",
+                      "P4_t50_le10pct_and_peak_le10pct"]
+  added: ["Q_rel_err", "h_rmse_m", "t50_rel_err", "t50_snap_rel_err", "steady",
+          "mass_closure", "momentum_dissipation (离线)", "rotation_invariance",
+          "identifiability", "cost (n_params, run time)"]
+  both_t50: "t50_s / t50_snap_s 同时报告"
+
+decision_rules:
+  - "若 M1 只在轴对齐场景有效、旋转场景失败 → 不采用 M1。"
+  - "若 M2 满足旋转和正耗散但 M4 明显更好 → 优先研究 M4。"
+  - "若任何局部闭合都无法表达串联/复杂连通 → 转为显式 subgrid path/channel 或局部细网格，不再增加 n 参数。"
+  - "若不同地表方向/湿润状态下的有效关系变化很小 → 维持标量模型并缩小适用场景。"
+
+outputs:
+  - reports/plan24_r2/WP14_EFFECTIVE_RESISTANCE_CLOSURE.md
+  - reports/plan24_r2/WP14_ROTATION_AND_DISSIPATION_AUDIT.md
+  - reports/plan24_r2/WP14_FINE_CONVERGENCE.csv
+  - reports/plan24_r2/WP14_PATTERN_FAMILY_SPLIT.csv
+  - manifests/plan24_r2/wp14_manifest.json

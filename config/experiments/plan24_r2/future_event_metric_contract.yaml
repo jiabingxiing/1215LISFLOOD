@@ -1,0 +1,120 @@
+wp: WP15
+status: DRAFT_PREREGISTRATION_ONLY__NOT_EXECUTED__DO_NOT_APPLY_TO_E2
+created_utc: "2026-12-21"
+applies_to: future event E3 (and later), not E2
+separation:
+  e2_formal_result: >-
+    E2 eval_official.json E_mass=0.002465, residual=-4,915,552.8 m3, S11 FAIL,
+    threshold 1e-3, S12 LOCKED, E1 locked. E2 remains a historical result under
+    the old protocol. This contract does not redefine E2 or its gates.
+  e3_rule: >-
+    The following definitions must be frozen before an E3 run and before seeing
+    E3 evaluation results. Any change after E3 starts requires a new version and
+    human approval.
+time_axis:
+  canonical_unit: UTC epoch seconds
+  must_regispatch:
+    - run start epoch and local/UTC ISO
+    - event window start/end in both UTC and local
+    - simulation end time and all file time units
+    - boundary interpolation rule and end-of-record clamp
+    - rain row time semantics and endpoint inclusion
+    - snapshot and mass-output schedule (actual times, not nominal)
+    - timezone of every forcing source, including ERA5 API timezone fields
+  requirements:
+    - solver and output clocks must use a fixed precision documented in the run manifest
+    - do not treat float32 solver clock, dt sum, res.mass time and snapshot time as interchangeable
+    - report actual solver_t_last, sum(dt_used), snapshot count and median interval
+    - no unqualified timestamps: every source must state UTC or explicit offset
+rainfall:
+  unit_contract:
+    - record product variable, units and long_name from the source file
+    - mm/hr rate and mm accumulation are distinct; never sum two mm/hr rates to form one hour
+    - for two half-hour rate slices the hourly rate is their mean
+    - verify hourly volume against raw slices before writing a .rain file
+  time_contract:
+    - define interval open/closed at both ends
+    - define endpoint row policy; do not include beyond the declared window implicitly
+    - record whether each value is instantaneous, interval mean or accumulation
+  spatial_contract:
+    - record native grid, CRS, cell centres and cell areas
+    - record AOI/catchment mask and area weights; cos(lat) and mask count methods must be explicit
+    - mass conservation check on any reprojection; no unverified bilinear cumulative rain
+    - NoData and quality flags: record policy and counts
+    - apply loss model after area-averaging total rainfall, not after loss
+  version_control:
+    - product, algorithm, file format and processing versions must be in manifest
+    - IMERG 3B-HHR-L V07C (Algorithm 3IMERGHH 7.0) units mm/hr is the documented E2 product
+    - ERA5 Open-Meteo point series is reanalysis, not observation, and must carry point weights
+    - FY-4A/regional fusion and rain gauges: record unavailable if absent; do not average products
+q_integration:
+  boundary_flux_definition: >-
+    Explicit boundary-normal Qx/Qy on all four edges, integrated in time; positive
+    outflow; edges and sign convention fixed before the run.
+  integration:
+    - use actual snapshot times and state method (prefer trapezoid unless pre-registered otherwise)
+    - do not use res.mass Qout (CUDA ACC accumulates zero)
+    - record boundary Q units (QVAR = Q/dx, multiply by dx) and end clamp
+  sampling:
+    - report snapshot interval and count; retain t50_raw and t50_interp
+    - never replace raw t50 with interpolation silently
+    - quantify snapshot quantization band
+mass_formula:
+  formal:
+    E_mass: "abs(dV - (Qin + Rain - Qout)) / (Qin + Rain)"
+    threshold: 1.0e-3
+    e2_emass: 0.002465
+    e2_residual_m3: -4915552.8
+    status: S11 FAIL retained; no retroactive change
+  reporting:
+    - always report dV, Qin, Rain, Qout, residual and denominator separately
+    - distinguish external formal ledger, internal step ledger, and ASCII/grid outputs
+    - V0 source and V_end source must be named; do not mix start.wd and res.mass first row
+    - internal closure never replaces external E_mass
+drycheck_clip:
+  drycheck:
+    classification: solver numerical update
+    location: GPU update_H / flux limiter; not output reconstruction or audit-side correction
+    e2_value_m3: 289026.434
+    must_report: true
+  negative_clip:
+    classification: solver numerical update
+    location: H=max(0,H) projection; not audit-side correction
+    e2_value_m3: 0.03318
+    must_report: true
+  face_mismatch:
+    classification: audit-side diagnostic
+    e2_reference_m3: 249705.069
+    enters_identity: false
+  to_nodata:
+    classification: solver path
+    e2_value_m3: 0.0
+observation_quality:
+  gauges:
+    - required: station id, reported coordinates, coordinate source/version
+    - bank/channel offset must be reported; e.g. 那堪 ~189 m HOO spread in WP04
+    - vertical datum and water-level conversion uncertainty must be stated; do not treat one HOO candidate as truth
+    - qc flags, missing-data count, interpolation flag, timing offset
+  event_checks:
+    - storm onset/end and cumulative depth
+    - max 1/3/6 h intensity, peak timing, spatial rainband
+    - POD/FAR/bias and event error decomposition for extremes; not correlation-only
+    - leave-one-station-out or spatial block holdout; no same-neighbourhood train/test leakage
+  no_gauges:
+    - mark unavailable; use neighbouring gauges only as regional priors with extrapolation uncertainty
+    - keep each product as an independent scenario; never average products into one input
+validation_integrity:
+  - E2 old protocol results may be shown only as historical/diagnostic; no E2 gate changes
+  - new inputs/processes require new manifest hashes and pre-registered run approval
+  - no post-hoc selection of time window, threshold, product or formula to pass E2 gate
+  - report both t50_raw and t50_interp; both sides of any change
+  - save all raw intermediate evaluations and hashes; no unversioned reprocessing
+  - no CUDA or full-scale GPU runs without human approval in this batch
+stopping:
+  batch_status: READONLY_AUDIT_COMPLETE__STOPPED_FOR_HUMAN_REVIEW
+  no_execution_authorized_by_this_file: true
+  next_possible_work_after_human_review:
+    - WP12 full propagation-window sensitivity design and bounded runs
+    - WP13 local subgrid/supergrid/raster-channel prototype
+    - WP14 offline closure microbenchmarks
+    - new E3 forcing with corrected IMERG units only after formal change control

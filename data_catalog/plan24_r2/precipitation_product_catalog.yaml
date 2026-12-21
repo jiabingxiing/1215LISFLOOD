@@ -1,0 +1,116 @@
+wp: WP11
+created_utc: "2026-12-21"
+purpose: >-
+  Read-only precipitation product catalog for the 1272.4 km2 east sub-basin and
+  the C0 E2 domain. Units, time semantics, window, spatial weighting and
+  availability are recorded before any future E3 input decision.
+products:
+  - id: imerg_late_v07c
+    name: GPM IMERG Late Run half-hourly
+    short_name: GPM_3IMERGHHL
+    file_header:
+      doi: 10.5067/GPM/IMERG/3B-HH-L/07
+      algorithm_id: 3IMERGHH
+      algorithm_version: 3IMERGH_7.0
+      product_version: 07B
+      file_name_version: V07C
+      time_interval: HALF_HOUR
+      satellite: MULTI
+      instrument: MERGED
+      processing_system: PPS-NRT
+    variable: Grid/precipitation
+    units: mm/hr
+    units_evidence: HDF5 Grid/precipitation attribute units="mm/hr"; _FillValue=-9999.9
+    time_field: Grid/time
+    time_units: seconds since 1980-01-06 00:00:00 UTC
+    time_semantics: half-hour precipitation rate representative of the 30-min interval
+    timezone: UTC
+    event_window_local: ["2026-07-01 00:00:00+08:00", "2026-07-13 00:00:00+08:00"]
+    event_window_utc: ["2026-06-30 16:00:00Z", "2026-07-12 16:00:00Z"]
+    n_halfhour_used: 576
+    n_halfhour_available: 593
+    completeness: 576/576; zero missing; zero fill pixels inside the E2 AOI slice
+    quality_flags_available: [precipitationQualityIndex, randomError, probabilityLiquidPrecipitation]
+    quality_flags_used: none in the legacy aggregation; report only
+    spatial_grid: 0.1 degree latitude/longitude, 1800x3600 centres
+    area_weighting: >-
+      AOI 6x10 cells weighted by cos(lat) in scripts/07_imerg.py. C0 uses a
+      6x9 trimmed cell footprint. WP07 cache used 23 nearest 0.1-degree cells
+      with fractional cell counts from the 159,550-cell D8 mask.
+    reprojection: no projection interpolation; cell selection and area weights only
+    volume_conservation: >-
+      Legacy hourly aggregation SUMMED two half-hour mm/hr rates, giving twice
+      the depth. The correct hourly rate is the mean of the two rates.
+    known_error: >-
+      scripts/07_imerg.py describes "mm per 30-min cumulative" and sums two
+      slices. HDF5 units are mm/hr. Legacy catchment 288 h depth 502.178138 mm is
+      double counted; mean-of-rates value is 251.089068 mm.
+    catchment_288h_mm_legacy: 502.178138
+    catchment_288h_mm_corrected: 251.089068
+    aoi_288h_mm_legacy: 247.1845867
+    aoi_288h_mm_corrected: 123.5922933
+    c0_trimmed_0_240h_legacy_mm: 233.9031335
+    c0_trimmed_0_240h_corrected_mm: 116.9515667
+    provenance: data/raw/imerg/E2/*.HDF5; data/raw/imerg/E2/manifest.json; data/interim/imerg/E2_aoi_meta.json
+    status: VALID_PRODUCT_WITH_LEGACY_PROCESSING_UNIT_DEFECT__REPORT_ONLY
+
+  - id: era5_openmeteo
+    name: ERA5 reanalysis point series via Open-Meteo archive
+    variable: hourly precipitation
+    units: mm (hourly sum for the preceding hour)
+    units_evidence: JSON hourly_units precipitation="mm"
+    time_field: hourly.time
+    time_semantics: hourly interval sum; endpoint-labelled local hour
+    timezone: Asia/Shanghai (JSON utc_offset_seconds=28800; npz drops the timezone field)
+    event_window_local: ["2026-07-01 00:00", "2026-07-12 23:00"]
+    n_hours: 288
+    completeness: all 12 points x 288 hours present
+    spatial_grid: 12 irregular points, not a regular grid
+    area_weighting: >-
+      legacy WP07 catchment weights approximately follow inverse-distance p=1
+      with cos(lat) around the centroid (180.4681 vs cache 180.4584 mm); cache
+      generation code is absent. NNLS can reproduce cache but is a fit, not a
+      method.
+    timezone_check: JSON timezone=Asia/Shanghai and utc_offset_seconds=28800; times match local window
+    quality: reanalysis, not gauge observation; no gauge correction evidenced
+    catchment_288h_mm: 180.458411
+    catchment_0_240h_mm: 174.897174
+    catchment_48_240h_mm: 163.497780
+    catchment_48_288h_mm: 169.059017
+    aoi_288h_mm: 164.782600
+    provenance: data/raw/era5/E2/*.json; data/raw/era5/E2/E2_hourly.npz; runs/plan24_r2/P24R2-WP07-CACHE
+    status: AVAILABLE_REANALYSIS__NOT_OBSERVATION__CACHE_WEIGHTS_INFERRED
+
+  - id: fy4a_regional_fusion
+    name: FY-4A / regional precipitation fusion
+    available: false
+    evidence: no FY-4A files, no regional fusion product, no umbrella in current repository/data snapshot
+    variable: null
+    units: null
+    time_semantics: null
+    status: UNAVAILABLE__NO_SUBSTITUTION__NO_PRODUCT_AVERAGING
+
+  - id: rain_gauge_hourly
+    name: in-basin hourly rain gauge series
+    available: false
+    evidence: only 11 discharge/stage stations in data/processed/hydro/E2_hydro_long.csv; no rain gauge series
+    status: UNAVAILABLE__NO_INSIDE_BASIN_RAIN_REFERENCE
+    consequence: >-
+      WP11.4 event evaluation (POD/FAR, max 1/3/6 h intensity, event onset) cannot
+      be executed. Neighboring hydrologic stations are regional priors only and
+      are not used as rainfall truth.
+
+  - id: catchment_q_ensemble_wp07
+    name: WP07 provisional Q ensemble (12 members)
+    path_a_rain_source: IMERG_catchment, legacy double-counted series (0-288 h in script)
+    path_b_source: observed 80703400 Q area-scaled; 48-240 h window only
+    provenance: reports/plan24_r2/WP07_QUP_ENSEMBLE.csv
+    window_mismatch: path A 0-288 h versus path B 48-240 h; not a common-window ensemble
+    status: DIAGNOSTIC_ONLY__DO_NOT_AVERAGE_PRODUCTS
+
+usage_rules:
+  - Do not add an east P boundary: the 1272.4 km2 basin is outside C0 and drains to 那堪 80703500, whose measured QVAR is already the C0 upstream point source.
+  - Do not add the basin rainfall again: it is already represented indirectly by the measured 那堪 discharge; C0 rainfall is applied only on the 6x9 cell footprint.
+  - Do not average IMERG/ERA5/FY-4A into one rainfall input.
+  - Correcting IMERG units is a formal-input change requiring human approval and a new E3 run/protocol; it is not applied in this read-only batch.
+  - All event statistics must use a single pre-registered window and control volume; 0-288 h and 48-240 h results are not interchangeable.

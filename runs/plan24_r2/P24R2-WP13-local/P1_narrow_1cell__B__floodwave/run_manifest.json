@@ -1,0 +1,18 @@
+{
+ "task": "P1_narrow_1cell__B__floodwave",
+ "rc": 0,
+ "wall_s": 11.31,
+ "rss_mb": 12.3,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "b62a18e9c7eb94fdf80288c0c42d5cab1321aded451b9c0a48f8b8083af8ad23",
+  "manning.asc": "62e858efe74bd7f5822f1a79132ea72cc2b9358a8b1a994adb56025e34224ad0",
+  "model.bci": "33117ee67021547ba87ac3f2c4aa154a016591080f048deb1850aa085598a148",
+  "model.bdy": "9790af393c1cf699a80235b50a438ce35758f2bcba37bc03ecfb5d7ee9e10942",
+  "run.par": "bd23640d3a9755e77ab5ce3319d006624b8753dbef35c49e5b5d23f31c93788f",
+  "sgcbank.asc": "b62a18e9c7eb94fdf80288c0c42d5cab1321aded451b9c0a48f8b8083af8ad23",
+  "sgcbed.asc": "081982d180a76e5ce12511d6e9d922e83e4ed7748dceb2828c55366d3610c539",
+  "sgcwidth.asc": "0073ea1777d65fd4da34f706c92f9a2f155a28b9998b61a8c8a9087a585ee6ec"
+ }
+}

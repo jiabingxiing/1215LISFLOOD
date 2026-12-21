@@ -1,0 +1,52 @@
+{
+  "wp": "WP12",
+  "created_utc": "2026-12-21T09:01:22+00:00",
+  "status": "DIAGNOSTIC_ONLY__COMPLETE__STOPPED_FOR_HUMAN_REVIEW",
+  "mode": "gpu_240h_diagnostic_run_matrix_19_new_plus_1_identity",
+  "n_members": 20,
+  "n_member_dirs": 20,
+  "n_metrics": 20,
+  "scripts": {
+    "scripts/plan24_r2/24r2_wp12_full_transit.py": "3aa3e3b20a76f2e94f486a4d80643aa01fa7810128c8dbd05f4113532fbe8d6d",
+    "scripts/plan24_r2/24r2_wp12_summary.py": "ec5a241c70806d8d35a9deae7274c620ddbc45aa173e201b1730954279e83346",
+    "scripts/plan24_r2/24r2_wp12_manifest.py": "7360d33e56191dfd47bbd221a03028b885fccce24d6b5f49ca58f59c4ca6ca31"
+  },
+  "outputs": {
+    "reports/plan24_r2/WP12_UNGAUGED_INFLOW_ENSEMBLE.md": "e25c0ce3b7578ec6d3cab843611154cef8f624a7416669f8f5cac552ed48dbcd",
+    "reports/plan24_r2/WP12_FULL_TRANSIT_SENSITIVITY.md": "bc008e2fa28d6382783a47b943e2274116817ba2ed76f1d5e0b36166234d7145",
+    "reports/plan24_r2/WP12_MEMBER_BUILD.csv": "48a9b05739a27acaf512a0271c0def5e9694c8539da3ab75fea91441ddfe8bd0",
+    "reports/plan24_r2/WP12_MEMBER_SUMMARY.csv": "857ca89ce318f18f31908bc533bd7d1a18806410876387895843c294387a9d37",
+    "reports/plan24_r2/WP12_TRANSIT_SENSITIVITY.csv": "1072a36a03f06c978cc555a375b6fd53256b138ce60d0abffb091950df48639d",
+    "reports/plan24_r2/WP12_SINGLE_FACTOR_COMPARISON.csv": "f15336fa0eec1e330e7572a42d5e1530d6d4cc7db08e0403a0fb217aeb42b617",
+    "reports/plan24_r2/WP12_BOUNDARY_LEDGER.csv": "4ee9f5ee80144fb981d92792d7a9912b196e663a429481135704455169f68bcf",
+    "reports/plan24_r2/WP12_ENSEMBLE_SPREAD.csv": "ded25f6c0c42fcb19d4286de7479b5f466de8f580a00d9fcd5e27b1900369c85",
+    "reports/plan24_r2/WP12_MEMBER_METRICS.json": "394fc2d87c61c888412be11f6ea40082b8cdc93711ec2f8b5baa39f443d81525",
+    "config/experiments/plan24_r2/wp12_inflow_matrix.yaml": "11e279aa80e08867e44fbc61da2f09c6dbb42bfa895375d8af44f52d77dcc2d2"
+  },
+  "inputs": {
+    "runs/plan24_r2/P24R2-C0-E2-BASE/manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/eval_official.json": "0f8bb7bd12f3957b115ff9df36894a3cd80ac24e464efc6497899d92e54972b6",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-WP07-CACHE/imerg_catch_hourly.npy": "aa86850fdabacbca943207c2e77f7f71e4b3d79646b647bb35862063f7a2a558",
+    "runs/plan24_r2/P24R2-WP07-CACHE/era5_catch_hourly.npy": "440f707c8b6eaad94dcdad2791ae85ab7e4d513ab4ebf2b2355830d3cc9e50f9",
+    "data/processed/hydro/E2_hydro_long.csv": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2"
+  },
+  "formal_guard": {
+    "c0_unchanged": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)",
+    "eval_official_unchanged": true
+  },
+  "notes": [
+    "19 新 240h 运行 (rc=0 全部) + B_alpha1.0 只读复用 C0（逐字节恒等）。",
+    "全部 run DIAGNOSTIC_ONLY；未提交；未改 C0/正式输入/评分。",
+    "未加 east P；未把 1272.4 当独立边界再注入。"
+  ],
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c"
+  },
+  "stop": "STOPPED_FOR_HUMAN_REVIEW — 未提交。"
+}

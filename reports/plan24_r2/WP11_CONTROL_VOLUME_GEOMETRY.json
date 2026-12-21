@@ -1,0 +1,156 @@
+{
+  "wp": "WP11",
+  "created_utc": "2026-12-21T04:14:46+00:00",
+  "source_d8": "/data/xiongjiabing/Datasets/洪涝相关数据/dir_n00e090/n20e105_dir.tif",
+  "d8_crs": "EPSG:4326",
+  "d8_origin": [
+    104.99958333333333,
+    24.999583333333334
+  ],
+  "d8_cell_deg": [
+    0.0008333333333333334,
+    -0.0008333333333333334
+  ],
+  "d8_shape": [
+    6000,
+    6000
+  ],
+  "seed_cells": [
+    [
+      3530,
+      3250
+    ],
+    [
+      3531,
+      3250
+    ],
+    [
+      3532,
+      3250
+    ],
+    [
+      3533,
+      3250
+    ],
+    [
+      3534,
+      3250
+    ],
+    [
+      3535,
+      3250
+    ]
+  ],
+  "n_cells_east_basin": 159550,
+  "n_cells_station_basin": 387711,
+  "east_basin_bbox_lonlat": [
+    107.6975,
+    108.16916666666667,
+    21.866666666666667,
+    22.245833333333334
+  ],
+  "area_km2_nominal_flat_7970": 1271613.5,
+  "area_km2_spherical_R6371": 1269.5864249468323,
+  "area_km2_ellipsoid_wgs84": 1266.3063,
+  "area_km2_upa_native_1269_4": 1269.4,
+  "area_km2_wp07_report_1272_4": 1272.4,
+  "inside_c0_cells": 0,
+  "inside_c0_fraction": 0.0,
+  "inside_native_dem_cells": 268,
+  "inside_actual_aoi_cells": 804,
+  "aoi_fraction": 0.005039172673143215,
+  "aoi_overlap_km2_nominal": 6407.88,
+  "aoi_overlap_km2_ellipsoid_wgs84": 6.380848,
+  "station_basin_cells": 387711,
+  "station_basin_inside_c0_cells": 11744,
+  "station_basin_inside_c0_km2_nominal": 93599.68,
+  "station_basin_area_km2_ellipsoid_wgs84": 3079.4554,
+  "c0_domain": {
+    "x_min": 695514.84,
+    "x_max": 769764.84,
+    "y_min": 2431397.62,
+    "y_max": 2485147.62,
+    "nx": 1485,
+    "ny": 1075,
+    "dx_m": 50.0
+  },
+  "c0_injection_xy": [
+    769739.84,
+    2444372.62
+  ],
+  "station_naKan_xy": [
+    769746.1548626735,
+    2444365.448232642
+  ],
+  "station_naKan_cell": [
+    3499,
+    3137
+  ],
+  "station_naKan_lonlat": [
+    107.6141667,
+    22.0833333
+  ],
+  "d8_traces": [
+    {
+      "seed_row": 3530,
+      "seed_col": 3250,
+      "n_steps": 234,
+      "path_km": 24.648645741208757,
+      "reaches_naKan": true,
+      "via_zaimiao": true,
+      "end_row": 3499,
+      "end_col": 3137
+    },
+    {
+      "seed_row": 3531,
+      "seed_col": 3250,
+      "n_steps": 233,
+      "path_km": 24.556369871146853,
+      "reaches_naKan": true,
+      "via_zaimiao": true,
+      "end_row": 3499,
+      "end_col": 3137
+    },
+    {
+      "seed_row": 3532,
+      "seed_col": 3250,
+      "n_steps": 232,
+      "path_km": 24.464094010475993,
+      "reaches_naKan": true,
+      "via_zaimiao": true,
+      "end_row": 3499,
+      "end_col": 3137
+    },
+    {
+      "seed_row": 3533,
+      "seed_col": 3250,
+      "n_steps": 231,
+      "path_km": 24.371818159194312,
+      "reaches_naKan": true,
+      "via_zaimiao": true,
+      "end_row": 3499,
+      "end_col": 3137
+    },
+    {
+      "seed_row": 3534,
+      "seed_col": 3250,
+      "n_steps": 230,
+      "path_km": 24.279542317301715,
+      "reaches_naKan": true,
+      "via_zaimiao": true,
+      "end_row": 3499,
+      "end_col": 3137
+    },
+    {
+      "seed_row": 3535,
+      "seed_col": 3250,
+      "n_steps": 229,
+      "path_km": 24.18726648479776,
+      "reaches_naKan": true,
+      "via_zaimiao": true,
+      "end_row": 3499,
+      "end_col": 3137
+    }
+  ],
+  "conclusion": "East 1272.4 km2 source basin has zero cells inside the C0 domain; its D8 flow path reaches 那堪 80703500, where C0 already applies measured QVAR. Do not add an east P boundary and do not count this rainfall again."
+}

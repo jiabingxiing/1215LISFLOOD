@@ -1,0 +1,17 @@
+{
+  "source": "models/lisflood-fp-8.3/source/fp_acc.cpp",
+  "lines": {
+    "fric2d_line": 45,
+    "fn_face_avg_line": 58,
+    "hflow_line": 66,
+    "q_update_line": 88
+  },
+  "formula": "Q=((theta*q0+0.5*(1-theta)*(qup+qdown))-g*dt*hflow*Sf)/(1+g*dt*hflow*fn*fn*|qvect|/hflow^(10/3)))*dx",
+  "facts": [
+    "fn=0.5*(n[p0]+n[p1]) —— 面算术平均、标量；无张量/孔隙项",
+    "Sf=-(dh)/dx; hflow=max(z0+h0,z1+h1)-max(z0,z1)",
+    "fricSolver2D 默认 ON: qvect=sqrt(q0^2+qy_avg^2)（二维摩阻），OFF 时 qvect=|q0|",
+    "摩阻只通过分母 fn^2*|qvect|/hflow^(10/3) 进入；蓄水 H 与输水共用同一 hflow"
+  ],
+  "implication": "M2/M3/M4 若上生产机，必须改成面导度张量的范数形式、不能直接照搬连续方程；本 WP 只做离线性质检查，不改 kernel。"
+}

@@ -1,0 +1,18 @@
+{
+ "task": "P5_confluence__B__backwater",
+ "rc": 0,
+ "wall_s": 4.12,
+ "rss_mb": 13.4,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "18dc353b1ea83c47f0cf14508d377dce457b5154cfa446837f127ce96b37bf98",
+  "manning.asc": "62e858efe74bd7f5822f1a79132ea72cc2b9358a8b1a994adb56025e34224ad0",
+  "model.bci": "68fd5af72aec732fb04b929b7e193839ebd73ab363272023fc696a55ad69326c",
+  "model.bdy": "c7659369a61ea1a54de822a8cf1598f5d5721ed3b70d761931a2e6d04c1e578e",
+  "run.par": "9bcee45bf4fa72d66fc2070243abf8db2373c5bc4521ef5a2123919d6587e588",
+  "sgcbank.asc": "18dc353b1ea83c47f0cf14508d377dce457b5154cfa446837f127ce96b37bf98",
+  "sgcbed.asc": "4e84ce9afe9b3ea976216865b324217fc3ff77a6a181195cbf03bbb23aaa401c",
+  "sgcwidth.asc": "44f1b4337a3461886dbaf0b58bec64ff33e32dc8bf4cc9850eaf51c6aff37e71"
+ }
+}

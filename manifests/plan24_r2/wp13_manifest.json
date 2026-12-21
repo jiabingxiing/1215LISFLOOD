@@ -1,0 +1,62 @@
+{
+  "wp": "WP13",
+  "created_utc": "2026-12-21T08:52:45+00:00",
+  "status": "READONLY_AUDIT_COMPLETE + LOCAL_PROTOTYPE_DIAGNOSTIC_COMPLETE__STOPPED_FOR_HUMAN_REVIEW",
+  "mode": "read_only_source_audit + synthetic_local_prototypes_cpu_only__DIAGNOSTIC_ONLY",
+  "conclusion": "架构可行性已验证、真实参数未识别",
+  "scripts": {
+    "scripts/plan24_r2/24r2_wp13_channel_audit.py": "b242058b39d5c4158dd24889bdca1e66700b7eb1c25b5907e23f3f789d75eca9",
+    "scripts/plan24_r2/24r2_wp13_section_ranges.py": "097d3eaa91281ab11b2e1d02ac4729397dc9f08afebe8c87ece278e6160f7209",
+    "scripts/plan24_r2/24r2_wp13_local_arch.py": "29fcf5aedcaf11cff1b2d910ff729d170d647eacccfc6b34156956708219c8e5",
+    "scripts/plan24_r2/24r2_wp13_manifest.py": "db35be9b11b9de96a71ce0dc7c0237ae42cbf8f71907f6e01c99c550b24a0c27"
+  },
+  "inputs": {
+    "reports/plan24_r2/WP08_SECTION_HYDRAULIC_GEOMETRY.csv": "8b9f9b66179c0db28f94d4e128840f12871ac1df5a071846504ab08815b2a123",
+    "data/derived/plan24_r2/reach/reach_definition.json": "c330d794894c5cdde542c3b69d1bf6afdc4d0a3dc20ec91d144e9fc2a001993e",
+    "data/derived/plan24_r2/geometry/channel_protection_mask_50m_C0.tif": "003836f5baa0f3d91d7c480b2879eea97fb46e199be1b04379cf4f345aebbd43",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "models/lisflood-fp-8.3/source/VersionHistory.h": "ffd823451da6a11df601d5b898c4628b7d70a267b897f82fa3408d42f1401cc2",
+    "models/lisflood-fp-8.3/source/sgc.cpp": "847fb2db6b00e1177547a6adf165b136c0eb56318a6749fc3892423695f95b16",
+    "models/lisflood-fp-8.3/source/ch_flow.cpp": "89c12dfc20834721f48b23d6ff76355233c5ecc9f72bb06927005777faeef3bc"
+  },
+  "outputs": {
+    "reports/plan24_r2/WP13_CHANNEL_REPRESENTATION_AUDIT.md": "4018936075485e4c2b4b68f2cc0f5e17ad65c1d85963286cac53c55fbbe5f262",
+    "reports/plan24_r2/WP13_ARCHITECTURE_COMPARISON.md": "2a3bc3891a19ccc4c86c7b8bd504759205600adbb871d645aa786f05ff568b48",
+    "reports/plan24_r2/WP13_LOCAL_ARCH_RESULTS.csv": "f61ccac8d26abdb53fbfbff5495bbf4854325417ad5fd0d375e96e0ebf6bff4b",
+    "reports/plan24_r2/WP13_STATIC_SECTION_METRICS.csv": "06c7c3fb2aca8f22dc1ac665d426694de980983e33dc4f98538129599882ae19",
+    "reports/plan24_r2/WP13_SECTION_STAGE_CURVES.csv": "853098f6062e8a2bd312835a0bd4bee03450057585f7662e2cd9911234766590",
+    "reports/plan24_r2/WP13_SOURCE_CAPABILITY_MATRIX.csv": "46f6c893a45c1d7b707573345a842c0bdb1d24adb3589ecf359c7c009bb77994",
+    "data_catalog/plan24_r2/channel_section_parameter_ranges.csv": "2096361c0811ce5f2a13907377b572170b1a0e128077401fead24069ad77c37a",
+    "config/experiments/plan24_r2/wp13_local_architecture_matrix.yaml": "e2d8a0816560ef4e7f07d3e595fffd8b1604d3b75d33dcbb86bc1f73ee1365ff",
+    "manifests/plan24_r2/P24R2_WP13_channel_audit.json": "8fe65b978f56eb200f84f702ddd8818350b23346e5d71e439dd302fe8051abe7",
+    "manifests/plan24_r2/P24R2_WP13_section_ranges.json": "3f9e3bbd638875f67aae296ccad11ed534fc20cec3f2f44deda6dc9a1756de78",
+    "manifests/plan24_r2/P24R2_WP13_local_arch.json": "b28c6c7634e362294bdf1710dd60ab07d787b930cad4cd606d5385f10afd1f96"
+  },
+  "local_runs": {
+    "n": 84,
+    "n_rc0": 84,
+    "total_wall_s": 782.3,
+    "run_dir": "runs/plan24_r2/P24R2-WP13-local/{prototype}__{arch}__{scenario}"
+  },
+  "formal_guard": {
+    "cuda_or_any_source_modified": false,
+    "c0_modified": false,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)"
+  },
+  "claims": {
+    "no_measured_sections": true,
+    "no_n_tuning": true,
+    "no_e2_claim": true,
+    "not_full_basin": true
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c",
+    "source_status": "clean"
+  },
+  "stop": "STOPPED_FOR_HUMAN_REVIEW — 未提交；不启动全流域/GPU 矩阵；不改 CUDA。"
+}

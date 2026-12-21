@@ -1,0 +1,15 @@
+{
+ "task": "P3_wide_5cell__A__overbank",
+ "rc": 0,
+ "wall_s": 5.19,
+ "rss_mb": 12.5,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "5230bdf942fd436f98d16190cdee92e779020e230fead837032c262034b9c833",
+  "manning.asc": "3191fe484a219cbdacb7efbe5bef1062ba66ca3edf07ad4557a2fe0be495f27e",
+  "model.bci": "0bb2b3e7db31cdb8ee5622756335c2df03d973086bbf93a89a0d5b7f22ed9649",
+  "model.bdy": "35601c6e7df6d0daad0131583f8bc6dc97efad3f6843e1187dfca875489530e7",
+  "run.par": "e4eb58d1fbc9681e05fcf7ee0aa07991f256bd2aace30d53f043127103b1fc39"
+ }
+}

@@ -1,0 +1,101 @@
+{
+  "wp": "WP11",
+  "created_utc": "2026-12-21T04:20:14+00:00",
+  "status": "READONLY_AUDIT_COMPLETE__STOPPED_FOR_HUMAN_REVIEW",
+  "mode": "read_only_no_solver_no_gpu_no_cuda_edits",
+  "script": "scripts/plan24_r2/24r2_wp10_wp11_wp15_readonly_audit.py",
+  "script_sha256": "f9c00857ebd9ab111054f207e0a0f655d2f1f3fc40b69cb0879d1f95f96b6b80",
+  "inputs": {
+    "data/processed/terrain/dem_smooth.tif": "4111dac3ffc1c033588e9b3887708a3df2ea7aad54b6ae89bfd4bab17a007440",
+    "data/processed/channel/upa_12.5.tif": "ab5d4b4b4ad22f5976ea986e11f59c6997f5a5b426cd199abcb837beb3f749d7",
+    "data/processed/terrain/dem.asc": "3357cc6b82e7c6d1fde6100c3f4544466451e9ee7eb55fba47f642942a431df1",
+    "/data/xiongjiabing/Datasets/洪涝相关数据/dir_n00e090/n20e105_dir.tif": "768a28ab854b0bdb0b3e1bae54f37fbdb165b017877cfab476e5d937f094b3af",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+    "config/boundary.yaml": "17b804d30dbf1b922d5876684bd00c2508f7caa2acf6a024b7065b4a116b1c7a",
+    "data/interim/imerg/E2_aoi_hourly.npy": "be8d03529cb8ef4be61ff181b6712b43edce6b69166158b3d4d37790ec23436a",
+    "data/interim/imerg/E2_aoi_meta.json": "18ede2dba417769d22c2dfd1dd2a2902dde5a888fb688f312db05f1b00ff3c5b",
+    "data/raw/imerg/E2/manifest.json": "b06cedc153ecf44b212dfd193bc09c6ed51ed9b9adbce40c3123cd0a2249294e",
+    "data/raw/imerg/E2/verify.json": "ca80e0645e19d0e3765064b7ab50629adfe62eff16085cc5343276337f007886",
+    "data/raw/era5/E2/E2_hourly.npz": "49dc095c90a3279d48b298d3fac8d1b4fc1d43a735ec8ccaf8428a176f436a82",
+    "data/raw/era5/E2/meta.json": "0790dbee55da1583272a63a41a5e8e9604fb4583800aaf8124a4d68bcf938185",
+    "data/processed/hydro/E2_hydro_long.csv": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2",
+    "reports/plan24_r2/WP07_QUP_ENSEMBLE.csv": "76f0ef8f69eac9f4aff6017526cbca2bdb891516f23852ac230dc732daf3670f",
+    "reports/plan24_r2/WP07_RAINFALL_ENSEMBLE.parquet": "d3cb4bad067da105eacb1ab99212b1854d2458948c61dacb5238fe85ca6d45a2",
+    "data/raw/imerg/E2/3B-HHR-L.MS.MRG.3IMERG.20260630-S160000-E162959.0960.V07C.HDF5": "34b15e516cdc5ad123dd3445544bb70adff5b5d13526c731e10c4a0c5ffdd6d5",
+    "data/raw/imerg/E2/3B-HHR-L.MS.MRG.3IMERG.20260713-S000000-E002959.0000.V07C.HDF5": "6a356414eb4e5a154057be1787d51d0986a5a7f6aadd456d79424812f335414a",
+    "runs/plan24_r2/P24R2-WP07-CACHE/catch_lat.npy": "586c11dcc87d32eda80d9d23de5583c3bb552e5269a913c620bb5bc462187778",
+    "runs/plan24_r2/P24R2-WP07-CACHE/catch_lon.npy": "74c38ba46548b2212ea44a986924203208bc012918aea5468c064869f2a51815",
+    "runs/plan24_r2/P24R2-WP07-CACHE/era5_catch_hourly.npy": "440f707c8b6eaad94dcdad2791ae85ab7e4d513ab4ebf2b2355830d3cc9e50f9",
+    "runs/plan24_r2/P24R2-WP07-CACHE/imerg_catch_hourly.npy": "aa86850fdabacbca943207c2e77f7f71e4b3d79646b647bb35862063f7a2a558",
+    "runs/plan24_r2/P24R2-WP07-CACHE/imerg_catch_hours.npy": "30cfca8981d97587b88e3c254b2d2f68c87fb17c61d69b1490df2cdc3698ba85"
+  },
+  "outputs": {
+    "reports/plan24_r2/WP11_SUBBASIN_CONTROL_VOLUME.md": "27c5a072ddb7d928c30a7a96604c5702c35566f57f9c71b3841e2f860d25ac0c",
+    "reports/plan24_r2/WP11_PRECIPITATION_PRODUCT_AUDIT.md": "f6b966389ee5fc7f012911756d791eee541460ec17c41caab9532522b446e707",
+    "reports/plan24_r2/WP11_RAINFALL_VOLUME_BALANCE.csv": "3016bebbd2f650f9e4a45d7c8b4d482ac748e116829ec225dce89764e327c1ce",
+    "reports/plan24_r2/WP11_CONTROL_VOLUME_GEOMETRY.json": "81cfc46da55bd6540961731b9c69978bab5bdfd6655c5726aba418003b7407ee",
+    "reports/plan24_r2/WP11_BOUNDARY_CONTROL_VOLUME.csv": "79ab27b075be25ea33acd86cbac6c3fd7d17452b4fb011392597450cf8942c22",
+    "data_catalog/plan24_r2/precipitation_product_catalog.yaml": "41ae4ae6b4a4c4234be05e11caf6e72cf7a9ca6b1b55ab79e4403ebc40bdfd34"
+  },
+  "tools": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c",
+    "origin_plan24_r2": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c\trefs/heads/plan24-r2"
+  },
+  "formal_guard": {
+    "c0_unchanged": true,
+    "formal_input_hashes_unchanged": true,
+    "s11": "FAIL (E_mass=0.002465 > 1e-3)",
+    "s12": "LOCKED",
+    "e1": "LOCKED",
+    "no_wp06_promotion": true
+  },
+  "conclusions": {
+    "east_p_boundary": "DO_NOT_ADD",
+    "control_volume": "KEEP_C0_BOUNDARY__NO_EAST_P__NO_DOUBLE_COUNT",
+    "source_basin_cells": 159550,
+    "source_basin_inside_c0_cells": 0,
+    "source_basin_inside_native_dem_cells": 268,
+    "source_basin_inside_aoi_cells": 804,
+    "through_station": "80703500 那堪 (already C0 upstream QVAR)",
+    "imerg_unit": "mm/hr",
+    "imerg_double_count": "confirmed",
+    "imerg_catchment_288h_legacy_mm": 502.178138,
+    "imerg_catchment_288h_corrected_mm": 251.089068,
+    "c0_formal_inputs_modified": "no",
+    "no_product_averaging": true,
+    "fy4a": "unavailable",
+    "rain_gauges": "unavailable"
+  },
+  "raw_inputs": {
+    "imerg_glob": "data/raw/imerg/E2/*.HDF5",
+    "n_files": 593,
+    "full_manifest_sha256": "b06cedc153ecf44b212dfd193bc09c6ed51ed9b9adbce40c3123cd0a2249294e",
+    "note": "first/last HDF5 hashed; full 593-file manifest is itself hashed; 576 were used"
+  },
+  "stop": "no east P; no rainfall re-injection; no C0/forcing edits; await human review"
+}

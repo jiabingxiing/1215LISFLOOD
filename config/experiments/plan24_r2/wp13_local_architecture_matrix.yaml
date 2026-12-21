@@ -1,0 +1,165 @@
+# WP13 — channel representation 局部原型架构对照矩阵（预注册，运行前写定）
+wp: WP13
+status: PREREGISTERED_BEFORE_RUNS__DIAGNOSTIC_ONLY
+created_utc: "2026-12-21T08:30:00+00:00"
+runs_are_diagnostic_only: true
+
+immutable_constraints:
+  - "不改 models/lisflood-fp-8.3/source 任何文件（CUDA / CPU），只读审计。"
+  - "不改 C0 / 正式输入 / 正式评分；不重算 E2；不调 Manning n。"
+  - "S11 保持 FAIL、S12 保持 LOCKED、E1 仅 shadow、WP06 保持 GATE_NOT_PASSED。"
+  - "不得将 SGC/1D-supergrid 说成提高 E2 精度；本文只做局部原型（非全流域）可行性证据。"
+  - "断面全部为 remote_sensing_width__dem_derived_bed，不是 measured cross-sections。"
+  - "只用 CPU 二进制 models/lisflood-fp-8.3/build-cpu/lisflood（OMP_NUM_THREADS=1, CUDA_VISIBLE_DEVICES=''）。"
+  - "同一原型内四个架构使用同一外部 Q(t) 序列与同一初始水位；不改参数去凑结果。"
+
+naming_contract:
+  subgrid_channel: "LISFLOOD-FP 8.3 源码 SGC* 子网格河道（2D 网格格内子网格断面，SGCwidth/SGCbank/SGCbed/SGCn/SGCchan）"
+  supergrid_channel_1d: "LISFLOOD-FP 8.3 源码 riverfile / ChannelPresent 独立 1D 河道（逐节点 x y w n z）"
+  forbidden: "不得只用含糊缩写 SGC 而不写出全称；报告中首次出现必须写全称。"
+  note: "本文件里出现的 SGC 字段名只作为源码关键词引用，正文报告同时写 subgrid_channel。"
+
+prototypes:
+  - id: P1_narrow_1cell
+    k: 33
+    role: "约 1–2 格宽（窄）"
+    W_m_band: 77.5
+    depth_bf_C0_m: 0.259
+    n_cells_50m: 1
+    angle_section_to_channel_deg: 52.8
+    curv_deg_per_km: 70.4
+    bend_radius_m: 816.0
+    center_offset_C0_m: 28.75
+    S0_design: 0.0003557
+  - id: P2_2cell
+    k: 4
+    role: "约 2–4 格宽"
+    W_m_band: 110.0
+    depth_bf_C0_m: 1.770
+    n_cells_50m: 2
+    angle_section_to_channel_deg: 14.6
+    curv_deg_per_km: 11.1
+    bend_radius_m: 5160.0
+    center_offset_C0_m: -25.0
+    S0_design: 0.00020704
+  - id: P3_wide_5cell
+    k: 9
+    role: "宽河道（5 格）"
+    W_m_band: 205.0
+    depth_bf_C0_m: 5.329
+    n_cells_50m: 5
+    angle_section_to_channel_deg: 19.1
+    curv_deg_per_km: 14.0
+    bend_radius_m: 4102.0
+    center_offset_C0_m: 15.0
+    S0_design: 0.00019918
+  - id: P4_bend_R292m
+    k: 59
+    role: "明显弯道（曲率最大，R=292 m）"
+    W_m_band: 150.0
+    depth_bf_C0_m: 3.215
+    n_cells_50m: 3
+    angle_section_to_channel_deg: 78.0
+    curv_deg_per_km: 200.2
+    bend_radius_m: 292.0
+    center_offset_C0_m: 47.5
+    S0_design: 0.00028451
+  - id: P5_confluence
+    k: 89
+    role: "支流汇口（upa 跳变 +34.9%，4313→6076 km²）"
+    W_m_band: 162.5
+    depth_bf_C0_m: 2.566
+    n_cells_50m: 4
+    angle_section_to_channel_deg: 74.4
+    curv_deg_per_km: 83.9
+    bend_radius_m: 686.0
+    center_offset_C0_m: 36.25
+    S0_design: 0.00013295
+
+local_domain:
+  nx: 60
+  ny: 20
+  dx_m: 50.0
+  length_m: 3000.0
+  width_m: 1000.0
+  y_centre_m: 525.0
+  z_bank_formula: "z_bank(x) = 100 + S0_design * (L - x); L = nx*dx"
+  cross_section: "矩形（宽 W_m_band，bankfull 深 depth_bf_C0_m）；四架构同一断面。"
+  n_channel: 0.03
+  n_floodplain: 0.0659
+  initial_state: "h0 = 0.5·Qbf 的矩形断面正常水深（Manning n=0.03），布在河槽内（四架构同值）"
+  Qbf_definition: "Qbf = (1/n)·(W·d)·(W·d/(W+2d))^(2/3)·sqrt(S0_design)"
+  slope_source: "S0_design = C0 快照 res-0288.wd 的 WSE 沿链程斜率（±8 断面窗口），仅作设计坡降"
+
+architectures:
+  A:
+    name: current_50m_raster_2d
+    summary: "当前 50 m raster 2D：50 m DEM 逐格烧槽（格心落入带内 z=z_bank−d），Manning 0.03 槽内/0.0659 滩地。"
+    boundary: "西边界单点源 P 25.0 525.0 QVAR inflow（C0 上游边界的做法）"
+    keyword: "无 subgrid_channel / supergrid_channel_1d"
+  B:
+    name: subgrid_channel
+    summary: "subgrid_channel：2D DEM=滩地高程（无烧槽）；SGCwidth=W、SGCbank=z_bank、SGCbed=z_bank−d、SGCchan=1（矩形）、SGCn=0.03。"
+    boundary: "W 边界 {y0..y1} QVAR inflow，带内 4–5 个边界格"
+  C:
+    name: supergrid_channel_1d
+    summary: "supergrid_channel_1d：riverfile 逐 50 m 节点（x y w n z），2D DEM=滩地；河槽由 1D 段承担，2D 只承接漫滩。"
+    boundary: "riverfile 首节点 QVAR inflow（bdy 值为 m³/s）；西边界不设 2D 入流"
+    outputs: "profiles 开 → res-river0-XXXX.profile（WaterDepth/Flow）"
+  D:
+    name: current_2d_plus_section_boundary_improvement
+    summary: "保持 2D 栅格：断面按 WP03 的 bankfull 面积 area_bf_C0_m2 等效（d_eff=area_bf/(n_cells*50)）；入流用带内分布式 W 边界（非单点）。"
+    boundary: "W 边界带内分布式 QVAR inflow"
+    note: "不引入 subgrid_channel / supergrid_channel_1d 新模块；只改断面的等效深度与边界表达。"
+
+scenarios:
+  inbank:
+    sim_s: 14400
+    saveint_s: 600
+    boundary: "常流量 Q = 0.5·Qbf"
+    purpose: "正常河道内流（稳态）"
+  floodwave:
+    sim_s: 86400
+    saveint_s: 1800
+    boundary: "Q(t): 0.2Qbf (0–2h) → 1.5Qbf (12h 峰) → 0.2Qbf (20h–24h)，分段线性"
+    purpose: "上涨洪水波传播 + bankfull 溢流 + 退水（同一 run 的滞回）"
+  overbank:
+    sim_s: 14400
+    saveint_s: 600
+    boundary: "常流量 Q = 2.0·Qbf"
+    purpose: "bankfull 溢流 / 滩地蓄水与回流"
+  backwater:
+    sim_s: 14400
+    saveint_s: 600
+    boundary: "Q = 0.5·Qbf；E 边界 HFIX stage = z_bank(x=L) + 1.2·d"
+    purpose: "下游回水（下游水位固定抬高）"
+  confluence:
+    only_prototype: P5_confluence
+    sim_s: 14400
+    saveint_s: 600
+    boundary: "主入流 0.25·Qbf + 汇口点源 P 1525 525 QVAR trib = 0.75·Qbf"
+    purpose: "多支流汇合"
+
+metrics:
+  static: ["A(eta)", "P(eta)", "R(eta)", "K(eta)", "A_bf", "K_bf"]
+  dynamic: ["q_in_m3s", "q_out_m3s", "mass_err_rel", "h_mid_max_m", "t_peak_mid_s",
+            "h_fp_max_m", "t50_up_s", "t50_down_s", "peak_lag_s", "q_peak_out_m3s",
+            "ch_store_max_m3", "fp_store_max_m3", "exchange_m3", "conn_faces_peak",
+            "wall_s", "rss_mb"]
+  interpretation: "不以单一 WSE RMSE 选架构：必须并列报告槽/滩蓄水、交换、传播时间、质量守恒、耗时内存。"
+  rotation: "网格旋转/断面方向敏感性引用 WP08 方位角实验（同 W 档位）与 WP13 的断面上限；不做 3D 旋转网格求解。"
+
+run_matrix:
+  base: "5 prototypes × 4 architectures × 4 scenarios (inbank, floodwave, overbank, backwater) = 80 runs"
+  confluence: "只 P5_confluence × 4 architectures × confluence = 4 runs"
+  total: 84
+  run_dir_pattern: "runs/plan24_r2/P24R2-WP13-local/{prototype}__{arch}__{scenario}"
+
+outputs:
+  - reports/plan24_r2/WP13_CHANNEL_REPRESENTATION_AUDIT.md
+  - reports/plan24_r2/WP13_ARCHITECTURE_COMPARISON.md
+  - reports/plan24_r2/WP13_LOCAL_ARCH_RESULTS.csv
+  - reports/plan24_r2/WP13_STATIC_SECTION_METRICS.csv
+  - data_catalog/plan24_r2/channel_section_parameter_ranges.csv
+  - config/experiments/plan24_r2/wp13_local_architecture_matrix.yaml
+  - manifests/plan24_r2/wp13_manifest.json

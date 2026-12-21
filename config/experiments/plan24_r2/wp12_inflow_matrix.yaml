@@ -1,0 +1,224 @@
+wp: WP12
+status: PREREGISTERED_BEFORE_RUNS__DIAGNOSTIC_ONLY
+created_utc: '2026-12-21T06:35:00+00:00'
+purpose: Rebuild the ungauged 1272.4 km2 upstream inflow as two independent model
+  structures (event rainfall-runoff SCS-CN + Nash UH; regionalized observed Q at
+  80703400) and test the full-transit sensitivity of the C0 model to that inflow
+  ensemble. Diagnostic substitution on a gauged total, not an independent boundary
+  observation and not a recalibration of C0.
+immutable_constraints:
+  c0_run: runs/plan24_r2/P24R2-C0-E2-BASE
+  solver: models/lisflood-fp-8.3/build/lisflood
+  solver_sha256: e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16
+  c0_inputs_frozen:
+  - dem.asc
+  - manning.asc
+  - model.bci
+  - start.wd
+  - net_rain.rain
+  - run.par
+  - stage.stage
+  - manifest.json
+  - stage_probes.json
+  only_change: upstream QVAR block of model.bdy (all other boundary segments byte-identical)
+  no_manning_tuning: true
+  no_cuda_changes: true
+  no_c0_or_gate_changes: true
+  no_east_rainfall: true
+  gates_unchanged:
+    S11: FAIL (E_mass 0.002465 > 1e-3)
+    S12: LOCKED
+    E1: shadow only
+    WP06: GATE_NOT_PASSED
+  all_runs_label: DIAGNOSTIC_ONLY
+  no_full_scale_gpu_matrix: true
+  no_commit_requested: true
+control_volume_and_injection:
+  wp11_result: 1272.4 km2 east subbasin (<=1,269.4 km2 by upa/ellipsoid; 159,550 D8
+    cells) lies outside C0; its water enters C0 through the gauged 80703500 QVAR.
+  no_east_p: true
+  no_extra_basin_rain: true
+  injection: only the C0 upstream QVAR point (769739.84, 2444372.62) is modified;
+    C0's 6x9 net_rain.rain is disjoint from the subbasin and is left byte-identical.
+  double_count_guard: >-
+    Total upstream inflow is decomposed as T(t) = Q_obs_nakan(t) - Q_ref_1272(t) +
+    Q_member(t), with Q_ref_1272 = Q_obs_zaomiao * (1269.4/1880) (alpha=1.0). The
+    measured 1272.4 component already contained in the gauged total is removed before
+    the candidate is inserted, so no member volume is added on top of the measured
+    total. Per-member boundary ledger records each term and the identity.
+  gauged_total_c0_upstream: 590.224 Mt (0-240 h, cumulative_inflow operator)
+  pre_event_statement: C0 upstream is a flat 206.0 m3/s for t<48 h; every member
+    is anchored at t=48 h so that T(48)=206.0 and T(t<48)=206.0 exactly.
+window:
+  sim_time_s: 864000
+  full_snapshots: 0..480 (481), 240 hourly summaries + 1 end snapshot
+  rationale: >-
+    The earlier 6 h test (WP07) was shorter than the ~22 h nakan->Ningming travel
+    time and is invalid for attribution. The full 0-240 h window covers pre-rise
+    baseline (0-48 h), upstream rise, arrival at Ningming and the county, peak
+    (~116-152 h), and 88 h of recession. It also matches the official E2 scoring
+    window and the C0 reference so every member is scored by the same operator.
+  transit_expectation_h: '~22 (nakan -> Ningming); Ningming peak 137 h, county peak 144 h'
+  final_duration_basis: fixed full 240 h, no shortening or extension by member.
+ensemble:
+  n_members: 12
+  structures:
+  - A_rainfall_runoff
+  - B_regionalization
+  rainfall:
+    product_time_axis: hours since simulation start; corrected cache index i = simulation hour i
+    imerg_corrected: runs/plan24_r2/P24R2-WP07-CACHE/imerg_catch_hourly.npy (297 entries,
+      first 288 used) / 2.0; the factor corrects the mm/hr half-hour double-count
+      identified in WP11 (0-288 h: 251.0890688 mm)
+    era5: runs/plan24_r2/P24R2-WP07-CACHE/era5_catch_hourly.npy (288 used; 0-288 h: 180.458411 mm)
+    aggregation: per-hour subbasin area mean already cached over the 159,550 D8 cells
+    prior_range_note: CN 60-75 and k 5-14 h are prior ranges, not calibrated values;
+      no joint inversion of rainfall, runoff, n and channel is attempted.
+  generation:
+    event_response: >-
+      Effective rain R(t)=scs_net_rain(P,CN) with the standard 0.2S initial abstraction.
+      Pre-event (t<48 h) effective rain is withheld, so every member starts from the
+      same event-only initial state and T(t<48)=206.0. Q_member(t)=Q_baseflow +
+      UH_k(R_event)(t) * A/3.6e6, with A=1269.4 km2 and UH_k a normalized gamma(n=2,
+      scale=k) unit hydrograph. The unit hydrograph is normalized over the 200-h kernel
+      so each member's event volume equals its effective rain volume (mass error of the
+      UH kernel reported).
+    baseflow: Q_baseflow = (1269.4/1880) * Q_obs_80703400(t=48 h) = 73.598 m3/s
+    B_regionalization: >-
+      Q_member(t)=Q_baseflow + (Q_obs_80703400(t) - Q_obs_80703400(48 h)) *
+      (1269.4/1880)^alpha for t>=48 h, alpha in {1.0, 0.7}; Q_baseflow=73.598.
+    notes: >-
+      A members are parametric structures with baseflow anchored to the 80703400
+      median/event-start flow; there is no independent rain gauge in the subbasin,
+      IMERG and ERA5 are reanalysis/satellite products, and the subbasin Q has no
+      independent station truth. The B structure is regionalization, not an independent
+      observation of the subbasin. B_alpha1.0 reproduces C0 upstream exactly (identity
+      control) and reuses the frozen C0 run rather than duplicating it.
+  members:
+  - id: A_CN60_k5
+    structure: A
+    rain: IMERG_corrected
+    cn: 60
+    k_h: 5
+  - id: A_CN60_k9
+    structure: A
+    rain: IMERG_corrected
+    cn: 60
+    k_h: 9
+  - id: A_CN60_k14
+    structure: A
+    rain: IMERG_corrected
+    cn: 60
+    k_h: 14
+  - id: A_CN65_k5
+    structure: A
+    rain: IMERG_corrected
+    cn: 65
+    k_h: 5
+  - id: A_CN65_k9
+    structure: A
+    rain: IMERG_corrected
+    cn: 65
+    k_h: 9
+  - id: A_CN65_k14
+    structure: A
+    rain: IMERG_corrected
+    cn: 65
+    k_h: 14
+  - id: A_CN75_k5
+    structure: A
+    rain: IMERG_corrected
+    cn: 75
+    k_h: 5
+  - id: A_CN75_k9
+    structure: A
+    rain: IMERG_corrected
+    cn: 75
+    k_h: 9
+  - id: A_CN75_k14
+    structure: A
+    rain: IMERG_corrected
+    cn: 75
+    k_h: 14
+  - id: A_ERA5_CN65_k9
+    structure: A
+    rain: ERA5
+    cn: 65
+    k_h: 9
+  - id: B_alpha1.0
+    structure: B
+    alpha: 1.0
+    role: identity_control_reuses_C0
+  - id: B_alpha0.7
+    structure: B
+    alpha: 0.7
+  Q_ref_identity: B_alpha1.0
+single_factor_perturbations:
+  base_member: A_CN65_k9
+  definition: >-
+    Perturb the event anomaly a(t)=Q_member(t)-Q_baseflow for t>=48 h (zero before)
+    while keeping the same decomposition T=Q_obs-Q_ref+Q_baseflow+a(t). Peak/volume/
+    width/timing are perturbed one at a time; the baseline member is reused unperturbed.
+  cases:
+  - id: P_PEAK_PLUS20
+    perturbation: a(t) * 1.2 (peak and event anomaly volume +20%)
+  - id: P_VOL_MINUS20
+    perturbation: post-peak anomaly scaled so total event anomaly volume -20%; peak unchanged
+  - id: P_WIDTH_X1P5
+    perturbation: anomaly time-stretched around its peak by factor 1.5 (peak unchanged, volume +33.4%)
+  - id: P_EARLY4
+    perturbation: anomaly shifted 4 h earlier (peak unchanged)
+  - id: P_LATE4
+    perturbation: anomaly shifted 4 h later (peak unchanged)
+  rain_product_directly_in_domain: >-
+    C0 net_rain.rain is frozen and its 6x9 footprint is disjoint from the 1272.4 km2
+    subbasin, so there is no direct in-domain rain-product switch. The rain-product
+    factor enters only through A_ERA5_CN65_k9. This is recorded explicitly rather than
+    silently changing C0 rainfall.
+interaction_cases:
+  principle: preserve source pairing; do not cross-pair an IMERG-derived anomaly with
+    an ERA5 rainfall volume or with a B-structure anomaly.
+  cases:
+  - id: C1_IMERG_CN65_PEAK20_WIDTH150
+    components: A_CN65_k9 anomaly *1.2 and time-stretched x1.5 around peak
+  - id: C2_ERA5_CN65_PEAK20
+    components: A_ERA5_CN65_k9 anomaly *1.2
+  - id: C3_IMERG_CN75_EARLY4
+    components: A_CN75_k9 anomaly shifted 4 h earlier
+metrics:
+  official_vector: scripts/12_evaluate.py unchanged; NSE_rise, RMSE_rise, peak timing,
+    E_mass, outlet shares. Gates NSE>=0.70, RMSE<=0.30 m, peak timing <=3 h, E_mass<=1e-3
+    are reported but not redefined; S11 remains FAIL.
+  stage_series: Ningming 80704000 and county 80704100 all-time WSE process (official
+    5x5 wet-max probes; HOO candidates kept in parallel, no candidate selected).
+  peak_timing_rise_rate_recession: simulated peak depth/time, rise rate, t50 rise and
+    fall, recession time.
+  transit_lag: peak lag and rise-t50 lag between 80704000 and 80704100; same operator both stations.
+  reach: upstream/downstream normal section flux Q_n, along-reach storage change,
+    side/end face exchange, face closure (compare.py reach_summary).
+  hoons: all HOO candidates/coordinate uncertainty retained (hoo_extract; class summary
+    per station); no single best candidate used as truth.
+  boundaries: per-member boundary ledger with decomposition terms, rain volume, east
+    boundary (0), and no-double-count identity; external/implicit internal ledgers from
+    the official evaluator.
+  explained_variance: >-
+    For each station, V_explained = 1 - MSE_member/MSE_C0 over the official matched
+    window, and the across-member stage spread; reported with sign and with no claim
+    of statistical significance.
+run_matrix:
+  new_full_240h_runs: 19
+  listing:
+  - 11 new base members (A_CN60/65/75 x k5/9/14 = 9, A_ERA5_CN65_k9 = 1, B_alpha0.7 = 1)
+  - 5 single-factor perturbations
+  - 3 interaction cases
+  identity_control: B_alpha1.0 == C0 upstream, reuse C0 rather than rerun
+  compute_estimate_per_run: ~124 s solver, ~14 GB outputs, 481 snapshots
+  budget: bounded; no additional members, no parameter sweep, no calibration
+  stop_rule: run exactly the matrix above; no member may be dropped or added after
+    seeing results; stop after 19 runs and report.
+expected_outputs:
+- reports/plan24_r2/WP12_UNGAUGED_INFLOW_ENSEMBLE.md
+- reports/plan24_r2/WP12_FULL_TRANSIT_SENSITIVITY.md
+- config/experiments/plan24_r2/wp12_inflow_matrix.yaml
+- manifests/plan24_r2/wp12_manifest.json
+- CSV per-member ledger and sensitivity tables (reports/plan24_r2/WP12_*.csv)

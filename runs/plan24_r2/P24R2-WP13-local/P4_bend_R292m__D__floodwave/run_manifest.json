@@ -1,0 +1,15 @@
+{
+ "task": "P4_bend_R292m__D__floodwave",
+ "rc": 0,
+ "wall_s": 29.62,
+ "rss_mb": 12.5,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "d26396473151ef9d57949e2acbf67a314e7fd06006ccafcbad62aca417ab4a02",
+  "manning.asc": "8acae21a1f1a3e8a0306b006c3715f222f9e81dfc287dcc849674de4dd9d93db",
+  "model.bci": "03da9dbd04c10caab2a6b80035721f22c9382267edecf85c2b9d6583bd37525f",
+  "model.bdy": "9ea3293db789927e692034eab8bd59d11d27113036742d52debaa42fc7e39929",
+  "run.par": "b4867bfaa0b7b37645a497efed382fe4aa88835600d63157d31c142e89dc76ab"
+ }
+}

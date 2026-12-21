@@ -1,0 +1,27 @@
+{
+  "wp": "WP13",
+  "created_utc": "2026-12-21T08:43:39+00:00",
+  "n_runs": 84,
+  "n_ok": 84,
+  "wall_total_s": 0.1,
+  "scenarios": [
+    "inbank",
+    "floodwave",
+    "overbank",
+    "backwater",
+    "confluence"
+  ],
+  "protos": [
+    "P1_narrow_1cell",
+    "P2_2cell",
+    "P3_wide_5cell",
+    "P4_bend_R292m",
+    "P5_confluence"
+  ],
+  "archs": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "wp": "WP14",
+  "created_utc": "2026-12-21T08:48:41+00:00",
+  "property_checks": [
+    {
+      "check": "spd_theta0",
+      "pass_": true,
+      "note": "eig_min=13.5457, eig_max=21.6667"
+    },
+    {
+      "check": "passive_theta0",
+      "pass_": true,
+      "note": "min q^T T q=0.5789"
+    },
+    {
+      "check": "positive_theta0",
+      "pass_": true,
+      "note": "T SPD ⇒ q^T D q≥0"
+    },
+    {
+      "check": "spd_theta30",
+      "pass_": true,
+      "note": "eig_min=13.5457, eig_max=21.6667"
+    },
+    {
+      "check": "passive_theta30",
+      "pass_": true,
+      "note": "min q^T T q=0.2306"
+    },
+    {
+      "check": "positive_theta30",
+      "pass_": true,
+      "note": "T SPD ⇒ q^T D q≥0"
+    },
+    {
+      "check": "spd_theta45",
+      "pass_": true,
+      "note": "eig_min=13.5457, eig_max=21.6667"
+    },
+    {
+      "check": "passive_theta45",
+      "pass_": true,
+      "note": "min q^T T q=0.01319"
+    },
+    {
+      "check": "positive_theta45",
+      "pass_": true,
+      "note": "T SPD ⇒ q^T D q≥0"
+    },
+    {
+      "check": "spd_theta90",
+      "pass_": true,
+      "note": "eig_min=13.5457, eig_max=21.6667"
+    },
+    {
+      "check": "passive_theta90",
+      "pass_": true,
+      "note": "min q^T T q=0.08769"
+    },
+    {
+      "check": "positive_theta90",
+      "pass_": true,
+      "note": "T SPD ⇒ q^T D q≥0"
+    },
+    {
+      "check": "isotropic_to_manning",
+      "pass_": true,
+      "note": "n_par=n_perp=n0 ⇒ T=(1/n0)I ⇒ q=h^(5/3)/n0 ∇η = Manning wide-channel"
+    },
+    {
+      "check": "rotation_covariant",
+      "pass_": true,
+      "note": "R(φ)T(θ)R(φ)^T == T(θ+φ)"
+    },
+    {
+      "check": "zero_slope_zero_flux",
+      "pass_": true,
+      "note": "∇η=0 ⇒ q=0（无虚假通量）"
+    },
+    {
+      "check": "wet_to_zero_conductance",
+      "pass_": true,
+      "note": "h→0 ⇒ h^(5/3)→0: q(1e-6)=2.142e-09"
+    },
+    {
+      "check": "coefficient_continuous",
+      "pass_": true,
+      "note": "h^(5/3) 连续；与 max(0,h) 截断组合也连续"
+    },
+    {
+      "check": "face_flux_symmetric",
+      "pass_": true,
+      "note": "T_face=0.5(T_i+T_j) 对称；同一面只算一次"
+    },
+    {
+      "check": "M1_diagonal_missing_offdiag_at_45",
+      "pass_": true,
+      "note": "|T_xy|/T_xx=0.231（θ=45° 的对角闭合把非对角 23% 剪掉 → 旋转场景失败）"
+    }
+  ],
+  "n_pass": 19,
+  "n_total": 19
+}

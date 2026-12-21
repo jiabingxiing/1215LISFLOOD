@@ -1,0 +1,106 @@
+{
+  "wp": "WP15",
+  "created_utc": "2026-12-21T04:20:18+00:00",
+  "status": "READONLY_AUDIT_COMPLETE__STOPPED_FOR_HUMAN_REVIEW",
+  "mode": "read_only_no_solver_no_gpu_no_cuda_edits",
+  "script": "scripts/plan24_r2/24r2_wp10_wp11_wp15_readonly_audit.py",
+  "script_sha256": "f9c00857ebd9ab111054f207e0a0f655d2f1f3fc40b69cb0879d1f95f96b6b80",
+  "inputs": {
+    "runs/plan24_r2/P24R2-C0-E2-BASE/eval_official.json": "0f8bb7bd12f3957b115ff9df36894a3cd80ac24e464efc6497899d92e54972b6",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/res.mass": "700d5f2d194dff2f8ff01b1547a1811b02791a65c1f62ea7ee1cd4d309f87a08",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/run.log": "4de5158ef6eff907bc9cb1c51847b77e59e1140a902ae53ecd23f08f2d7cec40",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/res-0480.wd": "08c3f734e53e305db4675b5e96236c4a1c7464564d66a6a1a7582dac7e2341f9",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_summary.json": "faadd513841df694049a410588c1179af5ee52bbc804ca62987bed70bff12299",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_summary_cpp.json": "d8c54f8ba3b493cbc235de0b060a2760865d049e9d92a924b28dc04ae678ee6d",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_terms.csv": "66217021c38d87acfda92e0ce725778e76327fa4049b3d8aa4dc189c35487130",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_steps.csv": "4a177885d16ccb43dc5bfedad266c983f7e9753814d145e742e47b219f3a6064",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_final_H.f32": "c4b0b3be4e72ac21b035e950e078cb4344f831b2a8e8ab0f897349bffd03cd92",
+    "reports/plan24_r2/P24R2_02_boundary_ledger_prod.csv": "d7a28caada62d03a7d60646bbd63104a384337b09942891a585c243761529f89",
+    "reports/plan24_r2/WP09_MASS_BALANCE_RECONCILIATION.md": "ff56e7a44e32ccd91bcbe45c2d6cd79fb5dff7dd82cec90861097a32a0c2a279",
+    "reports/plan24_r2/WP09_TIME_AXIS_CONTRACT.json": "376a55197a86311c149460c8c4ab53e6490ba271f10a7f3dd37d8d76fb2731de",
+    "reports/plan24_r2/WP09_INTERNAL_LEDGER.csv": "b4359e5a02e175e7d1d6e0a3deefb6b54f3eaea4b21b91d526ca159849b85bf9",
+    "reports/plan24_r2/WP09_EXTERNAL_LEDGER.csv": "7b681fb1cef4c38c331db6a5f7fc459e17d13117990da3832d103a6675e0936e",
+    "reports/plan24_r2/WP09_BOUNDARY_LEDGER.csv": "f9c3da2aa0ca0e7ce4baaaddeba48dbcddf3a6adc6145eedb5d9962b42e2845b",
+    "reports/plan24_r2/WP09_GAP_DECOMPOSITION.csv": "7cf9d9a0ab75b4b27be0e3a4c603433e78593bf05b9aa214bef9c26e5d24661f",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/res-0000.Qy": "b33d69099235c839c2a0a48e741368e469cb1ada6946cedde424913898819c3f",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/res-0480.Qy": "50dee14d43955b82e2883c3841d76aa83fd25dbbfe653259f66ec0a6965e4b9f"
+  },
+  "outputs": {
+    "reports/plan24_r2/WP15_MASS_LEDGER_AND_METRIC_CONTRACT.md": "f0cafc2253063b9f4ec0c4db2b97768b160faf9e81bade21ab44b77cc6d51142",
+    "reports/plan24_r2/WP15_INTERVAL_CONTRIBUTIONS.csv": "6fd51eca6a0b52fb953ae4dc65e2fbf6eae22448f4664df69a92e867cda49817",
+    "reports/plan24_r2/WP15_BOUNDARY_INTEGRATION.csv": "b5db0b5df81e8529d2b398d3e71b0958f66e51452cf35324551a5f88d5cba51c",
+    "reports/plan24_r2/WP15_LEDGER_SUMMARY.json": "bccb6fb93a10d3d2abfb0df283e8c29475df775679dfc449a538f2ea8bcc4cc6",
+    "config/experiments/plan24_r2/future_event_metric_contract.yaml": "d8c4ce0e888cb8b0dbe28e9e74b162a71d62aa57234359196e0b83f012593a2c"
+  },
+  "tools": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c",
+    "origin_plan24_r2": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c\trefs/heads/plan24-r2"
+  },
+  "formal_guard": {
+    "c0_unchanged": true,
+    "formal_input_hashes_unchanged": true,
+    "s11": "FAIL (E_mass=0.002465 > 1e-3)",
+    "s12": "LOCKED",
+    "e1": "LOCKED",
+    "no_wp06_promotion": true
+  },
+  "formal": {
+    "emass": 0.002465,
+    "residual_m3": -4915552.8,
+    "s11_pass": false,
+    "threshold": 0.001,
+    "v0": 212525017.5,
+    "v_end": 695570000.0,
+    "qin": 1498090651.1,
+    "rain": 496070338.5,
+    "qout": 1506200454.3
+  },
+  "internal": {
+    "R_step_sum": 3842.4631415804392,
+    "drycheck": 289026.434,
+    "clip": 0.0332,
+    "face_mismatch_reference": 249705.069
+  },
+  "decomposition": {
+    "clock": -2162421.8737234157,
+    "sampling": -3049406.8449364584,
+    "dv_rounding": 3406.952685419512,
+    "drycheck_plus_clip": 289026.4672291789,
+    "R_step": 3842.4631415804392,
+    "reconstruction_error": -2.4847963686625008e-09,
+    "intervals": 481
+  },
+  "production_ledger_distinction": {
+    "file": "P24R2_02_boundary_ledger_prod.csv",
+    "v0_used": 212530000.0,
+    "official_v0": 212525017.5,
+    "residual": -4920535.3356,
+    "emass": 0.002467471
+  },
+  "future_contract": "config/experiments/plan24_r2/future_event_metric_contract.yaml (DRAFT, E3 only)",
+  "stop": "E2 result unchanged; no gate change; await human review"
+}

@@ -1,0 +1,200 @@
+{
+  "wp": "WP13",
+  "created_utc": "2026-12-21T08:19:17+00:00",
+  "mode": "read_only_source_audit",
+  "repo": {
+    "branch": "plan24-r2",
+    "head": "a8fa4759e78413bd06ce12e3fe93397319a8ad0c",
+    "model_dir": "models/lisflood-fp-8.3"
+  },
+  "version": {
+    "release": "8.3",
+    "numeric": "8.1.0",
+    "note": "VersionHistory.h: LF_Release 8.3; LF_Version 8.1.0 (version defines not bumped)"
+  },
+  "builds": {
+    "prod_binary": "models/lisflood-fp-8.3/build/lisflood",
+    "prod_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+    "prod_size": 18225088,
+    "cpu_binary": "models/lisflood-fp-8.3/build-cpu/lisflood",
+    "cpu_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+    "cpu_size": 559360,
+    "prod_cuda_compiler": "STRING=/usr/bin/nvcc",
+    "prod_cuda_arch": "UNINITIALIZED=90",
+    "cpu_cuda_compiler": "UNINITIALIZED=OFF",
+    "n_cuda_source_files": 485,
+    "n_source_files": 570
+  },
+  "counts": {
+    "SGC_enable": {
+      "n_source": 1,
+      "n_cuda_source": 0
+    },
+    "SGCwidth": {
+      "n_source": 113,
+      "n_cuda_source": 0
+    },
+    "SGCbank": {
+      "n_source": 7,
+      "n_cuda_source": 0
+    },
+    "SGCbed": {
+      "n_source": 21,
+      "n_cuda_source": 0
+    },
+    "SGCn": {
+      "n_source": 40,
+      "n_cuda_source": 0
+    },
+    "SGCchan": {
+      "n_source": 66,
+      "n_cuda_source": 0
+    },
+    "SGCchanprams": {
+      "n_source": 13,
+      "n_cuda_source": 0
+    },
+    "SGCc": {
+      "n_source": 126,
+      "n_cuda_source": 0
+    },
+    "SGCm": {
+      "n_source": 22,
+      "n_cuda_source": 0
+    },
+    "SGCs": {
+      "n_source": 38,
+      "n_cuda_source": 0
+    },
+    "SGCcat_area": {
+      "n_source": 14,
+      "n_cuda_source": 0
+    },
+    "SGCmanningfile": {
+      "n_source": 1,
+      "n_cuda_source": 0
+    },
+    "SGCdirnfile": {
+      "n_source": 5,
+      "n_cuda_source": 0
+    },
+    "SGCbfh_mode": {
+      "n_source": 7,
+      "n_cuda_source": 0
+    },
+    "SGCA_mode": {
+      "n_source": 5,
+      "n_cuda_source": 0
+    },
+    "SGCvoutput": {
+      "n_source": 15,
+      "n_cuda_source": 0
+    },
+    "SGCd8": {
+      "n_source": 15,
+      "n_cuda_source": 0
+    },
+    "SGCp": {
+      "n_source": 600,
+      "n_cuda_source": 0
+    },
+    "riverfile": {
+      "n_source": 5,
+      "n_cuda_source": 0
+    },
+    "ChannelPresent": {
+      "n_source": 17,
+      "n_cuda_source": 0
+    },
+    "ChannelQ": {
+      "n_source": 12,
+      "n_cuda_source": 0
+    },
+    "ChanMask": {
+      "n_source": 131,
+      "n_cuda_source": 18
+    },
+    "ChannelSegments": {
+      "n_source": 176,
+      "n_cuda_source": 9
+    },
+    "ch_start_h": {
+      "n_source": 10,
+      "n_cuda_source": 0
+    },
+    "ChannelVol": {
+      "n_source": 2,
+      "n_cuda_source": 0
+    },
+    "LoadRiver": {
+      "n_source": 20,
+      "n_cuda_source": 0
+    }
+  },
+  "dispatch": {
+    "lisflood_sgc_dispatch": [
+      "source/iterateq.cpp:366: if (Statesptr->SGC == ON) // SGC output",
+      "source/lisflood.cpp:773: if (Statesptr->SGC == ON) // SGC output"
+    ],
+    "load_sgc_call": [],
+    "cuda_branch_start": [
+      "source/lisflood.cpp:420: if (Statesptr->cuda == ON)",
+      "source/pars.cpp:1081: if (Statesptr->cuda == ON)"
+    ],
+    "cuda_branch_else": [
+      "source/lisflood.cpp:454: fprintf(stderr, \"cuda only available for acc, fv1, fv2 and dg2 solvers\\n\");"
+    ],
+    "simstate_sgc": [
+      "source/lisflood.cpp:490: if (SimStates.SGC == ON) LoadSGC(Fnameptr, Parptr, Arrptr, Statesptr, verbosemode); // load sub grid channels"
+    ],
+    "parser_sgc_enable": [
+      "source/pars.cpp:805: if (read_empty_param(param_name, line_number, param_value_ptr, \"SGC_enable\", verbose, mode))"
+    ],
+    "channel_present": [
+      "source/input.cpp:850: if (Statesptr->ChannelPresent == OFF) return;",
+      "source/iterateq.cpp:104: if (Statesptr->ChannelPresent == ON)",
+      "source/lisflood.cpp:471: if (SimStates.ChannelPresent == OFF) ChannelSegments.resize(1); // temp fix to prevent visual studio debuger exiting on the next line (JCN)"
+    ],
+    "sgc_hotstart": [
+      "source/sgc.cpp:563: void SGC_hotstart(States *Statesptr, Pars *Parptr, Solver *Solverptr, Arrays *Arrptr)",
+      "source/sgc.h:8: void SGC_hotstart(States *, Pars *, Solver *, Arrays *);"
+    ]
+  },
+  "cuda_channel_any": 27,
+  "cuda_channel_active_any": 0,
+  "cuda_active_counts": {
+    "SGC_enable": 0,
+    "SGCwidth": 0,
+    "SGCbank": 0,
+    "SGCbed": 0,
+    "SGCn": 0,
+    "SGCchan": 0,
+    "SGCchanprams": 0,
+    "SGCc": 0,
+    "SGCm": 0,
+    "SGCs": 0,
+    "SGCcat_area": 0,
+    "SGCmanningfile": 0,
+    "SGCdirnfile": 0,
+    "SGCbfh_mode": 0,
+    "SGCA_mode": 0,
+    "SGCvoutput": 0,
+    "SGCd8": 0,
+    "SGCp": 0,
+    "riverfile": 0,
+    "ChannelPresent": 0,
+    "ChannelQ": 0,
+    "ChanMask": 0,
+    "ChannelSegments": 0,
+    "ch_start_h": 0,
+    "ChannelVol": 0,
+    "LoadRiver": 0,
+    "SGC": 0
+  },
+  "c0": {
+    "run_par_has_sgc_keyword": false,
+    "run_par_has_riverfile": false,
+    "bed_aggregation": "50 m 格内有任一走廊（12.5 m）子格 → 取走廊内最小床面（保留烧槽深槽）；否则取 16 子格均值",
+    "c0_dem_has_burn_in": true
+  }
+}

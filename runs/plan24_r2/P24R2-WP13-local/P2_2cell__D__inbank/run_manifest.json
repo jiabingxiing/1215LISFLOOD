@@ -1,0 +1,15 @@
+{
+ "task": "P2_2cell__D__inbank",
+ "rc": 0,
+ "wall_s": 2.57,
+ "rss_mb": 12.5,
+ "solver": "models/lisflood-fp-8.3/build-cpu/lisflood",
+ "solver_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+ "inputs": {
+  "dem.asc": "e08ec150af9ffcbc6935c205c4b31210985d758dba03f987686f029873ccf08e",
+  "manning.asc": "8acae21a1f1a3e8a0306b006c3715f222f9e81dfc287dcc849674de4dd9d93db",
+  "model.bci": "d6a95089615b59b24673a45b2ad44257da25096e89f7b8496ef439bcd8c085ba",
+  "model.bdy": "28fdf5294de9cff6ac91ac5e1a0432ba2c9e76a1842e5b2bcc23c822bc442ad5",
+  "run.par": "e4eb58d1fbc9681e05fcf7ee0aa07991f256bd2aace30d53f043127103b1fc39"
+ }
+}

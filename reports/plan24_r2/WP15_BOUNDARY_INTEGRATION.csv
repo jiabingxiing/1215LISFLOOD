@@ -1,0 +1,6 @@
+﻿edge,type,q_units,n_times,integration,volume_m3,share_of_total_out,source,note
+north,FREE / design outlet,m3/s,481,trapezoid on 481 snapshot times,1506200454.2643962,1.0,"res-*.Qy[0,:].sum()*50",official design edge; 100% of Qout
+south,closed,m3/s,481,trapezoid,0.0,0.0,"res-*.Qy[-1,:]",-0.0 in formal JSON
+west,closed,m3/s,481,trapezoid,0.0,0.0,"res-*.Qx[:,0]",-0.0 in formal JSON
+east,closed,m3/s,481,trapezoid,0.0,0.0,"res-*.Qx[:,-1]",-0.0 in formal JSON
+res.mass Qout,solver accumulator,m3/s,14401,not used by official E_mass,0.0,,res.mass Qout,CUDA ACC reports 0; official uses snapshot boundary fluxes

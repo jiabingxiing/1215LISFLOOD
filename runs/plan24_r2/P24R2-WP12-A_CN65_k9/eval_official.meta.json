@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP12-A_CN65_k9",
+    "--event",
+    "E2",
+    "--out",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP12-A_CN65_k9/eval_official.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "c6772d213ade5848b4402c912a191b83bf732af80a5d2cbd0844c2b20a8bdd47",
+  "stdout_file": "runs/plan24_r2/P24R2-WP12-A_CN65_k9/eval_official.stdout.txt",
+  "eval_official_sha256": "ec0a45feb26a7bea3c0321c2e537e4167db3894c8ca28cc0c94942fbc0830d84",
+  "equals_fast_eval": true,
+  "stderr_tail": "",
+  "created_utc": "2026-12-21T07:57:38+00:00"
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "P24R2-WP12-A_CN65_k5",
+  "member": "A_CN65_k5",
+  "files": {
+    "dem.asc": {
+      "c0_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "run_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "identical": true,
+      "is_factor": false
+    },
+    "manning.asc": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "identical": true,
+      "is_factor": false
+    },
+    "start.wd": {
+      "c0_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "run_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "identical": true,
+      "is_factor": false
+    },
+    "model.bci": {
+      "c0_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "run_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "identical": true,
+      "is_factor": false
+    },
+    "model.bdy": {
+      "c0_sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+      "run_sha256": "db8c05ba3e522e4c96adb68940dba61562224a6bd3bc392d8e019076a6d928e1",
+      "identical": false,
+      "is_factor": true
+    },
+    "net_rain.rain": {
+      "c0_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "run_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "identical": true,
+      "is_factor": false
+    },
+    "run.par": {
+      "c0_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "run_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "identical": true,
+      "is_factor": false
+    },
+    "stage.stage": {
+      "c0_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+      "run_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+      "identical": true,
+      "is_factor": false
+    }
+  },
+  "factor_file": "model.bdy",
+  "replacement": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/.wp12_bdy_A_CN65_k5.txt",
+  "replacement_sha256": "db8c05ba3e522e4c96adb68940dba61562224a6bd3bc392d8e019076a6d928e1",
+  "all_other_inputs_identical": true,
+  "passed": true,
+  "meta": {
+    "wp": "WP12",
+    "structure": "A_event_rainfall_runoff",
+    "params": {
+      "rain": "IMERG_corrected",
+      "cn": 65,
+      "k_h": 5,
+      "effective_rain_mm": 0.0
+    },
+    "status": "DIAGNOSTIC_ONLY"
+  }
+}

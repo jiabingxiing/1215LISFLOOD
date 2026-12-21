@@ -1,0 +1,49 @@
+{
+  "wp": "WP13",
+  "created_utc": "2026-12-21T08:22:36+00:00",
+  "script": "24r2_wp13_section_ranges.py",
+  "n_sections": 109,
+  "n_valid": 108,
+  "width_class_counts": {
+    "w3cell": 43,
+    "w4cell": 32,
+    "w2cell": 20,
+    "w5plus": 9,
+    "w1cell": 4,
+    "invalid": 1
+  },
+  "n_tag_narrow_le2": 24,
+  "n_tag_wide_ge5": 9,
+  "n_tag_oblique_ge60": 21,
+  "n_tag_bend_top10": 11,
+  "n_tag_offset_ge30": 24,
+  "n_tag_confluence": 1,
+  "confluence_k": [
+    89
+  ],
+  "prototypes": {
+    "P2_2cell": 4,
+    "P3_wide_5cell": 9,
+    "P1_narrow_1cell": 33,
+    "P4_bend_R292m": 59,
+    "P5_confluence": 89
+  },
+  "curvature": {
+    "min_radius_m": 292.4345056869592,
+    "median_radius_m": 1564.9122915587784,
+    "max_deg_per_km": 200.24408006350527
+  },
+  "confidence_tier": {
+    "remote_sensing_width__dem_derived_bed": 108,
+    "unknown": 1
+  },
+  "outputs": {
+    "data_catalog/plan24_r2/channel_section_parameter_ranges.csv": "2096361c0811ce5f2a13907377b572170b1a0e128077401fead24069ad77c37a",
+    "reports/plan24_r2/WP13_SECTION_STAGE_CURVES.csv": "853098f6062e8a2bd312835a0bd4bee03450057585f7662e2cd9911234766590"
+  },
+  "inputs": {
+    "reports/plan24_r2/WP08_SECTION_HYDRAULIC_GEOMETRY.csv": "8b9f9b66179c0db28f94d4e128840f12871ac1df5a071846504ab08815b2a123",
+    "data/derived/plan24_r2/reach/reach_definition.json": "c330d794894c5cdde542c3b69d1bf6afdc4d0a3dc20ec91d144e9fc2a001993e"
+  },
+  "wall_s": 0.9
+}

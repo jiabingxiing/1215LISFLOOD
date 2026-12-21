@@ -1,0 +1,17 @@
+{
+  "n_intervals": 481,
+  "residual_sum": -4915552.835603692,
+  "internal_R_sum": 3842.4631415804392,
+  "clock_sum": -2162421.8737234157,
+  "sampling_sum": -3049406.8449364584,
+  "dvdiff_sum": 3406.9526854195065,
+  "dryclip_sum": 289026.4672291789,
+  "reconstruction_error_sum": -2.4847963686625008e-09,
+  "official_residual": -4915552.8,
+  "official_emass": 0.002465,
+  "r": 0.9955684492553559,
+  "dt_sum_s": 860171.37610635,
+  "solver_t_last_s": 864000.237,
+  "drift_s": 3828.8608936499804,
+  "drift_fraction": 0.004431550744644075
+}
