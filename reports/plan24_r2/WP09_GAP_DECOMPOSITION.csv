@@ -1,0 +1,6 @@
+﻿component,value_m3,note,share_of_emass,reconstruct_err
+internal_R_step,3842.4631415804406,内部恒等式残差 ΣR_step,1.9268570399379757e-06,0.0
+clock_drift_0.443pct,-2162421.8735656366,0.443% 时钟漂移（外−内）,0.001084376780432049,0.0
+sampling_convention,-3049406.8094905503,采样/定义差（左矩形 vs 分段线性等）,0.0015291678181420135,0.0
+dv_ascii_vs_internal,3406.9526854753494,dV 外(res.mass 舍入) − 内,1.7084642128912246e-06,0.0
+drycheck_plus_clip,289026.4672291789,dry-check + 负深截断（仅内部账本）,0.00014493637611833607,0.0

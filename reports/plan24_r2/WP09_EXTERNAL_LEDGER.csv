@@ -1,0 +1,12 @@
+﻿item,value,unit,recomputed,definition,source,abs_diff,emass_pass
+v0_storage_m3,212525017.5,m3,212525017.50000003,V0 = sum(start.wd)*cell_area (start.wd sum×2500),eval_official.volume.v0 / 自算,2.9802322387695312e-08,False
+v_end_storage_m3,695570000.0,m3,695570000.0,res.mass 末行 Vol（3 位有效）,eval_official.volume.v_end / res.mass,0.0,False
+dV_storage_m3,483044982.5,m3,483044982.5,dV = V_end − V0,eval_official.volume.dv,0.0,False
+Qin_boundary_m3,1498090651.1,m3,1498090651.1,"cumulative_inflow(model.bdy, T=864000.25, dx=50): 分段线性 + t>=t_last 钳制",eval_official.inflow.boundary_m3,0.0,False
+Rain_m3,496070338.5,m3,496070338.49999994,"sum(net_rain[time<T/3600,0])*area*1e-3 (area=3,990,937,500 m2)",eval_official.inflow.rain_m3,5.960464477539063e-08,False
+Total_in_m3,1994160989.6,m3,1994160989.6,Qin + Rain,eval_official.inflow.total_m3,0.0,False
+Qout_total_m3,1506200454.3,m3,1506200454.3,−∫出口通量 dt（快照时刻梯形，北边界 100%）,eval_official.outflow.total_m3,0.0,False
+Qout_north_share,1.0,-,1.0,by_edge north/total,eval_official.outflow.share_by_edge,0.0,False
+residual_m3,-4915552.799999952,m3,-4915552.799999952,resid = dV − (Qin + Rain − Qout),自算 eval 数,0.0,False
+E_mass,0.002465,-,0.002464972901202897,E_mass = |dV − (Qin+Rain−Qout)| / (Qin+Rain),eval_official.emass,2.709879710297708e-08,False
+E_mass_threshold,0.001,-,0.001,S11 门限（未改）,src/lfp/metrics.GATE,0.0,False

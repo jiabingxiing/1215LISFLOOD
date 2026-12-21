@@ -1,0 +1,6 @@
+﻿name,kind,station,n_records,dt_s,t_first_s,t_last_s,q_min_m3s,q_max_m3s,volume_m3,volume_method,share_of_total_in,note
+upstream,QVAR point source (in-cell),80703500 那堪,240,3600.0,0.0,860400.0,35.199999999999996,5760.0,590224333.5999999,cumulative_inflow 分段线性，t>=t_last 钳制,0.2959762710624434,QVAR 值=Q/dx (m²/s)，×dx=50 得 m³/s；E2 无缺测
+zuojiang,QVAR point source (in-cell),80702200 龙州,240,3600.0,0.0,860400.0,584.0,1380.0,907866317.5000001,cumulative_inflow 分段线性，t>=t_last 钳制,0.4552622994004637,QVAR 值=Q/dx (m²/s)，×dx=50 得 m³/s；E2 无缺测
+net_rain,uniform rainfall (area-based),IMERG Late v07 面平均,241,3600.0,0.0,864000.0,,,496070338.5,"sum(mm/h)*area*1e-3; area=3,990,937,500 m²",0.248761429537093,"mm/h on [t,t+1h); eval 用 time<240.00007 取 241 行（含 t=240 的 137,288 m³）"
+north_outlet,FREE outlet (boundary edge),北边界 左江干流,481,1800.0,0.0,864000.25,,,1506200454.3,−∫(Qx/Qy 四边) dt 快照时刻梯形,0.75530534503241,"design outlet, share 1.000"
+east_closed,closed boundary (no flux),-,0,,,,0.0,0.0,0.0,no boundary flux,0.0,E2 bci 无 east P 边界——明江上游 1270 km² 未注入，并入降雨/初场（WP04）

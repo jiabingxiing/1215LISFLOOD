@@ -1,0 +1,139 @@
+{
+  "created_utc": "2026-12-20T12:14:57+00:00",
+  "wp": "WP05R",
+  "changed_cells": {
+    "n": 95,
+    "dz_min": 0.019999999552965164,
+    "dz_max": 34.290000915527344,
+    "volume_Mm3": 0.3544750021863729,
+    "all_raised": true
+  },
+  "location": {
+    "n_sites": 93,
+    "dist_to_centerline_m": {
+      "min": 8.836094309463764,
+      "median": 118.91428884407009,
+      "max": 203.29063713563153
+    },
+    "n_clusters": 86,
+    "n_reaches": 17,
+    "official_reach_cells_within_500m": 1,
+    "official_reach_cells_within_2km": 1
+  },
+  "activity_C0": {
+    "class_counts": {
+      "always_dry": 29,
+      "occasional_wet": 20,
+      "flood_peak_active": 12,
+      "main_channel_persistent_active": 34
+    },
+    "wet_fraction_mean": 0.4584031578947369,
+    "max_depth_median": 3.072000026702881,
+    "max_depth_max": 22.849000930786133,
+    "max_speed_max": 3.371299982070923,
+    "max_abs_qn_median": 86.875,
+    "max_abs_qn_max": 1018.925,
+    "n_cells_with_peak_abs_qn_gt_1": 63,
+    "n_cells_dz_exceeds_peak_depth": 36
+  },
+  "activity_C2a": {
+    "class_counts": {
+      "always_dry": 36,
+      "occasional_wet": 19,
+      "flood_peak_active": 10,
+      "main_channel_persistent_active": 30
+    },
+    "wet_fraction_mean": 0.3963831578947368,
+    "max_depth_median": 2.5810000896453857,
+    "max_depth_max": 21.773000717163086
+  },
+  "storage_change": {
+    "max_cum_storage_delta_Mm3": 0.13429249823093414,
+    "at_peak_t_h": 149.50043402777777,
+    "final_storage_delta_Mm3": 0.06620249897241592
+  },
+  "rating_curves": {
+    "n_curve_rows": 16160,
+    "n_stage_rows": 606,
+    "n_sites": 93,
+    "n_official_sections": 109,
+    "relK_abs_median_site": 0.009654355197944511,
+    "relK_abs_p90_site": 0.046645965456186995,
+    "relK_abs_max_site": 0.3180701532995713,
+    "n_sites_relK_gt_5pct": 7,
+    "n_sites_relK_gt_10pct": 1,
+    "relK_abs_median_official": 0.0,
+    "relK_abs_max_official": 0.031241554568916485,
+    "relV_abs_median": 0.0,
+    "relK_abs_median_all": 0.0,
+    "relK_abs_p90_all": 0.02454869628244826,
+    "n_curve_rows_dK_positive": 258,
+    "n_curve_rows_dK_nonnull": 16160,
+    "relK_positive_max": 0.07347933745498189,
+    "n_stage_rows_dK_positive": 21,
+    "relK_positive_stage_max": 0.013501639803418985,
+    "note": "抬升使 A 不增，但湿周可因抬升缩短使 R 增大，故少数水位下 K 可小幅上升；K 不保证单调于 z"
+  },
+  "flux_share": {
+    "n_clusters": 86,
+    "max_Q95_pos_sum_m3s": 14078.801698189454,
+    "t_h_at_max": 157.50010416666666,
+    "site_peak_Q_cells_sum_median_m3s": 103.25526755890617,
+    "site_peak_Q_local_section_median_m3s": 3466.831250126115,
+    "site_share_median": 0.035033897983971635,
+    "site_share_p10": 0.0,
+    "site_share_p90": 0.2554812374990727,
+    "site_share_max": 0.37622741765495266,
+    "n_sites_share_gt_1": 0,
+    "note": "分子=同一 250 m 截面内改动格点顺流向正通量之和；分母=该站点局地断面 Q_n（同断面几何，C0 峰时帧）"
+  },
+  "provenance": {
+    "wp05_manifest_created_utc": "2026-12-20T10:01:48+00:00",
+    "full_event_runs_started_naive_local": {
+      "P24R2-C0-E2-BASE": "2026-12-20T00:10:13",
+      "P24R2-C0-E2-BASE-FIXAB": "2026-12-20T00:12:18",
+      "P24R2-C2-E2-GEOM": "2026-12-20T11:44:10",
+      "P24R2-C2-E2-GEOM-FIXAB": "2026-12-20T11:50:09",
+      "P24R2-C2A-E2-GEOM": "2026-12-20T11:56:33",
+      "P24R2-C2A-E2-GEOM-FIXAB": "2026-12-20T12:02:28",
+      "P24R2-WP01-REP6H": "2026-12-20T16:16:05",
+      "P24R2-WP05-C2A-REP6H": "2026-12-20T17:21:43"
+    },
+    "full_event_runs_started_utc_if_local_CST": {
+      "P24R2-C0-E2-BASE": "2026-12-19T16:10:13Z",
+      "P24R2-C0-E2-BASE-FIXAB": "2026-12-19T16:12:18Z",
+      "P24R2-C2-E2-GEOM": "2026-12-20T03:44:10Z",
+      "P24R2-C2-E2-GEOM-FIXAB": "2026-12-20T03:50:09Z",
+      "P24R2-C2A-E2-GEOM": "2026-12-20T03:56:33Z",
+      "P24R2-C2A-E2-GEOM-FIXAB": "2026-12-20T04:02:28Z",
+      "P24R2-WP01-REP6H": "2026-12-20T08:16:05Z",
+      "P24R2-WP05-C2A-REP6H": "2026-12-20T09:21:43Z"
+    },
+    "wp05_6h_run": "P24R2-WP05-C2A-REP6H",
+    "note": "run_manifest.started 为无时区本地时间（服务器 TZ=Asia/Shanghai, UTC+8）；WP05 manifest created_utc 为 UTC。"
+  },
+  "inputs": {
+    "diff_tif": "36f102f4bc7bd6aeec839b6cc3d4bd8ed99bd053aaa749f46f872a4bd8cc0431",
+    "corridor_tif": "003836f5baa0f3d91d7c480b2879eea97fb46e199be1b04379cf4f345aebbd43",
+    "dem_C0": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "dem_C2a": "7c8172543842cd2df7ea9f19b14e271266b90ece76d45628bd0b40f296401a07",
+    "manning_C0": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "reach_definition": "c330d794894c5cdde542c3b69d1bf6afdc4d0a3dc20ec91d144e9fc2a001993e",
+    "sites_pq": "87051718896da7b362eda7a3c2305f80004b99f033a1ab88b18c784e14b8d1ac",
+    "run_manifest_C0": "1cede7f4f0c2f536a315d63fe5f2375143f53dfe49c01e365452eb0639b4d95f",
+    "run_manifest_C2a": "a4a6fd76c310c2ba9a37154a8270e7f4aa3999be21437befecc80f4fa3252ecd",
+    "eval_official_C0": "0f8bb7bd12f3957b115ff9df36894a3cd80ac24e464efc6497899d92e54972b6",
+    "eval_official_C2a": "6357f74bcabad495cf87d10b5782bceccf114d5738a9b966fbebcad22921609b",
+    "evaluate_script": "23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36"
+  },
+  "outputs": {
+    "WP05R_C2A_ACTIVE_CELL_ATTRIBUTION.csv": "b5b5a3dd1823687c0389c5ea4ccac3b6eaa5b727dfb77266ffd8282feae0cb84",
+    "WP05R_CROSS_SECTION_RATING_CURVES.parquet": "d8edcc3649467ac39fc8c245b77bd98e1a1ab515e69eb4efedd3b316bdb09201",
+    "WP05R_SECTION_STAGE_METRICS.csv": "40eb11a19da2deed17f817ff2cd8638beb0091166bbcda48f89f326bd4b20620",
+    "WP05R_RUN_PROVENANCE.csv": "d2d7af0258c7202dd38cc1b70943b414cc2fe308480922ab95fd08b528aba2b2",
+    "WP05R_PEAK_TIMING_SIGN_AUDIT.csv": "c3dba65d075af2503c1a775af3560d7a71413d90cbe8fc4062db108c22587ab0",
+    "WP05R_95CELL_FLUX_SHARE.csv": "578b62dca16cb4e2cc94be60f71e471df0bacbb9a5a4eaedf4e7709e4a050812",
+    "WP05R_ACTIVITY_CLASSES.csv": "ede708939868fb5e28b8c2227e9d17ea57d41a2f3b314c6e18ea8b06b51af4e8"
+  },
+  "git_head": "e3bd8ebb3941a496407278c2bdd99a4e6fdee499"
+}

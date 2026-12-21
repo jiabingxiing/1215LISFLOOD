@@ -1,0 +1,39 @@
+{
+  "run_dir": "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE",
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "argv": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+    "-v",
+    "run.par"
+  ],
+  "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE",
+  "CUDA_VISIBLE_DEVICES": "3",
+  "env_extra": {},
+  "gpu_index": 3,
+  "gpu_snapshot": [
+    {
+      "index": 3,
+      "uuid": "GPU-827f7463-1fab-f5f4-e5be-fd41d68d56b6",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 74,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    }
+  ],
+  "returncode": 0,
+  "wall_s": 5.33,
+  "started": "2026-12-20T22:12:42",
+  "finished": "2026-12-20T22:12:47",
+  "solver_input_sha256": {
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/start.wd": "5f20b36c425d551969477afb8f379c3c0e16dc091c1acb462bb2581dee888efd",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/model.bdy": "e8691f8b24a5b133b7aa2ee0f0decb15ddc3e1d6f145489fc3462438becded8b",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/net_rain.rain": "f4a0bc41d627349f02c0303dd948bec7a20b2ac1b24cf17e05a55974700cffa7",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/run.par": "7683def63d126183231825aed81d863e7c7edba5370342eecc26edc8c358223d",
+    "runs/plan24_r2/P24R2-WP07-SHORT/W1_BASE/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+  }
+}

@@ -1,0 +1,5 @@
+﻿class,C0_n,C2a_n,C0_dz_median,C0_max_depth_median
+always_dry,29,36,1.0,0.003000000026077032
+occasional_wet,20,19,1.185,1.3629999160766602
+flood_peak_active,12,10,0.745,5.281499862670898
+main_channel_persistent_active,34,30,0.5700000000000001,7.683499813079834

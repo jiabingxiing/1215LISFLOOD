@@ -1,0 +1,37 @@
+{
+ "wp": "WP07",
+ "created_utc": "2026-12-20T14:16:33+00:00",
+ "outputs": {
+  "WP07_RAINFALL_ENSEMBLE.parquet": "d3cb4bad067da105eacb1ab99212b1854d2458948c61dacb5238fe85ca6d45a2",
+  "WP07_QUP_ENSEMBLE.csv": "76f0ef8f69eac9f4aff6017526cbca2bdb891516f23852ac230dc732daf3670f",
+  "WP07_BOUNDARY_UNCERTAINTY.yaml": "80de4f76a172d994f5ea393c9c234066626df023bc928cbc329f7a58535747a5"
+ },
+ "rain_totals": {
+  "imerg_catch": 502.1781375929252,
+  "era5_catch": 180.4584109940247
+ },
+ "ensemble": {
+  "n_members": 12,
+  "volume_m3_range": [
+   100474773.63776542,
+   521707121.03685457
+  ],
+  "peak_m3s_range": [
+   458.1285611111633,
+   3788.4426973052305
+  ],
+  "peak_time_h_range": [
+   112.0,
+   123.0
+  ]
+ },
+ "short_window": {
+  "n_runs": 14,
+  "gpu": 3,
+  "csv": "reports/plan24_r2/WP07_SHORT_WINDOW_SENSITIVITY.csv",
+  "report": "reports/plan24_r2/WP07_SHORT_WINDOW_SENSITIVITY_REPORT.md",
+  "max_abs_dh_m_w1": 0.013,
+  "max_abs_dh_m_w2": 0.018,
+  "note": "6h window upstream QVAR ±20%: ≤0.02 m; window shorter than 22h travel time"
+ }
+}

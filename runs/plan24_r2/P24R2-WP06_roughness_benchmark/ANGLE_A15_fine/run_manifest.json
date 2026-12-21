@@ -1,0 +1,16 @@
+{
+ "run_dir": "runs/plan24_r2/P24R2-WP06_roughness_benchmark/ANGLE_A15_fine",
+ "binary": "models/lisflood-fp-8.3/build/lisflood",
+ "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+ "returncode": 0,
+ "wall_s": 6.28,
+ "started": "2026-12-20T20:46:47",
+ "gpu": 2,
+ "inputs": {
+  "dem.dem": "b86fc15f7aabbac6df634f64d97451cca166722d45ca9b696acf2d4bffb8b25f",
+  "manning.asc": "5f5175d25c4a67396402bf8b2c447784db74d235c0ba3a9e9dd936ca41e11870",
+  "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+  "model.bdy": "991ff4a6c3e2b9821c0a1b45cd12b8ed772ceebb7ac1bd10d98d28d0b184493f",
+  "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "wp": "WP09",
+  "created_utc": "2026-12-20T14:06:38+00:00",
+  "files": {
+    "WP09_TIME_AXIS_CONTRACT.json": "376a55197a86311c149460c8c4ab53e6490ba271f10a7f3dd37d8d76fb2731de",
+    "WP09_INTERNAL_LEDGER.csv": "b4359e5a02e175e7d1d6e0a3deefb6b54f3eaea4b21b91d526ca159849b85bf9",
+    "WP09_EXTERNAL_LEDGER.csv": "7b681fb1cef4c38c331db6a5f7fc459e17d13117990da3832d103a6675e0936e",
+    "WP09_BOUNDARY_LEDGER.csv": "f9c3da2aa0ca0e7ce4baaaddeba48dbcddf3a6adc6145eedb5d9962b42e2845b",
+    "WP09_GAP_DECOMPOSITION.csv": "7cf9d9a0ab75b4b27be0e3a4c603433e78593bf05b9aa214bef9c26e5d24661f"
+  },
+  "external": {
+    "emass": 0.002465,
+    "emass_recalc": 0.002464972901202897,
+    "emass_pass": false,
+    "threshold": 0.001,
+    "residual_m3": -4915552.799999952
+  },
+  "internal": {
+    "R_step_sum": 3842.4631415804406,
+    "identity_max_abs_m3": 1.046537398824432e-07
+  },
+  "gap_m3": -4919395.263141532,
+  "gap_reconstruction_error_m3": 0.0,
+  "clock_drift": {
+    "drift_s": 3828.8608936499804,
+    "drift_fraction": 0.004431550744644075,
+    "emass_contribution": 0.001084376780432049,
+    "share_of_emass": 0.4399094443943403
+  },
+  "formal_status": "S11 仍 FAIL：E_mass 0.002465 > 1e-3，门限未改；内部闭合不替代外部 E_mass",
+  "inputs": {
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_summary.json": "faadd513841df694049a410588c1179af5ee52bbc804ca62987bed70bff12299",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_summary_cpp.json": "d8c54f8ba3b493cbc235de0b060a2760865d049e9d92a924b28dc04ae678ee6d",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_terms.csv": "66217021c38d87acfda92e0ce725778e76327fa4049b3d8aa4dc189c35487130",
+    "runs/diagnostics/PLAN23/P23_E2AUDIT_full240h_v3/plan23_mass_steps.csv": "4a177885d16ccb43dc5bfedad266c983f7e9753814d145e742e47b219f3a6064",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/eval_official.json": "0f8bb7bd12f3957b115ff9df36894a3cd80ac24e464efc6497899d92e54972b6",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/res.mass": "700d5f2d194dff2f8ff01b1547a1811b02791a65c1f62ea7ee1cd4d309f87a08",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/run.log": "4de5158ef6eff907bc9cb1c51847b77e59e1140a902ae53ecd23f08f2d7cec40"
+  }
+}

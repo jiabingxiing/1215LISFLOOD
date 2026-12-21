@@ -1,0 +1,16 @@
+﻿term,sign,kind,total_m3,share_of_total_input,in_identity,definition
+dV_valid_storage,+,storage,483041575.5473145,0.2422279736021743,True,Σ per-step dV_valid_storage（有效域储量变化，恒等式左端）
+V_rain_uniform_actual,+,inflow,491768079.201379,0.24660400126472268,True,sum(H_after_rain - H_before_rain)*cell_area (.rain 施加实际增量)
+V_rain_dynamic_actual,+,inflow,0.0,0.0,True,sum(H_after_dynrain - H_before_dynrain)*cell_area (NetCDF dynamic rain)
+V_rain_expected,+,reference,492632001.83121574,0.2470372273855536,True,rain_rate*dt_used*n_valid*cell_area（理论施加量）
+V_point_source_net,+,inflow,1490560405.4274328,0.7474624231448925,True,(MassStats.in - MassStats.out)*dt_used（点源 QVAR/HVAR 净输入）
+V_external_boundary_net,-,inflow,-1499579778.011664,-0.7519853140404968,True,sum(外部边界原始 Q)*dt（流入为正）
+V_nodata_drain,+,sink,0.0,0.0,True,drain_nodata 清除的 NoData 单元体积（全存储账本）
+V_valid_to_nodata_net,+,outflow,0.0,0.0,True,有效单元流入 NoData 的净界面通量（有效域账本）
+V_drycheck_delta,-,correction,289026.43405139114,0.00014493635948086906,True,sum(dV_limited - dV_raw)（dry-check 有符号体积差）
+V_negative_clip_correction,-,correction,0.03317778774070354,1.6637467041895414e-11,True,sum((H_after_clip - H_before_clip)*cell_area)（负深截断修正）
+V_internal_divergence_sum,+,reference,-1499291390.1134834,-0.751840697883785,True,sum(有效单元实际用于更新 H 的 dV_lim)（与 dV_valid_storage 对照）
+V_internal_face_mismatch,ref,reference,249705.0693094927,0.00012521810957678996,False,内部共享面两侧有效通量不一致的净差（不进入残差式，仅量化）
+V_massstats_in,ref,reference,1490560405.4274328,0.7474624231448925,False,MassStats.in * dt_used（原求解器统计）
+V_massstats_out,ref,reference,0.0,0.0,False,MassStats.out * dt_used（原求解器统计）
+R_step_sum,=,residual,3842.4631415804406,1.9268570399379757e-06,True,ΣR_step = Σ(dV_valid − V_rain − V_point − V_ext + V_to_nodata − V_drycheck − V_clip)

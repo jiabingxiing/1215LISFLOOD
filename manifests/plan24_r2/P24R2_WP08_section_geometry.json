@@ -1,0 +1,145 @@
+{
+  "created_utc": "2026-12-20T12:44:49+00:00",
+  "wp": "WP08",
+  "sections_total": 109,
+  "sections_valid": 108,
+  "confidence": {
+    "counts": {
+      "remote_sensing_width__dem_derived_bed": 108,
+      "unknown": 1
+    },
+    "width_source_counts": {
+      "grwl_guard": 109
+    }
+  },
+  "width": {
+    "W_band_median": 147.5,
+    "W_grwl_median": 118.5,
+    "W_emp_median": 168.89449310302734,
+    "n_cells_median": 3.0,
+    "frac_lt3cells": 0.2222222222222222,
+    "n_lt3cells": 24,
+    "lt3_sections": [
+      4,
+      5,
+      11,
+      13,
+      16,
+      24,
+      33,
+      35,
+      37,
+      39,
+      45,
+      48,
+      53,
+      55,
+      57,
+      60,
+      61,
+      62,
+      69,
+      81,
+      86,
+      96,
+      97,
+      98
+    ]
+  },
+  "angle": {
+    "median_deg": 32.795564904571535,
+    "p90_deg": 74.50260968635267,
+    "max_deg": 89.76947829486436,
+    "n_gt15deg": 83
+  },
+  "resolution_error": {
+    "relW_median": 0.0,
+    "relW_p90": 0.0,
+    "relA_median": 0.0591249451271368,
+    "relA_p90": 0.13918187799500398,
+    "relK_median": 0.09530817144133334,
+    "relK_p90": 0.23315511894304058,
+    "relK_max": 0.6157089598114529,
+    "n_relK_gt10pct": 50,
+    "n_relK_gt25pct": 8
+  },
+  "orientation": {
+    "n_rows": 105,
+    "relK_abs_median": 0.017864729411146585,
+    "relK_abs_p90": 0.06272343135311684,
+    "relK_abs_max": 0.24790130648099043,
+    "by_theta": {
+      "0": 0.01687510368132225,
+      "15": 0.017462150487152477,
+      "30": 0.018638790050185663,
+      "45": 0.08393045252848982,
+      "60": 0.018638790050185663,
+      "75": 0.017462150487152477,
+      "90": 0.01687510368132225
+    },
+    "by_dx": {
+      "10": 0.01687510368132225,
+      "25": 0.017864729411146585,
+      "50": 0.019449705534251672
+    }
+  },
+  "vertical_datum": {
+    "bed": "DEM-derived (MERIT D8 + GRWL width + station rating inflection burn-in); 12.5 m prior",
+    "banktop": "DEM-derived (same DEM)",
+    "floodplain": "DEM-derived (same DEM)",
+    "gauge_datum_uncertainty_m": 0.26,
+    "note": "垂向基准 ±0.26 m 来自低水 Manning 反解（WP04）；县城 80704100 豁免；全站 absolute_stage_reportable=false",
+    "ground_truth": false
+  },
+  "inputs": {
+    "dem125": "11444fd51795469da177ae51a51eae6791a2578ab0ba585d967e2c7cb744f7e4",
+    "dem50": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "width125": "51edcab8518440ac604878dc7ad5dbf2224a09c6393dc5117753f1ad25783baa",
+    "upa125": "ab5d4b4b4ad22f5976ea986e11f59c6997f5a5b426cd199abcb837beb3f749d7",
+    "reach_definition": "c330d794894c5cdde542c3b69d1bf6afdc4d0a3dc20ec91d144e9fc2a001993e",
+    "sites_pq": "87051718896da7b362eda7a3c2305f80004b99f033a1ab88b18c784e14b8d1ac",
+    "wp03_audit": "8aea64f4cb6c303d968fb9281dafb3a72bccff8c2bb5e724481f9db23bca27ed"
+  },
+  "outputs": {
+    "WP08_section_geometry_by_resolution.csv": "314e32bdbefdd1f2bdfef9e1e245d2efa82ed03714e1dc0b6144855491e7712a",
+    "WP08_50m_vs_12.5m_error.csv": "36323000869504e1d42525167eee141e833e0c8bb7990eaf19471bab9e7ea4c7",
+    "WP08_orientation_experiment.csv": "bb83c81b939799a91fccc6e5ba9df522e85ad18a2b8e57a845b5c79b7de4c49b",
+    "WP08_SECTION_HYDRAULIC_GEOMETRY.csv": "8b9f9b66179c0db28f94d4e128840f12871ac1df5a071846504ab08815b2a123"
+  },
+  "wall_s": 3.8,
+  "software": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+    "libraries": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "rasterio": "1.5.2",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2",
+      "yaml": "6.0.5",
+      "pyarrow": "26.0.1",
+      "numba": "0.68.1",
+      "pytest": "9.2.0"
+    }
+  },
+  "git": {
+    "branch": "plan24-r2",
+    "head": "e3bd8ebb3941a496407278c2bdd99a4e6fdee499",
+    "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+    "plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "origin_plan24_r1": "e47a4263c5e78318054ba64f5eaa99664010828a",
+    "r1_is_ancestor_of_head": true,
+    "log": "e3bd8eb (HEAD -> plan24-r2, origin/plan24-r2) PLAN24 R2: 入库路线图与 P24R2 原计划文档（用户输入）、P24R2-03 正式派生 run 输入副本（C2_R1frozen/C2a_dem 50m ASC）、landcover 面积分数栅格 ×4、6h 验证 run manifest ×2；审计更正：两 ASC 系未跟踪而非被 .gitignore 覆盖，经负责人指示随分支入库（C 类 482 文件 84.3 MB）；预备版 C2a_bed 维持不入库\ne1f2668 PLAN24 R2 冻结链保护: 恢复 runner 幂等重跑刷新的 P24R2_04 manifest/reach 定义/6 run reach_manifest 至 24170a2 冻结版本（geometry_freeze 审计链 21d7b9a… 保持有效，内容逐字段一致仅去时间戳刷新），回归 215 passed\n4d11c44 PLAN24 R2: STATUS 登记 WP05（本轮全部 WP 完成）\n613ebe2 PLAN24 R2 新路线图 WP05: C0 vs C2a 正式单因素对照裁定——前置 WP01-WP04 全 PASS、官方 runner 幂等复用 6 全事件 run（rc=0）+ 6h C2a 现场验证（GPU2 rc=0）、裁定 KEEP_BOTH_NO_DISTINCTION（指标变化≤0.002 ≪ 包络 0.499-0.575 m 与观测不确定性）、保留 C0 为预注册参考几何、S11 FAIL 不变、R1/R2 本轮不启动\n912f419 PLAN24 R2: STATUS 登记 WP04\n053baa0 PLAN24 R2 新路线图 WP04: 边界/支流/测站观测算子审计——5 分量强迫档案（明江上游 1270 km² 无实测站为 UNKNOWN 主导项、外推未启用）、HOO 40 候选并列且 R1 冻结哈希重核一致（宁明坐标距河槽 460 m）、E_mass 对账（外部 0.002465 主归因记账口径+时钟漂移 0.443%、内部恒等式 1e-7）、E2_BOUNDARY_UNCERTAINTY.yaml 预注册\ne4dedbe PLAN24 R2: STATUS 登记 WP03\n6a205b2 PLAN24 R2 新路线图 WP03: 河宽/断面/河槽几何审计——109 固定 chainage 断面（108 有效）、河宽中位 147.5 m≈3 格、22.2% 断面 <3 格触发 SGC 评估建议、纵剖面 38 逆坡与 P24R2-03 一致、C2a 95 格全抬升且 thalweg 0 差异、bankfull 储水 Δ −0.22 Mm³（−0.012%）、无洪泛区意外改动",
+    "status_short": "## plan24-r2...origin/plan24-r2\n?? .workbuddy/\n?? PLAN24_R2_WP06plus_first_principles_review.md\n?? figures/plan24_r2/WP05R_cells_activity_map.png\n?? figures/plan24_r2/WP05R_dz_vs_activity.png\n?? figures/plan24_r2/WP05R_rating_curves_representative.png\n?? figures/plan24_r2/WP08_orientation_experiment.png\n?? figures/plan24_r2/WP08_width_resolution_errors.png\n?? manifests/plan24_r2/P24R2_WP05R_geometry_activity.json\n?? manifests/plan24_r2/P24R2_WP06_roughness_benchmark.json\n?? manifests/plan24_r2/P24R2_WP08_section_geometry.json\n?? reports/plan24_r2/WP05R_95CELL_FLUX_SHARE.csv\n?? reports/plan24_r2/WP05R_ACTIVITY_CLASSES.csv\n?? reports/plan24_r2/WP05R_C2A_ACTIVE_CELL_ATTRIBUTION.csv\n?? reports/plan24_r2/WP05R_CROSS_SECTION_RATING_CURVES.csv\n?? reports/plan24_r2/WP05R_CROSS_SECTION_RATING_CURVES.parquet\n?? reports/plan24_r2/WP05R_DECISION.md\n?? reports/plan24_r2/WP05R_PEAK_TIMING_SIGN_AUDIT.csv\n?? reports/plan24_r2/WP05R_RUN_PROVENANCE.csv\n?? reports/plan24_r2/WP05R_RUN_PROVENANCE_AUDIT.md\n?? reports/plan24_r2/WP05R_SECTION_STAGE_METRICS.csv\n?? reports/plan24_r2/WP06_ANGLE_DIRECTIONAL_MODEL.csv\n?? reports/plan24_r2/WP06_ROUGHNESS_BENCHMARK_RESULTS.csv\n?? reports/plan24_r2/WP08_RATING_CURVE_SCALE_TESTS/\n?? reports/plan24_r2/WP08_SECTION_HYDRAULIC_GEOMETRY.csv\n?? reports/plan24_r2/WP08_WIDTH_RESOLUTION_AUDIT.md\n?? runs/plan24_r2/P24R2-WP06_roughness_benchmark/\n?? scripts/plan24_r2/24r2_wp05r_geometry_activity.py\n?? scripts/plan24_r2/24r2_wp06_roughness_benchmark.py\n?? scripts/plan24_r2/24r2_wp08_section_geometry.py\n?? tests/plan24_r2/test_wp05r_activity.py\n?? tests/plan24_r2/test_wp08_section_geometry.py"
+  },
+  "verdict": {
+    "sgc_recommended": true,
+    "rule": "50 m vs 12.5 m 的 |ΔK/K| 中位 >5% 或 >10% 的断面比例 ≥25% → 建议启动 WP12（SGC/1D–2D 架构评估）",
+    "note": "不得用调 Manning n 掩盖宽度量化误差（路线图 WP08 禁止项）"
+  }
+}
