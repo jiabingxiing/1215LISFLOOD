@@ -1,0 +1,5 @@
+﻿region,phase,focus,allowed_evidence,forbid
+ningming_E2,calibration/process,河道传播、上游来流、河床断面、GF-3,E2 calibration target (not independent),不得把 E2 当独立验证
+guigang_2024-09,conditional_diagnostic,Q 约束 + Z 条件诊断 + SAR 空间证据,BOUNDARY_CONSTRAINT; CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC; SPATIAL_DIAGNOSTIC,Z 不得当独立验证；SAR 选过参数则降级
+jiulong_2024-09,conditional_diagnostic,城市排水网络、暗渠、泵站、涵洞、退水过程,weak recession diagnostic only,不称洪峰验证；排水资料缺失记 UNKNOWN
+E3_blind,independent_validation,必须等所有方案冻结后再申请独立盲验证,NOT_OPEN,不得打开 E3、不得提前用

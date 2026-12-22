@@ -1,0 +1,20 @@
+{
+  "run_dir": "runs/plan24_r2/P24R2-WP33-K8-GPU",
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "argv": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+    "-v",
+    "run.par"
+  ],
+  "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP33-K8-GPU",
+  "CUDA_VISIBLE_DEVICES": "2",
+  "gpu_index": 2,
+  "returncode": 0,
+  "note": "GPU run executed manually; manifest reconstructed after helper relative-path error; inspect run.log",
+  "solver_input_sha256": {
+    "runs/plan24_r2/P24R2-WP33-K8-GPU/dem.dem": "de7862fdc86f5e0b5e2d583b3783c90dfb8c3726c75eb3bb485a19afc3797df7",
+    "runs/plan24_r2/P24R2-WP33-K8-GPU/rain.rain": "11e6712c2ecd6e7a06d92d898b6063efe1e4694405ff57a5fda9ca38a468b1f1",
+    "runs/plan24_r2/P24R2-WP33-K8-GPU/run.par": "713cd3d26a2eb5d49212ac1852028ec6a28e69b867659abae76d50c3db8424ab"
+  }
+}

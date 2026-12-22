@@ -1,0 +1,25 @@
+﻿matrix_id,event_id,site,observation_type,observation_id,variable,window_utc,time_precision,spatial_extent,role,evidence_level,used_in,quality,restriction
+M001,E2_2026-07,ningming,gauge,e2_80703500_d_20260703_20260710,discharge,2026-07-02T16:00Z..2026-07-10T15:00Z,hourly,那堪站（边界）,BOUNDARY_CONSTRAINT,OBSERVED,E2 上游边界 QVAR,QC 0 缺测 240 条,边界站
+M002,E2_2026-07,ningming,gauge,e2_80702200_d_20260703_20260710,discharge,2026-07-02T16:00Z..2026-07-10T15:00Z,hourly,龙州站（西边界）,BOUNDARY_CONSTRAINT,OBSERVED,E2 西边界 QVAR,0 缺测,边界站
+M003,E2_2026-07,ningming,gauge,e2_80704100_w_20260703_20260710,water_level,2026-07-02T16:00Z..2026-07-10T15:00Z,hourly,宁明县城站（validation_primary）,CALIBRATION_TARGET,OBSERVED,E2 过程验证（校准）,192 点,E2 已用于率定/过程验证，不得称独立验证；垂向 G7 未闭合→相对指标
+M004,E2_2026-07,ningming,gauge,e2_80704000_w_20260703_20260710,water_level,2026-07-02T16:00Z..2026-07-10T15:00Z,hourly,宁明站（validation_secondary）,CALIBRATION_TARGET,OBSERVED,E2 过程验证（校准）,191 点,同上
+M005,E2_2026-07,ningming,gauge,e2_80703400_z_20260703_20260710,water_level,2026-07-02T16:00Z..2026-07-10T15:00Z,hourly,在妙（参考）,BACKGROUND,BACKGROUND,area_scaling 候选（未启用）,—,参考站
+M006,E2_2026-07,ningming,rainfall,forcing_E2_imerg_rain,rainfall,2026-06-30T16:00Z..2026-07-12T16:00Z,hourly (from half-hour),AOI 6×10 IMERG cells,FORCING,FORCING,E2 C0 net_rain.rain,WP17: 旧求和 2× 高估（见 WP17）,WP17 PROPAGATED_TO_OFFICIAL_E2；非观测真值
+M007,E2_2026-07,ningming,rainfall,forcing_E2_era5_rain,rainfall,2026-07-01T00:00+08..2026-07-13 00:00+08,hourly,12 点 ERA5 再分析,FORCING,FORCING,E2 对照,再分析，非观测,非独立验证
+M008,E2_2026-07,ningming,SAR,none_2026_07,sar_water_mask,—,—,—,INVALID_OR_EXCLUDED,—,—,无 2026-07 同期 SAR,无观测；不得用 2024 S1 或 2026-08 GF3 代替
+M009,E1_2026-08,ningming,gauge,e1_80704000_d_20260820_20260827,discharge,2026-08-19T16:00Z..2026-08-26T15:00Z,hourly,宁明站（E1 上游边界）,BOUNDARY_CONSTRAINT,SHADOW_DIAGNOSTIC,E1 影子,288 点,E1 仅 shadow；allow_e1_execution=false
+M010,E1_2026-08,ningming,gauge,e1_80704100_w_20260820_20260827,water_level,2026-08-19T16:00Z..2026-08-26T15:00Z,hourly,宁明县城站,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,SHADOW_DIAGNOSTIC,E1 影子,—,E1 只影子诊断
+M011,E1_2026-08,ningming,SAR,sar_gf3_ningming_20260806_water,sar_water_mask,2026-08-06 (date only),date_only,GF-3 宁明 8/6,SPATIAL_DIAGNOSTIC,DIAGNOSTIC,E1 GF-3 时间窗诊断,threshold sensitivity 10/20/40; 无元数据,日期级 ±6h 假设；非总水体
+M012,E1_2026-08,ningming,SAR,sar_gf3_ningming_20260824_water,sar_water_mask,2026-08-24 (date only),date_only,GF-3 宁明 8/24,SPATIAL_DIAGNOSTIC,DIAGNOSTIC,E1 GF-3 时间窗诊断,"新增淹没语义 (new water 65.21 km2 primary), valid_common 2758.27 km2",不是总水体；日期级 ±6h；不得当独立验证
+M013,GUIGANG_2024-09,guigang,gauge,guigang_80701600_q_20240912_1400,discharge,2024-09-12T06:00Z,snapshot (1 点),贵港水文站 80701600,BOUNDARY_CONSTRAINT,HYDROLOGICAL_BULLETIN_REPORTED,Guigang B1 边界锚点,10500 m3/s；公开报道转引；无评级曲线；uncertainty null,Q_PROVENANCE_INSUFFICIENT；非直接测验
+M014,GUIGANG_2024-09,guigang,gauge,guigang_80701600_z_20240912_1400,water_level,2024-09-12T06:00Z,snapshot (1 点),贵港水文站 80701600,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,HYDROLOGICAL_BULLETIN_REPORTED,Guigang 条件性诊断,43.09 m；同站；无垂向基准,非独立；垂向 G7 未闭合
+M015,GUIGANG_2024-09,guigang,gauge,guigang_80701600_z_20240914_0500,water_level,2024-09-13T21:00Z,snapshot (1 点),贵港水文站 80701600,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,HYDROLOGICAL_BULLETIN_REPORTED,Guigang 条件性诊断,44.00 m 官方洪峰,非独立
+M016,GUIGANG_2024-09,guigang,gauge,guigang_80700200_q_20240912_1930,discharge,2024-09-12T11:30Z,snapshot,南宁水文站 80700200（域外）,FORCING,HYDROLOGICAL_BULLETIN_REPORTED,驱动锚定,11900 m3/s,in_model_domain=false; exclude_from_validation=true
+M017,GUIGANG_2024-09,guigang,SAR,sar_s1_guigang_20240912,sar_water_mask,2024-09-12T10:42:22Z,second (SAFE manifest),S1 足迹 ∩ 模型 AOI：510.95 km2 (20.6% 域),SPATIAL_DIAGNOSTIC,DIAGNOSTIC,Guigang S1 诊断,valid_footprint 51095 cells; obs_water 11.29 km2; -17 dB; G17 漏提,只在 footprint 内算；阈值 −19..−15 敏感；不得选最优阈值
+M018,GUIGANG_2024-09,guigang,SAR,sar_s1_guigang_20240905,sar_water_mask,2024-09-05T10:50:22Z,second (SAFE manifest),S1 视野 AOI coverage 0.578,BACKGROUND,BACKGROUND,事件前常水参照,—,参照景，不用于评分
+M019,GUIGANG_2024-09,guigang,rainfall,forcing_guigang_era5_rain,rainfall,2024-09-03..2024-09-16,hourly,ERA5 市区锚点,FORCING,FORCING,Guigang 毛雨,135.50 mm,ERA5，非 IMERG，不受 WP17 影响
+M020,JIULONG_2024-09,jiulong,gauge,none_jiulong_dynamic_gauge,water_level,—,—,—,INVALID_OR_EXCLUDED,—,—,2024 事件无可用动态水文站过程,2026 久隆站观测不得混入 2024 事件
+M021,JIULONG_2024-09,jiulong,SAR,sar_s1_jiulong_20240917,sar_water_mask,2024-09-17T10:50:23Z,second (SAFE manifest),S1 久隆 AOI coverage 1.0,SPATIAL_DIAGNOSTIC,DIAGNOSTIC,退水方向/结构诊断,—,弱退水诊断，不称洪峰验证
+M022,JIULONG_2024-09,jiulong,SAR,sar_s1_jiulong_20240905,sar_water_mask,2024-09-05T10:50:22Z,second (SAFE manifest),S1 久隆 AOI coverage 1.0,BACKGROUND,BACKGROUND,事件前常水参照,—,—
+M023,JIULONG_2024-09,jiulong,rainfall,forcing_jiulong_era5_rain,rainfall,2024-09,hourly,ERA5 锚点,FORCING,FORCING,久隆雨,—,ERA5，非 IMERG
+M024,E3_BLIND,—,none,E3_NOT_OPEN,—,—,—,—,INDEPENDENT_VALIDATION,NOT_OPEN,—,—,E3 未开放；仅预注册，不向校准 Agent 开放

@@ -1,0 +1,177 @@
+{
+  "wp": "WP35",
+  "created_utc": "2026-12-22T09:03:39+00:00",
+  "rain_files": {
+    "imerg60": {
+      "path": "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg60.rain",
+      "sha256": "390993b8b56cf94285e5038cb3ad438b29dfeb1cc1d2d3d5ed621fb2d3221b45",
+      "sum240": 27.3481,
+      "max": 1.4513,
+      "cn": 60,
+      "note": "6x9 trimmed 模型域 cos(lat) 面平均；T<48 有效雨为 0（SCS 事件累计）"
+    },
+    "imerg65": {
+      "path": "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg65.rain",
+      "sha256": "1752967c24cb0ec677cd1c5af9526c9821a2f6fa5b56f533385027c9cf0ffda1",
+      "sum240": 35.463300000000004,
+      "max": 1.7047,
+      "cn": 65,
+      "note": "6x9 trimmed 模型域 cos(lat) 面平均；T<48 有效雨为 0（SCS 事件累计）"
+    },
+    "imerg75": {
+      "path": "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg75.rain",
+      "sha256": "e295da898ecd3ef5f7c014614dbeeb522b73e8626e285a6e9224e98ba83ae576",
+      "sum240": 54.16629999999999,
+      "max": 2.1782,
+      "cn": 75,
+      "note": "6x9 trimmed 模型域 cos(lat) 面平均；T<48 有效雨为 0（SCS 事件累计）"
+    },
+    "era5": {
+      "path": "data/processed/plan24_r2/rain_semantics/wp35_net_rain_era5.rain",
+      "sha256": "4d4c984c94a7397c2ba8e21c2bb828fcb51472383bf3a528157ec05d3e295beb",
+      "sum240": 65.3081,
+      "max": 2.1914,
+      "cn": 65,
+      "source_file": "data/processed/forcing/E2_era5_net_scs.rain",
+      "note": "ERA5 12 点 AOI 面平均（非 6x9 裁剪域）；Q(t) 用 1272.4 子流域 ERA5，空间掩膜不同，属未解决的数据溯源限制"
+    }
+  },
+  "members": [
+    {
+      "member": "A_CN60_k5",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN60_k5",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN60_k9",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN60_k9",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN60_k14",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN60_k14",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN65_k5",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN65_k5",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN65_k9",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN65_k9",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN65_k14",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN65_k14",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN75_k5",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN75_k5",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN75_k9",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN75_k9",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN75_k14",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN75_k14",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_ERA5_CN65_k9",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_ERA5_CN65_k9",
+      "status": "STAGED"
+    },
+    {
+      "member": "B_alpha0.7",
+      "dir": "runs/plan24_r2/P24R2-WP35-B_alpha0.7",
+      "status": "STAGED"
+    },
+    {
+      "member": "P_PEAK_PLUS20",
+      "dir": "runs/plan24_r2/P24R2-WP35-P_PEAK_PLUS20",
+      "status": "STAGED"
+    },
+    {
+      "member": "P_VOL_MINUS20",
+      "dir": "runs/plan24_r2/P24R2-WP35-P_VOL_MINUS20",
+      "status": "STAGED"
+    },
+    {
+      "member": "P_WIDTH_X1P5",
+      "dir": "runs/plan24_r2/P24R2-WP35-P_WIDTH_X1P5",
+      "status": "STAGED"
+    },
+    {
+      "member": "P_EARLY4",
+      "dir": "runs/plan24_r2/P24R2-WP35-P_EARLY4",
+      "status": "STAGED"
+    },
+    {
+      "member": "P_LATE4",
+      "dir": "runs/plan24_r2/P24R2-WP35-P_LATE4",
+      "status": "STAGED"
+    },
+    {
+      "member": "C1_IMERG_CN65_PEAK20_WIDTH150",
+      "dir": "runs/plan24_r2/P24R2-WP35-C1_IMERG_CN65_PEAK20_WIDTH150",
+      "status": "STAGED"
+    },
+    {
+      "member": "C2_ERA5_CN65_PEAK20",
+      "dir": "runs/plan24_r2/P24R2-WP35-C2_ERA5_CN65_PEAK20",
+      "status": "STAGED"
+    },
+    {
+      "member": "C3_IMERG_CN75_EARLY4",
+      "dir": "runs/plan24_r2/P24R2-WP35-C3_IMERG_CN75_EARLY4",
+      "status": "STAGED"
+    }
+  ],
+  "smokes": [
+    {
+      "member": "A_CN60_k5",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN60_k5-SMOKE96H",
+      "status": "STAGED"
+    },
+    {
+      "member": "A_CN65_k9",
+      "dir": "runs/plan24_r2/P24R2-WP35-A_CN65_k9-SMOKE96H",
+      "status": "STAGED"
+    },
+    {
+      "member": "B_alpha0.7",
+      "dir": "runs/plan24_r2/P24R2-WP35-B_alpha0.7-SMOKE96H",
+      "status": "STAGED"
+    }
+  ],
+  "members_all": [
+    "A_CN60_k5",
+    "A_CN60_k9",
+    "A_CN60_k14",
+    "A_CN65_k5",
+    "A_CN65_k9",
+    "A_CN65_k14",
+    "A_CN75_k5",
+    "A_CN75_k9",
+    "A_CN75_k14",
+    "A_ERA5_CN65_k9",
+    "B_alpha1.0",
+    "B_alpha0.7",
+    "P_PEAK_PLUS20",
+    "P_VOL_MINUS20",
+    "P_WIDTH_X1P5",
+    "P_EARLY4",
+    "P_LATE4",
+    "C1_IMERG_CN65_PEAK20_WIDTH150",
+    "C2_ERA5_CN65_PEAK20",
+    "C3_IMERG_CN75_EARLY4"
+  ],
+  "identity_member": "B_alpha1.0",
+  "identity_note": "B_alpha1.0（修正 CN65 雨量 + C0 upstream）≡ WP34 R1 / WP17R，只读复用不重跑"
+}

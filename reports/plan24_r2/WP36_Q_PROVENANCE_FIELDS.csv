@@ -1,0 +1,11 @@
+﻿field,value,unit,source,evidence
+value,10500.0,m3/s,guigang_stations.yaml observations[0],HYDROLOGICAL_BULLETIN_REPORTED；广西水文中心公开报道
+valid_time,2024-09-12T14:00:00+08:00 (06:00Z),,guigang_stations.yaml,配置记录的观测时刻；不是从公报原文逐字核对
+measurement_method,UNKNOWN_PENDING_AUDIT,,observation_role_ledger,无测流方法记录（流速仪/ADCP/水位流量关系均未登记）
+rating_curve,None,,WP16-C/WP27 全库检索,全库未检索到评级曲线记录；Q 由 Z 推算仅为 HYPOTHESIS_NOT_ESTABLISHED
+uncertainty,None,,observation_role_ledger,公开报道未给不确定度，不编造
+same_time_Z,43.09 m,,guigang_stations.yaml observations[0],Q、Z 同站同刻成对出现；Q-Z 依赖未建立，若由 Z 推算则必须登记依赖
+station_geometry,"距最近边界 11,099.8 m；距注入口 33,583.3 m；非边界断面",,WP16_C/WP36 复算,Q 在站上，模型边界在 33.6 km 外的 P 点源
+injection_vs_river,"注入口距 OSM 郁江中心线 29,961 m；注入口 DEM 70 m；参数化直线通道为情景假设",,WP36 复算,B0 边界点不在实测河道中心线上；需要 1D 转移/侧向入流证明
+additional_anchors,0,,WP27_AVAILABLE_Q_ANCHORS,贵港 80701600 discharge 仅 1 条；80700200 为域外 FORCING 参考
+source_conflict,"five_provinces_portals.yaml 把 10500 m3/s 记在 2024-09-14 峰（peak_date 2024-09-14, peak_wse 44.00），而 guigang_stations.yaml 记 10500 在 09-12T14；无官方公报原文可裁决",,five_provinces_portals.yaml published_events[gx_guigang],站点级与五省门户级配置不一致；B1 锚定时点本身有 2 天歧义

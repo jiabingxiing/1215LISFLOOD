@@ -1,0 +1,12 @@
+﻿feature_id,feature,layer,source,availability,note
+F01,river_width_to_grid_ratio,channel_class,WP03/WP08 断面几何,PARTIAL,可算（109 断面）
+F02,channel_slope,channel_class,WP03 纵剖面,PARTIAL,可算
+F03,stream_order,channel_class,MERIT 河网/upa,PARTIAL,可算
+F04,curvature_sinuosity,channel_class,WP03 断面,PARTIAL,可算
+F05,cross_section_uncertainty,channel_class,WP08 分辨率差,PARTIAL,可算（敏感性）
+F06,floodplain_landcover_fraction,floodplain_landcover,WP07 CLCD/Esri 分数栅格,PARTIAL,已有数据
+F07,terrain_relief,soil_geology_runoff,DEM,PARTIAL,可算
+F08,soil_lithology_karst,soil_geology_runoff,缺数据,MISSING,UNKNOWN
+F09,urban_impervious_fraction,urban_drainage,CLCD class 8,PARTIAL,可算
+F10,drainage_structure_density,urban_drainage,缺数据,MISSING,UNKNOWN
+F11,tidal_backwater_flag,event_forcing,缺潮位资料,MISSING,UNKNOWN

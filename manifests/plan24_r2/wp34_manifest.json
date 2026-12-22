@@ -1,0 +1,176 @@
+{
+  "wp": "WP34",
+  "created_utc": "2026-12-22T08:38:23+00:00",
+  "status": "EXECUTED_DIAGNOSTIC",
+  "diagnostic_only": true,
+  "r1_is_new_diagnostic_version": true,
+  "r2_is_unvalidated_sensitivity": true,
+  "deliverables": {
+    "reports/plan24_r2/WP34_E2_RAIN_CORRECTION_HYDRO_RESPONSE.md": "dda39121b7e0f9fcee759cbe12882ae834c9630e7afcf38c3f948821aeca19d6",
+    "reports/plan24_r2/WP34_R0_R1_METRIC_DELTA.csv": "a96ad52954a133f01ddb02e2a727b1917b91e14ec39d69dc3a54d13f2efdf9a3",
+    "reports/plan24_r2/WP34_RAIN_AND_MASS_LEDGER.csv": "5918dce6412b2f26513fb97a73545a849361295980a3f5bd30f70842a321524d",
+    "reports/plan24_r2/WP34_RUN_COMPARABILITY.json": "b4607e32f712a798ca1abf7c9786dadcc1e4a9420fad5d7bf2e8e1f5c18187a9",
+    "manifests/plan24_r2/wp34_test_result.json": "ff0454c0b5940a111a310400ce0f50878d980019d53bb011d3bb3bbdb43cb361"
+  },
+  "runs": {
+    "R0": "runs/plan24_r2/P24R2-C0-E2-BASE",
+    "R1": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+    "R2_CN60": "runs/plan24_r2/P24R2-WP34-E2-RAIN-CN60-SENS",
+    "R2_CN80": "runs/plan24_r2/P24R2-WP34-E2-RAIN-CN80-SENS",
+    "R2_CN100": "runs/plan24_r2/P24R2-WP34-E2-RAIN-CN100-SENS"
+  },
+  "solver": {
+    "binary": "models/lisflood-fp-8.3/build/lisflood",
+    "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+  },
+  "inputs": {
+    "c0_solver_inputs": {
+      "dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+      "net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+    },
+    "r1_net_rain": "fa00c3cd93bf7b21a6a4b3f3b8b52a0670f7a81c7a519aeb4bf01419d3dd31ae",
+    "r2_net_rain": {
+      "CN60": "d5a0dcaf03e0f8249af2b31a592d4b8d7b970c28412ad7a834d4b5414a1334d0",
+      "CN80": "e16a5f62f02d1acf8267430e606d10a90bbf012de554603e6c7f69e5ee94bc98",
+      "CN100": "2a1c97d7c6f64fb8985c6d0ebaeb77693dc0066c24a6d2ab36d1063095df6802"
+    }
+  },
+  "comparability": {
+    "R1": {
+      "solver_inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": false,
+        "run.par": true,
+        "stage.stage": true
+      },
+      "solver_inputs_differing": [
+        "net_rain.rain"
+      ],
+      "binary_identical": true,
+      "eval_script_identical": true,
+      "metrics_identical": true,
+      "run_par_identical": true,
+      "hoo_extractor_identical": true,
+      "hoo_operator_identical": true,
+      "reach_definition_identical": true
+    },
+    "R2_CN60": {
+      "solver_inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": false,
+        "run.par": true,
+        "stage.stage": true
+      },
+      "solver_inputs_differing": [
+        "net_rain.rain"
+      ],
+      "binary_identical": true,
+      "eval_script_identical": true,
+      "metrics_identical": true,
+      "run_par_identical": true,
+      "hoo_extractor_identical": true,
+      "hoo_operator_identical": true,
+      "reach_definition_identical": true
+    },
+    "R2_CN80": {
+      "solver_inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": false,
+        "run.par": true,
+        "stage.stage": true
+      },
+      "solver_inputs_differing": [
+        "net_rain.rain"
+      ],
+      "binary_identical": true,
+      "eval_script_identical": true,
+      "metrics_identical": true,
+      "run_par_identical": true,
+      "hoo_extractor_identical": true,
+      "hoo_operator_identical": true,
+      "reach_definition_identical": true
+    },
+    "R2_CN100": {
+      "solver_inputs_identical": {
+        "dem.asc": true,
+        "manning.asc": true,
+        "start.wd": true,
+        "model.bci": true,
+        "model.bdy": true,
+        "net_rain.rain": false,
+        "run.par": true,
+        "stage.stage": true
+      },
+      "solver_inputs_differing": [
+        "net_rain.rain"
+      ],
+      "binary_identical": true,
+      "eval_script_identical": true,
+      "metrics_identical": true,
+      "run_par_identical": true,
+      "hoo_extractor_identical": true,
+      "hoo_operator_identical": true,
+      "reach_definition_identical": true
+    }
+  },
+  "sar": "E2_SAR_NOT_AVAILABLE",
+  "not_verified": [
+    "独立水位/流量观测",
+    "E2 SAR 空间范围",
+    "CN65 新率定",
+    "损失模型替代方案"
+  ],
+  "formal_guard": {
+    "S11": "FAIL (E_mass 0.002465)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "historical_e2_modified": false,
+    "gates_unchanged": true
+  },
+  "no_destructive_actions": true,
+  "limitation": "R1/R2 均 240 h 单事件诊断，不代表新事件泛化；不得改正式门禁",
+  "tests": {
+    "command": [
+      "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/plan24_r2",
+      "-q"
+    ],
+    "returncode": 0,
+    "tail": [
+      "........................................................................ [ 38%]",
+      "........................................................................ [ 77%]",
+      "...........................................                              [100%]",
+      "187 passed in 13.74s"
+    ],
+    "created_utc": "2026-12-22T08:43:06+00:00",
+    "n_tests_total": 187,
+    "n_tests_added": 4,
+    "wp34_test_file": "tests/plan24_r2/test_wp34_rain_response.py",
+    "collect_only_tail": [
+      "187 tests collected in 0.40s"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/scripts/12_evaluate.py",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+    "--event",
+    "E2",
+    "--out",
+    "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval_official.json"
+  ],
+  "returncode": 0,
+  "stdout_sha256": "2f8a9bb770d93776885bc44f272793f4b9f7c5f62cce72214bec4ff8fcd2639e",
+  "stdout_file": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval_official.stdout.txt",
+  "eval_official_sha256": "0976476e6e6ff5d7da81a2f27e0f740a08a47aa76911b6aee9c3b010b948e664",
+  "equals_fast_eval": true,
+  "stderr_tail": "",
+  "created_utc": "2026-12-21T14:33:59+00:00"
+}

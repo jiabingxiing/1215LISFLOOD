@@ -1,0 +1,19 @@
+﻿field,value,source
+value,10500.0,observation_role_ledger.yaml
+unit,m3/s,observation_role_ledger.yaml
+valid_time_local,2024-09-12T14:00:00+08:00,observation_role_ledger.yaml
+valid_time_utc,2024-09-12T06:00:00Z,observation_role_ledger.yaml
+source_type,HYDROLOGICAL_BULLETIN_REPORTED,observation_role_ledger.yaml
+source_file,2d_hydro_project/configs/gauges/guigang_stations.yaml,guigang_stations.yaml
+source_sha256,0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222,observation_role_ledger.yaml
+measurement_method,UNKNOWN_PENDING_AUDIT,observation_role_ledger.yaml
+rating_curve_id,None,observation_role_ledger.yaml
+rating_curve_version,None,observation_role_ledger.yaml
+uncertainty,None,observation_role_ledger.yaml
+evidence_level,OBSERVED_REPORTED_UNDATED_PROVENANCE,observation_role_ledger.yaml
+roles,BOUNDARY_CONSTRAINT,observation_role_ledger.yaml
+independent_validation,False,observation_role_ledger.yaml
+same_time_Z_value_m,43.09,same station Z 43.09 at 14:00
+same_time_Z_role,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,observation_role_ledger.yaml
+rating_curve_dependency_registered,HYPOTHESIS_NOT_ESTABLISHED (E05/E06),WP16_QZ_DEPENDENCY.csv
+source_quote,贵港站 09-12T14 43.09m/10500m3/s（公开转引）,B0 meta.json evidence

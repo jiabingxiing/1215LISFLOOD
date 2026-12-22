@@ -1,0 +1,8 @@
+﻿layer_id,description,example_params,cross_region_pooling,status
+solver_global,数值离散、时间推进、干湿处理、共享面通量、质量记账；全域统一,"['fpfric_scheme', 'dt', 'CFL', 'wet_dry_threshold', 'mass_accounting']",global_fixed_no_calibration,FROZEN_BY_SOLVER_DESIGN
+channel_class,主槽糙率先验、河宽、断面、岸顶、河床；按河道类型/河段描述,"['n_channel', 'width', 'cross_section_shape', 'bankfull_depth', 'bed_slope']",partial_pooling_by_channel_class,PRIOR_ONLY
+floodplain_landcover,洪泛区土地覆盖、植被/建筑/粗糙地表参数,"['n_floodplain', 'landcover_fraction', 'vegetation_density']",partial_pooling_by_landcover_class,PRIOR_ONLY
+soil_geology_runoff,土壤、岩性、喀斯特、前期湿润状态和产流参数,"['cn_scs', 'k_nash', 'soil_depth', 'karst_flag', 'antecedent_wetness']",regional_type_prior,PRIOR_ONLY
+urban_drainage,雨水管网、暗渠、泵站、闸门、涵洞和排水结构,"['drainage_density', 'culvert_flag', 'pump_capacity']",regional_type_prior,DATA_MISSING_NO_CALIBRATION
+event_forcing,降雨、上游Q(t)、下游水位/潮位、初始状态、运行工况,"['rain_multiplier', 'upstream_q', 'downstream_stage', 'initial_depth']",not_a_static_parameter__never_compensated_by_n,FORCING
+observation_operator,站点映射、SAR mask、成像时间和垂向基准,"['station_probe', 'sar_mask', 'imaging_time', 'datum_offset']",not_a_parameter,FREEZE_REQUIRED

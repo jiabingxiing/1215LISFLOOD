@@ -1,0 +1,47 @@
+{
+  "wp": "WP36",
+  "status": "PASS_READONLY_AUDIT",
+  "created_utc": "2026-12-22T09:26:59+00:00",
+  "branch_status": {
+    "solver_identity_path_a": "BLOCKED_SOLVER_IDENTITY",
+    "b1_cpu_pair": "EXECUTED_DIAGNOSTIC_ONLY",
+    "q_provenance": "Q_PROVENANCE_INSUFFICIENT",
+    "b2": "BLOCKED_INSUFFICIENT_Q_PROVENANCE",
+    "anchor_time_conflict": "UNRESOLVED_PUBLIC_SOURCES_DISAGREE",
+    "injection_geometry": "SYNTHETIC_STRAIGHT_CHANNEL_NOT_ON_OSM_RIVER_CENTERLINE"
+  },
+  "inputs": {
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/guigang/2024-09-yagi/scen_yagi_q11500_100m_dt2p5_choff_realdem/dem.asc": "71fe4f81aad57d5750756b0a84688e36c66651afb238d8edd608a3c3a5ec9986",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/guigang/2024-09-yagi/scen_yagi_q11500_100m_dt2p5_choff_realdem/bci.bci": "a9ce18897da529ed7e6bf3a5ea654815b1dd852a14fc12487c702bb07f8a3447",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/guigang/2024-09-yagi/scen_yagi_q11500_100m_dt2p5_choff_realdem/meta.json": "ede13a4a205b163a9397bdde18c5453412429de4bd77651569fcfb958b38f707",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/guigang/2024-09-yagi/scen_yagi_q11500_100m_dt2p5_choff_realdem/run.par": "8e8b6200cf7686f4d59ab8e93e1651ce5a0f72481ac71e1948413410f75bae6a",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/configs/gauges/guigang_stations.yaml": "0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/configs/cases/guigang.yaml": "049c7a24e3c2fb8d489bf90d4277a2425c23c03b24fe480248a80d843b6c08b0",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/configs/gauges/five_provinces_portals.yaml": "5749b0bcd273f402f590d814f9e54daa92b5634c48da18da77ff5310839f0cd9",
+    "runs/plan24_r2/P24R2-WP26-B0_CPU_CONTROL/run_manifest.json": "afd2d79086cc0c15028625ed38a138e306affa3f1f5f63a7469d8b78e1a5a584",
+    "runs/plan24_r2/P24R2-WP26-B1_CPU/run_manifest.json": "fa4c7d1d22f1f13c1fbdff56232a776b024764d469ca9cbb24ad536be5d5d260"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP36_GUIGANG_Q_PROVENANCE_AND_BOUNDARY_TRANSFER.md",
+    "reports/plan24_r2/WP36_STATION_BOUNDARY_GEOMETRY.csv",
+    "reports/plan24_r2/WP36_Q_PROVENANCE_FIELDS.csv",
+    "reports/plan24_r2/WP36_B1_CPU_PAIR_DIAGNOSTIC.md",
+    "reports/plan24_r2/WP36_B1_CPU_PAIR_METRICS.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP36_GUIGANG_Q_PROVENANCE_AND_BOUNDARY_TRANSFER.md": "8ed49cb5fe8b0e567e85ab9fb82bd64bf2a6217f5e2b096ae5f420bbf890cf4f",
+    "reports/plan24_r2/WP36_STATION_BOUNDARY_GEOMETRY.csv": "e8bc0a57162b0b2192382c92d23554ca5b44fe712a2371172172cc282f10d681",
+    "reports/plan24_r2/WP36_Q_PROVENANCE_FIELDS.csv": "a82b80980445855f5c252bb90fe2783d9909afb1d78cc47ed8b3b5109a3bfb76",
+    "reports/plan24_r2/WP36_B1_CPU_PAIR_DIAGNOSTIC.md": "6509baec257af6169ac12daecacbf9fe7270341e58583bf264a9761dca5b3453",
+    "reports/plan24_r2/WP36_B1_CPU_PAIR_METRICS.csv": "26bdb180237ba72ffbe4e21014f03a589cb55b8f48b9047e127d8d48427e3a4d"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp36_guigang_q_provenance.py"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp36_guigang_q_provenance.py -q",
+    "result": "4 passed",
+    "exit_code": 0
+  },
+  "model_runs": "none (read-only; WP26 pair reused)"
+}

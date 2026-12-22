@@ -1,0 +1,48 @@
+{
+  "wp": "WP38",
+  "status": "PASS_DESIGN_ONLY",
+  "created_utc": "2026-12-22T10:10:33+00:00",
+  "branch_status": {
+    "beta_fitted": false,
+    "calibration": "NONE",
+    "leave_one_event_out": "NOT_IDENTIFIABLE_NOW",
+    "leave_one_basin_out": "DESIGN_ONLY",
+    "leave_one_class_out": "BLOCKED_MISSING_FEATURES",
+    "cross_province": "NOT_EVALUATED",
+    "karst_vs_bedrock": "UNRESOLVED_NO_GEOLOGY",
+    "urban_drainage": "UNKNOWN_NO_LAYER",
+    "tidal_reach": "UNKNOWN_NO_LAYER",
+    "field_section": "NOT_FIELD_SURVEYED",
+    "independent_validation": "NONE"
+  },
+  "inputs": {
+    "runs/plan24_r2/P24R2-C0-E2-BASE/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/guigang/2024-09-yagi/scen_yagi_q11500_100m_dt2p5_choff_realdem/dem.asc": "71fe4f81aad57d5750756b0a84688e36c66651afb238d8edd608a3c3a5ec9986",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/jiulong/2024-09-yagi/scen_free_100m_b1/dem.asc": "f63fd610b8688694eccb5ac13acc85a0629cdad10d7fd47b04e07f934fcd44c7",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/outputs/ningming/2026-08-zitan/scen_q2500_n100_100m/dem.asc": "8645dd298e687889adf453f53c9e0e177ddb7af55b9ae659b6c9f7967f41ea15",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E105.tif": "321baa319d64788b726b3bb808da9d987ff5e0c927dbf9bba0a5d4be15b36f92",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E108.tif": "bed57ab256b7943852154d10c7b2153fc96f5b8e6a203b6956e81a81e3a2bcfb",
+    "data_catalog/plan24_r2/channel_section_parameter_ranges.csv": "2096361c0811ce5f2a13907377b572170b1a0e128077401fead24069ad77c37a",
+    "config/experiments/plan24_r2/regional_parameter_ontology.yaml": "e544f86b6d5a3ebd50dca5c16604925900f5b7a79a249ebf08467d60ea64d31b"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP38_REGIONAL_PARAMETER_HIERARCHY.md",
+    "config/experiments/plan24_r2/regional_parameter_schema_v2.yaml",
+    "config/experiments/plan24_r2/WP38_TRANSFER_VALIDATION_PROTOCOL.yaml",
+    "reports/plan24_r2/WP38_REGION_CLASS_EVIDENCE.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP38_REGIONAL_PARAMETER_HIERARCHY.md": "44f6c485b0ca55f327c585d06504aeb83075a8cbedc5280a7ac4bb620e652006",
+    "config/experiments/plan24_r2/regional_parameter_schema_v2.yaml": "94f64e32d1b79e1a9229d3e51c2894bdce6756fb215ca6882c48acb857e09b7f",
+    "config/experiments/plan24_r2/WP38_TRANSFER_VALIDATION_PROTOCOL.yaml": "118e49c77f6bd2a1f5c8116b8718dd923884a54f688f588fcce901b755c32180",
+    "reports/plan24_r2/WP38_REGION_CLASS_EVIDENCE.csv": "33e12e32f6d550104df08dcaa6ccbe9f01e5dae91c6629d9dbbf6e93b4115d52"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp38_regional_hierarchy.py"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp38_regional_hierarchy.py -q",
+    "result": "4 passed",
+    "exit_code": 0
+  }
+}

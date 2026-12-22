@@ -1,0 +1,38 @@
+{
+  "wp": "WP26",
+  "created_utc": "2026-12-21T14:58:12+00:00",
+  "status": "PATH_A_BLOCKED_SOLVER_IDENTITY__PATH_B_EXECUTED_DIAGNOSTIC",
+  "diagnostic_only": true,
+  "outputs": {
+    "reports/plan24_r2/WP26_SOLVER_IDENTITY_AND_B0_B1_CPU_PAIRING.md": "a54315a284d243796fe6dfac0b1ab8498260130f208b80554bd825eb289a2b5a",
+    "reports/plan24_r2/WP26_SOLVER_IDENTITY_EVIDENCE.csv": "5bcd75c1be35005fa39de9495e3ae009332cc24b692123d25c96b8df0b33a360",
+    "reports/plan24_r2/WP26_B0_CPU_CONTROL_METRICS.csv": "fe961bedfccebe038fd373289bc29a121a8068ae59a23176045d8513d431e40e",
+    "reports/plan24_r2/WP26_B0_CPU_CONTROL_VS_B1_CPU.csv": "2abb824ff3e6ea1383684f2e24de2bdc6c5df45ad20afc245090574fdb098c14",
+    "reports/plan24_r2/WP26_B0_CPU_CONTROL_VS_HISTORICAL_B0.csv": "1c1473843c6c2c3ec2c4ff4cc8ec5a87dd329a7989cd2cceb362ad68356bbbc1",
+    "manifests/plan24_r2/wp26_staging_manifest.json": "d24d2857222efd5c7564512a9281b037a324135478b548f913c8d0c3c1ec038e",
+    "manifests/plan24_r2/wp26_solver_identity_status.json": "6a356beb6b75139ee5f84d0009d6f0d6c8ca5c148780165eb6d9f12ab97b563d",
+    "manifests/plan24_r2/wp26_historical_b0_verify_ref.json": "b5ffda068b21cd2077bdc287cf25530a164c2a9de196a943c0fd2ad117c00d30",
+    "scripts/plan24_r2/24r2_wp26_solver_identity.py": "9963ed560ebdf31041708b75851f8eb1f64c4b78dffcaaa215efde3f9041228d"
+  },
+  "solver_cpu": {
+    "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/gpu/bin/lisflood-fp-8.1-cpu-full-double-reference",
+    "sha256": "067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674"
+  },
+  "solver_b0_exe": {
+    "path": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/models/lisflood-fp-8.1/LISFLOOD-FP-trunk/lisflood.exe",
+    "sha256": "651306080e20529dc6a72c8113037a4333c943c7d6adad712457d41f4d321ee8"
+  },
+  "runs": {
+    "b0_cpu_control": "runs/plan24_r2/P24R2-WP26-B0_CPU_CONTROL",
+    "b1_cpu": "runs/plan24_r2/P24R2-WP26-B1_CPU",
+    "smoke": "runs/plan24_r2/P24R2-WP26-B0_CPU_CONTROL-SMOKE6H"
+  },
+  "formal_guard": {
+    "S11": "FAIL (unchanged)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false
+  }
+}

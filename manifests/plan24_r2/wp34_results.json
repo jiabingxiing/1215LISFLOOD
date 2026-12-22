@@ -1,0 +1,2344 @@
+{
+  "R0": {
+    "eval": {
+      "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-C0-E2-BASE",
+      "event": "E2",
+      "resolution_m": 50.0,
+      "t_end_h": 240.0,
+      "volume": {
+        "v0": 212525017.5,
+        "v_end": 695570000.0,
+        "dv": 483044982.5
+      },
+      "inflow": {
+        "boundary_m3": 1498090651.1,
+        "rain_m3": 496070338.5,
+        "total_m3": 1994160989.6
+      },
+      "outflow": {
+        "total_m3": 1506200454.3,
+        "by_edge": {
+          "north": 1506200454.3,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        },
+        "share_by_edge": {
+          "north": 1.0,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        }
+      },
+      "emass": 0.002465,
+      "emass_pass": false,
+      "non_design_outlet_share": 0.0,
+      "design_edges": [
+        "north"
+      ],
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.87,
+          "rmse_rise_m": 1.0103,
+          "peak_timing_h": 8.05,
+          "sim_peak_m": 14.802,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 152.05,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.451,
+          "obs_rise_m": 7.33,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": false
+          },
+          "name": "宁明县城",
+          "probe": {
+            "center_cell": [
+              707,
+              364
+            ],
+            "raw_cell": [
+              706,
+              363
+            ],
+            "snap_dist_m": 67.4
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 192,
+            "base": "t=48.0h",
+            "sim_base_m": 5.345,
+            "obs_base_m": 109.24,
+            "nse_rise": 0.8707,
+            "rmse_rise_m": 1.0075,
+            "peak_timing_h": 8.0,
+            "sim_peak_m": 14.79,
+            "obs_peak_m": 116.57,
+            "sim_peak_t_h": 152.0,
+            "obs_peak_t_h": 144.0,
+            "sim_rise_m": 9.445,
+            "obs_rise_m": 7.33
+          }
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8755,
+          "rmse_rise_m": 1.2348,
+          "peak_timing_h": 1.47,
+          "sim_peak_m": 12.384,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 138.47,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.149,
+          "obs_rise_m": 9.34,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": true
+          },
+          "name": "宁明",
+          "probe": {
+            "center_cell": [
+              746,
+              628
+            ],
+            "raw_cell": [
+              755,
+              628
+            ],
+            "snap_dist_m": 441.3
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 191,
+            "base": "t=48.0h",
+            "sim_base_m": 3.243,
+            "obs_base_m": 110.69,
+            "nse_rise": 0.8769,
+            "rmse_rise_m": 1.2282,
+            "peak_timing_h": 1.45,
+            "sim_peak_m": 11.426,
+            "obs_peak_m": 120.03,
+            "sim_peak_t_h": 138.45,
+            "obs_peak_t_h": 137.0,
+            "sim_rise_m": 8.181,
+            "obs_rise_m": 9.34
+          }
+        }
+      }
+    },
+    "scan_metrics": {
+      "wd_max": 37.518,
+      "wd_max_t_h": 160.5002951388889,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0,
+      "volume_grid_first": 212527419.99999997,
+      "volume_grid_last": 695799285.0,
+      "inundation": {
+        "h_gt_0.1": {
+          "n_cells": 148181,
+          "area_km2": 370.452,
+          "arrival_event_h_median": 51.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 137.5,
+          "n_wet_before_event": 21209,
+          "duration_h_median": 141.49,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.3": {
+          "n_cells": 131919,
+          "area_km2": 329.798,
+          "arrival_event_h_median": 57.5,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 150.0,
+          "n_wet_before_event": 20327,
+          "duration_h_median": 135.49,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.5": {
+          "n_cells": 117419,
+          "area_km2": 293.548,
+          "arrival_event_h_median": 60.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 157.5,
+          "n_wet_before_event": 18939,
+          "duration_h_median": 132.99,
+          "duration_h_max": 240.47
+        }
+      },
+      "max_extent": {
+        "h_gt_0.1": [
+          438.655,
+          175462.0
+        ],
+        "h_gt_0.3": [
+          388.545,
+          155418.0
+        ],
+        "h_gt_0.5": [
+          349.9325,
+          139973.0
+        ]
+      },
+      "snapshot_interval_h": 0.49994791666667027
+    },
+    "hoo": [
+      {
+        "station_id": "80703500",
+        "n_candidates": 11,
+        "nse_median": 0.6958,
+        "nse_min": -0.1878,
+        "nse_max": 0.7553,
+        "rmse_median": 1.4526,
+        "peak_timing_median_h": 6.5
+      },
+      {
+        "station_id": "80704000",
+        "n_candidates": 19,
+        "nse_median": 0.8823,
+        "nse_min": 0.8756,
+        "nse_max": 0.8936,
+        "rmse_median": 1.2007,
+        "peak_timing_median_h": 1.0
+      },
+      {
+        "station_id": "80704100",
+        "n_candidates": 10,
+        "nse_median": 0.8705499999999999,
+        "nse_min": 0.8635,
+        "nse_max": 0.8783,
+        "rmse_median": 1.0082,
+        "peak_timing_median_h": 8.0
+      }
+    ],
+    "hoo_classes": [
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-A",
+        "n": 2,
+        "nse_median": 0.27115,
+        "nse_min": -0.1878,
+        "nse_max": 0.7301,
+        "rmse_median": 2.31,
+        "rmse_min": 1.3734,
+        "rmse_max": 3.2466,
+        "peak_median_h": 49.75,
+        "peak_min_h": 6.5,
+        "peak_max_h": 93.0,
+        "bias_median_m": 0.7622
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.6938,
+        "nse_min": 0.6315,
+        "nse_max": 0.7231,
+        "rmse_median": 1.4573,
+        "rmse_min": 1.3859,
+        "rmse_max": 1.5987,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.4169
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.6965,
+        "nse_min": 0.6317,
+        "nse_max": 0.7553,
+        "rmse_median": 1.4509,
+        "rmse_min": 1.3027,
+        "rmse_max": 1.5984,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3719
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.6958,
+        "nse_min": 0.6315,
+        "nse_max": 0.7547,
+        "rmse_median": 1.4526,
+        "rmse_min": 1.3043,
+        "rmse_max": 1.5988,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3762
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8756,
+        "nse_min": 0.8756,
+        "nse_max": 0.8756,
+        "rmse_median": 1.2347,
+        "rmse_min": 1.2347,
+        "rmse_max": 1.2347,
+        "peak_median_h": 1.5,
+        "peak_min_h": 1.5,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.7782
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-B",
+        "n": 6,
+        "nse_median": 0.88765,
+        "nse_min": 0.8776,
+        "nse_max": 0.8936,
+        "rmse_median": 1.17285,
+        "rmse_min": 1.1416,
+        "rmse_max": 1.2248,
+        "peak_median_h": 0.75,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.71105
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-C",
+        "n": 6,
+        "nse_median": 0.8867,
+        "nse_min": 0.877,
+        "nse_max": 0.8933,
+        "rmse_median": 1.1779,
+        "rmse_min": 1.1435,
+        "rmse_max": 1.2276,
+        "peak_median_h": 0.75,
+        "peak_min_h": 0.0,
+        "peak_max_h": 2.0,
+        "bias_median_m": -0.714
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-D",
+        "n": 6,
+        "nse_median": 0.88695,
+        "nse_min": 0.877,
+        "nse_max": 0.8932,
+        "rmse_median": 1.17655,
+        "rmse_min": 1.1439,
+        "rmse_max": 1.2277,
+        "peak_median_h": 0.75,
+        "peak_min_h": 0.0,
+        "peak_max_h": 2.0,
+        "bias_median_m": -0.71355
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.87,
+        "nse_min": 0.87,
+        "nse_max": 0.87,
+        "rmse_median": 1.0105,
+        "rmse_min": 1.0105,
+        "rmse_max": 1.0105,
+        "peak_median_h": 8.0,
+        "peak_min_h": 8.0,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.6465
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.8703,
+        "nse_min": 0.8635,
+        "nse_max": 0.8781,
+        "rmse_median": 1.009,
+        "rmse_min": 0.9782,
+        "rmse_max": 1.0353,
+        "peak_median_h": 8.0,
+        "peak_min_h": 8.0,
+        "peak_max_h": 8.5,
+        "bias_median_m": 0.6456
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.8708,
+        "nse_min": 0.8638,
+        "nse_max": 0.8783,
+        "rmse_median": 1.0072,
+        "rmse_min": 0.9776,
+        "rmse_max": 1.0343,
+        "peak_median_h": 8.0,
+        "peak_min_h": 8.0,
+        "peak_max_h": 8.5,
+        "bias_median_m": 0.6433
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.8708,
+        "nse_min": 0.8638,
+        "nse_max": 0.8783,
+        "rmse_median": 1.0074,
+        "rmse_min": 0.9777,
+        "rmse_max": 1.0343,
+        "peak_median_h": 8.0,
+        "peak_min_h": 8.0,
+        "peak_max_h": 8.5,
+        "bias_median_m": 0.6435
+      }
+    ],
+    "reach": {
+      "S_at_event_Mm3": 8.63765,
+      "S_max_delta_Mm3": 30.7821925,
+      "t_S_max_event_h": 95.00011284722223,
+      "S_end_delta_Mm3": -0.2229875,
+      "rain_cum_Mm3": 496.00032583588336,
+      "side_out_cum_Mm3": 32.0188178013429,
+      "side_in_cum_Mm3": 30.651071227412455,
+      "side_net_cum_Mm3": 1.3677465739304473,
+      "E_side_peak_out_m3s": 298.79999999999995,
+      "E_side_peak_in_m3s": 744.5499999999997,
+      "transect_in_cum_Mm3": 607.4017423892844,
+      "transect_out_cum_Mm3": 601.844032027659,
+      "face_closure_max_abs_Mm3": 494.8271118873283,
+      "face_closure_end_Mm3": -494.8271118873283,
+      "transect_closure_max_abs_Mm3": 500.64165868083484,
+      "face_closure_max_abs_pct": 81.46619895110426,
+      "iso_max_components": 39555,
+      "iso_max_area_km2": 294.5375,
+      "iso_mean_components_event": 26604.810880829016,
+      "t_iso_max_event_h": 55.00025173611111,
+      "face_all_up_cum_Mm3": 79.55853730733436,
+      "face_all_up_peak": 1045.2499999999998,
+      "face_all_same_reach_abs_cum_Mm3": 256681.2376152668,
+      "face_all_same_reach_abs_peak": 704064.3,
+      "face_all_skip_down_cum_Mm3": 189172.251870909,
+      "face_all_skip_down_peak": 512741.4,
+      "face_all_cross_abs_cum_Mm3": 145.60203394936926,
+      "face_all_cross_abs_peak": 757.95,
+      "face_roi_up_cum_Mm3": 0.02740477343749996,
+      "face_roi_up_peak": 0.65,
+      "face_roi_same_reach_abs_cum_Mm3": 1099.006948586815,
+      "face_roi_same_reach_abs_peak": 5535.45,
+      "face_roi_skip_down_cum_Mm3": 832.9689348292083,
+      "face_roi_skip_down_peak": 3994.55,
+      "face_roi_cross_abs_cum_Mm3": 0.0,
+      "face_roi_cross_abs_peak": 0.0,
+      "face_all_up_share_pct": 0.030995073129023443,
+      "face_roi_up_share_pct": 0.0024935941918055255,
+      "qpeak_upstream_k0_m3s": 3099.258370058232,
+      "qpeak_downstream_m3s": 2586.589071638459,
+      "qpeak_lag_h": 9.999956597222223,
+      "max_abs_Qn_m3s": 3099.258370058232
+    },
+    "n_hoo_candidates": 40,
+    "hoo_operator": {
+      "extractor": "lfp/plan24_r2/hoo_extract.py",
+      "extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+      "operator_gpkg_sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "time_base": "t_h = hours since simulation start (2026-07-01 00:00 +08:00)",
+      "n_frames": 481,
+      "n_stage_rows": 19240,
+      "n_flux_rows": 5772,
+      "created_utc": "2026-12-20T02:30:53+00:00"
+    },
+    "reach_manifest": {
+      "definition_sha256": "51a46c03f688d08d585b6bb1b3b835ceb555a32a49a6ab2e21c58fa0ee8cc983",
+      "reach_py_sha256": "0ab3f3c61d214028fec02550e917086a9199956296e9ff17ad25aac50553a7a4",
+      "n_frames": 481,
+      "n_section_rows": 52429,
+      "created_utc": "2026-12-20T07:02:54+00:00"
+    }
+  },
+  "R1": {
+    "eval": {
+      "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+      "event": "E2",
+      "resolution_m": 50.0,
+      "t_end_h": 240.0,
+      "volume": {
+        "v0": 212525017.5,
+        "v_end": 375580000.0,
+        "dv": 163054982.5
+      },
+      "inflow": {
+        "boundary_m3": 1498090651.1,
+        "rain_m3": 141583696.0,
+        "total_m3": 1639674347.1
+      },
+      "outflow": {
+        "total_m3": 1473936916.8,
+        "by_edge": {
+          "north": 1473936916.8,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        },
+        "share_by_edge": {
+          "north": 1.0,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        }
+      },
+      "emass": 0.001636,
+      "emass_pass": false,
+      "non_design_outlet_share": 0.0,
+      "design_edges": [
+        "north"
+      ],
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.893,
+          "rmse_rise_m": 0.9168,
+          "peak_timing_h": 7.57,
+          "sim_peak_m": 14.562,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 151.57,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.21,
+          "obs_rise_m": 7.33,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": false
+          },
+          "name": "宁明县城",
+          "probe": {
+            "center_cell": [
+              707,
+              364
+            ],
+            "raw_cell": [
+              706,
+              363
+            ],
+            "snap_dist_m": 67.4
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 192,
+            "base": "t=48.0h",
+            "sim_base_m": 5.345,
+            "obs_base_m": 109.24,
+            "nse_rise": 0.8936,
+            "rmse_rise_m": 0.9141,
+            "peak_timing_h": 7.63,
+            "sim_peak_m": 14.55,
+            "obs_peak_m": 116.57,
+            "sim_peak_t_h": 151.63,
+            "obs_peak_t_h": 144.0,
+            "sim_rise_m": 9.204,
+            "obs_rise_m": 7.33
+          }
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8465,
+          "rmse_rise_m": 1.3711,
+          "peak_timing_h": 0.67,
+          "sim_peak_m": 12.252,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 137.67,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.019,
+          "obs_rise_m": 9.34,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": true
+          },
+          "name": "宁明",
+          "probe": {
+            "center_cell": [
+              746,
+              628
+            ],
+            "raw_cell": [
+              755,
+              628
+            ],
+            "snap_dist_m": 441.3
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 191,
+            "base": "t=48.0h",
+            "sim_base_m": 3.243,
+            "obs_base_m": 110.69,
+            "nse_rise": 0.8479,
+            "rmse_rise_m": 1.365,
+            "peak_timing_h": 0.63,
+            "sim_peak_m": 11.294,
+            "obs_peak_m": 120.03,
+            "sim_peak_t_h": 137.63,
+            "obs_peak_t_h": 137.0,
+            "sim_rise_m": 8.05,
+            "obs_rise_m": 9.34
+          }
+        }
+      }
+    },
+    "scan_metrics": {
+      "wd_max": 37.399,
+      "wd_max_t_h": 159.50039930555556,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0,
+      "volume_grid_first": 212527419.99999997,
+      "volume_grid_last": 375833242.5,
+      "inundation": {
+        "h_gt_0.1": {
+          "n_cells": 102426,
+          "area_km2": 256.065,
+          "arrival_event_h_median": 60.5,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 140.5,
+          "n_wet_before_event": 21042,
+          "duration_h_median": 132.49,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.3": {
+          "n_cells": 81452,
+          "area_km2": 203.63,
+          "arrival_event_h_median": 70.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 159.5,
+          "n_wet_before_event": 20176,
+          "duration_h_median": 122.49,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.5": {
+          "n_cells": 63494,
+          "area_km2": 158.735,
+          "arrival_event_h_median": 72.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 160.5,
+          "n_wet_before_event": 18793,
+          "duration_h_median": 120.99,
+          "duration_h_max": 240.47
+        }
+      },
+      "max_extent": {
+        "h_gt_0.1": [
+          304.92,
+          121968.0
+        ],
+        "h_gt_0.3": [
+          252.3175,
+          100927.0
+        ],
+        "h_gt_0.5": [
+          207.25,
+          82900.0
+        ]
+      },
+      "snapshot_interval_h": 0.49994791666667027
+    },
+    "hoo": [
+      {
+        "station_id": "80703500",
+        "n_candidates": 11,
+        "nse_median": 0.7049,
+        "nse_min": -3.3076,
+        "nse_max": 0.7625,
+        "rmse_median": 1.4294,
+        "peak_timing_median_h": 6.5
+      },
+      {
+        "station_id": "80704000",
+        "n_candidates": 19,
+        "nse_median": 0.8534,
+        "nse_min": 0.8466,
+        "nse_max": 0.8655,
+        "rmse_median": 1.3401,
+        "peak_timing_median_h": 0.5
+      },
+      {
+        "station_id": "80704100",
+        "n_candidates": 10,
+        "nse_median": 0.89345,
+        "nse_min": 0.8872,
+        "nse_max": 0.9002,
+        "rmse_median": 0.9146000000000001,
+        "peak_timing_median_h": 7.5
+      }
+    ],
+    "hoo_classes": [
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-A",
+        "n": 2,
+        "nse_median": -1.2846,
+        "nse_min": -3.3076,
+        "nse_max": 0.7384,
+        "rmse_median": 1.0289000000000001,
+        "rmse_min": 0.7057,
+        "rmse_max": 1.3521,
+        "peak_median_h": 62.5,
+        "peak_min_h": 6.5,
+        "peak_max_h": 118.5,
+        "bias_median_m": 0.6172500000000001
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.7036,
+        "nse_min": 0.6424,
+        "nse_max": 0.7369,
+        "rmse_median": 1.4338,
+        "rmse_min": 1.3509,
+        "rmse_max": 1.5749,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3585
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.7054,
+        "nse_min": 0.6428,
+        "nse_max": 0.7625,
+        "rmse_median": 1.4294,
+        "rmse_min": 1.2835,
+        "rmse_max": 1.574,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3537
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.7049,
+        "nse_min": 0.6426,
+        "nse_max": 0.7613,
+        "rmse_median": 1.4307,
+        "rmse_min": 1.2866,
+        "rmse_max": 1.5745,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3578
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8466,
+        "nse_min": 0.8466,
+        "nse_max": 0.8466,
+        "rmse_median": 1.371,
+        "rmse_min": 1.371,
+        "rmse_max": 1.371,
+        "peak_median_h": 0.5,
+        "peak_min_h": 0.5,
+        "peak_max_h": 0.5,
+        "bias_median_m": -0.921
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-B",
+        "n": 6,
+        "nse_median": 0.859,
+        "nse_min": 0.8485,
+        "nse_max": 0.8655,
+        "rmse_median": 1.3141,
+        "rmse_min": 1.2838,
+        "rmse_max": 1.3623,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.8602000000000001
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-C",
+        "n": 6,
+        "nse_median": 0.8586,
+        "nse_min": 0.848,
+        "nse_max": 0.8651,
+        "rmse_median": 1.3157999999999999,
+        "rmse_min": 1.2855,
+        "rmse_max": 1.3646,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.8605499999999999
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-D",
+        "n": 6,
+        "nse_median": 0.8587,
+        "nse_min": 0.848,
+        "nse_max": 0.8652,
+        "rmse_median": 1.3155999999999999,
+        "rmse_min": 1.2852,
+        "rmse_max": 1.3646,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.8604
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8929,
+        "nse_min": 0.8929,
+        "nse_max": 0.8929,
+        "rmse_median": 0.917,
+        "rmse_min": 0.917,
+        "rmse_max": 0.917,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 7.5,
+        "bias_median_m": 0.438
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.8933,
+        "nse_min": 0.8872,
+        "nse_max": 0.9,
+        "rmse_median": 0.9153,
+        "rmse_min": 0.886,
+        "rmse_max": 0.9411,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 7.5,
+        "bias_median_m": 0.4368
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.8936,
+        "nse_min": 0.8875,
+        "nse_max": 0.9002,
+        "rmse_median": 0.9139,
+        "rmse_min": 0.8853,
+        "rmse_max": 0.94,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.4351
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.8936,
+        "nse_min": 0.8875,
+        "nse_max": 0.9002,
+        "rmse_median": 0.9139,
+        "rmse_min": 0.8854,
+        "rmse_max": 0.9399,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.4352
+      }
+    ],
+    "reach": {
+      "S_at_event_Mm3": 8.6376475,
+      "S_max_delta_Mm3": 30.3047775,
+      "t_S_max_event_h": 94.50016493055554,
+      "S_end_delta_Mm3": -1.40276,
+      "rain_cum_Mm3": 141.5574024639441,
+      "side_out_cum_Mm3": 31.756172052905374,
+      "side_in_cum_Mm3": 29.90288954108432,
+      "side_net_cum_Mm3": 1.8532825118210492,
+      "E_side_peak_out_m3s": 299.3999999999998,
+      "E_side_peak_in_m3s": 750.0500000000001,
+      "transect_in_cum_Mm3": 588.3704164836378,
+      "transect_out_cum_Mm3": 577.5348463482273,
+      "face_closure_max_abs_Mm3": 141.0675828482013,
+      "face_closure_end_Mm3": -141.0675828482013,
+      "transect_closure_max_abs_Mm3": 152.1726958227774,
+      "face_closure_max_abs_pct": 23.97598160887892,
+      "iso_max_components": 38748,
+      "iso_max_area_km2": 195.7025,
+      "iso_mean_components_event": 26318.945595854922,
+      "t_iso_max_event_h": 145.00043402777777,
+      "face_all_up_cum_Mm3": 64.34884938038125,
+      "face_all_up_peak": 1063.75,
+      "face_all_same_reach_abs_cum_Mm3": 250127.37122251999,
+      "face_all_same_reach_abs_peak": 693523.8,
+      "face_all_skip_down_cum_Mm3": 184712.24584117354,
+      "face_all_skip_down_peak": 506070.6,
+      "face_all_cross_abs_cum_Mm3": 137.48318775679112,
+      "face_all_cross_abs_peak": 723.85,
+      "face_roi_up_cum_Mm3": 0.007199703125000001,
+      "face_roi_up_peak": 0.65,
+      "face_roi_same_reach_abs_cum_Mm3": 1053.3607483438477,
+      "face_roi_same_reach_abs_peak": 5426.25,
+      "face_roi_skip_down_cum_Mm3": 799.7218224198325,
+      "face_roi_skip_down_peak": 3941.65,
+      "face_roi_cross_abs_cum_Mm3": 0.0,
+      "face_roi_cross_abs_peak": 0.0,
+      "face_all_up_share_pct": 0.025726432523506114,
+      "face_roi_up_share_pct": 0.0006834983301133799,
+      "qpeak_upstream_k0_m3s": 3049.6816567361952,
+      "qpeak_downstream_m3s": 2518.3267543728193,
+      "qpeak_lag_h": 1.4998437499999966,
+      "max_abs_Qn_m3s": 3049.6816567361952
+    },
+    "n_hoo_candidates": 40,
+    "hoo_operator": {
+      "extractor": "lfp/plan24_r2/hoo_extract.py",
+      "extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+      "operator_gpkg_sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "time_base": "t_h = hours since simulation start (2026-07-01 00:00 +08:00)",
+      "n_frames": 481,
+      "n_stage_rows": 19240,
+      "n_flux_rows": 5772,
+      "created_utc": "2026-12-22T08:02:13+00:00"
+    },
+    "reach_manifest": {
+      "definition_sha256": "51a46c03f688d08d585b6bb1b3b835ceb555a32a49a6ab2e21c58fa0ee8cc983",
+      "reach_py_sha256": "0ab3f3c61d214028fec02550e917086a9199956296e9ff17ad25aac50553a7a4",
+      "n_frames": 481,
+      "n_section_rows": 52429,
+      "created_utc": "2026-12-22T08:14:50+00:00"
+    }
+  },
+  "R2_CN60": {
+    "eval": {
+      "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP34-E2-RAIN-CN60-SENS",
+      "event": "E2",
+      "resolution_m": 50.0,
+      "t_end_h": 240.0,
+      "volume": {
+        "v0": 212525017.5,
+        "v_end": 345170000.0,
+        "dv": 132644982.5
+      },
+      "inflow": {
+        "boundary_m3": 1498090651.1,
+        "rain_m3": 109189256.3,
+        "total_m3": 1607279907.4
+      },
+      "outflow": {
+        "total_m3": 1472174224.4,
+        "by_edge": {
+          "north": 1472174224.4,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        },
+        "share_by_edge": {
+          "north": 1.0,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        }
+      },
+      "emass": 0.001531,
+      "emass_pass": false,
+      "non_design_outlet_share": 0.0,
+      "design_edges": [
+        "north"
+      ],
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.8938,
+          "rmse_rise_m": 0.9133,
+          "peak_timing_h": 7.62,
+          "sim_peak_m": 14.55,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 151.62,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.198,
+          "obs_rise_m": 7.33,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": false
+          },
+          "name": "宁明县城",
+          "probe": {
+            "center_cell": [
+              707,
+              364
+            ],
+            "raw_cell": [
+              706,
+              363
+            ],
+            "snap_dist_m": 67.4
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 192,
+            "base": "t=48.0h",
+            "sim_base_m": 5.345,
+            "obs_base_m": 109.24,
+            "nse_rise": 0.8944,
+            "rmse_rise_m": 0.9106,
+            "peak_timing_h": 7.6,
+            "sim_peak_m": 14.538,
+            "obs_peak_m": 116.57,
+            "sim_peak_t_h": 151.6,
+            "obs_peak_t_h": 144.0,
+            "sim_rise_m": 9.192,
+            "obs_rise_m": 7.33
+          }
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.845,
+          "rmse_rise_m": 1.3778,
+          "peak_timing_h": 0.7,
+          "sim_peak_m": 12.247,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 137.7,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.013,
+          "obs_rise_m": 9.34,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": true
+          },
+          "name": "宁明",
+          "probe": {
+            "center_cell": [
+              746,
+              628
+            ],
+            "raw_cell": [
+              755,
+              628
+            ],
+            "snap_dist_m": 441.3
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 191,
+            "base": "t=48.0h",
+            "sim_base_m": 3.243,
+            "obs_base_m": 110.69,
+            "nse_rise": 0.8464,
+            "rmse_rise_m": 1.3717,
+            "peak_timing_h": 0.63,
+            "sim_peak_m": 11.288,
+            "obs_peak_m": 120.03,
+            "sim_peak_t_h": 137.63,
+            "obs_peak_t_h": 137.0,
+            "sim_rise_m": 8.044,
+            "obs_rise_m": 9.34
+          }
+        }
+      }
+    },
+    "scan_metrics": {
+      "wd_max": 37.393,
+      "wd_max_t_h": 159.50039930555556,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0,
+      "volume_grid_first": 212527419.99999997,
+      "volume_grid_last": 345428140.0,
+      "inundation": {
+        "h_gt_0.1": {
+          "n_cells": 96133,
+          "area_km2": 240.333,
+          "arrival_event_h_median": 67.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 154.5,
+          "n_wet_before_event": 21036,
+          "duration_h_median": 125.99,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.3": {
+          "n_cells": 72046,
+          "area_km2": 180.115,
+          "arrival_event_h_median": 73.5,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 160.5,
+          "n_wet_before_event": 20173,
+          "duration_h_median": 119.49,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.5": {
+          "n_cells": 54398,
+          "area_km2": 135.995,
+          "arrival_event_h_median": 75.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 161.5,
+          "n_wet_before_event": 18784,
+          "duration_h_median": 118.49,
+          "duration_h_max": 240.47
+        }
+      },
+      "max_extent": {
+        "h_gt_0.1": [
+          288.315,
+          115326.0
+        ],
+        "h_gt_0.3": [
+          228.37,
+          91348.0
+        ],
+        "h_gt_0.5": [
+          184.1575,
+          73663.0
+        ]
+      },
+      "snapshot_interval_h": 0.49994791666667027
+    },
+    "hoo": [
+      {
+        "station_id": "80703500",
+        "n_candidates": 11,
+        "nse_median": 0.7058,
+        "nse_min": 0.6432,
+        "nse_max": 0.763,
+        "rmse_median": 1.42845,
+        "peak_timing_median_h": 6.5
+      },
+      {
+        "station_id": "80704000",
+        "n_candidates": 19,
+        "nse_median": 0.8519,
+        "nse_min": 0.8451,
+        "nse_max": 0.8641,
+        "rmse_median": 1.3469,
+        "peak_timing_median_h": 0.5
+      },
+      {
+        "station_id": "80704100",
+        "n_candidates": 10,
+        "nse_median": 0.89425,
+        "nse_min": 0.888,
+        "nse_max": 0.9009,
+        "rmse_median": 0.9111,
+        "peak_timing_median_h": 7.5
+      }
+    ],
+    "hoo_classes": [
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.739,
+        "nse_min": 0.739,
+        "nse_max": 0.739,
+        "rmse_median": 1.3506,
+        "rmse_min": 1.3506,
+        "rmse_max": 1.3506,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.5,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.6174
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.7042,
+        "nse_min": 0.6432,
+        "nse_max": 0.7372,
+        "rmse_median": 1.4323,
+        "rmse_min": 1.35,
+        "rmse_max": 1.5732,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3573
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.7061,
+        "nse_min": 0.6436,
+        "nse_max": 0.763,
+        "rmse_median": 1.4278,
+        "rmse_min": 1.2821,
+        "rmse_max": 1.5723,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3526
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.7055,
+        "nse_min": 0.6434,
+        "nse_max": 0.7619,
+        "rmse_median": 1.4291,
+        "rmse_min": 1.2852,
+        "rmse_max": 1.5727,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3567
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8451,
+        "nse_min": 0.8451,
+        "nse_max": 0.8451,
+        "rmse_median": 1.3777,
+        "rmse_min": 1.3777,
+        "rmse_max": 1.3777,
+        "peak_median_h": 0.5,
+        "peak_min_h": 0.5,
+        "peak_max_h": 0.5,
+        "bias_median_m": -0.9274
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-B",
+        "n": 6,
+        "nse_median": 0.85755,
+        "nse_min": 0.847,
+        "nse_max": 0.8641,
+        "rmse_median": 1.32065,
+        "rmse_min": 1.2904,
+        "rmse_max": 1.3691,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.8666499999999999
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-C",
+        "n": 6,
+        "nse_median": 0.8571500000000001,
+        "nse_min": 0.8465,
+        "nse_max": 0.8637,
+        "rmse_median": 1.32245,
+        "rmse_min": 1.2922,
+        "rmse_max": 1.3714,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.867
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-D",
+        "n": 6,
+        "nse_median": 0.8572500000000001,
+        "nse_min": 0.8465,
+        "nse_max": 0.8638,
+        "rmse_median": 1.32225,
+        "rmse_min": 1.2919,
+        "rmse_max": 1.3714,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.86685
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8937,
+        "nse_min": 0.8937,
+        "nse_max": 0.8937,
+        "rmse_median": 0.9135,
+        "rmse_min": 0.9135,
+        "rmse_max": 0.9135,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 7.5,
+        "bias_median_m": 0.428
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.8941,
+        "nse_min": 0.888,
+        "nse_max": 0.9008,
+        "rmse_median": 0.9118,
+        "rmse_min": 0.8826,
+        "rmse_max": 0.9376,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.4268
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.8945,
+        "nse_min": 0.8883,
+        "nse_max": 0.9009,
+        "rmse_median": 0.9104,
+        "rmse_min": 0.8819,
+        "rmse_max": 0.9364,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.425
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.8944,
+        "nse_min": 0.8884,
+        "nse_max": 0.9009,
+        "rmse_median": 0.9104,
+        "rmse_min": 0.882,
+        "rmse_max": 0.9363,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.4251
+      }
+    ],
+    "reach": {
+      "S_at_event_Mm3": 8.6376475,
+      "S_max_delta_Mm3": 30.2789475,
+      "t_S_max_event_h": 94.50016493055554,
+      "S_end_delta_Mm3": -1.445532500000001,
+      "rain_cum_Mm3": 109.1666896423835,
+      "side_out_cum_Mm3": 31.748569630249115,
+      "side_in_cum_Mm3": 29.9372681348343,
+      "side_net_cum_Mm3": 1.8113014954148323,
+      "E_side_peak_out_m3s": 299.15000000000003,
+      "E_side_peak_in_m3s": 751.7000000000008,
+      "transect_in_cum_Mm3": 587.5029662309611,
+      "transect_out_cum_Mm3": 576.3613871635717,
+      "face_closure_max_abs_Mm3": 108.7587423438282,
+      "face_closure_end_Mm3": -108.7587423438282,
+      "transect_closure_max_abs_Mm3": 121.42070354547158,
+      "face_closure_max_abs_pct": 18.512032890923756,
+      "iso_max_components": 38899,
+      "iso_max_area_km2": 180.7825,
+      "iso_mean_components_event": 24800.518134715025,
+      "t_iso_max_event_h": 159.50043402777777,
+      "face_all_up_cum_Mm3": 64.15020687178743,
+      "face_all_up_peak": 1054.3500000000001,
+      "face_all_same_reach_abs_cum_Mm3": 249798.8022287693,
+      "face_all_same_reach_abs_peak": 692959.6000000001,
+      "face_all_skip_down_cum_Mm3": 184488.7486128875,
+      "face_all_skip_down_peak": 505707.3,
+      "face_all_cross_abs_cum_Mm3": 137.07355263413473,
+      "face_all_cross_abs_peak": 722.15,
+      "face_roi_up_cum_Mm3": 0.006389742187500003,
+      "face_roi_up_peak": 0.7000000000000001,
+      "face_roi_same_reach_abs_cum_Mm3": 1051.1050287329103,
+      "face_roi_same_reach_abs_peak": 5423.7,
+      "face_roi_skip_down_cum_Mm3": 798.0998388612396,
+      "face_roi_skip_down_peak": 3941.05,
+      "face_roi_cross_abs_cum_Mm3": 0.0,
+      "face_roi_cross_abs_peak": 0.0,
+      "face_all_up_share_pct": 0.025680750387681108,
+      "face_roi_up_share_pct": 0.0006079071085030133,
+      "qpeak_upstream_k0_m3s": 3046.6296738052374,
+      "qpeak_downstream_m3s": 2517.2591779114664,
+      "qpeak_lag_h": 1.9997916666666526,
+      "max_abs_Qn_m3s": 3046.6296738052374
+    },
+    "n_hoo_candidates": 40,
+    "hoo_operator": {
+      "extractor": "lfp/plan24_r2/hoo_extract.py",
+      "extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+      "operator_gpkg_sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "time_base": "t_h = hours since simulation start (2026-07-01 00:00 +08:00)",
+      "n_frames": 481,
+      "n_stage_rows": 19240,
+      "n_flux_rows": 5772,
+      "created_utc": "2026-12-22T08:26:33+00:00"
+    },
+    "reach_manifest": {
+      "definition_sha256": "51a46c03f688d08d585b6bb1b3b835ceb555a32a49a6ab2e21c58fa0ee8cc983",
+      "reach_py_sha256": "0ab3f3c61d214028fec02550e917086a9199956296e9ff17ad25aac50553a7a4",
+      "n_frames": 481,
+      "n_section_rows": 52429,
+      "created_utc": "2026-12-22T08:27:00+00:00"
+    }
+  },
+  "R2_CN80": {
+    "eval": {
+      "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP34-E2-RAIN-CN80-SENS",
+      "event": "E2",
+      "resolution_m": 50.0,
+      "t_end_h": 240.0,
+      "volume": {
+        "v0": 212525017.5,
+        "v_end": 483690000.0,
+        "dv": 271164982.5
+      },
+      "inflow": {
+        "boundary_m3": 1498090651.1,
+        "rain_m3": 258634700.2,
+        "total_m3": 1756725351.3
+      },
+      "outflow": {
+        "total_m3": 1482165335.5,
+        "by_edge": {
+          "north": 1482165335.5,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        },
+        "share_by_edge": {
+          "north": 1.0,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        }
+      },
+      "emass": 0.001933,
+      "emass_pass": false,
+      "non_design_outlet_share": 0.0,
+      "design_edges": [
+        "north"
+      ],
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.35,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.888,
+          "rmse_rise_m": 0.938,
+          "peak_timing_h": 7.7,
+          "sim_peak_m": 14.624,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 151.7,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.273,
+          "obs_rise_m": 7.33,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": false
+          },
+          "name": "宁明县城",
+          "probe": {
+            "center_cell": [
+              707,
+              364
+            ],
+            "raw_cell": [
+              706,
+              363
+            ],
+            "snap_dist_m": 67.4
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 192,
+            "base": "t=48.0h",
+            "sim_base_m": 5.345,
+            "obs_base_m": 109.24,
+            "nse_rise": 0.8886,
+            "rmse_rise_m": 0.9352,
+            "peak_timing_h": 7.7,
+            "sim_peak_m": 14.612,
+            "obs_peak_m": 116.57,
+            "sim_peak_t_h": 151.7,
+            "obs_peak_t_h": 144.0,
+            "sim_rise_m": 9.267,
+            "obs_rise_m": 7.33
+          }
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.233,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8542,
+          "rmse_rise_m": 1.3364,
+          "peak_timing_h": 1.02,
+          "sim_peak_m": 12.284,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 138.02,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.051,
+          "obs_rise_m": 9.34,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": true
+          },
+          "name": "宁明",
+          "probe": {
+            "center_cell": [
+              746,
+              628
+            ],
+            "raw_cell": [
+              755,
+              628
+            ],
+            "snap_dist_m": 441.3
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 191,
+            "base": "t=48.0h",
+            "sim_base_m": 3.243,
+            "obs_base_m": 110.69,
+            "nse_rise": 0.8556,
+            "rmse_rise_m": 1.3301,
+            "peak_timing_h": 0.93,
+            "sim_peak_m": 11.326,
+            "obs_peak_m": 120.03,
+            "sim_peak_t_h": 137.93,
+            "obs_peak_t_h": 137.0,
+            "sim_rise_m": 8.083,
+            "obs_rise_m": 9.34
+          }
+        }
+      }
+    },
+    "scan_metrics": {
+      "wd_max": 37.431,
+      "wd_max_t_h": 159.50039930555556,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0,
+      "volume_grid_first": 212527419.99999997,
+      "volume_grid_last": 483942265.0,
+      "inundation": {
+        "h_gt_0.1": {
+          "n_cells": 121431,
+          "area_km2": 303.577,
+          "arrival_event_h_median": 52.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 124.5,
+          "n_wet_before_event": 21085,
+          "duration_h_median": 140.99,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.3": {
+          "n_cells": 104129,
+          "area_km2": 260.322,
+          "arrival_event_h_median": 59.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 154.0,
+          "n_wet_before_event": 20205,
+          "duration_h_median": 133.49,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.5": {
+          "n_cells": 87772,
+          "area_km2": 219.43,
+          "arrival_event_h_median": 64.0,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 159.0,
+          "n_wet_before_event": 18844,
+          "duration_h_median": 128.99,
+          "duration_h_max": 240.47
+        }
+      },
+      "max_extent": {
+        "h_gt_0.1": [
+          357.0575,
+          142823.0
+        ],
+        "h_gt_0.3": [
+          311.3,
+          124520.0
+        ],
+        "h_gt_0.5": [
+          269.6975,
+          107879.0
+        ]
+      },
+      "snapshot_interval_h": 0.49994791666667027
+    },
+    "hoo": [
+      {
+        "station_id": "80703500",
+        "n_candidates": 11,
+        "nse_median": 0.7022,
+        "nse_min": -7.6413,
+        "nse_max": 0.7604,
+        "rmse_median": 1.4371,
+        "peak_timing_median_h": 6.5
+      },
+      {
+        "station_id": "80704000",
+        "n_candidates": 19,
+        "nse_median": 0.8613,
+        "nse_min": 0.8542,
+        "nse_max": 0.8728,
+        "rmse_median": 1.3037,
+        "peak_timing_median_h": 0.5
+      },
+      {
+        "station_id": "80704100",
+        "n_candidates": 10,
+        "nse_median": 0.88845,
+        "nse_min": 0.8821,
+        "nse_max": 0.8955,
+        "rmse_median": 0.9359,
+        "peak_timing_median_h": 7.75
+      }
+    ],
+    "hoo_classes": [
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-A",
+        "n": 2,
+        "nse_median": -3.45265,
+        "nse_min": -7.6413,
+        "nse_max": 0.736,
+        "rmse_median": 4.63355,
+        "rmse_min": 1.3582,
+        "rmse_max": 7.9089,
+        "peak_median_h": 63.25,
+        "peak_min_h": 6.5,
+        "peak_max_h": 120.0,
+        "bias_median_m": 4.0197
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.7003,
+        "nse_min": 0.6393,
+        "nse_max": 0.7282,
+        "rmse_median": 1.4417,
+        "rmse_min": 1.3729,
+        "rmse_max": 1.5816,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3813
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.7029,
+        "nse_min": 0.6397,
+        "nse_max": 0.7604,
+        "rmse_median": 1.4355,
+        "rmse_min": 1.2891,
+        "rmse_max": 1.5809,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3585
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.7022,
+        "nse_min": 0.6395,
+        "nse_max": 0.7593,
+        "rmse_median": 1.4371,
+        "rmse_min": 1.2922,
+        "rmse_max": 1.5813,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3627
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8542,
+        "nse_min": 0.8542,
+        "nse_max": 0.8542,
+        "rmse_median": 1.3363,
+        "rmse_min": 1.3363,
+        "rmse_max": 1.3363,
+        "peak_median_h": 1.0,
+        "peak_min_h": 1.0,
+        "peak_max_h": 1.0,
+        "bias_median_m": -0.8858
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-B",
+        "n": 6,
+        "nse_median": 0.8667499999999999,
+        "nse_min": 0.8562,
+        "nse_max": 0.8728,
+        "rmse_median": 1.2774,
+        "rmse_min": 1.2485,
+        "rmse_max": 1.3271,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.8221499999999999
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-C",
+        "n": 6,
+        "nse_median": 0.86595,
+        "nse_min": 0.8557,
+        "nse_max": 0.8725,
+        "rmse_median": 1.28125,
+        "rmse_min": 1.25,
+        "rmse_max": 1.3298,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.82445
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-D",
+        "n": 6,
+        "nse_median": 0.86605,
+        "nse_min": 0.8557,
+        "nse_max": 0.8724,
+        "rmse_median": 1.2808,
+        "rmse_min": 1.2502,
+        "rmse_max": 1.3298,
+        "peak_median_h": 0.25,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.82405
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8879,
+        "nse_min": 0.8879,
+        "nse_max": 0.8879,
+        "rmse_median": 0.9382,
+        "rmse_min": 0.9382,
+        "rmse_max": 0.9382,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 7.5,
+        "bias_median_m": 0.488
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.8883,
+        "nse_min": 0.8821,
+        "nse_max": 0.8953,
+        "rmse_median": 0.9367,
+        "rmse_min": 0.9067,
+        "rmse_max": 0.9624,
+        "peak_median_h": 7.5,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.4873
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.8887,
+        "nse_min": 0.8823,
+        "nse_max": 0.8955,
+        "rmse_median": 0.935,
+        "rmse_min": 0.906,
+        "rmse_max": 0.9615,
+        "peak_median_h": 8.0,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.485
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.8886,
+        "nse_min": 0.8823,
+        "nse_max": 0.8954,
+        "rmse_median": 0.9351,
+        "rmse_min": 0.9061,
+        "rmse_max": 0.9615,
+        "peak_median_h": 8.0,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.4852
+      }
+    ],
+    "reach": {
+      "S_at_event_Mm3": 8.637655,
+      "S_max_delta_Mm3": 30.438355,
+      "t_S_max_event_h": 94.50016493055554,
+      "S_end_delta_Mm3": -1.137144999999999,
+      "rain_cum_Mm3": 258.5990817242719,
+      "side_out_cum_Mm3": 31.704824554077323,
+      "side_in_cum_Mm3": 29.86077241725623,
+      "side_net_cum_Mm3": 1.8440521368210987,
+      "E_side_peak_out_m3s": 300.1499999999998,
+      "E_side_peak_in_m3s": 738.7499999999998,
+      "transect_in_cum_Mm3": 592.9579118227483,
+      "transect_out_cum_Mm3": 583.4505222512943,
+      "face_closure_max_abs_Mm3": 257.84949412923254,
+      "face_closure_end_Mm3": -257.84949412923254,
+      "transect_closure_max_abs_Mm3": 267.63290005016177,
+      "face_closure_max_abs_pct": 43.48529448516929,
+      "iso_max_components": 39461,
+      "iso_max_area_km2": 239.0375,
+      "iso_mean_components_event": 27684.13212435233,
+      "t_iso_max_event_h": 60.000234375000005,
+      "face_all_up_cum_Mm3": 65.88040749444363,
+      "face_all_up_peak": 1044.15,
+      "face_all_same_reach_abs_cum_Mm3": 251729.15443616163,
+      "face_all_same_reach_abs_peak": 696302.0,
+      "face_all_skip_down_cum_Mm3": 185800.18371046364,
+      "face_all_skip_down_peak": 507848.35,
+      "face_all_cross_abs_cum_Mm3": 139.52964973882223,
+      "face_all_cross_abs_peak": 733.3000000000001,
+      "face_roi_up_cum_Mm3": 0.009809839062499999,
+      "face_roi_up_peak": 0.75,
+      "face_roi_same_reach_abs_cum_Mm3": 1064.5971943313484,
+      "face_roi_same_reach_abs_peak": 5437.3,
+      "face_roi_skip_down_cum_Mm3": 807.8162821889732,
+      "face_roi_skip_down_peak": 3948.0,
+      "face_roi_cross_abs_cum_Mm3": 0.0,
+      "face_roi_cross_abs_peak": 0.0,
+      "face_all_up_share_pct": 0.02617114717681653,
+      "face_roi_up_share_pct": 0.0009214601649087904,
+      "qpeak_upstream_k0_m3s": 3063.196317689944,
+      "qpeak_downstream_m3s": 2535.002633653079,
+      "qpeak_lag_h": 10.999852430555535,
+      "max_abs_Qn_m3s": 3063.196317689944
+    },
+    "n_hoo_candidates": 40,
+    "hoo_operator": {
+      "extractor": "lfp/plan24_r2/hoo_extract.py",
+      "extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+      "operator_gpkg_sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "time_base": "t_h = hours since simulation start (2026-07-01 00:00 +08:00)",
+      "n_frames": 481,
+      "n_stage_rows": 19240,
+      "n_flux_rows": 5772,
+      "created_utc": "2026-12-22T08:31:49+00:00"
+    },
+    "reach_manifest": {
+      "definition_sha256": "51a46c03f688d08d585b6bb1b3b835ceb555a32a49a6ab2e21c58fa0ee8cc983",
+      "reach_py_sha256": "0ab3f3c61d214028fec02550e917086a9199956296e9ff17ad25aac50553a7a4",
+      "n_frames": 481,
+      "n_section_rows": 52429,
+      "created_utc": "2026-12-22T08:32:16+00:00"
+    }
+  },
+  "R2_CN100": {
+    "eval": {
+      "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP34-E2-RAIN-CN100-SENS",
+      "event": "E2",
+      "resolution_m": 50.0,
+      "t_end_h": 240.0,
+      "volume": {
+        "v0": 212525017.5,
+        "v_end": 666650000.0,
+        "dv": 454124982.5
+      },
+      "inflow": {
+        "boundary_m3": 1498090651.1,
+        "rain_m3": 466831932.2,
+        "total_m3": 1964922583.3
+      },
+      "outflow": {
+        "total_m3": 1505977200.3,
+        "by_edge": {
+          "north": 1505977200.3,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        },
+        "share_by_edge": {
+          "north": 1.0,
+          "south": -0.0,
+          "west": -0.0,
+          "east": -0.0
+        }
+      },
+      "emass": 0.002453,
+      "emass_pass": false,
+      "non_design_outlet_share": 0.0,
+      "design_edges": [
+        "north"
+      ],
+      "stations": {
+        "80704100": {
+          "status": "evaluated",
+          "n_matched": 192,
+          "base": "t=48.0h",
+          "sim_base_m": 5.373,
+          "obs_base_m": 109.24,
+          "nse_rise": 0.8684,
+          "rmse_rise_m": 1.0165,
+          "peak_timing_h": 7.98,
+          "sim_peak_m": 14.823,
+          "obs_peak_m": 116.57,
+          "sim_peak_t_h": 151.98,
+          "obs_peak_t_h": 144.0,
+          "sim_rise_m": 9.45,
+          "obs_rise_m": 7.33,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": false
+          },
+          "name": "宁明县城",
+          "probe": {
+            "center_cell": [
+              707,
+              364
+            ],
+            "raw_cell": [
+              706,
+              363
+            ],
+            "snap_dist_m": 67.4
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 192,
+            "base": "t=48.0h",
+            "sim_base_m": 5.367,
+            "obs_base_m": 109.24,
+            "nse_rise": 0.8691,
+            "rmse_rise_m": 1.0137,
+            "peak_timing_h": 8.0,
+            "sim_peak_m": 14.811,
+            "obs_peak_m": 116.57,
+            "sim_peak_t_h": 152.0,
+            "obs_peak_t_h": 144.0,
+            "sim_rise_m": 9.443,
+            "obs_rise_m": 7.33
+          }
+        },
+        "80704000": {
+          "status": "evaluated",
+          "n_matched": 191,
+          "base": "t=48.0h",
+          "sim_base_m": 4.244,
+          "obs_base_m": 110.69,
+          "nse_rise": 0.8703,
+          "rmse_rise_m": 1.2607,
+          "peak_timing_h": 1.43,
+          "sim_peak_m": 12.384,
+          "obs_peak_m": 120.03,
+          "sim_peak_t_h": 138.43,
+          "obs_peak_t_h": 137.0,
+          "sim_rise_m": 8.138,
+          "obs_rise_m": 9.34,
+          "gate": {
+            "nse_rise": true,
+            "rmse_rise_m": false,
+            "peak_timing_h": true
+          },
+          "name": "宁明",
+          "probe": {
+            "center_cell": [
+              746,
+              628
+            ],
+            "raw_cell": [
+              755,
+              628
+            ],
+            "snap_dist_m": 441.3
+          },
+          "center_only": {
+            "status": "evaluated",
+            "n_matched": 191,
+            "base": "t=48.0h",
+            "sim_base_m": 3.254,
+            "obs_base_m": 110.69,
+            "nse_rise": 0.8716,
+            "rmse_rise_m": 1.2543,
+            "peak_timing_h": 1.47,
+            "sim_peak_m": 11.425,
+            "obs_peak_m": 120.03,
+            "sim_peak_t_h": 138.47,
+            "obs_peak_t_h": 137.0,
+            "sim_rise_m": 8.17,
+            "obs_rise_m": 9.34
+          }
+        }
+      }
+    },
+    "scan_metrics": {
+      "wd_max": 37.525,
+      "wd_max_t_h": 160.00034722222222,
+      "n_wd_nan": 0,
+      "n_wd_negative": 0,
+      "volume_grid_first": 212527419.99999997,
+      "volume_grid_last": 666887005.0000001,
+      "inundation": {
+        "h_gt_0.1": {
+          "n_cells": 145099,
+          "area_km2": 362.748,
+          "arrival_event_h_median": -26.5,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 86.5,
+          "n_wet_before_event": 75291,
+          "duration_h_median": 219.48,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.3": {
+          "n_cells": 128909,
+          "area_km2": 322.272,
+          "arrival_event_h_median": 42.5,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 90.0,
+          "n_wet_before_event": 45024,
+          "duration_h_median": 150.48,
+          "duration_h_max": 240.47
+        },
+        "h_gt_0.5": {
+          "n_cells": 114327,
+          "area_km2": 285.817,
+          "arrival_event_h_median": 49.5,
+          "arrival_event_h_p10": -48.0,
+          "arrival_event_h_p90": 112.5,
+          "n_wet_before_event": 31576,
+          "duration_h_median": 142.99,
+          "duration_h_max": 240.47
+        }
+      },
+      "max_extent": {
+        "h_gt_0.1": [
+          425.2775,
+          170111.0
+        ],
+        "h_gt_0.3": [
+          378.62,
+          151448.0
+        ],
+        "h_gt_0.5": [
+          340.5875,
+          136235.0
+        ]
+      },
+      "snapshot_interval_h": 0.49994791666667027
+    },
+    "hoo": [
+      {
+        "station_id": "80703500",
+        "n_candidates": 11,
+        "nse_median": 0.6937,
+        "nse_min": -0.2054,
+        "nse_max": 0.7536,
+        "rmse_median": 1.4577,
+        "peak_timing_median_h": 6.5
+      },
+      {
+        "station_id": "80704000",
+        "n_candidates": 19,
+        "nse_median": 0.877,
+        "nse_min": 0.8702,
+        "nse_max": 0.8876,
+        "rmse_median": 1.2278,
+        "peak_timing_median_h": 1.0
+      },
+      {
+        "station_id": "80704100",
+        "n_candidates": 10,
+        "nse_median": 0.86895,
+        "nse_min": 0.8618,
+        "nse_max": 0.8769,
+        "rmse_median": 1.01435,
+        "peak_timing_median_h": 8.0
+      }
+    ],
+    "hoo_classes": [
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-A",
+        "n": 2,
+        "nse_median": 0.27149999999999996,
+        "nse_min": -0.2054,
+        "nse_max": 0.7484,
+        "rmse_median": 2.2556000000000003,
+        "rmse_min": 1.3209,
+        "rmse_max": 3.1903,
+        "peak_median_h": 50.0,
+        "peak_min_h": 6.5,
+        "peak_max_h": 93.5,
+        "bias_median_m": -0.31500000000000006
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.6917,
+        "nse_min": 0.6289,
+        "nse_max": 0.7211,
+        "rmse_median": 1.4623,
+        "rmse_min": 1.3908,
+        "rmse_max": 1.6043,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.4123
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.6944,
+        "nse_min": 0.6291,
+        "nse_max": 0.7536,
+        "rmse_median": 1.456,
+        "rmse_min": 1.3074,
+        "rmse_max": 1.6039,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.373
+      },
+      {
+        "station_id": "80703500",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.6937,
+        "nse_min": 0.6289,
+        "nse_max": 0.7527,
+        "rmse_median": 1.4577,
+        "rmse_min": 1.3096,
+        "rmse_max": 1.6043,
+        "peak_median_h": 6.5,
+        "peak_min_h": 6.0,
+        "peak_max_h": 6.5,
+        "bias_median_m": 0.3773
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8702,
+        "nse_min": 0.8702,
+        "nse_max": 0.8702,
+        "rmse_median": 1.2608,
+        "rmse_min": 1.2608,
+        "rmse_max": 1.2608,
+        "peak_median_h": 1.5,
+        "peak_min_h": 1.5,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.8128
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-B",
+        "n": 6,
+        "nse_median": 0.88185,
+        "nse_min": 0.8722,
+        "nse_max": 0.8876,
+        "rmse_median": 1.20285,
+        "rmse_min": 1.1733,
+        "rmse_max": 1.2511,
+        "peak_median_h": 0.75,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.74675
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-C",
+        "n": 6,
+        "nse_median": 0.8809,
+        "nse_min": 0.8717,
+        "nse_max": 0.8873,
+        "rmse_median": 1.20785,
+        "rmse_min": 1.175,
+        "rmse_max": 1.2539,
+        "peak_median_h": 0.75,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.74995
+      },
+      {
+        "station_id": "80704000",
+        "hoo_class": "HOO-D",
+        "n": 6,
+        "nse_median": 0.8811,
+        "nse_min": 0.8716,
+        "nse_max": 0.8872,
+        "rmse_median": 1.2066,
+        "rmse_min": 1.1756,
+        "rmse_max": 1.254,
+        "peak_median_h": 0.75,
+        "peak_min_h": 0.0,
+        "peak_max_h": 1.5,
+        "bias_median_m": -0.74975
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-A",
+        "n": 1,
+        "nse_median": 0.8684,
+        "nse_min": 0.8684,
+        "nse_max": 0.8684,
+        "rmse_median": 1.0167,
+        "rmse_min": 1.0167,
+        "rmse_max": 1.0167,
+        "peak_median_h": 8.0,
+        "peak_min_h": 8.0,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.6021
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-B",
+        "n": 3,
+        "nse_median": 0.8687,
+        "nse_min": 0.8618,
+        "nse_max": 0.8767,
+        "rmse_median": 1.0152,
+        "rmse_min": 0.984,
+        "rmse_max": 1.0416,
+        "peak_median_h": 8.0,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.6013
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-C",
+        "n": 3,
+        "nse_median": 0.8692,
+        "nse_min": 0.862,
+        "nse_max": 0.8769,
+        "rmse_median": 1.0134,
+        "rmse_min": 0.9833,
+        "rmse_max": 1.0408,
+        "peak_median_h": 8.0,
+        "peak_min_h": 7.5,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.5989
+      },
+      {
+        "station_id": "80704100",
+        "hoo_class": "HOO-D",
+        "n": 3,
+        "nse_median": 0.8692,
+        "nse_min": 0.8621,
+        "nse_max": 0.8768,
+        "rmse_median": 1.0135,
+        "rmse_min": 0.9835,
+        "rmse_max": 1.0407,
+        "peak_median_h": 8.0,
+        "peak_min_h": 8.0,
+        "peak_max_h": 8.0,
+        "bias_median_m": 0.5992
+      }
+    ],
+    "reach": {
+      "S_at_event_Mm3": 8.6881,
+      "S_max_delta_Mm3": 30.7598875,
+      "t_S_max_event_h": 95.50006076388888,
+      "S_end_delta_Mm3": -0.779875,
+      "rain_cum_Mm3": 466.16063146774445,
+      "side_out_cum_Mm3": 31.965503160852116,
+      "side_in_cum_Mm3": 30.037112364937013,
+      "side_net_cum_Mm3": 1.9283907959151028,
+      "E_side_peak_out_m3s": 300.8499999999998,
+      "E_side_peak_in_m3s": 718.4999999999999,
+      "transect_in_cum_Mm3": 606.1119327735704,
+      "transect_out_cum_Mm3": 600.3622096932546,
+      "face_closure_max_abs_Mm3": 464.9234012736965,
+      "face_closure_end_Mm3": -464.9234012736965,
+      "transect_closure_max_abs_Mm3": 471.00112162974636,
+      "face_closure_max_abs_pct": 76.70586506129409,
+      "iso_max_components": 39406,
+      "iso_max_area_km2": 290.8575,
+      "iso_mean_components_event": 35112.63989637305,
+      "t_iso_max_event_h": 38.00000868055555,
+      "face_all_up_cum_Mm3": 74.15154088124565,
+      "face_all_up_peak": 1028.8999999999999,
+      "face_all_same_reach_abs_cum_Mm3": 256534.4097444857,
+      "face_all_same_reach_abs_peak": 704832.75,
+      "face_all_skip_down_cum_Mm3": 189044.7191511503,
+      "face_all_skip_down_peak": 513102.69999999995,
+      "face_all_cross_abs_cum_Mm3": 145.6487920759196,
+      "face_all_cross_abs_peak": 760.7,
+      "face_roi_up_cum_Mm3": 0.02704485624999995,
+      "face_roi_up_peak": 0.35000000000000003,
+      "face_roi_same_reach_abs_cum_Mm3": 1097.3495428477095,
+      "face_roi_same_reach_abs_peak": 5540.299999999999,
+      "face_roi_skip_down_cum_Mm3": 831.2304333673546,
+      "face_roi_skip_down_peak": 3996.95,
+      "face_roi_cross_abs_cum_Mm3": 0.0,
+      "face_roi_cross_abs_peak": 0.0,
+      "face_all_up_share_pct": 0.02890510514948164,
+      "face_roi_up_share_pct": 0.0024645616728300075,
+      "qpeak_upstream_k0_m3s": 3095.8433619765624,
+      "qpeak_downstream_m3s": 2591.2528704061842,
+      "qpeak_lag_h": 9.999956597222223,
+      "max_abs_Qn_m3s": 3095.8433619765624
+    },
+    "n_hoo_candidates": 40,
+    "hoo_operator": {
+      "extractor": "lfp/plan24_r2/hoo_extract.py",
+      "extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+      "operator_gpkg_sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+      "time_base": "t_h = hours since simulation start (2026-07-01 00:00 +08:00)",
+      "n_frames": 481,
+      "n_stage_rows": 19240,
+      "n_flux_rows": 5772,
+      "created_utc": "2026-12-22T08:37:00+00:00"
+    },
+    "reach_manifest": {
+      "definition_sha256": "51a46c03f688d08d585b6bb1b3b835ceb555a32a49a6ab2e21c58fa0ee8cc983",
+      "reach_py_sha256": "0ab3f3c61d214028fec02550e917086a9199956296e9ff17ad25aac50553a7a4",
+      "n_frames": 481,
+      "n_section_rows": 52429,
+      "created_utc": "2026-12-22T08:37:28+00:00"
+    }
+  },
+  "gross": {
+    "old_total_mm": 233.90313348840823,
+    "new_total_mm": 116.95156674420411,
+    "ratio": 0.5,
+    "old_cell_mm": 233.9,
+    "new_note": "WP33 复核：半小时 mm/hr 取平均（×0.5 h）"
+  }
+}

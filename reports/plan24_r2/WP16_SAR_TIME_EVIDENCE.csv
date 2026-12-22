@@ -1,0 +1,12 @@
+﻿evidence_id,value
+scene_utc,2024-09-12T10:42:22
+scene_local,2024-09-12T18:42:22+08:00
+official_peak_local,2024-09-14T05:00:00+08:00
+official_peak_utc,2024-09-13T21:00:00Z
+record_1400_local,2024-09-12T14:00:00+08:00
+record_1400_utc,2024-09-12T06:00:00Z
+delta_peak_minus_scene_s,123458
+delta_peak_minus_scene_str,"1 day, 10:17:38"
+delta_record_minus_scene_s,-16942
+naive_mixed_clock_delta_s,11858
+naive_mixed_clock_delta_str,3:17:38

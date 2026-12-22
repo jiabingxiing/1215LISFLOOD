@@ -1,0 +1,49 @@
+protocol: STRICT_FAMILY_LEVEL__NO_ROTATION_OR_SHIFT_LEAKAGE
+created_utc: '2026-12-22T11:20:38+00:00'
+basis: WP40 步骤 3；修正 WP14 中 ANGLE_A00(validation) 与 ANGLE_A45(holdout) 同族跨 split 的泄漏
+families:
+  UNIFORM:
+  - UNI_LOW
+  - UNI_HIGH
+  PARALLEL_STRIPE:
+  - PAR
+  - OFFSET
+  SERIES_STRIPE:
+  - SER
+  OBLIQUE_STRIPE:
+  - ANGLE_A00
+  - ANGLE_A15
+  - ANGLE_A30
+  - ANGLE_A45
+  - ANGLE_A60
+  - ANGLE_A75
+  - ANGLE_A90
+  CHECKERBOARD:
+  - MOSAIC
+  FLOW_ROTATION:
+  - ROT90
+  WET_DRY_FRONT:
+  - PARTIAL_WET_Qlow
+  - PARTIAL_WET_Qmid
+  - PARTIAL_WET_Qhigh
+  SLOPE_VARIANT:
+  - SLOPE_S001
+  - SLOPE_S005
+  MIXED_ORIENTATION: []
+split:
+  train:
+  - UNIFORM
+  - PARALLEL_STRIPE
+  - SLOPE_VARIANT
+  - FLOW_ROTATION
+  validation:
+  - OBLIQUE_STRIPE
+  - WET_DRY_FRONT
+  holdout:
+  - SERIES_STRIPE
+  - CHECKERBOARD
+not_available:
+  MIXED_ORIENTATION: WP06/WP14 无对应场景；本轮不新造，标 NOT_AVAILABLE
+leakage_check: train/validation/holdout 的 family 集合互不相交；同族全部场景只出现在一个 split
+criteria: P1–P4 保持 WP06/WP14 原文，不修改；t50 原始与插值两列同时在 WP40_FULL_N_GRID_CONVERGENCE.csv
+note: 该 split 只用于解释 WP14 既有数据和 WP40 扫描；本轮没有为任何模型拟合参数，也没有改 holdout

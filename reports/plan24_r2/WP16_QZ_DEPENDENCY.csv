@@ -1,0 +1,20 @@
+﻿edge_id,from_node,to_node,relation,experiment,note
+E01,obs:guigang_80701600_q_20240912_1400,boundary:yujiang.bdy QVAR point source,boundary_hydrograph_or_anchor,B1/B2,"Q anchors upstream boundary; B0 baseline is Q scenario, not measurement"
+E02,boundary:yujiang.bdy QVAR point source,run:guigang_2024-09-yagi B1 run,LISFLOOD run,B1,boundary Q -> solver
+E03,run:guigang_2024-09-yagi B1 run,sim:guigang_80701600_z(sim),simulated water level,B1,internal hydrodynamic propagation (not boundary-specified)
+E04,obs:guigang_80701600_z_20240912_1400,diag:conditional_hydrodynamic_diagnostic,conditional hydrodynamic diagnostic,B1,same-station Z; never independent validation
+E05,obs:guigang_80701600_z_20240912_1400,rating_curve:HYPOTHESIS_NOT_ESTABLISHED,hypothesised rating curve path,ALL,no rating curve record found; if Q derived from Z then Q-Z statistical dependence must be registered
+E06,rating_curve:HYPOTHESIS_NOT_ESTABLISHED,obs:guigang_80701600_q_20240912_1400,rating-curve-derived reported Q,ALL,UNESTABLISHED: no source document or curve version in repo
+E07,obs:guigang_80700200_q_20240912_1930,drive_anchor:upstream reference only,driving anchor (not model boundary),B0/B1,in_model_domain=false; excludes from validation
+E08,sar:s1_guigang_20240912_water,mask:valid_footprint(intersection),water mask ∩ valid footprint ∩ model AOI,WP18,only inside valid footprint; -17 dB main threshold
+E09,mask:valid_footprint(intersection),metric:spatial_metrics,CSI/POD/FAR/Precision/F1/area bias,WP18,no TN for outside footprint/nodata/shadow
+E10,sar:s1_guigang_20240912_water,selection:scenario_or_parameter,"if used to select -> calibration/spatial diagnostic, NOT independent validation",WP18,not used for selection in this round (frozen)
+E11,obs:e2_80703500_q,boundary:E2 upstream QVAR,boundary forcing,E2,E2 q series
+E12,obs:e2_80702200_q,boundary:E2 west QVAR,boundary forcing,E2,E2 q series
+E13,obs:e2_80704100_z,metric:E2 validation_primary,calibration target,E2,E2 2026-07 calibration/diagnostic only
+E14,obs:e2_80704000_z,metric:E2 validation_secondary,calibration target,E2,E2 2026-07 calibration/diagnostic only
+E15,obs:e1_80704000_q,boundary:E1 upstream QVAR,boundary forcing,E1,E1 shadow only
+E16,sar:gf3_ningming_20260824,metric:E1 GF-3 spatial diagnostic,spatial diagnostic,E1,date-only; 新增淹没语义; not total water
+E17,forcing:E2_imerg_rain,run:E2 C0 net_rain.rain,rainfall input,E2,WP17: raw mm/hr old sum -> 2x depth (affected)
+E18,forcing:guigang_era5_rain,run:guigang rain.rain,rainfall input,guigang,ERA5 only -> not IMERG affected
+E19,forcing:jiulong_era5_rain,run:jiulong rain.rain,rainfall input,jiulong,ERA5 only -> not IMERG affected

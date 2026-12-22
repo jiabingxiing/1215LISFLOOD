@@ -1,0 +1,17 @@
+schema_version: "1.0"
+wp: "WP23"
+status: "HOLDOUT_PROTOCOL_ONLY__NO_NEW_RUNS"
+created_utc: "2026-12-21T14:40:00+00:00"
+diagnostic_only: true
+current_evidence: "WP06 GATE_NOT_PASSED; WP14 M2 only math property tests; M4 research candidate only"
+requirements:
+  - "read original WP14 M2/M3/M4 definitions; do not fill equations from summary"
+  - "recheck fine reference convergence, boundary conditions, steady/transient definition, time sampling"
+  - "split by pattern family; no rotation/parameter variant leakage between train and validation/holdout"
+  - "cover serial, parallel, oblique, checkerboard, rotated, wet-dry, partial wet, depth and discharge"
+  - "compare static scalar, directional diagonal, SPD tensor, multichannel/porosity candidates"
+  - "check transient fine-grid error, dissipation/passivity, rotation covariance, face flux, wet-dry stability, conservation, independent holdout error"
+  - "no GPU kernel change before M2/M4 pass pre-registered generalization gate; no R1/R2 full-scale matrix"
+frozen_split_file: "reports/plan24_r2/WP23_PATTERN_FAMILY_HOLDOUT_SPLIT.csv"
+holdout_requirement: "holdout family must be disjoint from train families (not rotation/parameter variants)"
+status_note: "protocol only; no new holdout experiment executed in this round"

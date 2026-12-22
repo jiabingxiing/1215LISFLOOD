@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/plan24_r2",
+    "-q"
+  ],
+  "returncode": 0,
+  "tail": [
+    "........................................................................ [ 38%]",
+    "........................................................................ [ 77%]",
+    "...........................................                              [100%]",
+    "187 passed in 13.74s"
+  ],
+  "created_utc": "2026-12-22T08:43:06+00:00",
+  "n_tests_total": 187,
+  "n_tests_added": 4,
+  "wp34_test_file": "tests/plan24_r2/test_wp34_rain_response.py",
+  "collect_only_tail": [
+    "187 tests collected in 0.40s"
+  ]
+}

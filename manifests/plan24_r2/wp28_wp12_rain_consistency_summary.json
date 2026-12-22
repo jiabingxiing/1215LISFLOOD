@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-21T14:48:49+00:00",
+  "wp": "WP28",
+  "status": "READONLY_REVIEW_COMPLETE",
+  "n_members": 20,
+  "n_model_net_rain_old": 20,
+  "n_model_net_rain_corrected": 0,
+  "n_q_member_imerg_corrected": 16,
+  "n_q_member_era5": 2,
+  "n_q_member_regionalization": 2,
+  "rain_volume_corrected_Mm3": 313.56,
+  "wp12_rain_cum_Mm3": 496.0,
+  "decision": "WP12_Q_MEMBER_USES_CORRECTED_IMERG__MODEL_NET_RAIN_STILL_OLD_C0__NEEDS_REVISION_BEFORE_REUSE"
+}

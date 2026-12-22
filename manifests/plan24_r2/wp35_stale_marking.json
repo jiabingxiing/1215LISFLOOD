@@ -1,0 +1,189 @@
+{
+  "wp": "WP35",
+  "created_utc": "2026-12-22T09:03:38+00:00",
+  "n": 20,
+  "members": [
+    {
+      "member": "A_CN60_k5",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN60_k5",
+      "old_bdy_sha256": "a57a77bd831761e5895d5e5ba611e1f597ddaf9a8ae357df98f3a527137de09a",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN60_k9",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN60_k9",
+      "old_bdy_sha256": "876fa08a674b48fae1d114d5f797a4c2c0de9944594f3ca0a1a24f59cc5ba167",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN60_k14",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN60_k14",
+      "old_bdy_sha256": "2376c5cf7a86781be1aee192fdd96851d8f073cba084cd2d68e494eaaeae8ece",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN65_k5",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN65_k5",
+      "old_bdy_sha256": "db8c05ba3e522e4c96adb68940dba61562224a6bd3bc392d8e019076a6d928e1",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN65_k9",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN65_k9",
+      "old_bdy_sha256": "e57f04900947cdaf349418cb991dec405b17919f80e2eb64c024175e7637d59b",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN65_k14",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN65_k14",
+      "old_bdy_sha256": "43d3ed49eab6b578c9f38e9bfd7e842cb1210568f7ce9ec3fe69251796296eca",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN75_k5",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN75_k5",
+      "old_bdy_sha256": "a8c1d82f3e8e7a9f16e4506ea2635910609e0cefc35da6d54b4c455dbdfd4787",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN75_k9",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN75_k9",
+      "old_bdy_sha256": "69c9f60ab32e23f7d634c1862bc4f51f8eaf8a7f785548c1d1391f3a9c8ee4b2",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_CN75_k14",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_CN75_k14",
+      "old_bdy_sha256": "15622891fd4c7ced06d119be00dbbf6703f5ec894f14dd24888039a459641bcb",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "A_ERA5_CN65_k9",
+      "dir": "runs/plan24_r2/P24R2-WP12-A_ERA5_CN65_k9",
+      "old_bdy_sha256": "f18fb9ebe7e6b2bd12ff8b1e729d99cf35ecdfafc8c6947a8b3054837b9cfad6",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "B_alpha1.0",
+      "dir": "runs/plan24_r2/P24R2-WP12-B_alpha1.0",
+      "old_bdy_sha256": null,
+      "old_rain_sha256": null,
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "B_alpha0.7",
+      "dir": "runs/plan24_r2/P24R2-WP12-B_alpha0.7",
+      "old_bdy_sha256": "000dfa215c1e41eb631c9b0f8b2d6f91a79554a142a45950cc6293b67ff5a6d8",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "P_PEAK_PLUS20",
+      "dir": "runs/plan24_r2/P24R2-WP12-P_PEAK_PLUS20",
+      "old_bdy_sha256": "7e4c50b4f5d1a2336bce6c557286278327eb3048730e69c93a5b33847072c0cf",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "P_VOL_MINUS20",
+      "dir": "runs/plan24_r2/P24R2-WP12-P_VOL_MINUS20",
+      "old_bdy_sha256": "7c10f84dc8ccf702969efd14ef9940261fcc61d6d74ca622af50042c9c0b46c6",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "P_WIDTH_X1P5",
+      "dir": "runs/plan24_r2/P24R2-WP12-P_WIDTH_X1P5",
+      "old_bdy_sha256": "78af880e6d2e68f7917ce77e7d4a8b1bcafca84270fffb8ac36a7e2e2e136910",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "P_EARLY4",
+      "dir": "runs/plan24_r2/P24R2-WP12-P_EARLY4",
+      "old_bdy_sha256": "ade600390e8cb88c60f8dac8d3f29ae9e10a8850552db79d2e4b613b85381d8e",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "P_LATE4",
+      "dir": "runs/plan24_r2/P24R2-WP12-P_LATE4",
+      "old_bdy_sha256": "eade3e44835626d9800e73d513a645650e91eb76f0ce5f7e865f3042b4b9a4ed",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "C1_IMERG_CN65_PEAK20_WIDTH150",
+      "dir": "runs/plan24_r2/P24R2-WP12-C1_IMERG_CN65_PEAK20_WIDTH150",
+      "old_bdy_sha256": "a2bfe341041843fc12ba5cea80b3eaee9f3f397efa94c896f7b03455fdcce6b0",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "C2_ERA5_CN65_PEAK20",
+      "dir": "runs/plan24_r2/P24R2-WP12-C2_ERA5_CN65_PEAK20",
+      "old_bdy_sha256": "dd55c9d5236e4f09659d94af7ac59b10973fe133ed0836069733920ba7104888",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    },
+    {
+      "member": "C3_IMERG_CN75_EARLY4",
+      "dir": "runs/plan24_r2/P24R2-WP12-C3_IMERG_CN75_EARLY4",
+      "old_bdy_sha256": "4ae9b0e699b205b51f7b4d664ca3be5942f22da4b42fc4f3167e66981cce387f",
+      "old_rain_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "marked": "STALE_FOR_REVISED_RAIN_FORCING",
+      "marking_sidecar_written": false,
+      "note": "历史输出/哈希原样保留；标记仅写中央账本，不写入历史目录"
+    }
+  ],
+  "marking_policy": "central ledger only; no file written inside historical P24R2-WP12-* dirs",
+  "why": "WP28: 20/20 模型 2D net_rain 仍为 C0 旧（2× 高估）语义；Q(t) 与 2D rain 不一致"
+}

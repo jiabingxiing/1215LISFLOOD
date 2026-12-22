@@ -1,0 +1,29 @@
+{
+  "wp": "WP20+WP21",
+  "created_utc": "2026-12-21T14:13:41+00:00",
+  "status": "CLASSIFICATION_PRIOR_AND_SPLIT_PROTOCOL__NO_CALIBRATION",
+  "outputs": {
+    "reports/plan24_r2/WP20_REGIONAL_PARAMETER_ONTOLOGY.md": "e37cfc742331b0100d457db4f0b5e89b14dbf12e13b439bb4e09670e7e899b0e",
+    "reports/plan24_r2/WP20_FEATURE_TABLE.csv": "4e9e88687739577d8d321935512e84aacd7ffd806dd2d4365e4b7d97833a9318",
+    "reports/plan24_r2/WP20_PARAMETER_PRIOR_TABLE.csv": "e863d3a48ab2fe94f50c6d9892dcadc8caacf4a197df8e5bbe0782a404572775",
+    "reports/plan24_r2/WP20_ZONING_LAYER.csv": "c5988e48e4ef4c4720a9e38c06142a629e1fac2593b031045c073daf8549abd1",
+    "config/experiments/plan24_r2/regional_parameter_ontology.yaml": "e544f86b6d5a3ebd50dca5c16604925900f5b7a79a249ebf08467d60ea64d31b",
+    "reports/plan24_r2/WP21_CALIBRATION_VALIDATION_SPLIT.md": "dadb5ab5e4b79377e81c7a1b10b28cd75b4d60288eebb260b23a5eca1d0261b3",
+    "reports/plan24_r2/WP21_LEAKAGE_DEPENDENCY_REPORT.csv": "e387a6f5c0755d59db0b8194961c6488812291ff2d80b36a5385ae8df860c53e",
+    "config/experiments/plan24_r2/calibration_validation_split.yaml": "dcbb5e5e1d4ad3bfe22c9cfbf07205f7d16abaa0707601a3833d504f84040013",
+    "scripts/plan24_r2/24r2_wp20_wp21_ontology_split.py": "177740fc36083cbdc0d6577dc14fdc1f021a6b9b83003f95c2bb298d6e68ee32"
+  },
+  "inputs": {
+    "reports/plan24_r2/WP16_OBSERVATION_ROLE_LEDGER.csv": "35012ed9aa0c8eae91c6d8fc5adcdd047de22a9380cbc5794aad65d491f16f4d"
+  },
+  "formal_guard": {
+    "diagnostic_only": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "allow_e1_execution": false,
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)",
+    "e3": "NOT_OPEN",
+    "tracked_modified": 0
+  }
+}

@@ -1,0 +1,12 @@
+﻿check,value,evidence
+B_uses_80703400_Q,YES,WP12 report §2: Q_member=b0+(Q_obs_80703400-Q_obs_80703400(48h))*alpha^0.7
+B_uses_80703500_nakan_QVAR_directly,NO,B does not change the nakan total; 那堪 QVAR stays Q_obs_80703500
+80703400_discharge_in_observation_ledger,NO_RECORD (only e2_80703400_z water_level),"observation_role_ledger has 1 record for 80703400, variable=water_level; WP12 uses E2_hydro_long.Q"
+B_reuses_80703400_with_Q_ref_1272,YES_SAME_SERIES,Q_ref_1272(t)=Q_obs_80703400(t)*(1269.4/1880) already uses the same series; B member adds another transform of same series -> not new independent obs
+east_boundary_volume_max,0.0,WP12_BOUNDARY_LEDGER.csv
+east_rainfall_added_max,0.0,WP12_BOUNDARY_LEDGER.csv
+all_20_upstream_at_48h,"[206.0, 211.7, 212.8]","anchor; 17/20 = 206.0; 3 偏离: P_WIDTH_X1P5, C1, C3"
+n_upstream_at_48h_equals_206,17,anchor invariant broken for 3 members
+upstream_at_48h_not_206_members,P_WIDTH_X1P5|C1_IMERG_CN65_PEAK20_WIDTH150|C3_IMERG_CN75_EARLY4,"P_WIDTH_X1P5=211.69, C1=212.83, C3=206.02"
+model_net_rain_file_same_as_c0,True,WP12 单因素门禁: only model.bdy changed (WP12 staging_manifest)
+no_single_best_member_claimed,True,WP12 report: 集合不是独立观测; 不选最优

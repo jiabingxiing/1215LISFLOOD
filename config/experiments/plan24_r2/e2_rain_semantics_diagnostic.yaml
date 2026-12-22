@@ -1,0 +1,28 @@
+schema_version: "1.0"
+wp: "WP17"
+experiment_id: "E2_RAIN_SEMANTICS_DIAGNOSTIC"
+status: "EXECUTED_DIAGNOSTIC"
+diagnostic_only: true
+purpose: >
+  Only changes the rainfall semantic (IMERG half-hour mm/hr rate: average the pair instead of
+  summing two rates), keeping every other C0 E2 input byte-identical. Diagnostic only;
+  does not change the formal E2 results or S11.
+base: "runs/plan24_r2/P24R2-C0-E2-BASE (frozen, unchanged)"
+only_change: "rainfall semantics in net_rain.rain: old sum -> corrected mean (0.5 time-interval factor) + recompute SCS-CN65"
+must_stay_equal_base: ["dem.asc", "manning.asc", "start.wd", "model.bci", "model.bdy", "run.par", "stage.stage"]
+baseline_old: {rain_total_mm: 233.9031, net_scs_mm: 124.2992, rain_volume_m3: 496070338.5}
+corrected: {rain_total_mm: 116.9516, net_scs_mm: 35.4634, rain_volume_m3: 141532213.0}
+gate: "先比较降雨深度/体积和控制体水量（本 WP 已做），不直接启动完整 GPU 矩阵；通过后由人工决定短窗诊断"
+not_allowed: "不得用 corrected 覆盖旧 E2 任何文件/hash/评分；不得改 S11"
+
+execution:
+  executed_utc: "2026-12-21T14:34:18+00:00"
+  run_id: "P24R2-WP17R-E2-RAIN-SEM-DIAG"
+  run_dir: "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG"
+  solver: "models/lisflood-fp-8.3/build/lisflood"
+  solver_sha256: "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+  smoke: ["P24R2-WP17R-E2-RAIN-SEM-DIAG-SMOKE6H", "P24R2-WP17R-E2-RAIN-SEM-DIAG-SMOKE48H"]
+  report: "reports/plan24_r2/WP17R_E2_RAIN_SEMANTICS_DIAGNOSTIC.md"
+  decision: "NEEDS_MORE_EVIDENCE"
+  diagnostic_only: true
+  formal_guard: "S11 FAIL unchanged; S12 LOCKED; E1 shadow; E3 NOT_OPEN; WP06 GATE_NOT_PASSED"

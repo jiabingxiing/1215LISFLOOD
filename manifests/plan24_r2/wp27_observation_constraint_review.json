@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-21T14:44:06+00:00",
+  "wp": "WP27",
+  "status": "READONLY_REVIEW_COMPLETE",
+  "q_anchor_value": 10500.0,
+  "q_anchor_source_type": "HYDROLOGICAL_BULLETIN_REPORTED",
+  "measurement_method": "UNKNOWN_PENDING_AUDIT",
+  "rating_curve": "NOT_FOUND",
+  "uncertainty": null,
+  "n_q_anchors_guigang": 1,
+  "b0_triangle": {
+    "q_base": 1000.0,
+    "q_peak": 11500.0,
+    "peak_time_h": 228.0,
+    "peak_time_local": "2024-09-12 12:00 +08",
+    "volume_Mm3": 5378.4,
+    "halfpeak_width_h": 110.0,
+    "onset_h": 120.0,
+    "anchor_q_at_230h": 11312.5
+  },
+  "b1_h1": {
+    "q_base": 928.1800000000001,
+    "q_peak": 10674.03,
+    "peak_time_h": 228.0,
+    "peak_time_local": "2024-09-12 12:00 +08",
+    "volume_Mm3": 4992.11,
+    "halfpeak_width_h": 110.0,
+    "onset_h": 120.0,
+    "anchor_q_at_230h": 10499.996875
+  },
+  "b2_allowed": false,
+  "decision": "KEEP_H1_AS_SINGLE_ANCHOR_SCALE_SCENARIO__NO_B2"
+}

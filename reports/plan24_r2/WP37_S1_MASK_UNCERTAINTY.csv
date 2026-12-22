@@ -1,0 +1,13 @@
+﻿item,value,note
+valid_footprint_cells,51095,S1 0912 valid ∩ model AOI; 51095
+valid_footprint_km2,510.95,20.6% of domain
+unobserved_cells_in_domain,196435,footprint/NoData → UNOBSERVED，不计 TN
+obs_water_cells_official_mask,1129,-17 dB official total water
+possible_water_cells_-17_to_-14,715,not counted as water main; uncertainty band
+layover_shadow_proxy_cells,182,DEM slope>25° or 5x5 relief>80 m; proxy not true SAR geometry
+time_image_h,234.706,"2024-09-12 18:42:22 CST, from 09-03 00:00 +08"
+nearest_snapshots_h,"234,240",6 h cadence; 235 not available
+bracket_weight_f,0.11769,(234.706-234)/6；状态插值，非 CSI 插值
+threshold_range_CSI_234,0.0493–0.0914,"−19…−15 dB, official mask main"
+threshold_range_CSI_240,0.0484–0.0901,same
+selected_threshold_or_time_by_best_CSI,NONE,不作最优时间/阈值选择

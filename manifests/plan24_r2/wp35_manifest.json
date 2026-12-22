@@ -1,0 +1,92 @@
+{
+  "wp": "WP35",
+  "status": "PASS_DIAGNOSTIC_REBUILD",
+  "created_utc": "2026-12-22T10:58:48+00:00",
+  "branch_status": {
+    "old_members": "STALE_FOR_REVISED_RAIN_FORCING",
+    "new_members": "19 REBUILT_240H",
+    "identity": "B_alpha1.0 REUSE_WP34_R1",
+    "anchor_violations": "3/20 (P_WIDTH_X1P5, C1, C3)",
+    "anchor_violation_nature": "STRUCTURAL_PERTURBATION_LEAK_BEFORE_T48",
+    "discharge_80703400": "MISSING_NOT_AVAILABLE_ROLE_RECORD__SERIES_EXISTS",
+    "era5_two_d_spatial_mask": "UNRESOLVED_12PT_AOI_VS_6X9",
+    "independent_validation": "NONE"
+  },
+  "inputs": {
+    "runs/E2/50m-s11best-imerg/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/E2/50m-s11best-imerg/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/net_rain.rain": "fa00c3cd93bf7b21a6a4b3f3b8b52a0670f7a81c7a519aeb4bf01419d3dd31ae",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg60.rain": "390993b8b56cf94285e5038cb3ad438b29dfeb1cc1d2d3d5ed621fb2d3221b45",
+    "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg65.rain": "1752967c24cb0ec677cd1c5af9526c9821a2f6fa5b56f533385027c9cf0ffda1",
+    "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg75.rain": "e295da898ecd3ef5f7c014614dbeeb522b73e8626e285a6e9224e98ba83ae576",
+    "data/processed/plan24_r2/rain_semantics/wp35_net_rain_era5.rain": "4d4c984c94a7397c2ba8e21c2bb828fcb51472383bf3a528157ec05d3e295beb"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP35_WP12_MEMBER_FORCING_RECONCILIATION.md",
+    "reports/plan24_r2/WP35_MEMBER_DEPENDENCY_LEDGER.csv",
+    "reports/plan24_r2/WP35_REVISED_MEMBER_SUMMARY.csv",
+    "reports/plan24_r2/WP35_BOUNDARY_AND_RAIN_VOLUME_LEDGER.csv",
+    "reports/plan24_r2/WP35_SMOKE_CHAIN.csv",
+    "reports/plan24_r2/WP35_MISSING_STATION_ROLES.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP35_WP12_MEMBER_FORCING_RECONCILIATION.md": "c67798c8333fb0093fffee41ba012ef58c6dba5f5b33520e6bd779a0e33d3931",
+    "reports/plan24_r2/WP35_MEMBER_DEPENDENCY_LEDGER.csv": "add1bb3cde37f949be2d638a66db5e3baee96153cbba6ff24b63b2739ee521fd",
+    "reports/plan24_r2/WP35_REVISED_MEMBER_SUMMARY.csv": "c36d85197578fec8d100f4fd6d77af482f545303690b84f4bfc5106b85a85f92",
+    "reports/plan24_r2/WP35_BOUNDARY_AND_RAIN_VOLUME_LEDGER.csv": "b5ebc9f0ecf9f549b5e1b1a267cf935655d9e9b6c052f7a2422d007505229984",
+    "reports/plan24_r2/WP35_SMOKE_CHAIN.csv": "2cb502cf21759faf093fb1b053da7822b9e336c3b29faeba178121a31777f570",
+    "reports/plan24_r2/WP35_MISSING_STATION_ROLES.csv": "ac1a4835fdc0ed63a72f6a948496fc1301b2222115aa25396032b603194aba08"
+  },
+  "extra": {
+    "stale_marking": "manifests/plan24_r2/wp35_stale_marking.json",
+    "smoke": [
+      {
+        "member": "A_CN60_k5",
+        "run_dir": "P24R2-WP35-A_CN60_k5-SMOKE96H",
+        "wall_s": 44.31,
+        "returncode": 0,
+        "gpu": 2,
+        "n_wd": 193,
+        "res_mass_exists": true,
+        "note": "96 h chain validation; rain starts at t=48; not a full-event result"
+      },
+      {
+        "member": "A_CN65_k9",
+        "run_dir": "P24R2-WP35-A_CN65_k9-SMOKE96H",
+        "wall_s": 43.93,
+        "returncode": 0,
+        "gpu": 3,
+        "n_wd": 193,
+        "res_mass_exists": true,
+        "note": "96 h chain validation; rain starts at t=48; not a full-event result"
+      },
+      {
+        "member": "B_alpha0.7",
+        "run_dir": "P24R2-WP35-B_alpha0.7-SMOKE96H",
+        "wall_s": 43.99,
+        "returncode": 0,
+        "gpu": 2,
+        "n_wd": 193,
+        "res_mass_exists": true,
+        "note": "96 h chain validation; rain starts at t=48; not a full-event result"
+      }
+    ],
+    "n_new_240h": 19,
+    "failed": [],
+    "rain_sums": {
+      "imerg60": 27.3481,
+      "imerg65": 35.463300000000004,
+      "imerg75": 54.16629999999999,
+      "era5": 65.3081
+    }
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp35_member_forcing_rebuild.py",
+    "scripts/plan24_r2/24r2_wp35_post.py"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp35_member_forcing.py -q",
+    "result": "4 passed"
+  }
+}

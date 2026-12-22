@@ -1,0 +1,10 @@
+﻿feature,kind,x_m,y_m,lon,lat,row,col,in_model_domain,dem_m,distance_to_injection_m,distance_to_station_m,dist_to_osm_centerline_m,osm_chainage_km,note,extra_field,extra_value,elev_note,role,nearest_boundary_dist_m,along_from_anchor_m,line_perp_m,line_along_m
+B0_QVAR_injection,boundary_injection,325787.9,2561783.8,109.298278,23.155794,175,0,True,70.0,0.0,33583.3,29960.9,13.94,bci P 点源 QVAR；位于西边界 col0；meta.point_source_32649 与 bci 逐位一致,bci_row_col,"(175, 0)",DEM 70 m；OSM 郁江中心线在此无河道,,,,38.7,-31313.5
+station_80701600_贵港水文站,station,358311.8,2553415.1,109.61667,23.08333,259,325,True,26.0,33583.3,0.0,239.2,21.36,官方快照坐标；距最近边界 11100 m；主探针 snap 239 m,,,,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC；同事件 Z，Q 边界约束后条件诊断,11099.818,,2632.6,2169.5
+station_80701200_80701200,station,321934.5,2509504.4,109.266667,22.683333,698,-39,False,,52421.2,57021.5,46055.9,4.52,官方快照坐标,,,,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC；同事件 Z，Q 边界约束后条件诊断,33030.577,,52193.0,-26030.2
+station_80700200_南宁水文站,station,216631.5,2527222.8,108.239153,22.82884,520,-1092,False,,114497.0,144081.0,137054.3,8.87,官方快照坐标,,,,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC；同事件 Z，Q 边界约束后条件诊断,110145.278,,53029.5,-132810.2
+osm_centerline_entry_south_edge,river_centerline,357049.0,2542412.8,109.605367,22.983863,369,313,True,20.0,36776.3,11074.5,0.0,0.12,OSM 郁江中心线进入模型域（南边界）；与参数化直线通道的西边界注入点不同,,,,,,,13687.0,2836.4
+osm_centerline_exit_east_edge,river_centerline,392637.9,2566626.9,109.950824,23.205235,126,668,True,19.0,67025.2,36780.8,0.0,77.57,OSM 郁江中心线离开模型域（东边界）,,,,,,,16339.2,33679.9
+parameterized_channel_anchor,synthetic_channel,356632.4,2556384.4,109.6,23.11,229,308,True,26.0,31313.6,3411.3,2512.7,20.02,"B0 参数化直线河槽锚点（109.60,23.11，走向 100°）；非实测河槽",,,,,,0.0,0.0,-0.0
+parameterized_channel_start,synthetic_channel,325787.9,2561765.3,109.29828,23.155627,175,0,True,70.0,18.5,33578.7,29953.4,13.94,B0 参数化河槽上游端 = QVAR 注入点；宽平底平原上的情景直线，无 DEM 刻蚀,,,,,,,56.9,-31310.3
+parameterized_channel_end,synthetic_channel,392587.9,2549965.3,109.951506,23.054748,293,668,True,36.0,67837.4,34449.3,8886.4,60.44,B0 参数化河槽下游端（东边界）,,,,,,,78.0,36523.9

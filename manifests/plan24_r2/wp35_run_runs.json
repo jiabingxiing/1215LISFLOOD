@@ -1,0 +1,102 @@
+{
+  "wp": "WP35",
+  "kind": "run",
+  "created_utc": "2026-12-22T09:46:27+00:00",
+  "runs": {
+    "A_CN60_k5": {
+      "rc": 0,
+      "wall": 142.13,
+      "gpu": 2
+    },
+    "A_CN60_k9": {
+      "rc": 0,
+      "wall": 141.92,
+      "gpu": 3
+    },
+    "A_CN60_k14": {
+      "rc": 0,
+      "wall": 122.33,
+      "gpu": 2
+    },
+    "A_CN65_k5": {
+      "rc": 0,
+      "wall": 121.21,
+      "gpu": 3
+    },
+    "A_CN65_k9": {
+      "rc": 0,
+      "wall": 209.3,
+      "gpu": 2
+    },
+    "A_CN65_k14": {
+      "rc": 0,
+      "wall": 208.95,
+      "gpu": 3
+    },
+    "A_CN75_k5": {
+      "rc": 0,
+      "wall": 294.87,
+      "gpu": 2
+    },
+    "A_CN75_k9": {
+      "rc": 0,
+      "wall": 294.65,
+      "gpu": 3
+    },
+    "A_CN75_k14": {
+      "rc": 0,
+      "wall": 286.98,
+      "gpu": 2
+    },
+    "A_ERA5_CN65_k9": {
+      "rc": 0,
+      "wall": 287.46,
+      "gpu": 3
+    },
+    "B_alpha0.7": {
+      "rc": 0,
+      "wall": 305.58,
+      "gpu": 2
+    },
+    "P_PEAK_PLUS20": {
+      "rc": 0,
+      "wall": 304.35,
+      "gpu": 3
+    },
+    "P_VOL_MINUS20": {
+      "rc": 0,
+      "wall": 305.08,
+      "gpu": 2
+    },
+    "P_WIDTH_X1P5": {
+      "rc": 0,
+      "wall": 304.64,
+      "gpu": 3
+    },
+    "P_EARLY4": {
+      "rc": 0,
+      "wall": 317.44,
+      "gpu": 2
+    },
+    "P_LATE4": {
+      "rc": 0,
+      "wall": 317.99,
+      "gpu": 3
+    },
+    "C1_IMERG_CN65_PEAK20_WIDTH150": {
+      "rc": 0,
+      "wall": 279.65,
+      "gpu": 2
+    },
+    "C2_ERA5_CN65_PEAK20": {
+      "rc": 0,
+      "wall": 280.64,
+      "gpu": 3
+    },
+    "C3_IMERG_CN75_EARLY4": {
+      "rc": 0,
+      "wall": 145.32,
+      "gpu": 2
+    }
+  }
+}

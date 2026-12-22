@@ -1,0 +1,50 @@
+schema_version: "1.0"
+wp: "WP21"
+status: "FROZEN_SPLIT_PROTOCOL__BEFORE_NEW_CALIBRATION__NOT_CALIBRATED"
+created_utc: "2026-12-21T14:25:00+00:00"
+diagnostic_only: true
+
+frozen_rules:
+  - "在任何新率定前冻结本文件；不因结果修改划分"
+  - "分别设计事件留出、流域留出、空间分区留出；样本不足时只报告 case study，不夸大泛化"
+  - "贵港 80701600 Q 用于边界约束时，同一 Q 不是独立验证；同站 Z 可以做条件性水动力诊断；若 Z 用于选 B2 则登记 CALIBRATION_TARGET"
+  - "宁明 2026 单事件不能同时承担最终校准和独立验证；GF-3 若参与情景/参数筛选就降级为校准/诊断"
+  - "贵港 SAR 若用于选情景/参数也降级；未参与选择的另一时相或新事件 SAR 才可作为独立空间验证候选"
+  - "同事件中未用于优化的后续时刻可称时间留出诊断，但不等同独立洪水事件"
+  - "GloFAS、ERA5/Open-Meteo 是再分析/驱动先验，不是实测验证；合成数据只用于算法测试"
+
+splits:
+  calibration:
+    - id: E2_2026-07
+      description: "宁明 2026-07 洪水：主要校准/过程验证（不是独立泛化验证）"
+      observations: ["e2_80704100_w_20260703_20260710", "e2_80704000_w_20260703_20260710"]
+      caveat: "单事件同时为校准；不得称独立验证"
+  conditional_diagnostic:
+    - id: GUIGANG_2024-09
+      description: "贵港 2024-09：80701600 Q 边界约束 + 同站 Z 条件性诊断"
+      observations: ["guigang_80701600_q_20240912_1400", "guigang_80701600_z_20240912_1400", "guigang_80701600_z_20240914_0500"]
+      caveat: "非独立站点验证；Q_PROVENANCE_INSUFFICIENT; G7 未闭合"
+    - id: E1_2026-08
+      description: "宁明 2026-08 紫檀：shadow diagnostic only (allow_e1_execution=false)"
+      caveat: "不得称独立验证；若用于调参即成为开发诊断数据"
+  independent_validation:
+    - id: E3_BLIND
+      status: "NOT_OPEN__PRE_REGISTRATION_ONLY"
+      description: "真正独立 E3 盲验证：算法/参数冻结前 E3 原始观测和事件细节不得向校准 Agent 开放"
+      caveat: "见 WP24 预注册；未开放"
+  excluded:
+    - "2024-09 S1 ningming 两景 -> INVALID_OR_EXCLUDED (非 2026-08 同期)"
+    - "2026-09 S1 ningming -> 不存在"
+
+holdout_designs:
+  event_holdout: "事件留出：E3 唯一候选（未开放）；E1 不再为盲验证（已暴露）；E2 已用于校准"
+  watershed_holdout: "流域留出：无第二个完整流域的可用同步观测 -> 不宣称"
+  spatial_partition_holdout: "空间分区留出：跨区（宁明/贵港/久隆）非同一水系，且数据有限 -> 只报告 case study"
+  sample_sufficiency: "不足 → 只报 case study，不夸大泛化"
+
+leakage_dependency_requirements:
+  - "逐条说明每个观测的独立性依据（WP21_LEAKAGE_DEPENDENCY_REPORT.csv）"
+  - "任何 used_to_select_parameters/used_to_select_scenario=true 的观测 independent_validation 必须 false"
+  - "任何独立验证声明需要未参与边界构造/参数/场景/阈值选择"
+
+frozen_for: "WP21 之后至 WP24 之前的全部新率定/新实验"

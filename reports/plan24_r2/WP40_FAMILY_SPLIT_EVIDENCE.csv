@@ -1,0 +1,9 @@
+﻿split,family,n_scenarios,n_pass_scen
+train,UNIFORM,2,2
+train,PARALLEL_STRIPE,2,2
+train,SLOPE_VARIANT,2,2
+train,FLOW_ROTATION,1,1
+validation,OBLIQUE_STRIPE,7,2
+validation,WET_DRY_FRONT,3,1
+holdout,SERIES_STRIPE,1,0
+holdout,CHECKERBOARD,1,0

@@ -1,0 +1,24 @@
+{
+  "wp": "WP28",
+  "created_utc": "2026-12-21T14:48:49+00:00",
+  "status": "READONLY_REVIEW_COMPLETE",
+  "diagnostic_only": true,
+  "outputs": {
+    "reports/plan24_r2/WP28_WP12_RAIN_SEMANTICS_CONSISTENCY.md": "b975eceb790315b7da8e486ab1b791c2e02d8d4818dc29f85bd13bc15660296f",
+    "reports/plan24_r2/WP28_WP12_RAIN_PROVENANCE_AUDIT.csv": "949b7a0226e1370809f50933af3a3d62c586dd62e6b1706f0e3b7c07d64e545c",
+    "reports/plan24_r2/WP28_WP12_RAIN_VOLUME_RECONCILIATION.csv": "6d1d7aef418cc4e08a60679ed80e7e5abbbb022a16c1724b05ed45585e5ab191",
+    "reports/plan24_r2/WP28_WP12_RUNOFF_COEFFICIENT.csv": "f276128e97ff8fe9b1c8929200fdafcf8308d135ed6d99d7bc99b3466a35b2ba",
+    "reports/plan24_r2/WP28_WP12_ENSEMBLE_IMPACT.csv": "dade1aac7508c1721463c258193d2ae9bd39fd9d043b263fb9cfd5f00e83a185",
+    "reports/plan24_r2/WP28_WP12_B_REGIONALIZATION_OVERLAP.csv": "5f1028a2dfd646cd6cdb3c334536116b02cb2dfb88c3bed3fb95d42d3a644a51",
+    "manifests/plan24_r2/wp28_wp12_rain_consistency_summary.json": "429ae209019dfbac0b31933e8577008f1e7f1f03d691b60ed5f57c7db437edbe",
+    "scripts/plan24_r2/24r2_wp28_wp12_rain_semantics_consistency.py": "02068429fce3878900df71855eabb705c0dbf7c77e7ae738215cfccb689a0420"
+  },
+  "formal_guard": {
+    "S11": "FAIL (unchanged)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false
+  }
+}

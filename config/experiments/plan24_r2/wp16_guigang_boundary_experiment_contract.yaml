@@ -1,0 +1,114 @@
+---
+schema_version: "1.0"
+wp: "WP16-D"
+status: "DRAFT_CONTRACT_ONLY__NOT_EXECUTED__HUMAN_AUTHORIZATION_REQUIRED"
+created_utc: "2026-12-21T14:05:00+00:00"
+diagnostic_only: true
+plan: "PLAN24_R2_INTEGRATED_WP16_WP24_agent_plan.md §2.4"
+precondition_gate: "需要 WP16-A/B/C 只读审计通过 + WP17 输入审计完成 + 相关数据角色和观测算子经人工审阅之后，方可建立和执行受控实验；本轮只建立契约，不执行 B0/B1/B2。"
+authorization:
+  b0_read_only_reuse: true
+  b1_requires_human_authorization: true
+  b2_requires_separate_human_authorization: true
+  b2_executed: false
+  b1_executed: false
+  b0_executed: false
+
+case: guigang
+event_id: 2024-09-yagi
+crs_epsg: 32649
+model_domain: "guigang 100 m 100m scen (ncols 669, nrows 370, cellsize 100 m, xllcorner 325737.9, yllcorner 2542315.3)"
+
+b0:
+  name: "B0 历史边界基准（HISTORICAL_FROZEN_RESULT）"
+  status: "HISTORICAL_FROZEN_RESULT — 只读复用，不得重跑、不得改文件"
+  baseline_run_id: "scen_yagi_q11500_100m_dt2p5_choff_realdem"
+  baseline_run_dir: "2d_hydro_project/outputs/guigang/2024-09-yagi/scen_yagi_q11500_100m_dt2p5_choff_realdem"
+  selection_basis: "历史既有标识，不是按指标挑最优：configs/cases/guigang.yaml implementation.default_run_id + data/catalog/guigang_phase4_scenarios.json runs.baseline_realdem + diagnostics/guigang/baseline_snapshot.json source_run.run_id 三处一致"
+  boundary_file: "yujiang.bdy"
+  boundary_kind: "QVAR point source at bci P 325787.9 2561783.8 (row 175, col 0) — discharge"
+  time_window: "sim_time 1209600 s (336 h), t0 2024-09-03 00:00 CST; saveint 21600 s; 57 帧"
+  solver: "LISFLOOD-FP 8.3 (历史 guigang 100 m, fpfric 0.035, acceleration)"
+  result_pointer: "verify.json / run_manifest.json (只读引用)"
+  scoring_operator: "历史贵港 verify.json 口径 (wet_threshold 0.05 m; S1 -17 dB; 非本契约新造)"
+  hashes: "见 manifests/plan24_r2/wp16_manifest.json inputs.b0_*"
+
+b1:
+  name: "B1 贵港站 Q 约束边界"
+  status: "CONTRACT_ONLY_NOT_EXECUTED"
+  boundary_constraint_source: "obs:guigang_80701600_q_20240912_1400 = 10500 m3/s @ 2024-09-12T06:00:00Z (14:00 CST)"
+  model_section: "同 B0 的 P 点源断面（bci P 325787.9 2561783.8, row 175, col 0, QVAR yujiang）—— 明确这个 Q 被施加的模型断面与水力位置"
+  other_inputs: "DEM、糙率、入渗、下游边界、初始场、求解器、评分器均冻结 = B0"
+  do_not: ["不得新增 east P 边界", "不得重复计入 WP12 已包含在那堪 QVAR 的来水", "不得重复注入降雨或初始水量"]
+  anchor_count: 1
+  anchor_warning: "只有一个 Q 锚点时，不得拟合高自由度完整过程线"
+  candidate_hydrograph_families:
+    - id: B1-H1_anchor_scale_triangle
+      baseflow_m3s: 1000.0
+      peak_m3s: 10500.0
+      peak_time_local: "2024-09-12T14:00:00+08:00"
+      peak_width: "baseline triangle width (保留 B0 形状)"
+      recession: "baseline triangle recession"
+      total_volume: "diagnostic only; 无独立体积证据"
+      uncertainty: "HIGH — 仅一个 Q 锚点；不得称为实测过程线"
+    - id: B1-H2_retime_to_anchor
+      description: "把 B0 三角峰时移到 09-12 14:00；峰 10500；宽度基线"
+      uncertainty: "HIGH"
+    - id: B1-H3_volume_constrained
+      description: "仅当有独立体积证据才可；当前 UNESTABLISHED → 不执行"
+      enabled: false
+  defaults_held_fixed: "q_base 1000, q_peak 11500, fpfric 0.035, dt 2.5 s, 所有非边界输入 = B0"
+  stop_rules:
+    - "若自由度不可辨识 -> 不执行 B2；保留候选集合 + INCONCLUSIVE"
+    - "若径流体积不可闭合 / 边界入口位置不明确 / 数据源不可靠 -> 不执行 B2"
+    - "若只有 1–2 个 Q 锚点，不做高自由度拟合"
+
+b2:
+  name: "B2 仅边界自由度的受限优化"
+  status: "CONTRACT_ONLY_NOT_EXECUTED__SEPARATE_HUMAN_AUTHORIZATION_REQUIRED"
+  executed: false
+  allowed_degrees_of_freedom_only:
+    - "流量倍率 multiplier"
+    - "物理有据的时间平移 time_shift"
+    - "峰宽 peak_width"
+    - "基流 baseflow"
+    - "过程线族选择 hydrograph_family"
+  absolutely_forbidden:
+    - "Manning n"
+    - "DEM / 河宽"
+    - "入渗"
+    - "结构物"
+    - "下游边界"
+    - "观测算子"
+  if_z_used_to_select: "若贵港站 Z 被用于选取 B2 最优成员 -> 该 Z 结果标记 CALIBRATION_TARGET 或 CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC，不得称为独立验证"
+  stop_rule: "若自由度不可辨识 / 径流体积不可闭合 / 边界入口位置不明确 / 数据源不可靠 -> 不执行 B2，保留候选集合 + INCONCLUSIVE"
+  pre_registration: "B2 的网格、指标和停止阈值须在单独授权前预注册（本文件只列自由度白名单）"
+
+comparison_metrics:
+  Q_process: ["total volume", "peak", "peak time", "peak width", "baseflow", "shape"]
+  Z_response: ["relative rise", "single-point / process error in observable window", "peak time only if sampling sufficient"]
+  mass: ["internal ledger", "external ledger", "boundary ledger"]
+  spatial: "SAR valid footprint 内淹没指标（WP18 负责）"
+  restricted:
+    - "G7 垂向基准未闭合期间，绝对 WSE RMSE/MAE 必须为 null"
+    - "只有稀疏两个时点时，不得生成完整 NSE/KGE 或洪峰时差"
+
+boundary_parameter_whitelist:
+  description: "B0/B1/B2 间仅允许边界参数白名单差异；其它输入哈希（含求解器二进制）必须逐位一致"
+  allowed_diff_files: ["yujiang.bdy"]
+  all_other_inputs_must_equal_b0:
+    - "dem.asc"
+    - "bci.bci"
+    - "rain.rain"
+    - "run.par"
+  solver_binary:
+    required_same_as_b0: true
+    b0_path: "models/lisflood-fp-8.1/LISFLOOD-FP-trunk/lisflood.exe"
+    b0_sha256: "651306080e20529dc6a72c8113037a4333c943c7d6adad712457d41f4d321ee8"
+    b0_bytes: 1336106
+    rule: "B1/B2 必须使用与 B0 相同二进制（sha256 一致）；不得换 GPU 版或 CPU 参考版提速 → 否则 solver 差异混入、单因素门禁 FAIL"
+    blocked_status_if_cannot_match: "BLOCKED_SOLVER_IDENTITY"
+  prohibited_diff: "任何其它求解器输入或评分脚本（含求解器二进制）；违反即 FAIL"
+  hash_check: "对每个 B1/B2 候选逐文件 SHA-256 = B0（白名单外，含 solver binary）；白名单文件可 diff"
+
+output_artifacts: "本契约文件；不生成 B0/B1/B2 run；不写任何 yujiang.bdy 修改"

@@ -1,0 +1,22 @@
+﻿test_id,solver,cells,cell_size_m,area_m2,sim_time_s,first_knot_h,last_knot_h,terminal_knot_at_or_after_sim,contract_compliant,rain_knots,expected_depth_mm,expected_volume_m3,observed_final_volume_m3,relative_error_pct,observed_rain_column_m3,observed_verror_m3,rain_column_usable,note
+K1_10x10_CPU,CPU,10x10,50.0,250000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=10,10,10",20.0,5000.0,5000.0493,0.00099,4999.9399,-0.0039,True,CPU Rain-(Inf+Evap) 列可用
+K1_10x10_GPU,GPU,10x10,50.0,250000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=10,10,10",20.0,5000.0,5000.0,0.0,0.0,-41.67,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K1_20x20_CPU,CPU,20x20,50.0,1000000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=10,10,10",20.0,20000.0,20000.1973,0.00099,19999.7598,-0.0156,True,CPU Rain-(Inf+Evap) 列可用
+K1_20x20_GPU,GPU,20x20,50.0,1000000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=10,10,10",20.0,20000.0,20000.0,0.0,0.0,-166.68,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K1_40x40_CPU,CPU,40x40,50.0,4000000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=10,10,10",20.0,80000.0,80000.8125,0.00102,79999.0391,-0.0234,True,CPU Rain-(Inf+Evap) 列可用
+K1_40x40_GPU,GPU,40x40,50.0,4000000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=10,10,10",20.0,80000.0,80001.0,0.00125,0.0,-111.13,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K2_10x10_CPU,CPU,10x10,50.0,250000.0,3600.0,0.0,1.5,True,True,"4; values(mm/h)=4,4,16,16",7.0,1750.0,1747.9176,-0.11899,1747.9156,-0.0004,True,CPU Rain-(Inf+Evap) 列可用
+K2_10x10_GPU,GPU,10x10,50.0,250000.0,3600.0,0.0,1.5,True,True,"4; values(mm/h)=4,4,16,16",7.0,1750.0,1752.1,0.12,0.0,-65.764,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K2_40x40_GPU,GPU,40x40,50.0,4000000.0,3600.0,0.0,2.0,True,True,"3; values(mm/h)=10,20,20",15.0,60000.0,59972.0,-0.04667,0.0,-221.98,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K3_10x10_CPU,CPU,10x10,50.0,250000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=0,10,0",10.0,2500.0,2500.0002,1e-05,2500.0007,0.0002,True,CPU Rain-(Inf+Evap) 列可用
+K3_10x10_GPU,GPU,10x10,50.0,250000.0,7200.0,0.0,2.0,True,True,"3; values(mm/h)=0,10,0",10.0,2500.0,2496.5,-0.14,0.0,-0.37622,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K4_10x10_CPU,CPU,10x10,50.0,250000.0,7200.0,0.0,1.0,False,False,"2; values(mm/h)=10,10",20.0,5000.0,5000.0493,0.00099,4999.9399,-0.0034,True,CPU Rain-(Inf+Evap) 列可用
+K4_10x10_GPU,GPU,10x10,50.0,250000.0,7200.0,0.0,1.0,False,False,"2; values(mm/h)=10,10",20.0,5000.0,2503.5,-49.93,0.0,0.0,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K5_10x10_CPU,CPU,10x10,50.0,250000.0,7200.0,1.0,3.0,True,False,"3; values(mm/h)=10,30,30",30.0,7500.0,7496.5176,-0.04643,7496.5063,0.0005,True,CPU Rain-(Inf+Evap) 列可用
+K5_10x10_GPU,GPU,10x10,50.0,250000.0,7200.0,1.0,3.0,True,False,"3; values(mm/h)=10,30,30",30.0,7500.0,5619.8,-25.06933,0.0,-124.25,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K6_10x10_CPU,CPU,10x10,50.0,250000.0,7200.0,1.0,3.0,True,False,"3; values(mm/h)=10,30,30",30.0,7500.0,7496.5181,-0.04643,7496.5063,0.0005,True,CPU Rain-(Inf+Evap) 列可用
+K6_10x10_GPU,GPU,10x10,50.0,250000.0,7200.0,1.0,3.0,True,False,"3; values(mm/h)=10,30,30",30.0,7500.0,5619.8,-25.06933,0.0,-124.25,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+K7_10x10_CPU,CPU,10x10,50.0,250000.0,7200.0,0.0,2.0,True,True,"2; values(mm/h)=10,30",40.0,10000.0,9996.5283,-0.03472,9996.5293,-0.001,True,CPU Rain-(Inf+Evap) 列可用
+K7_10x10_GPU,GPU,10x10,50.0,250000.0,7200.0,0.0,2.0,True,True,"2; values(mm/h)=10,30",40.0,10000.0,9996.5,-0.035,0.0,-124.62,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本
+P24R2-WP33-K8-CPU,CPU,10x10,50.0,250000.0,3600.0,0.0,1.0,True,True,"2; values(mm/h)=4,16",10.0,2500.0,2497.9172,-0.08331,2497.9165,-0.0002,True,CPU Rain-(Inf+Evap) 列可用
+P24R2-WP33-K8-GPU,GPU,10x10,50.0,250000.0,3600.0,0.0,1.0,True,True,"2; values(mm/h)=4,16",10.0,2500.0,2497.9,-0.084,0.0,-66.215,False,GPU Rain-(Inf+Evap)/Qout 列硬编码 0，Verror 不含均匀雨源，不能作雨量账本

@@ -1,0 +1,4 @@
+﻿cn,effective_rain_mm,rain_vol_Mm3,q_member_volume_Mm3,b0_volume_Mm3,runoff_volume_Mm3,runoff_coefficient,q_member_peak_m3s
+60,118.31,150.5,206.0,63.6,142.5,0.946,915.9
+65,134.87,171.6,226.6,63.6,163.0,0.95,1049.0
+75,166.84,212.3,266.4,63.6,202.8,0.955,1315.0

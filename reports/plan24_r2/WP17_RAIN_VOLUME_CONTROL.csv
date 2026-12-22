@@ -1,0 +1,8 @@
+﻿metric,old,corrected,delta,unit,note
+rain_volume_m3,496070338.5,141532212.9,-354538125.6,m3,"E2 C0 eval_official inflow.rain_m3 = 496.07 Mm3 (旧) → 141.53 Mm3 (corrected, 35.4634 mm)"
+rain_volume_share_of_total_input,0.2488,0.071,-0.1778,fraction,总输入(rain+boundary) 不变；rain 份额 24.9%→7.1%
+rain_depth_mm,233.9031,116.9516,-116.9515,mm,C0 6×9 0:240 rain_total
+net_rain_depth_mm,124.2992,35.4634,-88.8358,mm,C0 net_scs CN65（SCS 非线性放大：3.5×）
+V0_initial_storage_m3,212525017.5,212525017.5,0,m3,初始场未改（spinup 零雨）
+boundary_inflow_m3,1498090651.1,1498090651.1,0,m3,边界未改
+emass_formal,0.002465,,,fraction,S11 正式 E_mass 0.002465 不变（不变更正式结果）

@@ -1,0 +1,36 @@
+﻿observation_id,variable,roles,used_to_construct_boundary,used_to_select_parameters,used_to_select_scenario,independent_validation,independence_basis,leakage_flag
+guigang_80701600_q_20240912_1400,discharge,BOUNDARY_CONSTRAINT,True,False,False,False,Q conditions boundary; same-event Z is conditional diagnostic,CLEAN
+guigang_80701600_z_20240912_1400,water_level,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,False,False,False,False,same-station Z after boundary constrained by same-station Q: conditional diagnostic only,CLEAN
+guigang_80701600_z_20240914_0500,water_level,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,False,False,False,False,same-station peak water level: conditional diagnostic only,CLEAN
+guigang_80700200_z_20240912_1930,water_level,FORCING,False,False,False,False,upstream_reference only; in_model_domain=false; exclude_from_validation=true,CLEAN
+guigang_80700200_q_20240912_1930,discharge,FORCING,False,False,False,False,upstream_reference only; in_model_domain=false; exclude_from_validation=true,CLEAN
+sar_s1_guigang_20240912,sar_water_mask,SPATIAL_DIAGNOSTIC,False,False,False,False,spatial diagnostic only; not used for selection; threshold fixed -17 dB,CLEAN
+sar_s1_guigang_20240905,sar_water_mask,BACKGROUND,False,False,False,False,spatial diagnostic only; not used for selection; threshold fixed -17 dB,CLEAN
+e2_80703500_d_20260703_20260710,discharge,BOUNDARY_CONSTRAINT,True,False,False,False,boundary forcing: boundary station,CLEAN
+e2_80702200_d_20260703_20260710,discharge,BOUNDARY_CONSTRAINT,True,False,False,False,boundary forcing: boundary station,CLEAN
+e2_80704100_w_20260703_20260710,water_level,CALIBRATION_TARGET,False,False,False,False,E2 用于率定/过程验证 → 不能作为独立验证,CLEAN
+e2_80704000_w_20260703_20260710,water_level,CALIBRATION_TARGET,False,False,False,False,E2 用于率定/过程验证 → 不能作为独立验证,CLEAN
+e2_80703400_z_20260703_20260710,water_level,BACKGROUND,False,False,False,False,reference only (excluded from scoring),CLEAN
+e2_80702400_z_20260703_20260710,water_level,BACKGROUND,False,False,False,False,reference only (excluded from scoring),CLEAN
+e2_80702600_z_20260703_20260710,water_level,BACKGROUND,False,False,False,False,reference only (excluded from scoring),CLEAN
+e2_807F6505_z_20260703_20260710,water_level,BACKGROUND,False,False,False,False,reference only (excluded from scoring),CLEAN
+e2_80703300_q_20260703_20260710,discharge,INVALID_OR_EXCLUDED,False,False,False,False,Q 全缺 → INVALID_OR_EXCLUDED,CLEAN
+e2_80704400_q_20260703_20260710,discharge,INVALID_OR_EXCLUDED,False,False,False,False,Q 全缺 → INVALID_OR_EXCLUDED,CLEAN
+e2_80702800_q_20260703_20260710,discharge,INVALID_OR_EXCLUDED,False,False,False,False,Q 恒值 352（constant）→ INVALID_OR_EXCLUDED,CLEAN
+e1_80704000_d_20260820_20260827,discharge,BOUNDARY_CONSTRAINT,True,False,False,False,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证,CLEAN
+e1_80704100_w_20260820_20260827,water_level,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,False,False,False,False,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证,CLEAN
+e1_80702400_w_20260820_20260827,water_level,BACKGROUND,False,False,False,False,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证,CLEAN
+e1_80702200_w_20260820_20260827,water_level,BACKGROUND,False,False,False,False,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证,CLEAN
+e1_80702600_w_20260820_20260827,water_level,BACKGROUND,False,False,False,False,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证,CLEAN
+sar_gf3_ningming_20260806_water,sar_water_mask,SPATIAL_DIAGNOSTIC,False,False,False,False,GF-3 已用于 E1 诊断对比（非独立）；日期级时间窗；不是总水体,CLEAN
+sar_gf3_ningming_20260824_water,sar_water_mask,SPATIAL_DIAGNOSTIC,False,False,False,False,GF-3 已用于 E1 诊断对比（非独立）；日期级时间窗；不是总水体,CLEAN
+sar_s1_ningming_20240910T105833_water,sar_water_mask,INVALID_OR_EXCLUDED,False,False,False,False,2024-09 历史景；与 2026-08 事件不同期 → 不能用于 2026-08 验证,CLEAN
+sar_s1_ningming_20240912T225045_water,sar_water_mask,INVALID_OR_EXCLUDED,False,False,False,False,2024-09 历史景；与 2026-08 事件不同期 → 不能用于 2026-08 验证,CLEAN
+sar_s1_ningming_2026_09_absent,sar_water_mask,INVALID_OR_EXCLUDED,False,False,False,False,无 2026-09 S1 数据；不得把跨期 S1 当 2026-08 观测,CLEAN
+forcing_E2_imerg_rain,rainfall,FORCING,False,False,False,False,forcing only; not a validation target,CLEAN
+forcing_E2_era5_rain,rainfall,FORCING,False,False,False,False,forcing only; not a validation target,CLEAN
+forcing_E1_imerg_rain,rainfall,FORCING,False,False,False,False,forcing only; not a validation target,CLEAN
+forcing_E1_era5_rain,rainfall,FORCING,False,False,False,False,forcing only; not a validation target,CLEAN
+forcing_guigang_era5_rain,rainfall,FORCING,False,False,False,False,forcing only,CLEAN
+forcing_jiulong_era5_rain,rainfall,FORCING,False,False,False,False,forcing only,CLEAN
+e2_initial_field_spinup,initial_water_depth,FORCING,False,False,False,False,model-derived initial condition,CLEAN

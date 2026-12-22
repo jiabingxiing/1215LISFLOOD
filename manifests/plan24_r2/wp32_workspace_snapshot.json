@@ -1,0 +1,1059 @@
+{
+  "wp": "WP32",
+  "kind": "WORKSPACE_SNAPSHOT",
+  "created_utc": "2026-12-22T00:57:15+00:00",
+  "branch": "plan24-r2",
+  "head": "bfc4435537a9442bf0367732ae083a2bb51fff00",
+  "origin_plan24_r2": "bfc4435537a9442bf0367732ae083a2bb51fff00",
+  "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "merge_base": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "master_ahead_behind": {
+    "master_only": 0,
+    "head_only": 36
+  },
+  "origin_ahead_behind": {
+    "origin_only": 0,
+    "head_only": 0
+  },
+  "head_equals_origin": true,
+  "snapshot_dir": "runs/plan24_r2/P24R2-WP32-WORKSPACE-SNAPSHOT",
+  "snapshot_files_written": 146,
+  "n_files": 146,
+  "status_counts": {
+    "tracked_modified": 2,
+    "untracked": 144,
+    "deleted": 0,
+    "total": 146
+  },
+  "total_bytes": 813974,
+  "files": [
+    {
+      "path": "reports/plan24_r2/P24R2_DECISION_LOG.md",
+      "status": "M",
+      "exists": true,
+      "bytes": 49600,
+      "sha256": "a8863d750323d6cd0579efabf36fef5036d822e9098f3e750629f7f25e354532",
+      "head_exists": true,
+      "head_sha256": "5a1d99c931a3662e44052bf0b8f9866a2c366bee6f759188d8e72ccee33d0c7e"
+    },
+    {
+      "path": "reports/plan24_r2/STATUS.md",
+      "status": "M",
+      "exists": true,
+      "bytes": 19140,
+      "sha256": "93f13af0d3402c3d47af01ab4e28322054c3a67c40fc9c8f7328de97978be5ce",
+      "head_exists": true,
+      "head_sha256": "2ca3ebc3890455c1403286dd3788b2d7aa257f416de24581241ee0d8d32de757"
+    },
+    {
+      "path": ".workbuddy/memory/2026-12-19.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 1440,
+      "sha256": "95c734619898b3da526fc74c25c224511ed8eebba9f76d4b436a454944790221"
+    },
+    {
+      "path": "PLAN24_R2_AGENT_EXECUTION_CONTROL_PROTOCOL.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 18636,
+      "sha256": "1021e4f5445539595abdf0b7607ebf8238fcf43308271265c32f21f770b80abb"
+    },
+    {
+      "path": "PLAN24_R2_INTEGRATED_WP16_WP24_agent_plan.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 31290,
+      "sha256": "3e199418f060d3e82162688c86e1fb3572075802640d8526c21fb486dd467655"
+    },
+    {
+      "path": "PLAN24_R2_WP10_WP16_next_algorithm_tasks.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 31870,
+      "sha256": "4d475ae6dd887cb519f30fbe9f52bef8440fda771cf42f853f782e6b589d3388"
+    },
+    {
+      "path": "PLAN24_R2_WP32_WP41_next_execution_plan.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 32995,
+      "sha256": "106be2023e245981e6b4f8390171770384544085cb50572aca09060dc72b3975"
+    },
+    {
+      "path": "config/experiments/plan24_r2/calibration_validation_split.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 3138,
+      "sha256": "dcbb5e5e1d4ad3bfe22c9cfbf07205f7d16abaa0707601a3833d504f84040013"
+    },
+    {
+      "path": "config/experiments/plan24_r2/e2_rain_semantics_diagnostic.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 1685,
+      "sha256": "c30403ceefbfcdc083ddf4386267508623ff899146fb4926cb43e6f749f7d57c"
+    },
+    {
+      "path": "config/experiments/plan24_r2/observation_role_ledger.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 34436,
+      "sha256": "3115148ccc01b44387008c76629800fa7963559db4a7c8902252e7eff9447e28"
+    },
+    {
+      "path": "config/experiments/plan24_r2/regional_parameter_ontology.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 4116,
+      "sha256": "e544f86b6d5a3ebd50dca5c16604925900f5b7a79a249ebf08467d60ea64d31b"
+    },
+    {
+      "path": "config/experiments/plan24_r2/wp16_guigang_boundary_experiment_contract.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 6361,
+      "sha256": "b7cba43a16ee55561709754bf9a5ecbb08cf57c46a678766d1daadc884931bcd"
+    },
+    {
+      "path": "config/experiments/plan24_r2/wp22_local_prototype_matrix.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 1278,
+      "sha256": "20d309daef2cb5aaed741278172f3c87736b33e2b9b374899787ed3edc611573"
+    },
+    {
+      "path": "config/experiments/plan24_r2/wp23_holdout_protocol.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 1278,
+      "sha256": "50adb1984fc4110c59c3a468017b8449227687110573f4e6b2a9962b6b36f45d"
+    },
+    {
+      "path": "config/experiments/plan24_r2/wp24_e3_blind_preregistration.yaml",
+      "status": "??",
+      "exists": true,
+      "bytes": 1227,
+      "sha256": "47e7b9325db3948da6423f24d923f802c1aef682db50e75024cce3f70bac673c"
+    },
+    {
+      "path": "manifests/plan24_r2/WP25_WP31_GATE_INVARIANT.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1328,
+      "sha256": "a5eabab05e654663eab8144b8b3f3aa17fbe8c09e695f4347d17e912e65d2541"
+    },
+    {
+      "path": "manifests/plan24_r2/wp16_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 4898,
+      "sha256": "75c45f85b4aa907a1b8366545970ff53a16e07d9adb7a2bf33749c5db63c0998"
+    },
+    {
+      "path": "manifests/plan24_r2/wp17_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2598,
+      "sha256": "204b8023c7d51177870319ec20035d6d8ab99b76a255cfcb03db421f26dada2e"
+    },
+    {
+      "path": "manifests/plan24_r2/wp17r_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 4128,
+      "sha256": "06dec5cd53bf4ed678be2e932555833801971adcf1c173dd515718c29b717605"
+    },
+    {
+      "path": "manifests/plan24_r2/wp18_wp19_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1838,
+      "sha256": "29d62f7afd7be24df2e01f0142990322babe54672f1619f8f5a98ac36ed86574"
+    },
+    {
+      "path": "manifests/plan24_r2/wp20_wp21_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1725,
+      "sha256": "70afdf7041297d054ea9a445d14d7ca24624bbf7f3de399d7c08a617ac7f400b"
+    },
+    {
+      "path": "manifests/plan24_r2/wp22_wp23_wp24_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1635,
+      "sha256": "5997ab9b5218dc0a209cc9da2597f93f0e1b804bdb446273ba02c15474dd12e7"
+    },
+    {
+      "path": "manifests/plan24_r2/wp25_workspace_checkpoint_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 21402,
+      "sha256": "9fb1661cb7b69252ab3791d43885c7751f094225f9138f0b74ad9863174353e8"
+    },
+    {
+      "path": "manifests/plan24_r2/wp25_wp31_round_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 10547,
+      "sha256": "dc0275e418bf3b8ad486a977f070060269d0c9ccee9a46f78c326ca3d2ade5b5"
+    },
+    {
+      "path": "manifests/plan24_r2/wp26_historical_b0_verify_ref.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 201,
+      "sha256": "b5ffda068b21cd2077bdc287cf25530a164c2a9de196a943c0fd2ad117c00d30"
+    },
+    {
+      "path": "manifests/plan24_r2/wp26_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2246,
+      "sha256": "c69da5e0a0f4697e520b1b5221829ae710380e60d761e87a28472bb9852ca6e8"
+    },
+    {
+      "path": "manifests/plan24_r2/wp26_solver_identity_status.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 432,
+      "sha256": "6a356beb6b75139ee5f84d0009d6f0d6c8ca5c148780165eb6d9f12ab97b563d"
+    },
+    {
+      "path": "manifests/plan24_r2/wp26_staging_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2078,
+      "sha256": "d24d2857222efd5c7564512a9281b037a324135478b548f913c8d0c3c1ec038e"
+    },
+    {
+      "path": "manifests/plan24_r2/wp27_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1220,
+      "sha256": "860b3745ceffe1c0370ebd6d429e375c609519a535d16434aabeeff1f0c5285d"
+    },
+    {
+      "path": "manifests/plan24_r2/wp27_observation_constraint_review.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 929,
+      "sha256": "6ad3817a185375264d05cf8dd1ee239640e46c01f88c7e0e8f5f4518f3db0c13"
+    },
+    {
+      "path": "manifests/plan24_r2/wp28_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1381,
+      "sha256": "fe1dbb0f60630db5b675899f546b5006e7c1114c1ee298776e5f3bc3a256f3d1"
+    },
+    {
+      "path": "manifests/plan24_r2/wp28_wp12_rain_consistency_summary.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 462,
+      "sha256": "429ae209019dfbac0b31933e8577008f1e7f1f03d691b60ed5f57c7db437edbe"
+    },
+    {
+      "path": "manifests/plan24_r2/wp29_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1204,
+      "sha256": "b938b853930e5e6d8fa8fffb3dd5cedd123c89e11efcfd4bd3012b7a52e53be1"
+    },
+    {
+      "path": "manifests/plan24_r2/wp29_sar_operator_v2_summary.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 493,
+      "sha256": "a25aa616231ebcecd416f8b83a8b738d82e213e99d300eb83b3225ebc3aab3c9"
+    },
+    {
+      "path": "manifests/plan24_r2/wp30_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 769,
+      "sha256": "994cc8acab525e43fda6586c25dabe2444fd5e92e59bfea8fd51e85698edce9d"
+    },
+    {
+      "path": "manifests/plan24_r2/wp31_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 652,
+      "sha256": "e3253418f8f6b7a3c4756354bfef8bf9c8d374198878ca29fb72ed82cd792c6a"
+    },
+    {
+      "path": "reports/plan24_r2/USER_DIRECTIVE_2026-12-21.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 1330,
+      "sha256": "5101f1b375b527d51144787c427705654ad9faa7870a57f9b97cdccc1fce08e8"
+    },
+    {
+      "path": "reports/plan24_r2/WP16A_REPO_WORKSPACE_ASSET_AUDIT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 7140,
+      "sha256": "c91fc5a6e6d04515289c734ba83da9bbbe5d10c437b96550fd16e6e31ed1449e"
+    },
+    {
+      "path": "reports/plan24_r2/WP16B_OBSERVATION_ROLE_LEDGER.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 5894,
+      "sha256": "d952afe7ad6a7dea7d11d60e91ae262f62e6955f02808e1db069cbcd98e6d86e"
+    },
+    {
+      "path": "reports/plan24_r2/WP16C_GUIGANG_STATION_BOUNDARY_QZ_AUDIT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 6769,
+      "sha256": "c029624f5a474da82893c0a86e06cf4196377057f38b829273c04bca91471a8b"
+    },
+    {
+      "path": "reports/plan24_r2/WP16D_B1_CANDIDATE_EXECUTION_NOTE.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 1899,
+      "sha256": "5d410de80a55cdb65781e443f27813ab55247eed50924719159028c5d9be200e"
+    },
+    {
+      "path": "reports/plan24_r2/WP16D_B1_SINGLE_FACTOR_INCIDENT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2561,
+      "sha256": "7319d1baadab22a1b06ab2c27cfd44d74e2a28b68559460a3d0ff96ec882cf38"
+    },
+    {
+      "path": "reports/plan24_r2/WP16D_GUIGANG_BOUNDARY_EXPERIMENT_CONTRACT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2527,
+      "sha256": "d6425de3de1e133e59cab2ed4a52b46aef53933640171def54cde6b0981824af"
+    },
+    {
+      "path": "reports/plan24_r2/WP16E_GUIGANG_SAR_METADATA_AUDIT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 5063,
+      "sha256": "d8c4d2c74abe5cf1169974b3a395b1c0e480567cb79cac0b77a0c9db0528b5b0"
+    },
+    {
+      "path": "reports/plan24_r2/WP16F_FIRST_PHASE_ADJUDICATION.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 4716,
+      "sha256": "1e537f28a9f80267f960c291b5eb977d5a0a5d01a53758e12c478e95af199ddf"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_ASSET_INVENTORY.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 8346,
+      "sha256": "e7e4fe35d40e295683c224f228573e3f699f9f2ec4136707d60d2eb90cb300d2"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_GIT_STATE.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 5236,
+      "sha256": "69447a7fc8ec4b4ff3e727340ca5718ebbb958854953312d345b7d1444cfe39c"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_METRIC_SAFETY_GUARD.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 537,
+      "sha256": "83917d66be555beb03ea88afcd607190c9d530f0e106757150a8c753b4223ee2"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_OBSERVATION_ROLE_LEDGER.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 14902,
+      "sha256": "35012ed9aa0c8eae91c6d8fc5adcdd047de22a9380cbc5794aad65d491f16f4d"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_QZ_DEPENDENCY.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 2691,
+      "sha256": "fc90538e2514825252d0739ee16826a11bf49f0d741d5214dd4f8a57128e4329"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_SAR_METADATA.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 3856,
+      "sha256": "4ceb7469f7e4d785b75aa6e4b1e59434ca849694663739ace34bbd3f86c5d9d5"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_SAR_TIME_EVIDENCE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 446,
+      "sha256": "e81bdf38100cce77d0759811b247eaa07afd4edfa0936d481d8edf250e680e41"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_SITE_BOUNDARY_RELATION.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1673,
+      "sha256": "c41a2d4504f724e0e16f6bea01a7fe350eae17bc1ccc2c697dc6a7771035c0c6"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_WP24_DELIVERABLE_INDEX.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2712,
+      "sha256": "5c712aab1ac64b5d7aba93b9b2a154a8fec322d7436f08240ce8e576a54c0e18"
+    },
+    {
+      "path": "reports/plan24_r2/WP16_WP24_GATE_INVARIANT.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1286,
+      "sha256": "847a8090687b0766269e840177e3551674136d2c4648c40ff7af25184940cb53"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_DEFINITION_CHECK.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1249,
+      "sha256": "f49870148974add10d67bdb3c6da342dc1cd9f4625db992e266d552a6c2f9609"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_E2_RAIN_SEMANTICS_DIAGNOSTIC.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 6408,
+      "sha256": "8442e02d5cbfb2b5570ef664b1a61b2b85b828435cef8a4ff00b55bdce734c9d"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_IMERG_RAW_METADATA_CHECK.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 893,
+      "sha256": "f4d85e45a53fec739f2ac19057d5aee6a8b7822fc1c877aa9e725ef7c3536873"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_INUNDATION_COMPARISON.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 425,
+      "sha256": "c4e9f504d6ac1369e49997863987f98f63cc90ec44ea0542957ad94ebd579564"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_MASS_BALANCE_COMPARISON.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 228,
+      "sha256": "9ac278a22fee0f4b686d2aa8a46552af1e80512b68ce6cbb33bedefe8e97777e"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_RAIN_DIFF_BY_CELL.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 2644,
+      "sha256": "dcc3eadc57ba821061f80e82d5d4b8e74b040d349d10eeb0f939c19c980fd104"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_RAIN_DIFF_BY_HOUR.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 10519,
+      "sha256": "9ba01a5a18beb0976dcad981ea8d531347d395e371347965b48e76aa18dfe16f"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_RAIN_DIFF_BY_PERIOD.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 938,
+      "sha256": "71b3650a47db154bd359bcb7b959ed95b37e95d494e7fbeac990d000b8deb2f6"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_RAIN_DIFF_SUMMARY.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 575,
+      "sha256": "38e8549eabb3e3b478159a61c1e874d87fb7323ef4334bfbdae2e1932b77854d"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_RUN_COMPARISON.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1507,
+      "sha256": "357cc8ed324c6be5b69793217d2d5e013411139c9b9874dde50b45768c703949"
+    },
+    {
+      "path": "reports/plan24_r2/WP17R_STATION_COMPARISON.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 927,
+      "sha256": "5ef610e7373fb45264642c4c83e01c8f0efb0866a280ac91ae284636216041e0"
+    },
+    {
+      "path": "reports/plan24_r2/WP17_IMERG_PROPAGATION_MATRIX.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 2983,
+      "sha256": "e7b7f6cbb0c57a388f729cae6cd37ad7e1b464af1b25ee343f9614b21da9a88c"
+    },
+    {
+      "path": "reports/plan24_r2/WP17_IMERG_RECOMPUTE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 845,
+      "sha256": "54e81bd0ff31dbd134e1c0b416349652bddfbe06844594369784d0ed4ed0dcd4"
+    },
+    {
+      "path": "reports/plan24_r2/WP17_IMERG_SEMANTICS_PROPAGATION_AUDIT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 8622,
+      "sha256": "82512630a90c479419c6ff255859c74b6daf0305edb13fff2794d71ac5c34f1f"
+    },
+    {
+      "path": "reports/plan24_r2/WP17_RAIN_VOLUME_CONTROL.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 729,
+      "sha256": "7b89d75b335823bc7971fce599c68b858e8941b1e9bc350bebc62b9a37c9ee5f"
+    },
+    {
+      "path": "reports/plan24_r2/WP18_SAR_METRIC_CONTRACT.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 2214,
+      "sha256": "8f26270364f29e20bac71bdf68c907bc1a3868ef4261758c8dd98d0674704001"
+    },
+    {
+      "path": "reports/plan24_r2/WP18_SAR_OBSERVATION_OPERATOR.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 5546,
+      "sha256": "40017787c900de99aba41eb6e348a4107581b60a7175698a7d9aefcede79635b"
+    },
+    {
+      "path": "reports/plan24_r2/WP18_SAR_SCENE_CATALOG.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 2309,
+      "sha256": "eb6e84fe4bbb5dc84ea0aa242f8eb3760c44e7f42847e9bbe2103c6d5fbb5ebf"
+    },
+    {
+      "path": "reports/plan24_r2/WP19_EVENT_SITE_VALIDATION_MATRIX.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 5002,
+      "sha256": "f65114501143af0a2454d5852db62cee4fd154b3e0cb418e15101b7b17db3292"
+    },
+    {
+      "path": "reports/plan24_r2/WP20_FEATURE_TABLE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 894,
+      "sha256": "4e9e88687739577d8d321935512e84aacd7ffd806dd2d4365e4b7d97833a9318"
+    },
+    {
+      "path": "reports/plan24_r2/WP20_PARAMETER_PRIOR_TABLE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 782,
+      "sha256": "e863d3a48ab2fe94f50c6d9892dcadc8caacf4a197df8e5bbe0782a404572775"
+    },
+    {
+      "path": "reports/plan24_r2/WP20_REGIONAL_PARAMETER_ONTOLOGY.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3477,
+      "sha256": "e37cfc742331b0100d457db4f0b5e89b14dbf12e13b439bb4e09670e7e899b0e"
+    },
+    {
+      "path": "reports/plan24_r2/WP20_ZONING_LAYER.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 309,
+      "sha256": "c5988e48e4ef4c4720a9e38c06142a629e1fac2593b031045c073daf8549abd1"
+    },
+    {
+      "path": "reports/plan24_r2/WP21_CALIBRATION_VALIDATION_SPLIT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3218,
+      "sha256": "dadb5ab5e4b79377e81c7a1b10b28cd75b4d60288eebb260b23a5eca1d0261b3"
+    },
+    {
+      "path": "reports/plan24_r2/WP21_LEAKAGE_DEPENDENCY_REPORT.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 5195,
+      "sha256": "e387a6f5c0755d59db0b8194961c6488812291ff2d80b36a5385ae8df860c53e"
+    },
+    {
+      "path": "reports/plan24_r2/WP22_CHANNEL_ARCHITECTURE_LOCAL_PROTOTYPE.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2323,
+      "sha256": "b448a91fbad8468fb14f414b6bae9b815b8be29e88d4db3ba2e7e39951ce56d8"
+    },
+    {
+      "path": "reports/plan24_r2/WP22_PROTOTYPE_MATRIX.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1619,
+      "sha256": "7667de4d78693fef09518bd85876fa46dc78958a757c051ff0a705feb763fed7"
+    },
+    {
+      "path": "reports/plan24_r2/WP23_EFFECTIVE_RESISTANCE_HOLDOUT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2893,
+      "sha256": "d732ba16b6ea4613fe70c78e2e72087325cb07f32c9a54f61374d4e20b6476e2"
+    },
+    {
+      "path": "reports/plan24_r2/WP23_PATTERN_FAMILY_HOLDOUT_SPLIT.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 3443,
+      "sha256": "e89531f554556df892c16b8ffa838f8e39f7f3819db6d8d04620b4b0dbc6051f"
+    },
+    {
+      "path": "reports/plan24_r2/WP24_E3_BLIND_VALIDATION_PREREGISTRATION.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2203,
+      "sha256": "6e3d67b0308b3b8d924f066d21a753e9cf3b08ec1a781c546f7af73bfb673013"
+    },
+    {
+      "path": "reports/plan24_r2/WP25_WORKSPACE_CHECKPOINT.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 2498,
+      "sha256": "0f7d3543bb52685816c5f3a3882425ba57048e1d381dcd797f74ecd3e992af28"
+    },
+    {
+      "path": "reports/plan24_r2/WP25_WP31_EXECUTION_STATUS.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3390,
+      "sha256": "974e46e096bb5ad94e3cf1ec9a3884c071aad92bd75335350792a9c7f7905358"
+    },
+    {
+      "path": "reports/plan24_r2/WP26_B0_CPU_CONTROL_METRICS.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 354,
+      "sha256": "fe961bedfccebe038fd373289bc29a121a8068ae59a23176045d8513d431e40e"
+    },
+    {
+      "path": "reports/plan24_r2/WP26_B0_CPU_CONTROL_VS_B1_CPU.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 489,
+      "sha256": "2abb824ff3e6ea1383684f2e24de2bdc6c5df45ad20afc245090574fdb098c14"
+    },
+    {
+      "path": "reports/plan24_r2/WP26_B0_CPU_CONTROL_VS_HISTORICAL_B0.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 335,
+      "sha256": "1c1473843c6c2c3ec2c4ff4cc8ec5a87dd329a7989cd2cceb362ad68356bbbc1"
+    },
+    {
+      "path": "reports/plan24_r2/WP26_SOLVER_IDENTITY_AND_B0_B1_CPU_PAIRING.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 4316,
+      "sha256": "a54315a284d243796fe6dfac0b1ab8498260130f208b80554bd825eb289a2b5a"
+    },
+    {
+      "path": "reports/plan24_r2/WP26_SOLVER_IDENTITY_EVIDENCE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1760,
+      "sha256": "5bcd75c1be35005fa39de9495e3ae009332cc24b692123d25c96b8df0b33a360"
+    },
+    {
+      "path": "reports/plan24_r2/WP27_AVAILABLE_Q_ANCHORS.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 376,
+      "sha256": "4b81582e8a0ba3c96e02bdb75378a7ac85956435f5f72eeb9d4241ffb8b7a5f0"
+    },
+    {
+      "path": "reports/plan24_r2/WP27_B0_TRIANGLE_PRIOR.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 308,
+      "sha256": "1b743509a27ba00745f8d599fe07ba8058ee59cb677cceadb2129f385e6c320e"
+    },
+    {
+      "path": "reports/plan24_r2/WP27_B1_OBSERVATION_CONSTRAINT_REVIEW.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3915,
+      "sha256": "e29aea7d69be93536517a205a81a7caf2a9f68a152e76466fe0f15d3c0bf5262"
+    },
+    {
+      "path": "reports/plan24_r2/WP27_B2_IDENTIFIABILITY_GATE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 611,
+      "sha256": "5c4e5866f5b1ff1b07f56039ddf26b3c13de890961b0a08ae67fa29e226c9042"
+    },
+    {
+      "path": "reports/plan24_r2/WP27_Q_ANCHOR_PROVENANCE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1246,
+      "sha256": "26f15f5f1b29b894c4e6a5a37d90120b1c8b3137d8f80150eca020124bc3f35e"
+    },
+    {
+      "path": "reports/plan24_r2/WP28_WP12_B_REGIONALIZATION_OVERLAP.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1226,
+      "sha256": "5f1028a2dfd646cd6cdb3c334536116b02cb2dfb88c3bed3fb95d42d3a644a51"
+    },
+    {
+      "path": "reports/plan24_r2/WP28_WP12_ENSEMBLE_IMPACT.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 612,
+      "sha256": "dade1aac7508c1721463c258193d2ae9bd39fd9d043b263fb9cfd5f00e83a185"
+    },
+    {
+      "path": "reports/plan24_r2/WP28_WP12_RAIN_PROVENANCE_AUDIT.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 2208,
+      "sha256": "949b7a0226e1370809f50933af3a3d62c586dd62e6b1706f0e3b7c07d64e545c"
+    },
+    {
+      "path": "reports/plan24_r2/WP28_WP12_RAIN_SEMANTICS_CONSISTENCY.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 4238,
+      "sha256": "b975eceb790315b7da8e486ab1b791c2e02d8d4818dc29f85bd13bc15660296f"
+    },
+    {
+      "path": "reports/plan24_r2/WP28_WP12_RAIN_VOLUME_RECONCILIATION.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 520,
+      "sha256": "6d1d7aef418cc4e08a60679ed80e7e5abbbb022a16c1724b05ed45585e5ab191"
+    },
+    {
+      "path": "reports/plan24_r2/WP28_WP12_RUNOFF_COEFFICIENT.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 262,
+      "sha256": "f276128e97ff8fe9b1c8929200fdafcf8308d135ed6d99d7bc99b3466a35b2ba"
+    },
+    {
+      "path": "reports/plan24_r2/WP29_SAR_METRIC_SUITE_GUIGANG.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 649,
+      "sha256": "044537043a09de88676864289efbca886a098b90615e1fdc749bd45c3da7b0e9"
+    },
+    {
+      "path": "reports/plan24_r2/WP29_SAR_OBSERVATION_OPERATOR_V2.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3360,
+      "sha256": "68c4e5d21ac1d12c62f91a8097fc8f6e5e6138747dc91066258ecb792bddb849"
+    },
+    {
+      "path": "reports/plan24_r2/WP29_SAR_REGION_EVIDENCE_LEVELS.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1921,
+      "sha256": "2be6ce1e28aabe34f97d479814ede8c34d6bf641f63b727dda35673298d5ac54"
+    },
+    {
+      "path": "reports/plan24_r2/WP29_SAR_THRESHOLD_SENSITIVITY_GUIGANG.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 346,
+      "sha256": "e99f04c2cfb26d6ab67068ae739b1ffa7ff36cd65105cc6a8bac215cff745311"
+    },
+    {
+      "path": "reports/plan24_r2/WP29_SAR_TIME_WINDOW_GUIGANG.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 402,
+      "sha256": "18baa82c350fbabbbbe504346e40fa18ee743570027a2b140a7e3e387c458841"
+    },
+    {
+      "path": "reports/plan24_r2/WP30_WP13_BY_ARCH_SUMMARY.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 177,
+      "sha256": "cef5d3531499504bff5fd621224f893450541e0ef8a6f17897b6e2aa3689dbb4"
+    },
+    {
+      "path": "reports/plan24_r2/WP30_WP13_WP14_OFFLINE_FOLLOWUP.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3710,
+      "sha256": "7b60bcb49e04736286280e66861492e497b5078673af1c6b76cab935384c0ef4"
+    },
+    {
+      "path": "reports/plan24_r2/WP30_WP14_PATTERN_FAMILY_DETAIL.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 625,
+      "sha256": "fbeb3348966bae9fa673b4f61cdc05bb1f48c762c9fbbdb4580cd9ddd39804f0"
+    },
+    {
+      "path": "reports/plan24_r2/WP30_WP14_PATTERN_FAMILY_SUMMARY.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 93,
+      "sha256": "46c3e0ab14c389118b4c69d48b4f7b544487fefa892874b977889b385efa54c0"
+    },
+    {
+      "path": "reports/plan24_r2/WP31_PARAMETER_LAYER_TABLE.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 1463,
+      "sha256": "ad6142ab470977cadf87fc954b704c9a437c2d13a07197b2b4e83427ba618b71"
+    },
+    {
+      "path": "reports/plan24_r2/WP31_REGIONAL_PARAMETERIZATION_VALIDATION_FRAMEWORK.md",
+      "status": "??",
+      "exists": true,
+      "bytes": 3041,
+      "sha256": "fb3be9eda30dba5e9d86d83354ea4b805882e5ed7b16dc0bc1b680157ed4f7a4"
+    },
+    {
+      "path": "reports/plan24_r2/WP31_REGION_FOCUS_ACTIONS.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 722,
+      "sha256": "e21f1803053dc24ff55b59fec6e13a1b98bc32e5281a03e30666c555e88aab52"
+    },
+    {
+      "path": "reports/plan24_r2/event_site_validation_matrix.csv",
+      "status": "??",
+      "exists": true,
+      "bytes": 5901,
+      "sha256": "ab5ad14c442a60a94f74dfad71676bd8eb3768bc99ffbace59f981dd8a46345a"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG-SMOKE48H/run_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2143,
+      "sha256": "7537a699669815771bf36e29e611a72dae97a36af879d3426cc9a818d99f60b1"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG-SMOKE6H/run_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2130,
+      "sha256": "3eead9f680e45775fea59e38a3035520b3b404d507514238798d00c953145fad"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 3106,
+      "sha256": "0976476e6e6ff5d7da81a2f27e0f740a08a47aa76911b6aee9c3b010b948e664"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval_official.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 3106,
+      "sha256": "0976476e6e6ff5d7da81a2f27e0f740a08a47aa76911b6aee9c3b010b948e664"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval_official.meta.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 782,
+      "sha256": "22c9aaa89673725040bcfeab86ccab9ca6ca99034eb8e8758b939c8e789b4432"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/run_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2065,
+      "sha256": "376959994b1c84f1e573233d63d1b3879d4457aaaaf02809b7f8217630a9d261"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/scan.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 53993,
+      "sha256": "e2d2db166041a698c573ae95ca3bcfc7b6154fc6a983ff39096096198ca952c7"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/staging_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 2466,
+      "sha256": "1999f637daf0d3d2b499cb066ad48d735dc38c16b7eff62fa21a2e22886a4561"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP26-B0_CPU_CONTROL-SMOKE6H/run_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1227,
+      "sha256": "70fcb045535b69d901f30fd6c71761a9528d300676290a649a4754d65ef6a9e0"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP26-B0_CPU_CONTROL/run_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1213,
+      "sha256": "afd2d79086cc0c15028625ed38a138e306affa3f1f5f63a7469d8b78e1a5a584"
+    },
+    {
+      "path": "runs/plan24_r2/P24R2-WP26-B1_CPU/run_manifest.json",
+      "status": "??",
+      "exists": true,
+      "bytes": 1197,
+      "sha256": "fa4c7d1d22f1f13c1fbdff56232a776b024764d469ca9cbb24ad536be5d5d260"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp16_observation_audit.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 44142,
+      "sha256": "c9411da4868acdd70511c3fe8424e036f942ba4d0cea9bb0aca635acc9b46c80"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp16_wp24_manifests.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 11422,
+      "sha256": "dd0198afa195fec9043a9a72b644d935ead593fc8cb13275f5f76d68a37e3809"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp17_imerg_semantics.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 12486,
+      "sha256": "e4dce09d8de74acee306163adb3be94cb436b30c89941ea9e87822cc7ef71a58"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp17r_rain_semantics_diag.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 34608,
+      "sha256": "884d79b44c7ab7a09ab0c9d1a4d614e4cb6115be2730b179f0d681b1f61663e9"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp18_wp19_sar_event_matrix.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 21778,
+      "sha256": "6cac308790f56b3aaf778968cfce69b22be8409d8a5669db0c9a0194dd545d55"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp20_wp21_ontology_split.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 4614,
+      "sha256": "177740fc36083cbdc0d6577dc14fdc1f021a6b9b83003f95c2bb298d6e68ee32"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp25_workspace_checkpoint.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 7903,
+      "sha256": "611f0159c5dee18d2ba8d9c8994332d9ae8d4e0ab5f0e2769784722f970c7d9e"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp26_solver_identity.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 20855,
+      "sha256": "9963ed560ebdf31041708b75851f8eb1f64c4b78dffcaaa215efde3f9041228d"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp27_b1_obs_constraint_review.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 13072,
+      "sha256": "e42c026b642065d47c5e6f45b7e709c0a61abf10f86cb60776b73616e9610f4b"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp28_wp12_rain_semantics_consistency.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 13632,
+      "sha256": "02068429fce3878900df71855eabb705c0dbf7c77e7ae738215cfccb689a0420"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp29_sar_observation_operator_v2.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 12007,
+      "sha256": "5eb9bd27054102645be8921e009965b4646f638e1f028a05a7361c8bd55cbd4e"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp30_wp13_wp14_followup.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 5571,
+      "sha256": "6c372977377ca2f4a774464d01b210a6761099c9dd46b183ef0f013ee6cec875"
+    },
+    {
+      "path": "scripts/plan24_r2/24r2_wp31_regional_param_framework.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 5507,
+      "sha256": "60864dbb612bc354662b843e70aece5632717aa9d46a8ba4b86c8ae4360fedd1"
+    },
+    {
+      "path": "tests/plan24_r2/test_wp16_wp24_governance.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 8267,
+      "sha256": "214ccf07b4e858a862b0206497cf6b8b0f9a42ea185f42484ff0f63b2714156c"
+    },
+    {
+      "path": "tests/plan24_r2/test_wp17r_rain_semantics_diag.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 3644,
+      "sha256": "d6d8f8513ac92f15133ba0886c5cf634fd426aa4456a5d02b486fd4d7fdcbcb1"
+    },
+    {
+      "path": "tests/plan24_r2/test_wp25_workspace_checkpoint.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 2402,
+      "sha256": "41e9c28f2717d26aa7ed0acaee801af9bd7fb78188035f36ff3050a1b9fb3d5b"
+    },
+    {
+      "path": "tests/plan24_r2/test_wp26_solver_identity.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 1839,
+      "sha256": "92d0aa02ca4c76c6c6a3926ac48d5b5864ef24706449f19d90b4f36a31c799bc"
+    },
+    {
+      "path": "tests/plan24_r2/test_wp27_b1_obs_constraint_review.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 1939,
+      "sha256": "96f92b3c578b314cf8231d479855a11d1e40227bafbdc55baa0685e533855b77"
+    },
+    {
+      "path": "tests/plan24_r2/test_wp28_wp31_round2.py",
+      "status": "??",
+      "exists": true,
+      "bytes": 2625,
+      "sha256": "6977d1cd5613db89edb32f976f803384442672a0cd29dd14058fbee422f0e6c3"
+    }
+  ],
+  "no_destructive_actions": true,
+  "note": "WP32 只读快照：未 reset/clean/checkout/stash/commit/push；快照复制到 runs/plan24_r2/P24R2-WP32-WORKSPACE-SNAPSHOT（仅复制，不改原文件）。"
+}

@@ -1,0 +1,12 @@
+{
+  "wp": "WP30",
+  "created_utc": "2026-12-21T14:47:51+00:00",
+  "status": "READONLY_SYNTHESIS__DIAGNOSTIC_ONLY",
+  "outputs": {
+    "reports/plan24_r2/WP30_WP13_WP14_OFFLINE_FOLLOWUP.md": "7b60bcb49e04736286280e66861492e497b5078673af1c6b76cab935384c0ef4",
+    "reports/plan24_r2/WP30_WP14_PATTERN_FAMILY_SUMMARY.csv": "46c3e0ab14c389118b4c69d48b4f7b544487fefa892874b977889b385efa54c0",
+    "reports/plan24_r2/WP30_WP14_PATTERN_FAMILY_DETAIL.csv": "fbeb3348966bae9fa673b4f61cdc05bb1f48c762c9fbbdb4580cd9ddd39804f0",
+    "reports/plan24_r2/WP30_WP13_BY_ARCH_SUMMARY.csv": "cef5d3531499504bff5fd621224f893450541e0ef8a6f17897b6e2aa3689dbb4",
+    "scripts/plan24_r2/24r2_wp30_wp13_wp14_followup.py": "6c372977377ca2f4a774464d01b210a6761099c9dd46b183ef0f013ee6cec875"
+  }
+}

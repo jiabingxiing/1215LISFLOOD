@@ -1,0 +1,59 @@
+{
+  "wp": "WP41",
+  "status": "PASS_READONLY_SYNTHESIS",
+  "created_utc": "2026-12-22T11:22:10+00:00",
+  "branch_status": {
+    "independent_validation_records": 0,
+    "e3": "NOT_OPEN",
+    "guigang_q": "BOUNDARY_CONSTRAINT_SINGLE_ANCHOR",
+    "guigang_z": "CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC",
+    "b2": "BLOCKED_INSUFFICIENT_Q_PROVENANCE",
+    "regional_beta": "NOT_IDENTIFIED",
+    "overall": "PARTIAL_PROGRESS_WITH_BLOCKERS",
+    "e2_mass_balance": "FAIL__R1_EMASS_0.001636",
+    "e2_r1_emass": 0.001636,
+    "c0_reference_preserved": true,
+    "wp12_old_outputs": "KEPT_STALE",
+    "cuda": "NOT_MODIFIED"
+  },
+  "inputs": {
+    "reports/plan24_r2/WP16_OBSERVATION_ROLE_LEDGER.csv": "35012ed9aa0c8eae91c6d8fc5adcdd047de22a9380cbc5794aad65d491f16f4d",
+    "reports/plan24_r2/event_site_validation_matrix.csv": "ab5ad14c442a60a94f74dfad71676bd8eb3768bc99ffbace59f981dd8a46345a",
+    "reports/plan24_r2/WP21_LEAKAGE_DEPENDENCY_REPORT.csv": "e387a6f5c0755d59db0b8194961c6488812291ff2d80b36a5385ae8df860c53e",
+    "reports/plan24_r2/WP27_B2_IDENTIFIABILITY_GATE.csv": "5c4e5866f5b1ff1b07f56039ddf26b3c13de890961b0a08ae67fa29e226c9042",
+    "reports/plan24_r2/WP31_REGION_FOCUS_ACTIONS.csv": "e21f1803053dc24ff55b59fec6e13a1b98bc32e5281a03e30666c555e88aab52",
+    "reports/plan24_r2/WP16_QZ_DEPENDENCY.csv": "fc90538e2514825252d0739ee16826a11bf49f0d741d5214dd4f8a57128e4329"
+  },
+  "wp_manifests": {
+    "wp33": "manifests/plan24_r2/wp33_manifest.json",
+    "wp34": "manifests/plan24_r2/wp34_manifest.json",
+    "wp35": "manifests/plan24_r2/wp35_manifest.json",
+    "wp36": "manifests/plan24_r2/wp36_manifest.json",
+    "wp37": "manifests/plan24_r2/wp37_manifest.json",
+    "wp38": "manifests/plan24_r2/wp38_manifest.json",
+    "wp39": "manifests/plan24_r2/wp39_manifest.json",
+    "wp40": "manifests/plan24_r2/wp40_manifest.json"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP41_MULTI_REGION_EVENT_EVIDENCE_MATRIX.md",
+    "reports/plan24_r2/WP41_OBSERVATION_DEPENDENCY_GRAPH.json",
+    "reports/plan24_r2/WP41_PARAMETER_IDENTIFIABILITY_GAPS.csv",
+    "reports/plan24_r2/WP41_FINAL_ADJUDICATION.md",
+    "reports/plan24_r2/WP41_EVENT_ROLE_SUMMARY.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP41_MULTI_REGION_EVENT_EVIDENCE_MATRIX.md": "8be5e975d0e5a5160363e1c9d3b11875f8425130c69699995ccef7c65f303706",
+    "reports/plan24_r2/WP41_OBSERVATION_DEPENDENCY_GRAPH.json": "9c4a91289b7483be88a5feb75d010edb484e2e745d0e7e149426bc4fcfe205b4",
+    "reports/plan24_r2/WP41_PARAMETER_IDENTIFIABILITY_GAPS.csv": "ee80e534daaaa08e0cfda278280c5d6e19008d04add21917d78a3f1c70bbd3a6",
+    "reports/plan24_r2/WP41_FINAL_ADJUDICATION.md": "fcfd2ebc2ac4398ffde1468d5a7ec89ccfd99ca5f8cf82e5641133d7b5bca016",
+    "reports/plan24_r2/WP41_EVENT_ROLE_SUMMARY.csv": "5bcc4789c337193b8ae8b1fe231863b6bc59272fbe11ccf0aa9ad441d90679d1"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp41_synthesis.py"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp41_synthesis.py -q",
+    "result": "4 passed",
+    "exit_code": 0
+  }
+}

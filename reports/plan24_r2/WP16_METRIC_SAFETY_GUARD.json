@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-21T14:13:41+00:00",
+  "wp": "WP16/WP18",
+  "vertical_datum": {
+    "datum_status": "g7_unclosed",
+    "absolute_wse_rmse_mae": null,
+    "absolute_wse_reportable": false,
+    "allowed_wse_metrics": [
+      "stage_rise_m"
+    ],
+    "rule": "G7 垂向基准未闭合期间，绝对 WSE RMSE/MAE 必须为 null"
+  },
+  "sparse_two_point": {
+    "n_points": 2,
+    "nse": null,
+    "kge": null,
+    "peak_timing_error": null,
+    "rule": "稀疏两点数据不得自动生成完整 NSE/KGE 或峰时误差"
+  }
+}

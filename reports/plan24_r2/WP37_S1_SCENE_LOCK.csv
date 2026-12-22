@@ -1,0 +1,20 @@
+﻿field,value,note
+scene_id,sar_s1_guigang_20240912,S1A_IW_GRDH_1SDV_20240912T104222_20240912T104247_055631_06CAB0_5344.SAFE.zip
+utc_start,2024-09-12T10:42:22.387643Z,SAFE manifest startTime
+utc_stop,2024-09-12T10:42:47.385294Z,
+local_start,2024-09-12T18:42:22+08:00,精确到秒
+t_model_h,234.706,自 2024-09-03 00:00 +08 起算
+product,Sentinel-1A IW GRDH 1SDV,L1 GRD
+orbit_direction,ASCENDING,
+orbit_absolute,55631,
+relative_orbit,84,
+polarisation,VV+VH,1SDV
+incidence_angle_mid_deg,39.17,WP18 catalog
+processing_level,L1 GRD,
+geolocation,WGS84 geographic (SAFE),
+rtc_or_geolocation_source,NOT_DOCUMENTED,无 RTC/geolocation 校正记录；registration_error=UNKNOWN
+water_processing_chain,stage3/s1_water_extract v2 (fixed -17 dB),生成脚本不在本仓
+license,UNKNOWN,不外传原始数据
+footprint_km2_in_aoi,510.95,valid footprint ∩ model AOI
+footprint_frac_of_domain,0.206,
+time_precision,second,SAFE startTime；不是 date_only

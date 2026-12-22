@@ -47,3 +47,64 @@
 
 测试：新增 `test_wp12_full_transit.py`（5）、`test_wp13_channel_representation.py`（6）、`test_wp14_closure_audit.py`（4）→ `tests/plan24_r2/` 全量 **141 passed**（2026-12-21 第2批后）。
 门禁不变：S11 FAIL、S12 LOCKED、E1 shadow、WP06 GATE_NOT_PASSED；全部新结果为 `DIAGNOSTIC_ONLY`，未提交。
+
+
+## 2026-12-21 / PLAN24_R2 综合计划 WP16–WP24（WP16 第一阶段只读审计 + WP17–WP24 只读/离线设计，等人工审查）
+
+| WP | 状态 | 证据 / 备注 |
+|---|---|---|
+| WP16-A | PASS（只读审计） | `WP16A_REPO_WORKSPACE_ASSET_AUDIT.md` + `WP16_GIT_STATE.json` + `WP16_ASSET_INVENTORY.csv`：HEAD bfc4435 / origin 同 / master a61a244 / 36 commits·1072 files；a8fa475 是祖先；工作区仅 3 未跟踪输入+1 脚本；2d_hydro_project 独立仓（main 6cd1f93）可访问，SOURCE_NOT_MOUNTED 未触发；41 assets 有哈希 |
+| WP16-B | PASS（只读审计） | `config/experiments/plan24_r2/observation_role_ledger.yaml`（35 observations，0 条 INDEPENDENT_VALIDATION）+ `WP16_OBSERVATION_ROLE_LEDGER.csv` + `WP16_QZ_DEPENDENCY.csv`（19 边）：80701600 Q=BOUNDARY_CONSTRAINT / 同站 Z=CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC；80700200=FORCING 排除 |
+| WP16-C | PASS（读审） | `WP16C_GUIGANG_STATION_BOUNDARY_QZ_AUDIT.md` + `WP16_SITE_BOUNDARY_RELATION.csv`：域内，距边界 11099.8 m、距注入口 33583.3 m，bci P 点源 QVAR（非水位边界）；坐标冲突 3411.3 m；无评级曲线；Q_PROVENANCE_INSUFFICIENT |
+| WP16-D | CONTRACT_ONLY（未执行） | `config/experiments/plan24_r2/wp16_guigang_boundary_experiment_contract.yaml`：B0 baseline=`scen_yagi_q11500_100m_dt2p5_choff_realdem`（三处同证，非按指标挑）；B1/B2 未授权未执行；边界白名单仅 yujiang.bdy |
+| WP16-E | PASS（读审） | `WP16E_GUIGANG_SAR_METADATA_AUDIT.md` + `WP16_SAR_METADATA.csv`/`WP16_SAR_TIME_EVIDENCE.csv`：10:42:22 UTC=18:42:22 CST，距洪峰 34 h 17 min 38 s（非峰值前3h；3h17m38s=14:00 钟面当 UTC 的时区混读）；valid footprint 510.95 km² |
+| WP16-F | 裁定 `DUAL_ROLE_ACCEPTED_WITH_DEPENDENT_QZ`（+Q_PROVENANCE_INSUFFICIENT） | `WP16F_FIRST_PHASE_ADJUDICATION.md`：READONLY_AUDIT_COMPLETE，等人工审阅；未运行模型 |
+| WP17 | `PROPAGATED_TO_OFFICIAL_E2` | `WP17_IMERG_SEMANTICS_PROPAGATION_AUDIT.md` + 3 CSV + `e2_rain_semantics_diagnostic.yaml`：E2 C0 net_rain 124.2992→35.4634 mm（rain_total 233.9031→116.9516）；E1 same error (shadow)；WP12 /2 已修正；预热/贵港/久隆 unaffected；E2 旧文件/评分未改 |
+| WP18 | WP18-A+B 完成（契约） | `WP18_SAR_OBSERVATION_OPERATOR.md` + `WP18_SAR_SCENE_CATALOG.csv` + `WP18_SAR_METRIC_CONTRACT.csv`：8 景元数据、valid intersection 口径、−19..−15 dB 敏感、GF-3 新增淹没/date_only |
+| WP19 | PASS | `WP19_EVENT_SITE_VALIDATION_MATRIX.md` + `event_site_validation_matrix.csv`（24 行，event×site×image） |
+| WP20 | 分类/先验审查（不率定） | `WP20_REGIONAL_PARAMETER_ONTOLOGY.md` + 3 CSV + `regional_parameter_ontology.yaml`：7 层、11 特征、3 zoning |
+| WP21 | 划分协议已冻结 | `WP21_CALIBRATION_VALIDATION_SPLIT.md` + `calibration_validation_split.yaml` + `WP21_LEAKAGE_DEPENDENCY_REPORT.csv`（35 条 CLEAN，0 claim） |
+| WP22 | 设计/预注册 | `WP22_CHANNEL_ARCHITECTURE_LOCAL_PROTOTYPE.md` + `WP22_PROTOTYPE_MATRIX.csv` + `wp22_local_prototype_matrix.yaml`（12 原型槽，NOT_RUN） |
+| WP23 | 预注册 | `WP23_EFFECTIVE_RESISTANCE_HOLDOUT.md` + `WP23_PATTERN_FAMILY_HOLDOUT_SPLIT.csv` + `wp23_holdout_protocol.yaml` |
+| WP24 | 预注册（E3 NOT_OPEN） | `WP24_E3_BLIND_VALIDATION_PREREGISTRATION.md` + `wp24_e3_blind_preregistration.yaml` |
+
+测试：新增 `tests/plan24_r2/test_wp16_wp24_governance.py`（14）→ `tests/plan24_r2/` 全量 **155 passed**（2026-12-21；141+14）。
+门禁不变：S11 FAIL、S12 LOCKED、allow_e1_execution=false、E1 shadow、WP06 GATE_NOT_PASSED；全部新结果 `DIAGNOSTIC_ONLY`，未提交。WP16-D/WP22/WP23/WP24 均只预注册未执行。`WP16_WP24_GATE_INVARIANT.json` 证明 C0 8 输入哈希=baseline lock 且 0 tracked 修改。
+
+
+## 2026-12-21 / PLAN24_R2 执行控制协议 P0–P7 连续执行（WP25–WP31 + WP17R；全部 DIAGNOSTIC_ONLY，未提交）
+
+| WP | 状态 | 证据 / 备注 |
+|---|---|---|
+| WP25 / P0 | PASS | `WP25_WORKSPACE_CHECKPOINT.md` + `wp25_workspace_checkpoint_manifest.json`：64 未提交文件快照（2 tracked M / 62 untracked，453,842 B，全 SHA-256）；HEAD=origin/plan24-r2=bfc4435，master=a61a244，master...HEAD 0/36；未 reset/clean/stash/commit/push |
+| WP17R / P1 | PASS（EXECUTED_DIAGNOSTIC；decision NEEDS_MORE_EVIDENCE） | `WP17R_E2_RAIN_SEMANTICS_DIAGNOSTIC.md` + 10 CSV + `WP17R_DEFINITION_CHECK.csv`：`P24R2-WP17R-E2-RAIN-SEM-DIAG` 240 h 481 快照 gpu2 rc=0 (123s)，只改 net_rain.rain（rain_total 233.9031→116.9516 mm；net 240h 124.2654→35.4634 / 241 行 124.2992→35.4763）；rain_m3 496.07→141.58 Mm³；E_mass 0.002465→0.001636（仍 FAIL）；站点/淹没对比；6h/48h smoke rc0；单因素门禁 PASS；旧 E2 未改 |
+| WP26 / P2 | Path A `BLOCKED_SOLVER_IDENTITY`；Path B `EXECUTED_DIAGNOSTIC` | `WP26_SOLVER_IDENTITY_AND_B0_B1_CPU_PAIRING.md` + 4 CSV：B0 exe 651306… Windows PE 不能在本 Linux 跑（无 wine/qemu）→ 严格 B1 阻塞；Path B 同 Linux CPU full-double（067376…）B0_CPU_CONTROL rc0/869s vs B1_CPU rc0/869s，v_in −7.18%、v_end −3.54%、wse_peak 28.336→28.278（−0.058 m）、峰时 234 h 同；B0_CPU_CONTROL 与历史 B0 几乎一致（v_end Δ394.5 m³）但二进制不同→仅相对诊断；仅 yujiang.bdy 不同；6h smoke rc0 |
+| WP27 / P3 | PASS（READONLY_REVIEW_COMPLETE） | `WP27_B1_OBSERVATION_CONSTRAINT_REVIEW.md` + 4 CSV：10500=公开公报转引（source_type HYDROLOGICAL_BULLETIN_REPORTED, method UNKNOWN_PENDING_AUDIT, 无评级曲线, 无不确定度）→ Q_PROVENANCE_INSUFFICIENT；贵港可用 Q 锚点 1 条；B0 三角 1000→11500@228h，体积 5378.4 Mm³，半峰宽 110 h；H1 仅单锚点尺度；B2 门未满足 → 不执行 |
+| WP28 / P4 | PASS（READONLY_REVIEW_COMPLETE；NEEDS_REVISION_BEFORE_REUSE） | `WP28_WP12_RAIN_SEMANTICS_CONSISTENCY.md` + 5 CSV：WP12 Q_member 16/20 用 corrected IMERG，但 20/20 model net_rain 仍 C0 旧（496.0 Mm³）；锚定 17/20=206（3 偏离 P_WIDTH_X1P5 211.69 / C1 212.83 / C3 206.02）；B 用 80703400 非那堪 QVAR 但同序列重复、ledger 无 80703400 discharge；east=0 |
+| WP29 / P5 | PASS（DIAGNOSTIC_ONLY） | `WP29_SAR_OBSERVATION_OPERATOR_V2.md` + 4 CSV：改 18:42:22 CST → t=234.706 h → snapshots 234/240（不是 228）；t=234 CSI .0746 (POD .662, FAR .923)，含 IoU/Precision/F1/边界距/FSS 全指标；阈值 −19..−15 CSI .0507–.0931；TN 只在 valid；0 独立验证 |
+| WP30 / P6 | PASS（READONLY_SYNTHESIS） | `WP30_WP13_WP14_OFFLINE_FOLLOWUP.md` + 3 CSV：WP14 split train 14/15 (.933) → val 10/21 (.476) → holdout 1/8 (.125)；M1 不采用；WP13 84 CPU 局部 rc0，参数未识别；无新 run |
+| WP31 / P7 | DESIGN_ONLY（未率定） | `WP31_REGIONAL_PARAMETERIZATION_VALIDATION_FRAMEWORK.md` + 2 CSV：7 层 hierarchy、event Q 不得用 n 补偿、区域重点、E3 NOT_OPEN |
+
+测试：新增 `test_wp25_workspace_checkpoint.py`(3)、`test_wp17r_rain_semantics_diag.py`(5)、`test_wp26_solver_identity.py`(3)、`test_wp27_b1_obs_constraint_review.py`(4)、`test_wp28_wp31_round2.py`(4) → `tests/plan24_r2/` 全量 **174 passed**（155+19）。
+本轮实际新 run：WP17R 3（2 smoke + 1 full 240h）+ WP26 Path B 3（1 smoke + 2 full 336h CPU）= 6，全部 rc=0；**无新 GPU 正式 run**。未改 C0/正式输入/评分；门禁不变：S11 FAIL、S12 LOCKED、E1 shadow、E3 NOT_OPEN、WP06 GATE_NOT_PASSED。`WP25_WP31_GATE_INVARIANT.json` 证明 C0 8 输入哈希=WP16_WP24 invariant 且门禁未变。
+
+
+## 2026-12-22 / PLAN24_R2 综合计划 WP32–WP41（CONTINUE_UNTIL_ALL_FEASIBLE_TASKS_COMPLETE；未提交）
+
+| WP | 状态 | 证据 / 备注 |
+|---|---|---|
+| WP32 | PASS | 工作区/哈希/run index；C0 8 输入哈希与历史 E2 一致；门禁不变 |
+| WP33 | PASS（CN65 损失语义 BLOCKED_SEMANTICS） | IMERG mm/hr 时间片与 rate 语义、net_rain 写入与求解器读取路径审计通过；已知解 K1–K8（15/21 满足契约、6 个 K3_10x10 口径偏差记录）；CN65_RUNOFF_TRANSFORM=BLOCKED_SEMANTICS |
+| WP34 | EXECUTED_DIAGNOSTIC | R1 只改雨量语义：E_mass 0.002465→0.001636（仍 FAIL）；NSE 80704100 0.870→0.893、80704000 0.8755→0.8465；R2 CN60/80/100 敏感未验证 |
+| WP35 | PASS_DIAGNOSTIC_REBUILD | 旧 WP12 20 成员全部 STALE_FOR_REVISED_RAIN_FORCING（19 个可执行成员旧 net_rain=C0，B_alpha1.0 旧目录为纯 identity 说明无求解器输入）；19 新成员重建 240h 全 rc=0（481 快照、0 NaN）；B_alpha1.0 恒等复用 R1；3/20 锚定偏离为结构性保留（P_WIDTH_X1P5 211.69 / C1 212.83 / C3 206.02）；80703400 discharge role record=MISSING_NOT_AVAILABLE；ERA5 空间掩膜不一致未解 |
+| WP36 | PASS_READONLY_AUDIT | 贵港 B0 注入口为合成直线河道（不在 OSM 中心线）；B1 CPU 对（同二进制 067376…）完成；B2 BLOCKED_INSUFFICIENT_Q_PROVENANCE；新发现 five_provinces 峰日期 09-14 与站点配置 09-12 冲突 |
+| WP37 | PASS_DIAGNOSTIC_ONLY | S1 真实成像 2024-09-12 18:42:22 CST = t234.706 h：CSI 0.0746 (234h) / 0.0735 (240h) / 0.0737 (状态插值)；t235 无快照 NOT_AVAILABLE；阈值敏感 0.0493–0.0914；67.1% 域 change_compare_unavailable；0 独立验证 |
+| WP38 | DESIGN_ONLY | 层级部分汇聚 schema v2 + 迁移验证协议预注册（无 β 拟合）；soil/karst、drainage、tidal 三特征 MISSING；类别为启发式 |
+| WP39 | PASS_LOCAL_DIAGNOSTIC_REUSE | 5 原型（CPU 局部 84 算例复用）+ 参数区间 A/P/R/K 曲线；0/109 实测断面；burn-in 冲突；B/C 无独立连接面 Q 输出 → 交换闭合未证明 |
+| WP40 | PASS_OFFLINE_DIAGNOSTIC | 19 场景 × 18 个正值 n 全网格扫描（342 run 全 rc=0）：9 场景有均匀标量 oracle 解、9 个 FAIL_MODEL_FORM（卡在 P2 空间水位）、1 个 INVALID_REFERENCE（PARTIAL_WET_Qlow fine mass 0.0054）；严格 family split holdout 0/2；M2 仅数学性质通过、M3/M4 NOT_FULLY_SOLVED |
+| WP41 | PASS_READONLY_SYNTHESIS | 跨区域事件矩阵、观测依赖图（0 independent_validation）、参数可辨识性缺口、最终裁定 PARTIAL_PROGRESS_WITH_BLOCKERS |
+
+测试：全量 `tests/plan24_r2/` **214 passed**（rc=0，python 3.12，含 WP33 6、WP34 4、WP35 4、WP36 4、WP37 4、WP38 4、WP39 3、WP40 4、WP41 4 等新增测试）。
+终态新 run（WP32–WP41 范围登记）= 370 个含 res.mass、rc=0（WP33 K8×2、WP34 R1+3 R2、WP35 19 新+3 smoke、WP40 342 n-scan）；WP33 K1–K7 已知解小算例在临时目录记录于 wp33_manifest（known_solution_dirs=19）。
+门禁不变：S11 FAIL、S12 LOCKED、E1 shadow、E3 NOT_OPEN、WP06 GATE_NOT_PASSED；CUDA/C0 未改；未 reset/clean/commit/push。
+详见 `WP32_WP41_EXECUTION_STATUS.md`、`WP32_WP41_DECISION_LOG.md`、`WP32_WP41_GATE_INVARIANT.json`。

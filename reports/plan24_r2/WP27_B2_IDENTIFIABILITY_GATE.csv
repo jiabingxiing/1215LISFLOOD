@@ -1,0 +1,6 @@
+﻿gate,value,evidence
+additional_Q_anchor_exists,False,ledger 中贵港 80701600 discharge 仅 1 条 10500@09-12 14:00；无第二条实测 Q(h)
+reliable_regionalization_prior_exists,False,无区域化 Q 先验（WP12 是上游子流域，不是贵港边界）
+preregistered_low_dim_dof_exists,False,仅单锚点；H1 只缩放 1 个标量，未预注册可辨识的完整 Q(t)
+single_anchor_can_identify_full_Q_t,False,1 个标量锚点 → 只能定某一时刻幅值；无法定 shape/peak time/volume
+b2_allowed_now,False,上述 3 项要求均未满足 → 不执行 B2；保留候选集合 + INCONCLUSIVE

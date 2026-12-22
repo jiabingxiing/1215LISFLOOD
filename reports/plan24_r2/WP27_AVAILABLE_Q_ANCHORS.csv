@@ -1,0 +1,3 @@
+﻿observation_id,station_id,value,valid_time_local,source_type,roles,in_model_domain,usable_as_boundary_anchor
+guigang_80701600_q_20240912_1400,80701600,10500.0,2024-09-12T14:00:00+08:00,HYDROLOGICAL_BULLETIN_REPORTED,BOUNDARY_CONSTRAINT,True,True
+guigang_80700200_q_20240912_1930,80700200,11900.0,2024-09-12T19:30:00+08:00,HYDROLOGICAL_BULLETIN_REPORTED,FORCING,False,False

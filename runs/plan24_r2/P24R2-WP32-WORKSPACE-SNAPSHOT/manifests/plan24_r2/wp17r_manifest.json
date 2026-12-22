@@ -1,0 +1,54 @@
+{
+  "wp": "WP17R",
+  "created_utc": "2026-12-21T14:35:10+00:00",
+  "status": "EXECUTED_DIAGNOSTIC",
+  "diagnostic_only": true,
+  "run_id": "P24R2-WP17R-E2-RAIN-SEM-DIAG",
+  "run_dir": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+  "outputs": {
+    "reports/plan24_r2/WP17R_E2_RAIN_SEMANTICS_DIAGNOSTIC.md": "8442e02d5cbfb2b5570ef664b1a61b2b85b828435cef8a4ff00b55bdce734c9d",
+    "reports/plan24_r2/WP17R_IMERG_RAW_METADATA_CHECK.csv": "f4d85e45a53fec739f2ac19057d5aee6a8b7822fc1c877aa9e725ef7c3536873",
+    "reports/plan24_r2/WP17R_RAIN_DIFF_SUMMARY.csv": "38e8549eabb3e3b478159a61c1e874d87fb7323ef4334bfbdae2e1932b77854d",
+    "reports/plan24_r2/WP17R_DEFINITION_CHECK.csv": "f49870148974add10d67bdb3c6da342dc1cd9f4625db992e266d552a6c2f9609",
+    "reports/plan24_r2/WP17R_RAIN_DIFF_BY_HOUR.csv": "9ba01a5a18beb0976dcad981ea8d531347d395e371347965b48e76aa18dfe16f",
+    "reports/plan24_r2/WP17R_RAIN_DIFF_BY_PERIOD.csv": "71b3650a47db154bd359bcb7b959ed95b37e95d494e7fbeac990d000b8deb2f6",
+    "reports/plan24_r2/WP17R_RAIN_DIFF_BY_CELL.csv": "dcc3eadc57ba821061f80e82d5d4b8e74b040d349d10eeb0f939c19c980fd104",
+    "reports/plan24_r2/WP17R_RUN_COMPARISON.csv": "357cc8ed324c6be5b69793217d2d5e013411139c9b9874dde50b45768c703949",
+    "reports/plan24_r2/WP17R_STATION_COMPARISON.csv": "5ef610e7373fb45264642c4c83e01c8f0efb0866a280ac91ae284636216041e0",
+    "reports/plan24_r2/WP17R_INUNDATION_COMPARISON.csv": "c4e9f504d6ac1369e49997863987f98f63cc90ec44ea0542957ad94ebd579564",
+    "reports/plan24_r2/WP17R_MASS_BALANCE_COMPARISON.csv": "9ac278a22fee0f4b686d2aa8a46552af1e80512b68ce6cbb33bedefe8e97777e",
+    "config/experiments/plan24_r2/e2_rain_semantics_diagnostic.yaml": "c30403ceefbfcdc083ddf4386267508623ff899146fb4926cb43e6f749f7d57c",
+    "scripts/plan24_r2/24r2_wp17r_rain_semantics_diag.py": "884d79b44c7ab7a09ab0c9d1a4d614e4cb6115be2730b179f0d681b1f61663e9",
+    "data/processed/plan24_r2/rain_semantics/wp17r_net_rain_corrected.rain": "fa00c3cd93bf7b21a6a4b3f3b8b52a0670f7a81c7a519aeb4bf01419d3dd31ae",
+    "data/processed/plan24_r2/rain_semantics/wp17r_rain_diff_grid.npz": "55765500a5f9a992f93c1173d4f5285b0ec719d1f357d785388ba03d4ef13c01"
+  },
+  "run_files": {
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/run.manifest": null,
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/run_manifest.json": "376959994b1c84f1e573233d63d1b3879d4457aaaaf02809b7f8217630a9d261",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/run.log": "83113f918c6ac3adf92d9a30ad0064ad921740d1f2424a4b20ca20d9a9dfa1ac",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval.json": "0976476e6e6ff5d7da81a2f27e0f740a08a47aa76911b6aee9c3b010b948e664",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/eval_official.json": "0976476e6e6ff5d7da81a2f27e0f740a08a47aa76911b6aee9c3b010b948e664",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/scan.json": "e2d2db166041a698c573ae95ca3bcfc7b6154fc6a983ff39096096198ca952c7",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/staging_manifest.json": "1999f637daf0d3d2b499cb066ad48d735dc38c16b7eff62fa21a2e22886a4561",
+    "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/health.json": "c456ef953d1f776107fb9f382386327fc4c996f2868c87e5ba02c9c4dcf33b94"
+  },
+  "inputs": {
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+    "data/interim/imerg/E2_aoi_halfhour.npy": "ae331f462d335d576aeb82c65419f7f0ffaf37c23c052a56104f6966ff4e354e",
+    "data/interim/imerg/E2_aoi_meta.json": "18ede2dba417769d22c2dfd1dd2a2902dde5a888fb688f312db05f1b00ff3c5b",
+    "data/processed/forcing/E2_imerg_grid_hourly_mm_h.npy": "be8d03529cb8ef4be61ff181b6712b43edce6b69166158b3d4d37790ec23436a"
+  },
+  "solver": {
+    "binary": "models/lisflood-fp-8.3/build/lisflood",
+    "sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+  },
+  "formal_guard": {
+    "S11": "FAIL (unchanged)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false
+  }
+}

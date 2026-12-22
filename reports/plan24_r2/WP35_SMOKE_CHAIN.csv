@@ -1,0 +1,4 @@
+﻿member,run_dir,wall_s,returncode,gpu,n_wd,res_mass_exists,note
+A_CN60_k5,P24R2-WP35-A_CN60_k5-SMOKE96H,44.31,0,2,193,True,96 h chain validation; rain starts at t=48; not a full-event result
+A_CN65_k9,P24R2-WP35-A_CN65_k9-SMOKE96H,43.93,0,3,193,True,96 h chain validation; rain starts at t=48; not a full-event result
+B_alpha0.7,P24R2-WP35-B_alpha0.7-SMOKE96H,43.99,0,2,193,True,96 h chain validation; rain starts at t=48; not a full-event result

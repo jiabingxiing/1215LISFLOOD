@@ -1,0 +1,19 @@
+﻿region,parameter_or_submodel,status,evidence,reason,required_evidence
+ningming_E2,rain forcing (IMERG net_rain),CONSTRAINED_UNITS_CORRECTED,WP33 rate semantics + known-solution tests; WP34 R1,"R1 E_mass 0.001636 still FAIL; event-rain remains a forcing, not a validation target",independent rain gauge/radar; mass-budget closure
+ningming_E2,channel geometry/width/bed,WEAK,WP03/WP08 109 sections remote_sensing_width__dem_derived_bed; 0 field surveyed,no measured cross-sections; widths/bed are remote-sensing + DEM derived,"field survey of section geometry, high point, bathymetry"
+ningming_E2,main-channel n,WEAK,C0 fixed n_c=0.03; WP06/WP14 offline,no measured n; scalar n cannot represent heterogenous families (WP40),measured Manning n / calibration with pre-registered split
+ningming_E2,CN / runoff transform,BLOCKED_SEMANTICS,WP33 CN65_RUNOFF_TRANSFORM BLOCKED_SEMANTICS,SCS-CN temporal/loss semantics not settled; no runoff validation,explicit loss model and continuous soil-moisture data
+ningming_E2,soil/lithology/karst,UNKNOWN,WP31/WP38: soil_lithology_karst MISSING,no regional soil/geology dataset in repo,"soil map, lithology map, karst connectivity data"
+ningming_E2,drainage/tidal,UNKNOWN,drainage_structure_density MISSING; tidal_backwater_flag MISSING,no drainage network/culvert/pump or tide data,"drainage inventory, tide gauge data"
+guigang_2024-09,boundary Q(t),WEAK_SINGLE_ANCHOR,"WP27: 1 anchor 10500 m3/s at 09-12 14:00, public bulletin",no rating curve/method/uncertainty; 2-day peak anchor conflict (WP36),"original hydrological yearbook, discharge measurements, rating curve"
+guigang_2024-09,boundary Q shape,BLOCKED,WP27 B2 gate false; WP36 B2 BLOCKED_INSUFFICIENT_Q_PROVENANCE,single scalar anchor cannot identify shape/peak/volume,additional measured Q(h) anchors
+guigang_2024-09,channel centreline/boundary geometry,WEAK,WP36: synthetic straight channel not on OSM Yujiang; station 239 m from OSM centreline,boundary transfer between 1D gauge Q and 2D injection not established,delineated reach/channel geometry and boundary transfer experiment
+guigang_2024-09,SAR water mask (threshold/time),SPATIAL_DIAGNOSTIC_ONLY,WP37 exact time 234.706 h; CSI 0.0746; threshold 0.0493-0.0914,support too low and no independent scene; footprint 20.6% of domain,independent SAR scene or new event; better landcover/urban SAR classification
+guigang_2024-09,same-station Z,CONDITIONAL,WP16: Z=CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC after Q constrains boundary,same-station Q-Z dependency; no rating curve,independent gauge/rating curve
+jiulong_2024-09,dynamic hydrological process,UNKNOWN,WP19 none_jiulong_dynamic_gauge; weak recession S1 only,no dynamic gauge for 2024 event,2024 hydrological record / new event
+jiulong_2024-09,drainage structure,UNKNOWN,WP31 urban drainage MISSING,no drainage network/culvert/pump data,drainage GIS and pump/culvert inventory
+jiulong_2024-09,tidal backwater,UNKNOWN,tidal_backwater_flag MISSING,no tide level data,tide gauge and coastal boundary
+global,regional shared coefficients beta,NOT_IDENTIFIED,WP38 DESIGN_ONLY; only 1 calibration event,leave-one-event-out NOT_IDENTIFIABLE_NOW; <3 calibration events,">=3 calibration events or independent basins, family-level split"
+global,subgrid channel architecture,NOT_IDENTIFIED,WP13/WP39: CPU-only; 0 field-surveyed sections; burn-in conflict,real parameters not identified; exchange mass closure not proven,no-burn plain DEM per reach + independent channel geometry + new diagnostic
+global,M2/M3/M4 roughness closure,NOT_FULLY_SOLVED,"WP14/WP30/WP40: M2 math 12/12, holdout 1/8; M3/M4 not solved",holdout failure; no implementation; no new holdout,unseen pattern family + different scale; offline C++ reference first
+global,independent validation,NONE,WP16/WP19/WP21: 0 independent_validation records; E3 NOT_OPEN,"all observations either calibration, forcing, conditional or background","E3_BLIND opened only after all schemes frozen, or a new event"

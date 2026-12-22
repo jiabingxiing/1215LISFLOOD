@@ -1,0 +1,4 @@
+﻿event,scope,n_halfhour,n_hours,old_sum_rate_mm,corrected_mean_rate_mm,ratio_old_over_corrected,old_hourly_array_equals_sum,completeness_n_hours_with_2,completeness_n_hours_with_1,timezone,window_local,window_utc,note
+E2,AOI_6x10_halfhour_recompute,576,288,247.1846,123.5923,2.0,True,288,0,Asia/Shanghai,2026-07-01 00:00..2026-07-13 00:00,2026-06-30 16:00:00+00:00..2026-07-12 16:00:00+00:00,旧：两片 mm/hr 率直接相加 = 2x 深度；正确：两片率平均（×0.5 h 时间积分）
+E1,AOI_6x10_halfhour_recompute,528,264,781.7798,390.8899,2.0,True,264,0,Asia/Shanghai,2026-08-18 00:00..2026-08-29 00:00,2026-08-17 16:00:00+00:00..2026-08-28 16:00:00+00:00,同一 07_imerg.py 逻辑同一错误
+E2,C0_6x9_0_240,,240,233.9031,116.9516,2.0,,,,Asia/Shanghai,0:240h,,WP11 复算（C0 6×9 裁剪域，0:240 h）；本 WP 继承同值

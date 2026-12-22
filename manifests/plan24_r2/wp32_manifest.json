@@ -1,0 +1,68 @@
+{
+  "wp": "WP32",
+  "created_utc": "2026-12-22T00:57:15+00:00",
+  "status": "PASS",
+  "diagnostic_only": true,
+  "deliverables": {
+    "reports/plan24_r2/WP32_WORKSPACE_AND_RUN_INVENTORY.md": null,
+    "reports/plan24_r2/WP32_WORKTREE_FILE_HASHES.csv": null,
+    "reports/plan24_r2/WP32_RUN_INDEX.csv": null,
+    "manifests/plan24_r2/wp32_manifest.json": null,
+    "manifests/plan24_r2/wp32_workspace_snapshot.json": null,
+    "reports/plan24_r2/WP32_GATE_INVARIANT.json": null
+  },
+  "n_worktree_files": 146,
+  "n_snapshot_files": 146,
+  "total_bytes": 813974,
+  "n_runs_indexed": 84,
+  "gate_invariant_ok": true,
+  "tests": {
+    "command": [
+      "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/plan24_r2",
+      "-q"
+    ],
+    "returncode": 0,
+    "tail": [
+      "........................................................................ [ 82%]",
+      "..............................                                           [100%]",
+      "174 passed in 6.72s"
+    ],
+    "env": {
+      "python": "3.12.3",
+      "platform": "linux",
+      "nvcc": "Build cuda_12.0.r12.0/compiler.32267302_0",
+      "libraries": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.2",
+        "rasterio": "1.5.2",
+        "geopandas": "1.2.1",
+        "shapely": "2.2.0",
+        "pyproj": "3.8.0",
+        "matplotlib": "3.11.2",
+        "yaml": "6.0.5",
+        "pyarrow": "26.0.1",
+        "numba": "0.68.1",
+        "pytest": "9.2.0"
+      }
+    },
+    "created_utc": "2026-12-22T00:57:25+00:00",
+    "collect_only_tail": [
+      "",
+      "174 tests collected in 0.77s"
+    ]
+  },
+  "no_destructive_actions": true,
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_modified": false
+  }
+}

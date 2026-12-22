@@ -1,0 +1,16 @@
+{
+ "run_dir": "runs/plan24_r2/P24R2-WP40-nscan/PARTIAL_WET_Qlow_n0.0197",
+ "binary": "models/lisflood-fp-8.3/build/lisflood",
+ "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+ "returncode": 0,
+ "wall_s": 107.47,
+ "started": "2026-12-22T18:48:47",
+ "gpu": 2,
+ "inputs": {
+  "dem.dem": "bab2fcc454e8561ba83b5063740cd782a4ac74e4efa15bb84bc6368d4aacd32a",
+  "manning.asc": "e08648d1222cc6e19d787f5fb16e187507c642a6836f50988464354d4be0af90",
+  "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+  "model.bdy": "6268877ca773dd94013991ec4ff8160ca65140b758637785ac7e31ac5f3d2ebf",
+  "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+ }
+}

@@ -1,0 +1,80 @@
+{
+  "run_id": "P24R2-WP35-A_CN60_k5",
+  "member": "A_CN60_k5",
+  "member_q_bdy_from": "runs/plan24_r2/P24R2-WP12-A_CN60_k5",
+  "rain_file": "data/processed/plan24_r2/rain_semantics/wp35_net_rain_imerg60.rain",
+  "rain_sha256": "390993b8b56cf94285e5038cb3ad438b29dfeb1cc1d2d3d5ed621fb2d3221b45",
+  "files": {
+    "dem.asc": {
+      "c0_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "run_sha256": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "identical": true,
+      "changed_by": null
+    },
+    "manning.asc": {
+      "c0_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "run_sha256": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "identical": true,
+      "changed_by": null
+    },
+    "start.wd": {
+      "c0_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "run_sha256": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "identical": true,
+      "changed_by": null
+    },
+    "model.bci": {
+      "c0_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "run_sha256": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "identical": true,
+      "changed_by": null
+    },
+    "model.bdy": {
+      "c0_sha256": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+      "run_sha256": "a57a77bd831761e5895d5e5ba611e1f597ddaf9a8ae357df98f3a527137de09a",
+      "identical": false,
+      "changed_by": "member_Q"
+    },
+    "net_rain.rain": {
+      "c0_sha256": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "run_sha256": "390993b8b56cf94285e5038cb3ad438b29dfeb1cc1d2d3d5ed621fb2d3221b45",
+      "identical": false,
+      "changed_by": "rain_semantics"
+    },
+    "run.par": {
+      "c0_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "run_sha256": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "identical": true,
+      "changed_by": null
+    },
+    "stage.stage": {
+      "c0_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+      "run_sha256": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7",
+      "identical": true,
+      "changed_by": null
+    },
+    "manifest.json": {
+      "c0_sha256": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+      "run_sha256": "6317f18563e55e6434c658efaebdec94e47a5c4e880e692933d2264834e38b0a",
+      "identical": false,
+      "changed_by": "eval_metadata_only"
+    }
+  },
+  "two_factor_vs_c0": [
+    "model.bdy",
+    "net_rain.rain"
+  ],
+  "single_factor_vs_wp12": [
+    "net_rain.rain"
+  ],
+  "single_factor_vs_wp34_r1": [
+    "model.bdy"
+  ],
+  "passed": true,
+  "created_utc": "2026-12-22T09:03:38+00:00",
+  "meta": {
+    "wp": "WP35",
+    "structure": null,
+    "status": "DIAGNOSTIC_ONLY"
+  }
+}

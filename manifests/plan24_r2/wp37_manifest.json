@@ -1,0 +1,57 @@
+{
+  "wp": "WP37",
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "created_utc": "2026-12-22T09:46:31+00:00",
+  "branch_status": {
+    "exact_time": "2024-09-12T18:42:22+08:00",
+    "t_image_h": 234.706,
+    "snapshot_235": "NOT_AVAILABLE",
+    "state_bracket": "EXECUTED_DIAGNOSTIC",
+    "best_time_or_threshold_selection": "NONE",
+    "independent_validation": "NONE",
+    "b1_identity": "CPU_REFERENCE_ONLY",
+    "layover_shadow": "DEM_PROXY_NOT_TRUE_SAR_GEOMETRY"
+  },
+  "inputs": {
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/processed/s1_water/guigang_20240912T104222_water20m.tif": "573c32d25267bf07bd501c1865d78f8d39ac78dc03878594290ff921aeab18ab",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/processed/s1_water/guigang_20240912T104222_sigma20m.tif": "50e6bbfc552fb87a98bfaab970b1605da0f27112fc819409c67e84fb146fef58",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/processed/s1_water/guigang_flood_change_0912vs0905.tif": "da7eeec9e473488cae229c24c9b35746fc539a7acc153090fd1a4aeb3051b05a",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E105.tif": "321baa319d64788b726b3bb808da9d987ff5e0c927dbf9bba0a5d4be15b36f92",
+    "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/data/raw/worldcover/N21E108.tif": "bed57ab256b7943852154d10c7b2153fc96f5b8e6a203b6956e81a81e3a2bcfb"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP37_GUIGANG_S1_EXACT_TIME_VALIDATION.md",
+    "reports/plan24_r2/WP37_S1_MASK_UNCERTAINTY.csv",
+    "reports/plan24_r2/WP37_S1_FOOTPRINT_AND_QC.geojson",
+    "reports/plan24_r2/WP37_S1_TIME_WINDOW_METRICS.csv",
+    "reports/plan24_r2/WP37_S1_THRESHOLD_SENSITIVITY.csv",
+    "reports/plan24_r2/WP37_S1_REGION_STRATIFICATION.csv",
+    "reports/plan24_r2/WP37_S1_SCENE_LOCK.csv",
+    "reports/plan24_r2/WP37_S1_CPU_IDENTITY_COMPARISON.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP37_GUIGANG_S1_EXACT_TIME_VALIDATION.md": "9df5192f2d9bba6c3ffcc4f6bea5516b3796e0be6a3f2a8100e55520a710c3d7",
+    "reports/plan24_r2/WP37_S1_MASK_UNCERTAINTY.csv": "d292a6e31e343d16b2641e304e492414f71df71278e23779d823e1da168d10ca",
+    "reports/plan24_r2/WP37_S1_FOOTPRINT_AND_QC.geojson": "9921618b097e84d6942977fc5fe6be88864e50348b88c4926ea1c8d52e1df3f3",
+    "reports/plan24_r2/WP37_S1_TIME_WINDOW_METRICS.csv": "cc5a65789bd406da8557c7e052aadf82db452ae7745b8a6c8b906fdc721cd692",
+    "reports/plan24_r2/WP37_S1_THRESHOLD_SENSITIVITY.csv": "96b59aeb53a32d794b09229490a100fef5dafddb3c35f0b83cdb34e1329cba8c",
+    "reports/plan24_r2/WP37_S1_REGION_STRATIFICATION.csv": "3726e684546a998434040d4beaacba2b468c0dfbbbc61e1d5dcbc62a0104fe17",
+    "reports/plan24_r2/WP37_S1_SCENE_LOCK.csv": "0241b2a897eb874673fb1536bbc9450b4caaf988c9c5ad286498049bacc35af2",
+    "reports/plan24_r2/WP37_S1_CPU_IDENTITY_COMPARISON.csv": "ca6c52512a2d2d885b8f5ce2215ad2bb8574c3a18e886e053e8214842af8659c"
+  },
+  "maps": [
+    "confusion_state_bracket_234.706.png",
+    "confusion_t234.png",
+    "confusion_t240.png",
+    "error_partition_by_layer.png"
+  ],
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp37_s1_exact_time_validation.py"
+  ],
+  "model_runs": "none (read-only; WP26 CPU pair reused)",
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp37_s1_exact_time.py -q",
+    "result": "4 passed",
+    "exit_code": 0
+  }
+}

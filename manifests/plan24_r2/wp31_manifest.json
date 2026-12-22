@@ -1,0 +1,11 @@
+{
+  "wp": "WP31",
+  "created_utc": "2026-12-21T14:48:04+00:00",
+  "status": "DESIGN_ONLY__NO_CALIBRATION",
+  "outputs": {
+    "reports/plan24_r2/WP31_REGIONAL_PARAMETERIZATION_VALIDATION_FRAMEWORK.md": "fb3be9eda30dba5e9d86d83354ea4b805882e5ed7b16dc0bc1b680157ed4f7a4",
+    "reports/plan24_r2/WP31_PARAMETER_LAYER_TABLE.csv": "ad6142ab470977cadf87fc954b704c9a437c2d13a07197b2b4e83427ba618b71",
+    "reports/plan24_r2/WP31_REGION_FOCUS_ACTIONS.csv": "e21f1803053dc24ff55b59fec6e13a1b98bc32e5281a03e30666c555e88aab52",
+    "scripts/plan24_r2/24r2_wp31_regional_param_framework.py": "60864dbb612bc354662b843e70aece5632717aa9d46a8ba4b86c8ae4360fedd1"
+  }
+}

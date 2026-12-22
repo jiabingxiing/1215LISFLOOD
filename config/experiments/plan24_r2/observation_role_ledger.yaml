@@ -1,0 +1,1062 @@
+schema_version: '1.0'
+wp: WP16-B
+status: READONLY_AUDIT_COMPLETE__WAITING_HUMAN_REVIEW
+created_utc: '2026-12-21T13:57:53+00:00'
+diagnostic_only: true
+plan: PLAN24_R2_INTEGRATED_WP16_WP24_agent_plan.md
+role_enum:
+- FORCING
+- BOUNDARY_CONSTRAINT
+- CALIBRATION_TARGET
+- CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC
+- SPATIAL_DIAGNOSTIC
+- INDEPENDENT_VALIDATION
+- BACKGROUND
+- INVALID_OR_EXCLUDED
+role_assignment_rule: 按 变量 × 站点/影像 × 时间窗 × 实验 记录；一项资料可有多个角色；INDEPENDENT_VALIDATION
+  必须未参与边界构造、参数选择、场景选择、阈值选择
+fields:
+- observation_id
+- station_id
+- station_name
+- region
+- variable
+- value
+- unit
+- valid_time_utc
+- valid_time_local
+- source_type
+- source_uri
+- source_file
+- source_sha256
+- measurement_method
+- rating_curve_id
+- rating_curve_version
+- uncertainty
+- roles
+- used_to_construct_boundary
+- used_to_select_parameters
+- used_to_select_scenario
+- independent_validation
+- independence_reason
+counts:
+  n_observations: 35
+observations:
+- observation_id: guigang_80701600_q_20240912_1400
+  station_id: '80701600'
+  station_name: 贵港水文站
+  region: guigang_yujiang
+  variable: discharge
+  value: 10500.0
+  unit: m3/s
+  valid_time_utc: '2024-09-12T06:00:00Z'
+  valid_time_local: '2024-09-12T14:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_BULLETIN_REPORTED
+  source_uri: null
+  source_file: 2d_hydro_project/configs/gauges/guigang_stations.yaml
+  source_sha256: 0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222
+  measurement_method: UNKNOWN_PENDING_AUDIT
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BOUNDARY_CONSTRAINT
+  used_to_construct_boundary: true
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: Q conditions boundary; same-event Z is conditional diagnostic
+  notes: 公开报道转引（广西水文中心）；非直接测验，无评级曲线记录
+  evidence_level: OBSERVED_REPORTED_UNDATED_PROVENANCE
+  experiment: guigang_2024-09-yagi_B1/B2 boundary constraint
+- observation_id: guigang_80701600_z_20240912_1400
+  station_id: '80701600'
+  station_name: 贵港水文站
+  region: guigang_yujiang
+  variable: water_level
+  value: 43.09
+  unit: m
+  valid_time_utc: '2024-09-12T06:00:00Z'
+  valid_time_local: '2024-09-12T14:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_BULLETIN_REPORTED
+  source_uri: null
+  source_file: 2d_hydro_project/configs/gauges/guigang_stations.yaml
+  source_sha256: 0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222
+  measurement_method: UNKNOWN_PENDING_AUDIT
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 'same-station Z after boundary constrained by same-station
+    Q: conditional diagnostic only'
+  notes: 与 Q 同刻同一记录；不得称独立站点验证
+  evidence_level: OBSERVED_REPORTED
+  experiment: guigang_2024-09-yagi conditional diagnostic
+- observation_id: guigang_80701600_z_20240914_0500
+  station_id: '80701600'
+  station_name: 贵港水文站
+  region: guigang_yujiang
+  variable: water_level
+  value: 44.0
+  unit: m
+  valid_time_utc: '2024-09-13T21:00:00Z'
+  valid_time_local: '2024-09-14T05:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_BULLETIN_REPORTED
+  source_uri: null
+  source_file: 2d_hydro_project/configs/gauges/guigang_stations.yaml
+  source_sha256: 0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222
+  measurement_method: UNKNOWN_PENDING_AUDIT
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 'same-station peak water level: conditional diagnostic only'
+  notes: 公开报道洪峰（44.00 m @ 09-14 05:00）
+  evidence_level: OBSERVED_REPORTED
+  experiment: guigang_2024-09-yagi conditional diagnostic
+- observation_id: guigang_80700200_z_20240912_1930
+  station_id: '80700200'
+  station_name: 南宁水文站
+  region: guigang_yujiang_upstream
+  variable: water_level
+  value: 76.28
+  unit: m
+  valid_time_utc: '2024-09-12T11:30:00Z'
+  valid_time_local: '2024-09-12T19:30:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_BULLETIN_REPORTED
+  source_uri: null
+  source_file: 2d_hydro_project/configs/gauges/guigang_stations.yaml
+  source_sha256: 0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222
+  measurement_method: UNKNOWN_PENDING_AUDIT
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: upstream_reference only; in_model_domain=false; exclude_from_validation=true
+  notes: 上游参考站，域外（requires_routing），验证结果中排除
+  evidence_level: OBSERVED_REPORTED
+  experiment: guigang_2024-09-yagi driving anchor only
+- observation_id: guigang_80700200_q_20240912_1930
+  station_id: '80700200'
+  station_name: 南宁水文站
+  region: guigang_yujiang_upstream
+  variable: discharge
+  value: 11900.0
+  unit: m3/s
+  valid_time_utc: '2024-09-12T11:30:00Z'
+  valid_time_local: '2024-09-12T19:30:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_BULLETIN_REPORTED
+  source_uri: null
+  source_file: 2d_hydro_project/configs/gauges/guigang_stations.yaml
+  source_sha256: 0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222
+  measurement_method: UNKNOWN_PENDING_AUDIT
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: upstream_reference only; in_model_domain=false; exclude_from_validation=true
+  notes: 上游参考站峰值（11900 m3/s）
+  evidence_level: OBSERVED_REPORTED
+  experiment: guigang_2024-09-yagi driving anchor only
+- observation_id: sar_s1_guigang_20240912
+  station_id: null
+  station_name: null
+  region: guigang_yujiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: '2024-09-12T10:42:22Z'
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: SENTINEL1_SAFE_GRDH
+  source_uri: null
+  source_file: 2d_hydro_project/data/S1_gxhydro/sentinel1/guigang/*.SAFE.zip
+  source_sha256: null
+  measurement_method: SAR_BACKSCATTER_THRESHOLD_-17dB
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: threshold -19..-15 dB sensitivity; G17 wind/wave under-detect
+  roles:
+  - SPATIAL_DIAGNOSTIC
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: spatial diagnostic only; not used for selection; threshold
+    fixed -17 dB
+  notes: 09-12 洪峰景（10:42:22 UTC = 18:42:22 +08）; 有效 footprint 510.95 km2 (20.6% 域)
+  evidence_level: DIAGNOSTIC
+  experiment: guigang_2024-09-yagi S1 footprint diagnostics
+- observation_id: sar_s1_guigang_20240905
+  station_id: null
+  station_name: null
+  region: guigang_yujiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: '2024-09-05T10:50:22Z'
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: SENTINEL1_SAFE_GRDH
+  source_uri: null
+  source_file: 2d_hydro_project/data/S1_gxhydro/sentinel1/guigang/*.SAFE.zip
+  source_sha256: null
+  measurement_method: SAR_BACKSCATTER_THRESHOLD_-17dB
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: threshold -19..-15 dB sensitivity; G17 wind/wave under-detect
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: spatial diagnostic only; not used for selection; threshold
+    fixed -17 dB
+  notes: 09-05 事件前常水参照景
+  evidence_level: DIAGNOSTIC
+  experiment: guigang_2024-09-yagi S1 footprint diagnostics
+- observation_id: e2_80703500_d_20260703_20260710
+  station_id: '80703500'
+  station_name: 那堪
+  region: ningming_mingjiang
+  variable: discharge
+  value: null
+  unit: m3/s
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: '2026-07-02T16:00:00Z'
+  valid_time_end_utc: '2026-07-10T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: 未知（未获得测验不确定度）
+  roles:
+  - BOUNDARY_CONSTRAINT
+  used_to_construct_boundary: true
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 'boundary forcing: boundary station'
+  notes: E2 上游边界 QVAR（240 条逐时，35–5760 m3/s）
+  evidence_level: OBSERVED
+  experiment: E2 2026-07 校准/诊断
+- observation_id: e2_80702200_d_20260703_20260710
+  station_id: '80702200'
+  station_name: 龙州
+  region: ningming_mingjiang
+  variable: discharge
+  value: null
+  unit: m3/s
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: '2026-07-02T16:00:00Z'
+  valid_time_end_utc: '2026-07-10T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: 未知（未获得测验不确定度）
+  roles:
+  - BOUNDARY_CONSTRAINT
+  used_to_construct_boundary: true
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 'boundary forcing: boundary station'
+  notes: E2 西边界 QVAR（左江，584–1380 m3/s）
+  evidence_level: OBSERVED
+  experiment: E2 2026-07 校准/诊断
+- observation_id: e2_80704100_w_20260703_20260710
+  station_id: '80704100'
+  station_name: 宁明县城
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: '2026-07-02T16:00:00Z'
+  valid_time_end_utc: '2026-07-10T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: 未知（未获得测验不确定度）
+  roles:
+  - CALIBRATION_TARGET
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E2 用于率定/过程验证 → 不能作为独立验证
+  notes: E2 validation_primary（县城站）
+  evidence_level: OBSERVED
+  experiment: E2 2026-07 校准/诊断
+- observation_id: e2_80704000_w_20260703_20260710
+  station_id: '80704000'
+  station_name: 宁明
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: '2026-07-02T16:00:00Z'
+  valid_time_end_utc: '2026-07-10T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: 未知（未获得测验不确定度）
+  roles:
+  - CALIBRATION_TARGET
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E2 用于率定/过程验证 → 不能作为独立验证
+  notes: E2 validation_secondary（宁明站）
+  evidence_level: OBSERVED
+  experiment: E2 2026-07 校准/诊断
+- observation_id: e2_80703400_z_20260703_20260710
+  station_id: '80703400'
+  station_name: 在妙
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: reference only (excluded from scoring)
+  notes: E2 参考站（area_scaling 外推候选，E2 未启用注入）
+  evidence_level: BACKGROUND
+  experiment: E2 2026-07
+- observation_id: e2_80702400_z_20260703_20260710
+  station_id: '80702400'
+  station_name: 崇左
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: reference only (excluded from scoring)
+  notes: 左江回水核对参考站
+  evidence_level: BACKGROUND
+  experiment: E2 2026-07
+- observation_id: e2_80702600_z_20260703_20260710
+  station_id: '80702600'
+  station_name: 扶绥
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: reference only (excluded from scoring)
+  notes: 左江下游参考站
+  evidence_level: BACKGROUND
+  experiment: E2 2026-07
+- observation_id: e2_807F6505_z_20260703_20260710
+  station_id: 807F6505
+  station_name: 桐棉
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-07-02T16:00:00Z'
+  valid_time_local: '2026-07-03T00:00:00+08:00'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: reference only (excluded from scoring)
+  notes: 支流参考站
+  evidence_level: BACKGROUND
+  experiment: E2 2026-07
+- observation_id: e2_80703300_q_20260703_20260710
+  station_id: '80703300'
+  station_name: 上思
+  region: ningming_mingjiang
+  variable: discharge
+  value: null
+  unit: m3/s
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - INVALID_OR_EXCLUDED
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: Q 全缺 → INVALID_OR_EXCLUDED
+  notes: Q 全缺 → INVALID_OR_EXCLUDED
+  evidence_level: EXCLUDED
+  experiment: E2 2026-07
+- observation_id: e2_80704400_q_20260703_20260710
+  station_id: '80704400'
+  station_name: 那派
+  region: ningming_mingjiang
+  variable: discharge
+  value: null
+  unit: m3/s
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - INVALID_OR_EXCLUDED
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: Q 全缺 → INVALID_OR_EXCLUDED
+  notes: Q 全缺 → INVALID_OR_EXCLUDED
+  evidence_level: EXCLUDED
+  experiment: E2 2026-07
+- observation_id: e2_80702800_q_20260703_20260710
+  station_id: '80702800'
+  station_name: 平江
+  region: ningming_mingjiang
+  variable: discharge
+  value: null
+  unit: m3/s
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E2_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - INVALID_OR_EXCLUDED
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: Q 恒值 352（constant）→ INVALID_OR_EXCLUDED
+  notes: Q 恒值 352（constant）→ INVALID_OR_EXCLUDED
+  evidence_level: EXCLUDED
+  experiment: E2 2026-07
+- observation_id: e1_80704000_d_20260820_20260827
+  station_id: '80704000'
+  station_name: 宁明
+  region: ningming_mingjiang
+  variable: discharge
+  value: null
+  unit: m3/s
+  valid_time_utc: '2026-08-19T16:00:00Z'
+  valid_time_local: '2026-08-20T00:00:00+08:00'
+  valid_time_start_utc: '2026-08-19T16:00:00Z'
+  valid_time_end_utc: '2026-08-26T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E1_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BOUNDARY_CONSTRAINT
+  used_to_construct_boundary: true
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+  notes: E1 只允许影子诊断
+  evidence_level: SHADOW_DIAGNOSTIC
+  experiment: E1 2026-08 影子诊断
+- observation_id: e1_80704100_w_20260820_20260827
+  station_id: '80704100'
+  station_name: 宁明县城
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-08-19T16:00:00Z'
+  valid_time_local: '2026-08-20T00:00:00+08:00'
+  valid_time_start_utc: '2026-08-19T16:00:00Z'
+  valid_time_end_utc: '2026-08-26T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E1_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+  notes: E1 只允许影子诊断
+  evidence_level: SHADOW_DIAGNOSTIC
+  experiment: E1 2026-08 影子诊断
+- observation_id: e1_80702400_w_20260820_20260827
+  station_id: '80702400'
+  station_name: 崇左
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-08-19T16:00:00Z'
+  valid_time_local: '2026-08-20T00:00:00+08:00'
+  valid_time_start_utc: '2026-08-19T16:00:00Z'
+  valid_time_end_utc: '2026-08-26T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E1_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+  notes: E1 只允许影子诊断
+  evidence_level: SHADOW_DIAGNOSTIC
+  experiment: E1 2026-08 影子诊断
+- observation_id: e1_80702200_w_20260820_20260827
+  station_id: '80702200'
+  station_name: 龙州
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-08-19T16:00:00Z'
+  valid_time_local: '2026-08-20T00:00:00+08:00'
+  valid_time_start_utc: '2026-08-19T16:00:00Z'
+  valid_time_end_utc: '2026-08-26T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E1_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+  notes: E1 只允许影子诊断
+  evidence_level: SHADOW_DIAGNOSTIC
+  experiment: E1 2026-08 影子诊断
+- observation_id: e1_80702600_w_20260820_20260827
+  station_id: '80702600'
+  station_name: 扶绥
+  region: ningming_mingjiang
+  variable: water_level
+  value: null
+  unit: m
+  valid_time_utc: '2026-08-19T16:00:00Z'
+  valid_time_local: '2026-08-20T00:00:00+08:00'
+  valid_time_start_utc: '2026-08-19T16:00:00Z'
+  valid_time_end_utc: '2026-08-26T15:00:00Z'
+  source_type: HYDROLOGICAL_YEARBOOK_OR_REPORTED
+  source_uri: null
+  source_file: data/processed/hydro/E1_hydro_long.csv
+  source_sha256: null
+  measurement_method: OBSERVED_STATION_SERIES
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - BACKGROUND
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+  notes: E1 只允许影子诊断
+  evidence_level: SHADOW_DIAGNOSTIC
+  experiment: E1 2026-08 影子诊断
+- observation_id: sar_gf3_ningming_20260806_water
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: '2026-08-06'
+  valid_time_local: '2026-08-06'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: GF3_SCENE_DATE_ONLY
+  source_uri: null
+  source_file: data/raw/ningming_validation/淹没深度验证数据-崇左宁明县
+  source_sha256: null
+  measurement_method: GF3_WATER_MASK
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: date_only（±6h 为假设，不是观测精度）；新增水体语义未确认
+  roles:
+  - SPATIAL_DIAGNOSTIC
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: GF-3 已用于 E1 诊断对比（非独立）；日期级时间窗；不是总水体
+  notes: GF-3 8/24 为新增淹没语义（非总水体）；8/6 为基准
+  evidence_level: DIAGNOSTIC
+  experiment: E1 2026-08 GF-3 时间窗诊断
+- observation_id: sar_gf3_ningming_20260824_water
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: '2026-08-24'
+  valid_time_local: '2026-08-24'
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: GF3_SCENE_DATE_ONLY
+  source_uri: null
+  source_file: data/raw/ningming_validation/淹没深度验证数据-崇左宁明县
+  source_sha256: null
+  measurement_method: GF3_WATER_MASK
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: date_only（±6h 为假设，不是观测精度）；新增水体语义未确认
+  roles:
+  - SPATIAL_DIAGNOSTIC
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: GF-3 已用于 E1 诊断对比（非独立）；日期级时间窗；不是总水体
+  notes: GF-3 8/24 为新增淹没语义（非总水体）；8/6 为基准
+  evidence_level: DIAGNOSTIC
+  experiment: E1 2026-08 GF-3 时间窗诊断
+- observation_id: sar_s1_ningming_20240910T105833_water
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: 20240910T105833
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: SENTINEL1_SAFE_GRDH
+  source_uri: null
+  source_file: null
+  source_sha256: null
+  measurement_method: SAR_BACKSCATTER_THRESHOLD_-17dB
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - INVALID_OR_EXCLUDED
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 2024-09 历史景；与 2026-08 事件不同期 → 不能用于 2026-08 验证
+  notes: 2024 年同期参考；不得当 2026-08 观测
+  evidence_level: EXCLUDED
+  experiment: none
+- observation_id: sar_s1_ningming_20240912T225045_water
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: 20240912T225045
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: SENTINEL1_SAFE_GRDH
+  source_uri: null
+  source_file: null
+  source_sha256: null
+  measurement_method: SAR_BACKSCATTER_THRESHOLD_-17dB
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - INVALID_OR_EXCLUDED
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 2024-09 历史景；与 2026-08 事件不同期 → 不能用于 2026-08 验证
+  notes: 2024 年同期参考；不得当 2026-08 观测
+  evidence_level: EXCLUDED
+  experiment: none
+- observation_id: sar_s1_ningming_2026_09_absent
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: sar_water_mask
+  value: null
+  unit: null
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: NOT_AVAILABLE
+  source_uri: null
+  source_file: null
+  source_sha256: null
+  measurement_method: null
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - INVALID_OR_EXCLUDED
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: 无 2026-09 S1 数据；不得把跨期 S1 当 2026-08 观测
+  notes: 不存在该景；登记为不可用
+  evidence_level: EXCLUDED
+  experiment: none
+- observation_id: forcing_E2_imerg_rain
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: rainfall
+  value: null
+  unit: mm
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: FORCING_IMERG
+  source_uri: null
+  source_file: data/processed/forcing/E2_imerg_rain_total.rain
+  source_sha256: null
+  measurement_method: AREA_MEAN
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: forcing only; not a validation target
+  notes: IMERG 单位为 mm/hr；WP17 审计其时间积分语义
+  evidence_level: FORCING
+  experiment: E2 forcing
+- observation_id: forcing_E2_era5_rain
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: rainfall
+  value: null
+  unit: mm
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: FORCING_ERA5
+  source_uri: null
+  source_file: data/processed/forcing/E2_era5_rain_total.rain
+  source_sha256: null
+  measurement_method: AREA_MEAN
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: forcing only; not a validation target
+  notes: IMERG 单位为 mm/hr；WP17 审计其时间积分语义
+  evidence_level: FORCING
+  experiment: E2 forcing
+- observation_id: forcing_E1_imerg_rain
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: rainfall
+  value: null
+  unit: mm
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: FORCING_IMERG
+  source_uri: null
+  source_file: data/processed/forcing/E1_imerg_rain_total.rain
+  source_sha256: null
+  measurement_method: AREA_MEAN
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: forcing only; not a validation target
+  notes: IMERG 单位为 mm/hr；WP17 审计其时间积分语义
+  evidence_level: FORCING
+  experiment: E1 forcing
+- observation_id: forcing_E1_era5_rain
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: rainfall
+  value: null
+  unit: mm
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: FORCING_ERA5
+  source_uri: null
+  source_file: data/processed/forcing/E1_era5_rain_total.rain
+  source_sha256: null
+  measurement_method: AREA_MEAN
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: forcing only; not a validation target
+  notes: IMERG 单位为 mm/hr；WP17 审计其时间积分语义
+  evidence_level: FORCING
+  experiment: E1 forcing
+- observation_id: forcing_guigang_era5_rain
+  station_id: null
+  station_name: null
+  region: guigang_yujiang
+  variable: rainfall
+  value: null
+  unit: mm
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: FORCING_ERA5
+  source_uri: null
+  source_file: 2d_hydro_project outputs/*/rain.rain
+  source_sha256: null
+  measurement_method: ANCHOR_HOURLY_UNIFORM_DEGRADED
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: forcing only
+  notes: 历史项目用 ERA5 锚点，非 IMERG（未受 IMERG 单位错误影响）
+  evidence_level: FORCING
+  experiment: guigang 2024-09
+- observation_id: forcing_jiulong_era5_rain
+  station_id: null
+  station_name: null
+  region: jiulong_qinjiang
+  variable: rainfall
+  value: null
+  unit: mm
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: FORCING_ERA5
+  source_uri: null
+  source_file: 2d_hydro_project outputs/*/rain.rain
+  source_sha256: null
+  measurement_method: ANCHOR_HOURLY_UNIFORM_DEGRADED
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: forcing only
+  notes: 历史项目用 ERA5 锚点，非 IMERG（未受 IMERG 单位错误影响）
+  evidence_level: FORCING
+  experiment: jiulong 2024-09
+- observation_id: e2_initial_field_spinup
+  station_id: null
+  station_name: null
+  region: ningming_mingjiang
+  variable: initial_water_depth
+  value: null
+  unit: m
+  valid_time_utc: null
+  valid_time_local: null
+  valid_time_start_utc: null
+  valid_time_end_utc: null
+  source_type: MODEL_DERIVED_SPINUP
+  source_uri: null
+  source_file: runs/plan24_r2/P24R2-C0-E2-BASE/start.wd
+  source_sha256: null
+  measurement_method: 48h steady spinup (constant low flow)
+  rating_curve_id: null
+  rating_curve_version: null
+  uncertainty: null
+  roles:
+  - FORCING
+  used_to_construct_boundary: false
+  used_to_select_parameters: false
+  used_to_select_scenario: false
+  independent_validation: false
+  independence_reason: model-derived initial condition
+  notes: 初始场：48h 稳态预热
+  evidence_level: FORCING
+  experiment: E2 2026-07

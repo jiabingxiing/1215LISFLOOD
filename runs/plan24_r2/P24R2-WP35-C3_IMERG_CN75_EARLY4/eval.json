@@ -1,0 +1,137 @@
+{
+  "run": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP35-C3_IMERG_CN75_EARLY4",
+  "event": "E2",
+  "resolution_m": 50.0,
+  "t_end_h": 240.0,
+  "volume": {
+    "v0": 212525017.5,
+    "v_end": 461830000.0,
+    "dv": 249304982.5
+  },
+  "inflow": {
+    "boundary_m3": 1544933257.5,
+    "rain_m3": 216238572.0,
+    "total_m3": 1761171829.5
+  },
+  "outflow": {
+    "total_m3": 1508707384.5,
+    "by_edge": {
+      "north": 1508707384.5,
+      "south": -0.0,
+      "west": -0.0,
+      "east": -0.0
+    },
+    "share_by_edge": {
+      "north": 1.0,
+      "south": -0.0,
+      "west": -0.0,
+      "east": -0.0
+    }
+  },
+  "emass": 0.001794,
+  "emass_pass": false,
+  "non_design_outlet_share": 0.0,
+  "design_edges": [
+    "north"
+  ],
+  "stations": {
+    "80704100": {
+      "status": "evaluated",
+      "n_matched": 192,
+      "base": "t=48.0h",
+      "sim_base_m": 5.35,
+      "obs_base_m": 109.24,
+      "nse_rise": 0.8792,
+      "rmse_rise_m": 0.974,
+      "peak_timing_h": 7.23,
+      "sim_peak_m": 14.493,
+      "obs_peak_m": 116.57,
+      "sim_peak_t_h": 151.23,
+      "obs_peak_t_h": 144.0,
+      "sim_rise_m": 9.142,
+      "obs_rise_m": 7.33,
+      "gate": {
+        "nse_rise": true,
+        "rmse_rise_m": false,
+        "peak_timing_h": false
+      },
+      "name": "宁明县城",
+      "probe": {
+        "center_cell": [
+          707,
+          364
+        ],
+        "raw_cell": [
+          706,
+          363
+        ],
+        "snap_dist_m": 67.4
+      },
+      "center_only": {
+        "status": "evaluated",
+        "n_matched": 192,
+        "base": "t=48.0h",
+        "sim_base_m": 5.345,
+        "obs_base_m": 109.24,
+        "nse_rise": 0.8801,
+        "rmse_rise_m": 0.9702,
+        "peak_timing_h": 7.27,
+        "sim_peak_m": 14.482,
+        "obs_peak_m": 116.57,
+        "sim_peak_t_h": 151.27,
+        "obs_peak_t_h": 144.0,
+        "sim_rise_m": 9.136,
+        "obs_rise_m": 7.33
+      }
+    },
+    "80704000": {
+      "status": "evaluated",
+      "n_matched": 191,
+      "base": "t=48.0h",
+      "sim_base_m": 4.233,
+      "obs_base_m": 110.69,
+      "nse_rise": 0.8919,
+      "rmse_rise_m": 1.1508,
+      "peak_timing_h": -0.13,
+      "sim_peak_m": 12.138,
+      "obs_peak_m": 120.03,
+      "sim_peak_t_h": 136.87,
+      "obs_peak_t_h": 137.0,
+      "sim_rise_m": 7.904,
+      "obs_rise_m": 9.34,
+      "gate": {
+        "nse_rise": true,
+        "rmse_rise_m": false,
+        "peak_timing_h": true
+      },
+      "name": "宁明",
+      "probe": {
+        "center_cell": [
+          746,
+          628
+        ],
+        "raw_cell": [
+          755,
+          628
+        ],
+        "snap_dist_m": 441.3
+      },
+      "center_only": {
+        "status": "evaluated",
+        "n_matched": 191,
+        "base": "t=48.0h",
+        "sim_base_m": 3.243,
+        "obs_base_m": 110.69,
+        "nse_rise": 0.8932,
+        "rmse_rise_m": 1.1438,
+        "peak_timing_h": -0.13,
+        "sim_peak_m": 11.177,
+        "obs_peak_m": 120.03,
+        "sim_peak_t_h": 136.87,
+        "obs_peak_t_h": 137.0,
+        "sim_rise_m": 7.934,
+        "obs_rise_m": 9.34
+      }
+    }
+  }
+}

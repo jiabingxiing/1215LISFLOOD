@@ -1,0 +1,8 @@
+﻿quantity,baseline,diagnostic
+dv_m3,483044982.5,163054982.5
+inflow_total_m3,1994160989.6,1639674347.1
+outflow_total_m3,1506200454.3,1473936916.8
+emass,0.002465,0.001636
+emass_pass,False,False
+wd_max,37.518,37.399
+n_wd_nan,0,0

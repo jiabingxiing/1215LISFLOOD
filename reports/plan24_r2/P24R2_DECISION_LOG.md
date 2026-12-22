@@ -206,3 +206,43 @@
 - **WP13（channel representation 审计 + 局部原型）：** 只读源码审计：`subgrid_channel`（SGC*，通道形 1–7、SGCwidth/bank/bed/n/chan）与 `supergrid_channel_1d`（riverfile/ChannelPresent/ChannelQ）**都只存在 CPU 实现**；CUDA 分支（lisflood.cpp:420–456）只认 fv1/fv2/dg2/acc/acc_nugrid/adaptive，CUDA 源码去注释后 channel 词 **0**；C0 `run.par` 无 SGC/riverfile，C0 50 m DEM **烧槽** ⇒ 与独立 channel representation 冲突。109 断面全部 `remote_sensing_width__dem_derived_bed`（无实测），多维标签（1格4/2格20/3格43/4格32/5+9、夹角21个≥60°、弯道 top10% 11个、conf 1个）；`channel_section_parameter_ranges.csv` 给区间。**5 原型×4 架构（A 当前 50m 2D｜B subgrid_channel｜C supergrid_channel_1d｜D 2D+V形等效断面+带内分布边界）×4 场景+confluence=84 个 50m CPU 局部算例**（1200 格，rc=0）。结论 **架构可行性已验证、真实参数未识别**；不以 WSE RMSE 选架构；**不声称 SGC 改进 E2**；未改 CUDA。
 - **WP14（闭合关系，仅离线）：** 5 m 收敛 4 例（UNI_LOW/PAR/SER/ANGLE_A45，Q Δ≤0.03%、h≤2.2%；t50 仅 UNI_LOW 差 30% → 10m 参考的适用范围受限）；只读检查 ACC 离散（fp_acc.cpp:88 `Q=(θq0+…−g·dt·hflow·Sf)/(1+g·dt·hflow·fn²|qvect|/hflow^(10/3))·dx`，fn 面算术平均标量）。M0 标量基线、**M1 对角 n_x/n_y → θ=45° 丢 |T_xy|/T_xx=23.1% → 不采用 M1**、**M2 旋转 SPD 张量 → 19/19 性质 PASS**（SPD/被动/各向同性→Manning/旋转协变/零坡度零通量/湿→0/连续/面通量对称）、M3 面输水孔隙率（蓄水输水分离）、M4 多通道。分族：train 14/15、validation 10/21、holdout 1/8（SER 0/6、A45 0/2、MOSAIC 1/2）→ 优先 M4，否则显式 subgrid path/channel。**原 P1–P4 不变；t50 原始/插值两列并列；未改 CUDA、不进生产。**
 - **停止：** 只提交报告/CSV/YAML/catalog/manifest/tests，**停止等待人工审查**；门禁不变（S11 FAIL、S12 LOCKED、E1 shadow、WP06 GATE_NOT_PASSED），未改 C0/正式输入/评分。
+
+
+## 2026-12-21 / PLAN24_R2 综合计划 WP16–WP24（WP16 第一阶段只读审计 + WP17–WP24 只读/离线设计）
+
+- **WP16-A：** 实测 HEAD `bfc4435`（origin 同）、master `a61a244`、merge-base=a61a244、master..HEAD 36 commits/1072 files（+505154）；`a8fa475` 是 HEAD 祖先但不最新（用户记录被实测更正）；工作区无 tracked 修改（3 未跟踪输入 + 本轮脚本）；`1215LISFLOOD` 与 `2d_hydro_project` 是两个独立 git 仓（无 submodule/worktree），后者 main 6cd1f93、150 条未提交改动（既有，未动）、52 GB/116,141 files、可访问（SOURCE_NOT_MOUNTED 未触发）；41 条资产哈希。
+- **WP16-B：** `observation_role_ledger.yaml` 35 条（0 条 INDEPENDENT_VALIDATION）；Q/Z 分开建记录，80701600 Q=BOUNDARY_CONSTRAINT（used_to_construct_boundary=true）、同站 Z=CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC；80700200 是 FORCING（in_model_domain=false, exclude_from_validation=true）；19 条依赖边。
+- **WP16-C：** 80701600 域内（domain_distance 0），距边界 11099.818 m、距注入口 33583.314 m；bci 是 P 点源 QVAR（流量，不是水位边界）→ is_direct_water_level_boundary=false；坐标冲突 3411.282 m（config vs 官方快照，采用官方快照）；cross_section not_measured；g7_unclosed；10500 是公开报道转引（无评级曲线/无直接测验）→ Q_PROVENANCE_INSUFFICIENT。
+- **WP16-E：** SAFE startTime 2024-09-12T10:42:22.387643Z→北京 18:42:22；距 09-14 05:00 洪峰 34h17m38s（不是“峰值前3小时”，3h17m38s 是 14:00 钟面当 UTC 的时区混读）；valid footprint 510.95 km²/51095 cells=20.6%域；阈值 −17 dB 主口径（−19..−15 敏感由 WP18 契约）。
+- **WP16-F 裁定：** `DUAL_ROLE_ACCEPTED_WITH_DEPENDENT_QZ`（限定 `Q_PROVENANCE_INSUFFICIENT`）；READONLY_AUDIT_COMPLETE，等人工审阅；**未运行模型，B0/B1/B2 未授权未执行**。
+- **WP17：** IMERG 原始 attrs=mm/hr、TimeInterval=HALF_HOUR、Grid/time=seconds since 1980-01-06 UTC；旧两片求和→E2 AOI 247.1846 vs 正确 mean 123.5923（2×）；E2 C0 net_rain 124.2992→35.4634 mm；**PROPAGATED_TO_OFFICIAL_E2**；E1 同错（shadow）；WP12 `_rain()` /2 已修正（251.09）；spinup/贵港/久隆 ERA5 不受影响；plan23_ext 受影响非正式；rain volume 496.07→141.53 Mm³（占总入流 24.9→7.1%）；旧 E2 未改，另预注册 `E2_RAIN_SEMANTICS_DIAGNOSTIC`。
+- **WP18/WP19：** 8 景 SAR 元数据/时间/footprint；valid=valid mask∩footprint∩AOI∩terrain；TN 只在 valid；−17 dB 主口径；GF-3 8/24 新增淹没非总水体、date_only；`event_site_validation_matrix.csv` 24 行（E2 8、E1 4、贵港 7、久隆 4、E3 1 占位），0 条独立验证。
+- **WP20/WP21：** 7 层参数本体+11 特征+3 zoning（只分类不率定）；`calibration_validation_split.yaml` 冻结（E2=calibration, 贵港/E1=conditional diagnostic, E3=independent NOT_OPEN）；leakage report 35 CLEAN/0 claim。
+- **WP22/WP23/WP24：** 1D–2D 局部原型设计（12 槽 NOT_RUN）；pattern-family holdout 预注册（沿用 WP14 分族 + 缺口；不改 CUDA/不启 R1R2）；E3 盲验证预注册（NOT_OPEN）。
+- **状态：** 新增 `test_wp16_wp24_governance.py` 14 → 全量 155 passed；门禁不变（S11 FAIL/S12 LOCKED/E1 shadow/WP06 GATE_NOT_PASSED）；全部 DIAGNOSTIC_ONLY；未提交。
+
+
+## 2026-12-21 / PLAN24_R2 执行控制协议 P0–P7 连续执行（WP25–WP31 + WP17R）
+
+- **WP25 / P0：** 工作区 checkpoint：64 未提交文件（2 modified docs + 62 untracked，453,842 B）全 SHA-256 快照；HEAD=origin=bfc4435、master=a61a244、36 commits；未做 reset/clean/stash/commit/push。
+- **WP17R / P1：** E2_RAIN_SEMANTICS_DIAGNOSTIC 执行：只改 net_rain.rain 的 IMERG 语义（两片 mm/hr 取 mean → rain_total 233.9031→116.9516 mm, net 35.4634 mm）。`P24R2-WP17R-E2-RAIN-SEM-DIAG` 240h/481 快照 rc=0（GPU2, 123 s），小窗 6h/48h smoke rc0；单因素门禁 PASS。rain_m3 496.07→141.58 Mm³，E_mass 0.002465→0.001636（仍 FAIL），站点/淹没/账本对比见 WP17R_*.csv。定义核对：124.2992 为 241 行 net 和，35.4634 为 240 h 解析和（同口径 corrected 35.4763）。旧 E2 未改，裁决 NEEDS_MORE_EVIDENCE。
+- **WP26 / P2：** Path A：B0 历史 exe（651306…，Windows PE）在本 Linux 无法运行（无 wine/qemu/mono）→ 严格 B1 BLOCKED_SOLVER_IDENTITY。Path B：同 Linux CPU full-double（067376…）新跑 B0_CPU_CONTROL / B1_CPU（各 rc0，57 快照，869s）；只改 yujiang.bdy。v_in −7.18%、v_end −3.54%、wse_peak 28.336→28.278（−0.058 m）、峰时 234 h 同；B0_CPU_CONTROL 与历史 B0 几乎一致（v_end Δ394.5 m³、e_mass 6.055e-05 vs 6.241e-05）但非同二进制 → 只作相对诊断。
+- **WP27 / P3：** 10500 m³/s 为公开报道转引（无测流方法、无评级曲线、无不确定度）→ Q_PROVENANCE_INSUFFICIENT；贵港 Q 锚点 1 条；B0 三角体积 5378.4 Mm³ 半峰宽 110 h 峰时 228 h；H1 只单锚点尺度；B2 门未满足不执行。
+- **WP28 / P4：** WP12 Q_member 16/20 corrected IMERG，但 20/20 模型 net_rain 仍是 C0 旧值 496.0 Mm³（未被修正）；新发现 3/20 锚定偏离 206（P_WIDTH_X1P5 211.69, C1 212.83, C3 206.02）；B 用 80703400 非那堪 QVAR 但同序列重复；ledger 无 80703400 discharge 记录；east=0。裁定 NEEDS_REVISION_BEFORE_REUSE。
+- **WP29 / P5：** SAR v2：贵港 S1 时间改 18:42:22 CST→t=234.706→snapshots 234/240（旧 228 是 UTC 当本地时）；t=234 CSI 0.0746, POD 0.662, FAR 0.923，新增 IoU/Precision/F1/边界距/FSS；阈值 −19..−15 CSI 0.0507–0.0931；TN 只在 valid。
+- **WP30 / P6：** WP14 split train 14/15 → validation 10/21 → holdout 1/8（0.125），M1 不采用；WP13 84 CPU 局部 rc0、参数未识别；无新 run。
+- **WP31 / P7：** 区域参数化/独立验证设计复核（7 层 hierarchy、event Q 不得用 n 补偿、E3 NOT_OPEN）；DESIGN_ONLY 未率定。
+- **总：** 新 run 6（WP17R 3 + WP26 Path B 3），全 rc=0；全量测试 174 passed；门禁不变（S11 FAIL/S12 LOCKED/E1 shadow/E3 NOT_OPEN/WP06 GATE_NOT_PASSED）；全部 DIAGNOSTIC_ONLY；未提交。
+
+
+## 2026-12-22 / WP32–WP41（降雨量纲修复与下游复核轮）
+
+- **WP33**：IMERG V07 `precipitation` 属性确为 mm/hr、TimeInterval=1800 s；正确做法是相邻两片取 **mean** 而非 sum。已知解测试 21 个算例中 15 个满足速率契约（容差 0.2%，最大误差 0.14%），6 个契约违规均记录在案。CN65 的 SCS-CN 时间离散/损失语义仍 BLOCKED_SEMANTICS，不能据此宣称产流验证。
+- **WP34**：R1 仅替换净雨文件（其他 7 个 C0 输入哈希不变）→ 雨入流 496.07→141.58 Mm³，E_mass 0.002465→0.001636 仍未达 S11 门限；80704100 NSE 升 0.023、80704000 降 0.029；不做正式基线替换。R2 CN60/80/100 只作敏感性。
+- **WP35**：新建 19 个修正雨诊断成员（imerg60/65/75 与 era5 四套净雨文件），B_alpha1.0 与 R1 恒等复用；旧 WP12 成员目录一字不改，只在中央账本标 STALE。3 个锚定违规是 `t<48` 置零后再拉伸/平移的结构性泄漏，保留原样。B 成员 Q 是区域化（非 SCS-CN），2D 雨用 revised IMERG CN65 仅为诊断标签。
+- **WP36**：贵港 B0 的注入口在 (325787.9, 2561783.8)，距 80701600 站 33.58 km；B0 的“河道”是过该点的参数化直线（方位 100°）而非郁江实际中心线；B2 在单锚点（10500 m³/s 公报转引、无评级曲线）下不可辨识，保持阻塞；发现 portal 配置 09-14 与站点配置 09-12 两个 10500 日期冲突。
+- **WP37**：按真实 S1 成像时刻（2024-09-12 18:42:22 CST，t=234.706 h）对齐：234/240 真实快照与 234–240 状态线性插值括号三口径并列；t=235 无快照不冒充；−17 dB 主口径 CSI 约 0.074，阈值区间 CSI 0.049–0.091；0905-vs-0912 变化图只覆盖 32.9% footprint 单元 → 不声称洪泛新增面积独立验证。
+- **WP38**：区域参数用层级部分汇聚而非分区自由调参；样本不足只给先验区间，不拟合 β；无实测断面、土壤/岩性/喀斯特与排水/潮位数据缺失均写入 schema。
+- **WP39**：沿用 CPU 局部原型（SGC 与 1D 通道均为 CPU-only，不移植 CUDA）；强调 C0 烧槽 DEM 与独立 1D/SGC 通道的双计冲突；交换闭合因缺连接面 Q 输出而未证明。
+- **WP40**：19 场景 × 18 个正值 n 扫描（0.015–0.15，342 run）区分了“非稳态伪影”与“模型形式失败”：SER 最优均匀标量 n≈0.0762 时 Q 误差 0.014%，但 h_rmse=0.058 m>0.05 m 的 P2 失败；修正 family split 把全部 ANGLE 角度统一归入 validation，消除 WP14 的 A00/A45 跨 split 泄漏。M2 只有数学性质通过；M3/M4 未实现。不改 CUDA。
+- **WP41**：0 条 independent_validation；E3 保持 NOT_OPEN；裁定 `PARTIAL_PROGRESS_WITH_BLOCKERS`。下一轮 READY/BLOCKED/NOT_JUSTIFIED 见 `WP32_WP41_EXECUTION_STATUS.md`。

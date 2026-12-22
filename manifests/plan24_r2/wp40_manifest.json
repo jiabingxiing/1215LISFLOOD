@@ -1,0 +1,68 @@
+{
+ "wp": "WP40",
+ "status": "PASS_OFFLINE_DIAGNOSTIC",
+ "created_utc": "2026-12-22T11:20:38+00:00",
+ "branch_status": {
+  "m2_hydrodynamic_holdout": "NOT_PASSED_MATH_ONLY",
+  "m3": "NOT_FULLY_SOLVED",
+  "m4": "NOT_FULLY_SOLVED",
+  "m0_full_n_scan": "COMPLETE",
+  "scalar_oracle_pass_scenarios": 9,
+  "small_domain_5m_convergence": "4_CASES_ONLY",
+  "cuda": "NOT_MODIFIED",
+  "new_holdout_claim": false,
+  "best_pass_rows_including_invalid_reference": 10
+ },
+ "n_grid": [
+  0.015,
+  0.01718,
+  0.01967,
+  0.02252,
+  0.02579,
+  0.02953,
+  0.03381,
+  0.03871,
+  0.04433,
+  0.05076,
+  0.05812,
+  0.06655,
+  0.0762,
+  0.08726,
+  0.09991,
+  0.1144,
+  0.131,
+  0.15
+ ],
+ "n_runs": 342,
+ "scenarios": 19,
+ "inputs": {
+  "reports/plan24_r2/WP06_CRITERIA_EVALUATION.csv": "fa503093f6526a9fc4e4a81eaa4f07114ab567c7cbc0a911503d3a4ecb4ac78b",
+  "reports/plan24_r2/WP06_ROUGHNESS_BENCHMARK_RESULTS.csv": "7e8686bc4ea72c741df1f4132fbdf7bc401832ea4bdf69b708ccfc62e170a27e",
+  "reports/plan24_r2/WP14_FINE_CONVERGENCE.csv": "7597254045d7dcd8d3147fc0612246b741bb3b5af630318553c345c51ed375b8",
+  "reports/plan24_r2/WP14_PATTERN_FAMILY_SPLIT.csv": "fbeb3348966bae9fa673b4f61cdc05bb1f48c762c9fbbdb4580cd9ddd39804f0",
+  "reports/plan24_r2/WP06_ANGLE_DIRECTIONAL_MODEL.csv": "18c7f3295e62e2a71b29247d29c5f36c225aff91f299ae71822c57ec66a32116"
+ },
+ "deliverables": [
+  "reports/plan24_r2/WP40_PATTERN_FAMILY_GENERALIZATION.md",
+  "reports/plan24_r2/WP40_FULL_N_GRID_CONVERGENCE.csv",
+  "config/experiments/plan24_r2/WP40_FAMILY_SPLIT.yaml",
+  "reports/plan24_r2/WP40_FAMILY_SPLIT_EVIDENCE.csv",
+  "reports/plan24_r2/WP40_M0_M2_M3_M4_COMPARISON.csv"
+ ],
+ "deliverable_sha256": {
+  "reports/plan24_r2/WP40_PATTERN_FAMILY_GENERALIZATION.md": "d6dd59f1f95bced16ee26948a8ebd3286a9f03834b29f920db67cdc567f07b9f",
+  "reports/plan24_r2/WP40_FULL_N_GRID_CONVERGENCE.csv": "71c781dc32f04b1aa37cc8273d7ebd5d12fe2f54a50df198408d009d8aedb31d",
+  "config/experiments/plan24_r2/WP40_FAMILY_SPLIT.yaml": "52f23c6538fa13607e5431bedc75bf7ade21ad53c7bc10d6cd9eae2ce9ae57ce",
+  "reports/plan24_r2/WP40_FAMILY_SPLIT_EVIDENCE.csv": "4820b92b8d1d8a1619d888b5d2e7bedcfdb5aebfe0b23d14a87d36114c6da251",
+  "reports/plan24_r2/WP40_M0_M2_M3_M4_COMPARISON.csv": "cb46ba4da88e9f2f5456df4bd8690288075d02ff586020624cbf243f2d829d2e"
+ },
+ "scripts": [
+  "scripts/plan24_r2/24r2_wp40_pattern_generalization.py"
+ ],
+ "wall_s": 3139.0,
+ "tests": {
+  "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp40_pattern_generalization.py -q",
+  "result": "4 passed",
+  "exit_code": 0
+ }
+}

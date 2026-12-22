@@ -1,0 +1,9 @@
+﻿prior_id,layer,parameter,prior_range,source,status
+P01,solver_global,dt / CFL / wet-dry threshold,frozen; no calibration,solver design,FROZEN
+P02,channel_class,n_channel,0.025–0.15 (prior from WP09/R1-R3),WP09/R1-R3 prior,PRIOR_ONLY
+P03,channel_class,width / bankfull_depth,from DEM width (uncertain),WP03/WP08,PRIOR_ONLY
+P04,floodplain_landcover,n_floodplain,0.025–0.15 (landcover prior),WP09/R1-R3,PRIOR_ONLY
+P05,soil_geology_runoff,cn_scs / k_nash,CN 60–75; k 5–14 h (WP12 members),WP12,PRIOR_ONLY
+P06,urban_drainage,drainage_density / pump,UNKNOWN (no data),—,DATA_MISSING
+P07,event_forcing,rain_multiplier / upstream_q,not a static parameter,WP17 forcing,FORCING
+P08,observation_operator,station_probe / sar_mask,freeze required,WP16/WP18,FREEZE_REQUIRED

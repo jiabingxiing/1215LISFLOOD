@@ -1,0 +1,17 @@
+schema_version: "1.0"
+wp: "WP22"
+status: "PROTOTYPE_PLAN_ONLY__NO_NEW_RUNS"
+created_utc: "2026-12-21T14:35:00+00:00"
+diagnostic_only: true
+basis: "WP13 (84 CPU local cases) + WP03/WP08 (109 sections all remote-sensing width + DEM-derived bed)"
+scope: "宁明河段 2–3 个代表性 reach/断面，覆盖窄河道、宽河道、弯道/汇流"
+architectures: ["raster_2d", "subgrid_channel", "supergrid_channel_1d_plus_2d_floodplain", "2d_equivalent_section_distributed_boundary"]
+parameters: "使用 data_catalog/plan24_r2/channel_section_parameter_ranges.csv 的区间，不是单一假定断面"
+comparison_items: ["A(eta)", "P(eta)", "R(eta)", "K(eta)", "V(eta)", "channel storage & stage-area", "channel-floodplain exchange & shared-boundary conservation", "peak propagation & recession", "parameter uncertainty propagation", "CPU/GPU coupling communication & sync cost", "multi-section multi-scenario stability"]
+gates:
+  no_dem_as_bathymetry: true
+  no_single_station_rmse_or_single_sar_csi_architecture_choice: true
+  no_formal_cuda_acc_edit: true
+  cpu_prototype_and_analytic_fine_reference_first: true
+  report_parameter_nonidentifiability_if_section_data_missing: true
+status_note: "本轮仅设计/预注册，不执行新原型；不修改正式 CUDA/模型基线"

@@ -1,0 +1,30 @@
+{
+  "wp": "WP18+WP19",
+  "created_utc": "2026-12-21T14:13:41+00:00",
+  "status": "WP18A_METADATA_DONE__WP18B_CONTRACT_DONE__WP19_MATRIX_DONE",
+  "outputs": {
+    "reports/plan24_r2/WP18_SAR_OBSERVATION_OPERATOR.md": "40017787c900de99aba41eb6e348a4107581b60a7175698a7d9aefcede79635b",
+    "reports/plan24_r2/WP18_SAR_SCENE_CATALOG.csv": "eb6e84fe4bbb5dc84ea0aa242f8eb3760c44e7f42847e9bbe2103c6d5fbb5ebf",
+    "reports/plan24_r2/WP18_SAR_METRIC_CONTRACT.csv": "8f26270364f29e20bac71bdf68c907bc1a3868ef4261758c8dd98d0674704001",
+    "reports/plan24_r2/WP19_EVENT_SITE_VALIDATION_MATRIX.md": "f65114501143af0a2454d5852db62cee4fd154b3e0cb418e15101b7b17db3292",
+    "reports/plan24_r2/event_site_validation_matrix.csv": "ab5ad14c442a60a94f74dfad71676bd8eb3768bc99ffbace59f981dd8a46345a",
+    "scripts/plan24_r2/24r2_wp18_wp19_sar_event_matrix.py": "6cac308790f56b3aaf778968cfce69b22be8409d8a5669db0c9a0194dd545d55"
+  },
+  "inputs": {
+    "2d_hydro_project/data/catalog/s1_compare.json": "ff653ecf508557c7eada33256c406ed6a37efc7b66fa801aee98066ec3a86057",
+    "2d_hydro_project/data/catalog/guigang_s1_validation.json": "45247bd9dc74811fcf896dc8945895ebbeeea1a45570b7ed606bb487328ee10d",
+    "reports/plan24_r1/P24R1_04_GF3_acquisition_time_audit.md": "49f5a897c7e739031f37e96fe454cbb03113a9726d3c1b3e0483b931bcdcef49",
+    "reports/plan24_r1/P24R1_05_GF3_water_mask_method.md": "6b7cde3bd5a7a4cf595b5e929ab15707de21dca18e491fdda68285217099a010",
+    "reports/plan24_r2/WP16_SAR_METADATA.csv": "4ceb7469f7e4d785b75aa6e4b1e59434ca849694663739ace34bbd3f86c5d9d5"
+  },
+  "formal_guard": {
+    "diagnostic_only": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "allow_e1_execution": false,
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)",
+    "e3": "NOT_OPEN",
+    "tracked_modified": 0
+  }
+}

@@ -1,0 +1,104 @@
+# WP38 — 南方五省区域参数化层级（v2，DESIGN_ONLY）
+# 状态：设计稿，未拟合任何共享系数，未做任何本地自由率定。
+schema_version: 2.0
+created_utc: "2026-12-22T10:10:33+00:00"
+status: DESIGN_ONLY__NO_CALIBRATION
+owner_wp: WP38
+basis: "WP20 本体 + WP21 切分 + WP31 层级/边界 + WP30/WP33 证据 + WP16/WP27 Q 溯源"
+layer_order: [solver_global, channel_class, floodplain_landcover, soil_geology_runoff,
+              urban_drainage, event_forcing, observation_operator]
+hard_rules:
+  - "不允许宁明/贵港/久隆各自自由调出三套最优参数"
+  - "事件强迫（降雨、Q(t)、下游水位、初始状态）不是静态参数，禁止用 Manning n 补偿"
+  - "观测算子（站点探针、SAR mask、成像时间、垂直基准）是冻结项，不是参数"
+  - "分区/类别必须由 DEM/坡度/河网/地质/土壤/土地覆盖支持；不得用行政区划直接定义类别"
+  - "在样本不足时只给先验范围和适用证据，不拟合 beta、不做本地自由率定"
+  - "yield: 只有显式满足泄漏护栏的留一事件/流域/类别验证才可声称可迁移"
+
+layers:
+  solver_global:
+    params: [numerics_scheme, dt, cfl, wet_dry_threshold, mass_accounting]
+    pooling: global_fixed_no_calibration
+    status: FROZEN_BY_SOLVER_DESIGN
+    forbid: calibration
+  channel_class:
+    params: [n_main_channel, width_m, cross_section_shape, bankfull_depth_m, bed_slope, side_slope_z]
+    pooling: partial_pooling_by_channel_class
+    status: PRIOR_ONLY
+    priors:
+      n_main_channel: {distribution: lognormal_or_uniform, lo: 0.020, hi: 0.050, mode: 0.030,
+                         basis: "HEC-RAS natural channel 0.030; 无实测 n", evidence_level: E3}
+      width_m:
+        value: 300.0
+        lo: 250.0
+        hi: 320.0
+        basis: "贵港公开环评/矿山方案 250–320 m；E2 断面 W_band 中位 147.5 m，相对跨度中位 0.43（遥测宽度+DEM 河床）"
+        evidence_level: E3
+      cross_section_shape: {value: trapezoid, side_slope_z: 2.0, basis: "情景假设"}
+      bankfull_depth_m: {distribution: uniform, lo: 10.0, hi: 19.0,
+                          basis: "贵港公开先验 10–19 m 情景；无实测深泓"}
+    applicability_limits:
+      - "断面几何只到区间，不是真实断面；E2 109/109 无实测"
+      - "主槽 n 只有固定值与文献先验，没有率定"
+  floodplain_landcover:
+    params: [n_floodplain, landcover_fraction, vegetation_density]
+    pooling: partial_pooling_by_landcover_class
+    status: PRIOR_ONLY
+    priors:
+      n_floodplain: {distribution: lognormal_or_uniform, lo: 0.030, hi: 0.100, mode: 0.0659,
+                      basis: "C0 固定值 + WP06 粗糙度带", evidence_level: E2}
+      landcover_fraction:
+        basis: "CLCD/Esri 50 m 分数栅格，两者最大分歧见 landcover_disagreement_50m.tif；类别映射统一水/林/灌/草/耕地/建成/裸地/湿地/雪"
+        note: "分歧栅格只作分层/不确定性，不得按单一产品当真实"
+  soil_geology_runoff:
+    params: [cn_scs, k_nash_h, soil_depth_m, karst_flag, antecedent_wetness]
+    pooling: regional_type_prior
+    status: PRIOR_ONLY
+    priors:
+      cn_scs:
+        distribution: uniform
+        lo: 60
+        hi: 75
+        basis: "WP07/WP12 事件先验范围；无土壤/覆盖先验；CN=100 与观测仍不一致"
+        evidence_level: E3
+        warning: "CN65 已被 WP33 裁定 BLOCKED_SEMANTICS，不能称验证"
+    missing_features: [soil_lithology_karst]
+    forbid: fitting_as_measured
+  urban_drainage:
+    params: [drainage_density, culvert_flag, pump_capacity, storage_depression]
+    pooling: regional_type_prior
+    status: DATA_MISSING_NO_CALIBRATION
+    missing_features: [drainage_structure_density]
+    constraint: "不得用 n 补偿未知排水；只能登记 UNKNOWN 并列证据需求"
+  event_forcing:
+    params: [rain_rate_mm_h, upstream_q_m3s, downstream_stage_m, initial_state]
+    pooling: not_a_static_parameter__never_compensated_by_n
+    status: FORCING
+    units: {rain: mm/hr, q: m3/s, stage: m, time: hour}
+    contracts:
+      - "net_rain.rain 为一小时槽位平均率（mm/hr），WRITER/READER 单位闭合见 WP33"
+      - "event Q(t) 必须与站点/边界来源及 1D 转移分开；单点 Q 不得直当边界 Q"
+  observation_operator:
+    params: [station_probe, sar_mask, imaging_time, datum_offset]
+    pooling: not_a_parameter
+    status: FREEZE_REQUIRED
+    constraint: "SAR 时间按真实成像时刻对齐（贵港 234.706 h），不得选 CSI 最大时刻/阈值"
+
+regional_effect:
+  formula: "theta_r = f(x_r; beta) + u_r"
+  beta: "NOT_FITTED（样本不足，本轮不估计）"
+  u_r: "strongly shrunk local deviation, NOT_FREE_LOCAL_PARAMETER"
+  x_r_features_available: [W_m, W_over_dx, slope, curvature, upa_km2, floodplain_landcover_fraction,
+                           terrain_relief, urban_impervious_fraction]
+  x_r_features_missing: [soil_lithology_karst, drainage_structure_density, tidal_backwater_flag]
+  classes:
+    - karst_mountain
+    - bedrock_mountain
+    - alluvial_valley
+    - low_relief_plain_floodplain
+    - urban_drainage
+    - tidal_reach
+  evidence_status:
+    karst_vs_bedrock: UNRESOLVED_NO_GEOLOGY
+    urban_drainage: UNKNOWN_NO_LAYER
+    tidal_reach: UNKNOWN_NO_LAYER

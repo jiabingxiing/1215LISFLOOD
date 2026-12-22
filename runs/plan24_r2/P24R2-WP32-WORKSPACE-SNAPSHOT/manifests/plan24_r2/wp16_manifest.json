@@ -1,0 +1,58 @@
+{
+  "wp": "WP16",
+  "created_utc": "2026-12-21T14:13:41+00:00",
+  "status": "READONLY_AUDIT_COMPLETE__WAITING_HUMAN_REVIEW",
+  "verdict": "DUAL_ROLE_ACCEPTED_WITH_DEPENDENT_QZ (qualifier: Q_PROVENANCE_INSUFFICIENT)",
+  "outputs": {
+    "reports/plan24_r2/WP16A_REPO_WORKSPACE_ASSET_AUDIT.md": "c91fc5a6e6d04515289c734ba83da9bbbe5d10c437b96550fd16e6e31ed1449e",
+    "reports/plan24_r2/WP16B_OBSERVATION_ROLE_LEDGER.md": "d952afe7ad6a7dea7d11d60e91ae262f62e6955f02808e1db069cbcd98e6d86e",
+    "reports/plan24_r2/WP16C_GUIGANG_STATION_BOUNDARY_QZ_AUDIT.md": "c029624f5a474da82893c0a86e06cf4196377057f38b829273c04bca91471a8b",
+    "reports/plan24_r2/WP16E_GUIGANG_SAR_METADATA_AUDIT.md": "d8c4d2c74abe5cf1169974b3a395b1c0e480567cb79cac0b77a0c9db0528b5b0",
+    "reports/plan24_r2/WP16F_FIRST_PHASE_ADJUDICATION.md": "1e537f28a9f80267f960c291b5eb977d5a0a5d01a53758e12c478e95af199ddf",
+    "reports/plan24_r2/WP16D_GUIGANG_BOUNDARY_EXPERIMENT_CONTRACT.md": "d6425de3de1e133e59cab2ed4a52b46aef53933640171def54cde6b0981824af",
+    "reports/plan24_r2/WP16D_B1_CANDIDATE_EXECUTION_NOTE.md": "5d410de80a55cdb65781e443f27813ab55247eed50924719159028c5d9be200e",
+    "reports/plan24_r2/WP16D_B1_SINGLE_FACTOR_INCIDENT.md": "7319d1baadab22a1b06ab2c27cfd44d74e2a28b68559460a3d0ff96ec882cf38",
+    "reports/plan24_r2/WP16_WP24_DELIVERABLE_INDEX.md": "5c712aab1ac64b5d7aba93b9b2a154a8fec322d7436f08240ce8e576a54c0e18",
+    "reports/plan24_r2/WP16_ASSET_INVENTORY.csv": "e7e4fe35d40e295683c224f228573e3f699f9f2ec4136707d60d2eb90cb300d2",
+    "reports/plan24_r2/WP16_GIT_STATE.json": "69447a7fc8ec4b4ff3e727340ca5718ebbb958854953312d345b7d1444cfe39c",
+    "reports/plan24_r2/WP16_OBSERVATION_ROLE_LEDGER.csv": "35012ed9aa0c8eae91c6d8fc5adcdd047de22a9380cbc5794aad65d491f16f4d",
+    "reports/plan24_r2/WP16_QZ_DEPENDENCY.csv": "fc90538e2514825252d0739ee16826a11bf49f0d741d5214dd4f8a57128e4329",
+    "reports/plan24_r2/WP16_SAR_METADATA.csv": "4ceb7469f7e4d785b75aa6e4b1e59434ca849694663739ace34bbd3f86c5d9d5",
+    "reports/plan24_r2/WP16_SAR_TIME_EVIDENCE.csv": "e81bdf38100cce77d0759811b247eaa07afd4edfa0936d481d8edf250e680e41",
+    "reports/plan24_r2/WP16_SITE_BOUNDARY_RELATION.csv": "c41a2d4504f724e0e16f6bea01a7fe350eae17bc1ccc2c697dc6a7771035c0c6",
+    "reports/plan24_r2/WP16_WP24_GATE_INVARIANT.json": "847a8090687b0766269e840177e3551674136d2c4648c40ff7af25184940cb53",
+    "reports/plan24_r2/WP16_METRIC_SAFETY_GUARD.json": "83917d66be555beb03ea88afcd607190c9d530f0e106757150a8c753b4223ee2",
+    "config/experiments/plan24_r2/observation_role_ledger.yaml": "3115148ccc01b44387008c76629800fa7963559db4a7c8902252e7eff9447e28",
+    "config/experiments/plan24_r2/wp16_guigang_boundary_experiment_contract.yaml": "b7cba43a16ee55561709754bf9a5ecbb08cf57c46a678766d1daadc884931bcd",
+    "scripts/plan24_r2/24r2_wp16_observation_audit.py": "c9411da4868acdd70511c3fe8424e036f942ba4d0cea9bb0aca635acc9b46c80"
+  },
+  "inputs": {
+    "runs/plan24_r2/P24R2-C0-E2-BASE/manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/eval_official.json": "0f8bb7bd12f3957b115ff9df36894a3cd80ac24e464efc6497899d92e54972b6",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "manifests/plan24_r2/P24R2_BASELINE_LOCK.json": "a9d3c6256ce294a01c9bd4570273b98d4dd8e3a1b268d93904c7c1e4fe2b41b4",
+    "data/processed/hydro/E2_hydro_long.csv": "2684a778c496dcf79b4f261eb8edee1bebf8b9d61c5cdf7f7207af23ec049cf2",
+    "data/processed/hydro/E1_hydro_long.csv": "8be17406d2416d0ddb28c1e4a15fcebae4fb112251c59b6ea1f4a457662737a7",
+    "config/sites.yaml": "2ab97284afc9f9e5df91cb27f423c0e762919174aaf0f9a017a867a2b7ca6c64",
+    "config/events.yaml": "5c89aa93ceadc7b28c39bc7357bdf0817098fa56cb320ee5e02a1cb286b47738",
+    "config/boundary.yaml": "17b804d30dbf1b922d5876684bd00c2508f7caa2acf6a024b7065b4a116b1c7a",
+    "2d_hydro_project/configs/gauges/guigang_stations.yaml": "0eefe090a866ac369d30d59b53b174b7219c994e3e9ab352dc1a080dbb317222",
+    "2d_hydro_project/data/catalog/gauge_validation/station_spatial_audit.json": "7870fca451c9498e82ccc2a5c42bea35bdda2bdbc99a9ee6b4054a7e4c928a98",
+    "2d_hydro_project/data/catalog/guigang_s1_validation.json": "45247bd9dc74811fcf896dc8945895ebbeeea1a45570b7ed606bb487328ee10d",
+    "2d_hydro_project/data/catalog/s1_compare.json": "ff653ecf508557c7eada33256c406ed6a37efc7b66fa801aee98066ec3a86057"
+  },
+  "formal_guard": {
+    "diagnostic_only": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "allow_e1_execution": false,
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)",
+    "e3": "NOT_OPEN",
+    "tracked_modified": 0
+  },
+  "notes": [
+    "WP16-A/B/C 只读审计完成；WP16-D 契约 DRAFT（未执行）；WP16-E 元数据初步核对完成",
+    "未运行模型/未改正式输入/未提交"
+  ]
+}

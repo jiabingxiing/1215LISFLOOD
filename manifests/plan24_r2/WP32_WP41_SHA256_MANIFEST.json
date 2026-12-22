@@ -1,0 +1,288 @@
+{
+  "created_utc": "2026-12-22T11:23:51+00:00",
+  "branch": "plan24-r2",
+  "head": "bfc4435537a9442bf0367732ae083a2bb51fff00",
+  "commit": "NONE",
+  "push": "NONE",
+  "n_files": 44,
+  "n_manifest_sha_mismatches": 0,
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2 -q",
+    "returncode": 0,
+    "result": "214 passed in 15.73s"
+  },
+  "gates": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "allow_e1_execution": false
+  },
+  "files": {
+    "reports/plan24_r2/WP35_WP12_MEMBER_FORCING_RECONCILIATION.md": {
+      "sha256": "c67798c8333fb0093fffee41ba012ef58c6dba5f5b33520e6bd779a0e33d3931",
+      "manifest_sha256": "c67798c8333fb0093fffee41ba012ef58c6dba5f5b33520e6bd779a0e33d3931",
+      "match": true,
+      "wp": "wp35"
+    },
+    "reports/plan24_r2/WP35_MEMBER_DEPENDENCY_LEDGER.csv": {
+      "sha256": "add1bb3cde37f949be2d638a66db5e3baee96153cbba6ff24b63b2739ee521fd",
+      "manifest_sha256": "add1bb3cde37f949be2d638a66db5e3baee96153cbba6ff24b63b2739ee521fd",
+      "match": true,
+      "wp": "wp35"
+    },
+    "reports/plan24_r2/WP35_REVISED_MEMBER_SUMMARY.csv": {
+      "sha256": "c36d85197578fec8d100f4fd6d77af482f545303690b84f4bfc5106b85a85f92",
+      "manifest_sha256": "c36d85197578fec8d100f4fd6d77af482f545303690b84f4bfc5106b85a85f92",
+      "match": true,
+      "wp": "wp35"
+    },
+    "reports/plan24_r2/WP35_BOUNDARY_AND_RAIN_VOLUME_LEDGER.csv": {
+      "sha256": "b5ebc9f0ecf9f549b5e1b1a267cf935655d9e9b6c052f7a2422d007505229984",
+      "manifest_sha256": "b5ebc9f0ecf9f549b5e1b1a267cf935655d9e9b6c052f7a2422d007505229984",
+      "match": true,
+      "wp": "wp35"
+    },
+    "reports/plan24_r2/WP35_SMOKE_CHAIN.csv": {
+      "sha256": "2cb502cf21759faf093fb1b053da7822b9e336c3b29faeba178121a31777f570",
+      "manifest_sha256": "2cb502cf21759faf093fb1b053da7822b9e336c3b29faeba178121a31777f570",
+      "match": true,
+      "wp": "wp35"
+    },
+    "reports/plan24_r2/WP35_MISSING_STATION_ROLES.csv": {
+      "sha256": "ac1a4835fdc0ed63a72f6a948496fc1301b2222115aa25396032b603194aba08",
+      "manifest_sha256": "ac1a4835fdc0ed63a72f6a948496fc1301b2222115aa25396032b603194aba08",
+      "match": true,
+      "wp": "wp35"
+    },
+    "reports/plan24_r2/WP36_GUIGANG_Q_PROVENANCE_AND_BOUNDARY_TRANSFER.md": {
+      "sha256": "8ed49cb5fe8b0e567e85ab9fb82bd64bf2a6217f5e2b096ae5f420bbf890cf4f",
+      "manifest_sha256": "8ed49cb5fe8b0e567e85ab9fb82bd64bf2a6217f5e2b096ae5f420bbf890cf4f",
+      "match": true,
+      "wp": "wp36"
+    },
+    "reports/plan24_r2/WP36_STATION_BOUNDARY_GEOMETRY.csv": {
+      "sha256": "e8bc0a57162b0b2192382c92d23554ca5b44fe712a2371172172cc282f10d681",
+      "manifest_sha256": "e8bc0a57162b0b2192382c92d23554ca5b44fe712a2371172172cc282f10d681",
+      "match": true,
+      "wp": "wp36"
+    },
+    "reports/plan24_r2/WP36_Q_PROVENANCE_FIELDS.csv": {
+      "sha256": "a82b80980445855f5c252bb90fe2783d9909afb1d78cc47ed8b3b5109a3bfb76",
+      "manifest_sha256": "a82b80980445855f5c252bb90fe2783d9909afb1d78cc47ed8b3b5109a3bfb76",
+      "match": true,
+      "wp": "wp36"
+    },
+    "reports/plan24_r2/WP36_B1_CPU_PAIR_DIAGNOSTIC.md": {
+      "sha256": "6509baec257af6169ac12daecacbf9fe7270341e58583bf264a9761dca5b3453",
+      "manifest_sha256": "6509baec257af6169ac12daecacbf9fe7270341e58583bf264a9761dca5b3453",
+      "match": true,
+      "wp": "wp36"
+    },
+    "reports/plan24_r2/WP36_B1_CPU_PAIR_METRICS.csv": {
+      "sha256": "26bdb180237ba72ffbe4e21014f03a589cb55b8f48b9047e127d8d48427e3a4d",
+      "manifest_sha256": "26bdb180237ba72ffbe4e21014f03a589cb55b8f48b9047e127d8d48427e3a4d",
+      "match": true,
+      "wp": "wp36"
+    },
+    "reports/plan24_r2/WP37_GUIGANG_S1_EXACT_TIME_VALIDATION.md": {
+      "sha256": "9df5192f2d9bba6c3ffcc4f6bea5516b3796e0be6a3f2a8100e55520a710c3d7",
+      "manifest_sha256": "9df5192f2d9bba6c3ffcc4f6bea5516b3796e0be6a3f2a8100e55520a710c3d7",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_MASK_UNCERTAINTY.csv": {
+      "sha256": "d292a6e31e343d16b2641e304e492414f71df71278e23779d823e1da168d10ca",
+      "manifest_sha256": "d292a6e31e343d16b2641e304e492414f71df71278e23779d823e1da168d10ca",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_FOOTPRINT_AND_QC.geojson": {
+      "sha256": "9921618b097e84d6942977fc5fe6be88864e50348b88c4926ea1c8d52e1df3f3",
+      "manifest_sha256": "9921618b097e84d6942977fc5fe6be88864e50348b88c4926ea1c8d52e1df3f3",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_TIME_WINDOW_METRICS.csv": {
+      "sha256": "cc5a65789bd406da8557c7e052aadf82db452ae7745b8a6c8b906fdc721cd692",
+      "manifest_sha256": "cc5a65789bd406da8557c7e052aadf82db452ae7745b8a6c8b906fdc721cd692",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_THRESHOLD_SENSITIVITY.csv": {
+      "sha256": "96b59aeb53a32d794b09229490a100fef5dafddb3c35f0b83cdb34e1329cba8c",
+      "manifest_sha256": "96b59aeb53a32d794b09229490a100fef5dafddb3c35f0b83cdb34e1329cba8c",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_REGION_STRATIFICATION.csv": {
+      "sha256": "3726e684546a998434040d4beaacba2b468c0dfbbbc61e1d5dcbc62a0104fe17",
+      "manifest_sha256": "3726e684546a998434040d4beaacba2b468c0dfbbbc61e1d5dcbc62a0104fe17",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_SCENE_LOCK.csv": {
+      "sha256": "0241b2a897eb874673fb1536bbc9450b4caaf988c9c5ad286498049bacc35af2",
+      "manifest_sha256": "0241b2a897eb874673fb1536bbc9450b4caaf988c9c5ad286498049bacc35af2",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP37_S1_CPU_IDENTITY_COMPARISON.csv": {
+      "sha256": "ca6c52512a2d2d885b8f5ce2215ad2bb8574c3a18e886e053e8214842af8659c",
+      "manifest_sha256": "ca6c52512a2d2d885b8f5ce2215ad2bb8574c3a18e886e053e8214842af8659c",
+      "match": true,
+      "wp": "wp37"
+    },
+    "reports/plan24_r2/WP38_REGIONAL_PARAMETER_HIERARCHY.md": {
+      "sha256": "44f6c485b0ca55f327c585d06504aeb83075a8cbedc5280a7ac4bb620e652006",
+      "manifest_sha256": "44f6c485b0ca55f327c585d06504aeb83075a8cbedc5280a7ac4bb620e652006",
+      "match": true,
+      "wp": "wp38"
+    },
+    "config/experiments/plan24_r2/regional_parameter_schema_v2.yaml": {
+      "sha256": "94f64e32d1b79e1a9229d3e51c2894bdce6756fb215ca6882c48acb857e09b7f",
+      "manifest_sha256": "94f64e32d1b79e1a9229d3e51c2894bdce6756fb215ca6882c48acb857e09b7f",
+      "match": true,
+      "wp": "wp38"
+    },
+    "config/experiments/plan24_r2/WP38_TRANSFER_VALIDATION_PROTOCOL.yaml": {
+      "sha256": "118e49c77f6bd2a1f5c8116b8718dd923884a54f688f588fcce901b755c32180",
+      "manifest_sha256": "118e49c77f6bd2a1f5c8116b8718dd923884a54f688f588fcce901b755c32180",
+      "match": true,
+      "wp": "wp38"
+    },
+    "reports/plan24_r2/WP38_REGION_CLASS_EVIDENCE.csv": {
+      "sha256": "33e12e32f6d550104df08dcaa6ccbe9f01e5dae91c6629d9dbbf6e93b4115d52",
+      "manifest_sha256": "33e12e32f6d550104df08dcaa6ccbe9f01e5dae91c6629d9dbbf6e93b4115d52",
+      "match": true,
+      "wp": "wp38"
+    },
+    "reports/plan24_r2/WP39_LOCAL_1D2D_CHANNEL_BENCHMARK.md": {
+      "sha256": "44e19664a34c8220c570f1e987377e3bcbaad7b75edca4d2293f0c1265809ae6",
+      "manifest_sha256": "44e19664a34c8220c570f1e987377e3bcbaad7b75edca4d2293f0c1265809ae6",
+      "match": true,
+      "wp": "wp39"
+    },
+    "reports/plan24_r2/WP39_STAGE_AREA_CONVEYANCE_CURVES.csv": {
+      "sha256": "65240485c33b6f1d22abd4ab086a4f4b8ea734572a590a51407177989753bec8",
+      "manifest_sha256": "65240485c33b6f1d22abd4ab086a4f4b8ea734572a590a51407177989753bec8",
+      "match": true,
+      "wp": "wp39"
+    },
+    "reports/plan24_r2/WP39_EXCHANGE_MASS_LEDGER.csv": {
+      "sha256": "81296801302ca12f0599d507b6dd639179bf1692373a2589c14d62e849e84692",
+      "manifest_sha256": "81296801302ca12f0599d507b6dd639179bf1692373a2589c14d62e849e84692",
+      "match": true,
+      "wp": "wp39"
+    },
+    "reports/plan24_r2/WP39_ARCHITECTURE_UNCERTAINTY.csv": {
+      "sha256": "9a5e8879bb832b11256f0a8a40828227cf13f73cebe20eda549f514300e15a8d",
+      "manifest_sha256": "9a5e8879bb832b11256f0a8a40828227cf13f73cebe20eda549f514300e15a8d",
+      "match": true,
+      "wp": "wp39"
+    },
+    "reports/plan24_r2/WP40_PATTERN_FAMILY_GENERALIZATION.md": {
+      "sha256": "d6dd59f1f95bced16ee26948a8ebd3286a9f03834b29f920db67cdc567f07b9f",
+      "manifest_sha256": "d6dd59f1f95bced16ee26948a8ebd3286a9f03834b29f920db67cdc567f07b9f",
+      "match": true,
+      "wp": "wp40"
+    },
+    "reports/plan24_r2/WP40_FULL_N_GRID_CONVERGENCE.csv": {
+      "sha256": "71c781dc32f04b1aa37cc8273d7ebd5d12fe2f54a50df198408d009d8aedb31d",
+      "manifest_sha256": "71c781dc32f04b1aa37cc8273d7ebd5d12fe2f54a50df198408d009d8aedb31d",
+      "match": true,
+      "wp": "wp40"
+    },
+    "config/experiments/plan24_r2/WP40_FAMILY_SPLIT.yaml": {
+      "sha256": "52f23c6538fa13607e5431bedc75bf7ade21ad53c7bc10d6cd9eae2ce9ae57ce",
+      "manifest_sha256": "52f23c6538fa13607e5431bedc75bf7ade21ad53c7bc10d6cd9eae2ce9ae57ce",
+      "match": true,
+      "wp": "wp40"
+    },
+    "reports/plan24_r2/WP40_FAMILY_SPLIT_EVIDENCE.csv": {
+      "sha256": "4820b92b8d1d8a1619d888b5d2e7bedcfdb5aebfe0b23d14a87d36114c6da251",
+      "manifest_sha256": "4820b92b8d1d8a1619d888b5d2e7bedcfdb5aebfe0b23d14a87d36114c6da251",
+      "match": true,
+      "wp": "wp40"
+    },
+    "reports/plan24_r2/WP40_M0_M2_M3_M4_COMPARISON.csv": {
+      "sha256": "cb46ba4da88e9f2f5456df4bd8690288075d02ff586020624cbf243f2d829d2e",
+      "manifest_sha256": "cb46ba4da88e9f2f5456df4bd8690288075d02ff586020624cbf243f2d829d2e",
+      "match": true,
+      "wp": "wp40"
+    },
+    "reports/plan24_r2/WP41_MULTI_REGION_EVENT_EVIDENCE_MATRIX.md": {
+      "sha256": "8be5e975d0e5a5160363e1c9d3b11875f8425130c69699995ccef7c65f303706",
+      "manifest_sha256": "8be5e975d0e5a5160363e1c9d3b11875f8425130c69699995ccef7c65f303706",
+      "match": true,
+      "wp": "wp41"
+    },
+    "reports/plan24_r2/WP41_OBSERVATION_DEPENDENCY_GRAPH.json": {
+      "sha256": "9c4a91289b7483be88a5feb75d010edb484e2e745d0e7e149426bc4fcfe205b4",
+      "manifest_sha256": "9c4a91289b7483be88a5feb75d010edb484e2e745d0e7e149426bc4fcfe205b4",
+      "match": true,
+      "wp": "wp41"
+    },
+    "reports/plan24_r2/WP41_PARAMETER_IDENTIFIABILITY_GAPS.csv": {
+      "sha256": "ee80e534daaaa08e0cfda278280c5d6e19008d04add21917d78a3f1c70bbd3a6",
+      "manifest_sha256": "ee80e534daaaa08e0cfda278280c5d6e19008d04add21917d78a3f1c70bbd3a6",
+      "match": true,
+      "wp": "wp41"
+    },
+    "reports/plan24_r2/WP41_FINAL_ADJUDICATION.md": {
+      "sha256": "fcfd2ebc2ac4398ffde1468d5a7ec89ccfd99ca5f8cf82e5641133d7b5bca016",
+      "manifest_sha256": "fcfd2ebc2ac4398ffde1468d5a7ec89ccfd99ca5f8cf82e5641133d7b5bca016",
+      "match": true,
+      "wp": "wp41"
+    },
+    "reports/plan24_r2/WP41_EVENT_ROLE_SUMMARY.csv": {
+      "sha256": "5bcc4789c337193b8ae8b1fe231863b6bc59272fbe11ccf0aa9ad441d90679d1",
+      "manifest_sha256": "5bcc4789c337193b8ae8b1fe231863b6bc59272fbe11ccf0aa9ad441d90679d1",
+      "match": true,
+      "wp": "wp41"
+    },
+    "reports/plan24_r2/WP32_WP41_EXECUTION_STATUS.md": {
+      "sha256": "a05f98bce5b3c3a070f1d29ae72efb805a30a3aa1740a75e5492e8e12ab7fa68",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    },
+    "reports/plan24_r2/WP32_WP41_DECISION_LOG.md": {
+      "sha256": "9a7d5fd5d499a20fe9a9cd488785601ec2f717ef251529e195d43b080a20b3c3",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    },
+    "reports/plan24_r2/WP32_WP41_GATE_INVARIANT.json": {
+      "sha256": "25ac3f4dfb30bd326ebbc17d4e5e45758ce3a34a42080aca8e48a2af9a1102c6",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    },
+    "reports/plan24_r2/WP32_WP41_WORKTREE_HASHES.csv": {
+      "sha256": "912edf5b3b64145c8439a7bd4616e8df09f03db20bc88d3a21584782b51552e0",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    },
+    "reports/plan24_r2/WP32_WP41_RUN_TERMINAL_TABLE.csv": {
+      "sha256": "58b1fe4ac00eb437eebc46aa937e258ecd292208a09e4a3f664b30b78678e1b2",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    },
+    "reports/plan24_r2/STATUS.md": {
+      "sha256": "d29aa23e697208adfaf66b1d112462857739913c656445b8ec1600ba0ed142cd",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    },
+    "reports/plan24_r2/P24R2_DECISION_LOG.md": {
+      "sha256": "8681508f9fedbd6d9c729a7aee195b4cfe8ea997ffea7efd138529a6ac360496",
+      "manifest_sha256": null,
+      "match": true,
+      "wp": "FINAL"
+    }
+  }
+}

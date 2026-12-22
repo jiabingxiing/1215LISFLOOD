@@ -1,0 +1,66 @@
+{
+  "run_dir": "runs/plan24_r2/P24R2-WP33-K8-CPU",
+  "binary": "models/lisflood-fp-8.3/build-cpu/lisflood",
+  "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+  "argv": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build-cpu/lisflood",
+    "-v",
+    "run.par"
+  ],
+  "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP33-K8-CPU",
+  "CUDA_VISIBLE_DEVICES": null,
+  "env_extra": {},
+  "gpu_index": null,
+  "gpu_snapshot": [
+    {
+      "index": 0,
+      "uuid": "GPU-cac37e1c-6672-cf8d-e495-5ce7cdfcc978",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 71278,
+      "mem_total_mib": 73415,
+      "util_pct": 100,
+      "driver": "620.73.04"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-4786cfce-fa31-9f8d-096d-c93da8960772",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 71350,
+      "mem_total_mib": 73415,
+      "util_pct": 100,
+      "driver": "620.73.04"
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 74,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-827f7463-1fab-f5f4-e5be-fd41d68d56b6",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 86,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    }
+  ],
+  "returncode": 0,
+  "wall_s": 39.47,
+  "started": "2026-12-22T14:38:08",
+  "finished": "2026-12-22T14:38:48",
+  "solver_input_sha256": {
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/dem.asc": null,
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/manning.asc": null,
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/start.wd": null,
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/model.bci": null,
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/model.bdy": null,
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/net_rain.rain": null,
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/run.par": "e150e27da3ce5f06875434ee10b70e19de7b73e06ddb4110dcbebedb34e7ec44",
+    "runs/plan24_r2/P24R2-WP33-K8-CPU/stage.stage": null
+  }
+}

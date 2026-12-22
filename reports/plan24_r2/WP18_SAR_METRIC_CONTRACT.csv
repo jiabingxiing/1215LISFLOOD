@@ -1,0 +1,19 @@
+﻿metric_id,definition,numerator,denominator,domain,notes
+TP,true positive: observed water & simulated wet,obs_water & sim_wet & valid,—,only valid intersection cells,valid = valid observation mask ∩ footprint ∩ model AOI ∩ valid terrain/model mask
+FP,false positive: simulated wet & observed not water,sim_wet & ~obs_water & valid,—,only valid intersection cells,never count outside footprint/nodata as FP
+FN,false negative: observed water & simulated dry,obs_water & ~sim_wet & valid,—,only valid intersection cells,
+TN,true negative: simulated dry & observed not water,~sim_wet & ~obs_water & valid,—,only valid intersection cells,NoData/shadow/layover/unknown ARE NOT dry and NOT TN
+CSI,critical success index,TP,TP+FP+FN,valid intersection,
+IoU,intersection over union,TP,TP+FP+FN,valid intersection,same as CSI for binary water
+POD,probability of detection,TP,TP+FN,valid intersection,
+FAR,false alarm ratio,FP,TP+FP,valid intersection,
+Precision,precision,TP,TP+FP,valid intersection,
+F1,F1 score,2*TP,2*TP+FP+FN,valid intersection,
+area_bias,area bias (area_sim - area_obs)/area_obs,area_sim_in_footprint - area_obs,area_obs,"only area_sim_in_footprint, not area_sim whole domain",must use in-footprint area
+boundary_distance,mean boundary distance and tolerance hit rate,—,—,valid intersection,report boundary-distance distribution; tolerance must be pre-registered
+FSS,fractional skill score / neighbourhood CSI,—,—,valid intersection,"report only as auxiliary, not for threshold choice"
+threshold_curve,threshold sensitivity curve −19 to −15 dB,—,—,valid intersection,report whole curve/range; never pick max-CSI threshold as independent
+imaging_time_uncertainty,range over model snapshots within time uncertainty (±6 h for GF-3),—,—,—,report metric range; must not search max-CSI snapshot
+valid_coverage,valid coverage fraction of AOI,valid cells,AOI cells,—,
+stratified,land-cover / terrain stratified metrics,—,—,valid intersection,vegetation and urban separately reported as observable/uncertain
+block_bootstrap_CI,spatial-block bootstrap CI,—,—,valid intersection,block by spatial blocks; never treat pixels as independent samples

@@ -1,0 +1,3 @@
+﻿kind,q_base,q_peak,peak_time_h,peak_time_local,volume_Mm3,halfpeak_width_h,onset_h,anchor_q_at_230h
+B0_baseline_triangle,1000.0,11500.0,228.0,2024-09-12 12:00 +08,5378.4,110.0,120.0,11312.5
+B1_H1_anchor_scale_triangle,928.1800000000001,10674.03,228.0,2024-09-12 12:00 +08,4992.11,110.0,120.0,10499.996875

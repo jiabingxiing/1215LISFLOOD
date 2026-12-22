@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/plan24_r2",
+    "-q"
+  ],
+  "returncode": 0,
+  "tail": [
+    "........................................................................ [ 39%]",
+    "........................................................................ [ 78%]",
+    ".......................................                                  [100%]",
+    "183 passed in 4.98s"
+  ],
+  "created_utc": "2026-12-22T07:54:23+00:00",
+  "n_tests_total": 183,
+  "n_tests_before_wp33": 177,
+  "n_tests_added": 6,
+  "n_wp33_test_functions": 6,
+  "wp32_recorded_total": 174,
+  "note": "WP32 manifest 记录的 174 是当时口径；此后 WP26/27/28/31 轮次新增测试未重记入 WP32 manifest。本轮新增 WP33 6 个测试；全量 183 passed。",
+  "collect_only_tail": [
+    "183 tests collected in 0.36s"
+  ]
+}

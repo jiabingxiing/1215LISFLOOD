@@ -1,0 +1,28 @@
+{
+  "wp": "WP22+WP23+WP24",
+  "created_utc": "2026-12-21T14:13:41+00:00",
+  "status": "DESIGN_AND_PREREGISTRATION_ONLY__NO_NEW_RUNS",
+  "outputs": {
+    "reports/plan24_r2/WP22_CHANNEL_ARCHITECTURE_LOCAL_PROTOTYPE.md": "b448a91fbad8468fb14f414b6bae9b815b8be29e88d4db3ba2e7e39951ce56d8",
+    "reports/plan24_r2/WP22_PROTOTYPE_MATRIX.csv": "7667de4d78693fef09518bd85876fa46dc78958a757c051ff0a705feb763fed7",
+    "config/experiments/plan24_r2/wp22_local_prototype_matrix.yaml": "20d309daef2cb5aaed741278172f3c87736b33e2b9b374899787ed3edc611573",
+    "reports/plan24_r2/WP23_EFFECTIVE_RESISTANCE_HOLDOUT.md": "d732ba16b6ea4613fe70c78e2e72087325cb07f32c9a54f61374d4e20b6476e2",
+    "reports/plan24_r2/WP23_PATTERN_FAMILY_HOLDOUT_SPLIT.csv": "e89531f554556df892c16b8ffa838f8e39f7f3819db6d8d04620b4b0dbc6051f",
+    "config/experiments/plan24_r2/wp23_holdout_protocol.yaml": "50adb1984fc4110c59c3a468017b8449227687110573f4e6b2a9962b6b36f45d",
+    "reports/plan24_r2/WP24_E3_BLIND_VALIDATION_PREREGISTRATION.md": "6e3d67b0308b3b8d924f066d21a753e9cf3b08ec1a781c546f7af73bfb673013",
+    "config/experiments/plan24_r2/wp24_e3_blind_preregistration.yaml": "47e7b9325db3948da6423f24d923f802c1aef682db50e75024cce3f70bac673c"
+  },
+  "inputs": {
+    "reports/plan24_r2/WP14_PATTERN_FAMILY_SPLIT.csv": "fbeb3348966bae9fa673b4f61cdc05bb1f48c762c9fbbdb4580cd9ddd39804f0"
+  },
+  "formal_guard": {
+    "diagnostic_only": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "allow_e1_execution": false,
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)",
+    "e3": "NOT_OPEN",
+    "tracked_modified": 0
+  }
+}

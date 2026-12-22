@@ -1,0 +1,22 @@
+{
+  "wp": "WP29",
+  "created_utc": "2026-12-21T14:47:09+00:00",
+  "status": "DIAGNOSTIC_ONLY",
+  "outputs": {
+    "reports/plan24_r2/WP29_SAR_OBSERVATION_OPERATOR_V2.md": "68c4e5d21ac1d12c62f91a8097fc8f6e5e6138747dc91066258ecb792bddb849",
+    "reports/plan24_r2/WP29_SAR_TIME_WINDOW_GUIGANG.csv": "18baa82c350fbabbbbe504346e40fa18ee743570027a2b140a7e3e387c458841",
+    "reports/plan24_r2/WP29_SAR_METRIC_SUITE_GUIGANG.csv": "044537043a09de88676864289efbca886a098b90615e1fdc749bd45c3da7b0e9",
+    "reports/plan24_r2/WP29_SAR_THRESHOLD_SENSITIVITY_GUIGANG.csv": "e99f04c2cfb26d6ab67068ae739b1ffa7ff36cd65105cc6a8bac215cff745311",
+    "reports/plan24_r2/WP29_SAR_REGION_EVIDENCE_LEVELS.csv": "2be6ce1e28aabe34f97d479814ede8c34d6bf641f63b727dda35673298d5ac54",
+    "manifests/plan24_r2/wp29_sar_operator_v2_summary.json": "a25aa616231ebcecd416f8b83a8b738d82e213e99d300eb83b3225ebc3aab3c9",
+    "scripts/plan24_r2/24r2_wp29_sar_observation_operator_v2.py": "5eb9bd27054102645be8921e009965b4646f638e1f028a05a7361c8bd55cbd4e"
+  },
+  "formal_guard": {
+    "S11": "FAIL (unchanged)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false
+  }
+}

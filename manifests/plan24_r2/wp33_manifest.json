@@ -1,0 +1,248 @@
+{
+  "wp": "WP33",
+  "created_utc": "2026-12-22T07:54:29+00:00",
+  "status": "PASS",
+  "diagnostic_only": true,
+  "decision": "KEEP_RATE_SEMANTICS_CONTRACT; CN65_RUNOFF_TRANSFORM=BLOCKED_SEMANTICS",
+  "branch_status": {
+    "RATE_SEMANTICS_CORRECTED": "PASS",
+    "LEGACY_E2": "ARCHIVED_READ_ONLY",
+    "CN65_RUNOFF_TRANSFORM": "BLOCKED_SEMANTICS",
+    "LOSS_MODEL_ALTERNATIVE": "NOT_ESTABLISHED"
+  },
+  "deliverables": {
+    "reports/plan24_r2/WP33_IMERG_TIME_SUPPORT_AND_UNIT_AUDIT.md": "e06d19ed933ae56ed49e015807310e3607effed0c7938ea691d38d1281c35d6c",
+    "reports/plan24_r2/WP33_SOLVER_RAIN_INPUT_PATH.md": "aa30fc6c2e08bac40da6733623eb6f5967b0f5e8c3e8293da2c76ac0494cd20d",
+    "reports/plan24_r2/WP33_RAIN_KNOWN_SOLUTION_TESTS.md": "64a5c7ab2e70f612c649e0988e7263ad118fc0a40c2747c092003fd09ece7de1",
+    "reports/plan24_r2/WP33_SCSCN_TEMPORAL_DISCRETIZATION.md": "e0f7f16d8ffaa922e38382e8a4fd6dbff2d40c7a29a95c394112df00dccea1a4",
+    "reports/plan24_r2/WP33_IMERG_FILE_TIME_SUPPORT.csv": "6112fa33c019577de736550e23f7342bb0795c408b69c5d42644e9264b75e6b1",
+    "reports/plan24_r2/WP33_IMERG_DAILY_CROSSCHECK.csv": "fc60b999760db212ffae5600d100736dfd6c8db9503bca9134a6898371b708e2",
+    "reports/plan24_r2/WP33_RAIN_KNOWN_SOLUTION_TESTS.csv": "e94e05b73d662936409a396038bf0d2b32c1f8e4a4d5b6a666b0fefb0e598fa2",
+    "reports/plan24_r2/WP33_SCSCN_CN_SENSITIVITY.csv": "6fcdcbf921300162c938e72ead5dd54a9b46dc9db19d0bd03f16a26d35420c46",
+    "config/experiments/plan24_r2/precipitation_forcing_contract_v2.yaml": "d920d4dc1ae13e162fb12b97367d3cd05e7ac5cbaca3cf7208a84f5d65f873c6"
+  },
+  "evidence": {
+    "known_solution_dirs": [
+      "K1_10x10_CPU",
+      "K1_10x10_GPU",
+      "K1_20x20_CPU",
+      "K1_20x20_GPU",
+      "K1_40x40_CPU",
+      "K1_40x40_GPU",
+      "K2_10x10_CPU",
+      "K2_10x10_GPU",
+      "K2_40x40_GPU",
+      "K3_10x10_CPU",
+      "K3_10x10_GPU",
+      "K4_10x10_CPU",
+      "K4_10x10_GPU",
+      "K5_10x10_CPU",
+      "K5_10x10_GPU",
+      "K6_10x10_CPU",
+      "K6_10x10_GPU",
+      "K7_10x10_CPU",
+      "K7_10x10_GPU"
+    ],
+    "wp33_runs": [
+      "runs/plan24_r2/P24R2-WP33-K8-GPU",
+      "runs/plan24_r2/P24R2-WP33-K8-CPU"
+    ],
+    "known_solution_dirs_sha256": "65889f2f987869038cea14191a93b11a2fc9371d995652ed21fe0c4ccb44c191",
+    "raw_summary": {
+      "E2": {
+        "n_files": 593,
+        "n_granules": 577,
+        "n_used": 576,
+        "n_window_hours": 288,
+        "n_outside": 17,
+        "duplicate_timestamps": 0,
+        "spacing_s": [
+          1800
+        ],
+        "hours_by_slices": {
+          "2": 288
+        },
+        "first_used": "2026-06-30T16:00:00",
+        "last_used": "2026-07-12T15:30:00",
+        "window": [
+          "2026-06-30T16:00:00",
+          "2026-07-12T16:00:00"
+        ],
+        "outside_first": "2026-07-12T16:00:00",
+        "outside_last": "2026-07-13T00:00:00"
+      },
+      "E1": {
+        "n_files": 545,
+        "n_granules": 529,
+        "n_used": 528,
+        "n_window_hours": 264,
+        "n_outside": 17,
+        "duplicate_timestamps": 0,
+        "spacing_s": [
+          1800
+        ],
+        "hours_by_slices": {
+          "2": 264
+        },
+        "first_used": "2026-08-17T16:00:00",
+        "last_used": "2026-08-28T15:30:00",
+        "window": [
+          "2026-08-17T16:00:00",
+          "2026-08-28T16:00:00"
+        ],
+        "outside_first": "2026-08-28T16:00:00",
+        "outside_last": "2026-08-29T00:00:00"
+      }
+    },
+    "daily_crosscheck_complete_days": {
+      "E2": 11,
+      "E1": 7,
+      "E2_early": 1
+    },
+    "c0_ledger": {
+      "c0_net_file_rows": 241,
+      "c0_net_file_sum_mm": 124.2992,
+      "c0_net_file_241_rows": true,
+      "c0_net_trapz_0_240_mm": 124.282,
+      "c0_net_rain_m3_eval": 496070338.5,
+      "corr_net_file_rows": 241,
+      "corr_net_file_sum_mm": 35.4763,
+      "corr_net_trapz_0_240_mm": 35.4698,
+      "corr_net_rain_m3_eval": 141583696.0,
+      "gross_old_240_mm": 233.9031,
+      "gross_corr_240_mm": 116.9516,
+      "c0_gross_old_241_mm": 233.944,
+      "c0_gross_corr_241_mm": 116.972,
+      "c0_run_par_has_infiltration": false,
+      "c0_run_par_has_evaporation": false,
+      "c0_run_par_has_routing": false,
+      "c0_run_par_rain_line": "bdyfile\tmodel.bdy",
+      "c0_rain_comment": "# net rainfall mm/h, source=imerg, kind=net_scs, E2",
+      "c0_rain_expected_last_knot": 240.0,
+      "sim_time_s": 864000,
+      "area_m2": 3990937500.0,
+      "c0_eval_rain_m3": 496070338.5,
+      "wp17r_eval_rain_m3": 141583696.0,
+      "c0_file_rows_match_eval": true,
+      "corr_file_rows_match_eval": true
+    },
+    "scs_cn65": {
+      "E2": {
+        "gross_hourly_mm": 123.592293,
+        "gross_halfhour_x0_5_mm": 123.592293,
+        "gross_diff_mm": 0.0,
+        "cn65_net_hourly_mm": 39.749071,
+        "cn65_net_halfhour_mm": 39.749071,
+        "cn65_net_diff_mm": 0.0,
+        "max_abs_hour_block_diff_mm": 0.0,
+        "obs_net_mm": 136.5,
+        "gross_at_cn100_mm": 123.5923
+      },
+      "E1": {
+        "gross_hourly_mm": 390.889905,
+        "gross_halfhour_x0_5_mm": 390.889905,
+        "gross_diff_mm": 0.0,
+        "cn65_net_hourly_mm": 264.155644,
+        "cn65_net_halfhour_mm": 264.155644,
+        "cn65_net_diff_mm": -0.0,
+        "max_abs_hour_block_diff_mm": 0.0,
+        "obs_net_mm": 470.5,
+        "gross_at_cn100_mm": 390.8899
+      },
+      "C0_6x9": {
+        "n": 240.0,
+        "gross_old_mm": 233.9031,
+        "gross_corrected_mm": 116.9516,
+        "cn65_old_mm": 124.2654,
+        "cn65_corr_mm": 35.4634,
+        "cn100_corr_mm": 116.9516
+      },
+      "obs_net": {
+        "E2": 136.5,
+        "E1": 470.5
+      },
+      "cn65_corr_aoi_mm": {
+        "E2": 39.7491,
+        "E1": 264.1556
+      }
+    }
+  },
+  "inputs": {
+    "data/interim/imerg/E2_aoi_halfhour.npy": "ae331f462d335d576aeb82c65419f7f0ffaf37c23c052a56104f6966ff4e354e",
+    "data/interim/imerg/E1_aoi_halfhour.npy": "550ffa1defe0d3408545c2de6a4f91cb612eacb2823780496d749e95b8104930",
+    "data/processed/forcing/E2_imerg_grid_hourly_mm_h.npy": "be8d03529cb8ef4be61ff181b6712b43edce6b69166158b3d4d37790ec23436a",
+    "data/raw/imerg/E2/manifest.json": "b06cedc153ecf44b212dfd193bc09c6ed51ed9b9adbce40c3123cd0a2249294e",
+    "data/raw/imerg/E1/manifest.json": "d53f0a000b9d762a1cec995ec6ab4ed3791ce667f5d94f7ba977cd9f4171622c",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131"
+  },
+  "solver": {
+    "cpu": {
+      "binary": "models/lisflood-fp-8.3/build-cpu/lisflood",
+      "sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab"
+    },
+    "gpu": {
+      "binary": "models/lisflood-fp-8.3/build/lisflood",
+      "sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+    }
+  },
+  "known_solution_tests": {
+    "n": 21,
+    "n_contract_compliant": 15,
+    "max_relative_error_pct": 0.14,
+    "worst_test": "K3_10x10_GPU",
+    "tolerance_pct": 0.2,
+    "n_contract_violations": 6
+  },
+  "tests": {
+    "command": [
+      "/data/xiongjiabing/Projects/1215LISFLOOD/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/plan24_r2",
+      "-q"
+    ],
+    "returncode": 0,
+    "tail": [
+      "........................................................................ [ 39%]",
+      "........................................................................ [ 78%]",
+      ".......................................                                  [100%]",
+      "183 passed in 4.98s"
+    ],
+    "created_utc": "2026-12-22T07:54:23+00:00",
+    "n_tests_total": 183,
+    "n_tests_before_wp33": 177,
+    "n_tests_added": 6,
+    "n_wp33_test_functions": 6,
+    "wp32_recorded_total": 174,
+    "note": "WP32 manifest 记录的 174 是当时口径；此后 WP26/27/28/31 轮次新增测试未重记入 WP32 manifest。本轮新增 WP33 6 个测试；全量 183 passed。",
+    "collect_only_tail": [
+      "183 tests collected in 0.36s"
+    ]
+  },
+  "tests_note": "tests block is filled after pytest; see manifests/plan24_r2/wp33_test_result.json",
+  "run_terminal": {
+    "P24R2-WP33-K8-GPU": {
+      "returncode": 0,
+      "solver": "CUDA",
+      "final_time_s": 3600,
+      "status": "COMPLETE"
+    },
+    "P24R2-WP33-K8-CPU": {
+      "returncode": 0,
+      "solver": "CPU",
+      "final_time_s": 3600,
+      "status": "COMPLETE"
+    }
+  },
+  "no_destructive_actions": true,
+  "formal_guard": {
+    "S11": "FAIL (unchanged)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false
+  },
+  "tests_sha256": "562b569101fe7946bfd6b1ae1849659757fe3fe9ab704968183b827a3532a162"
+}

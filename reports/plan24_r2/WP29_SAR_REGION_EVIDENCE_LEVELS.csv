@@ -1,0 +1,8 @@
+﻿matrix_id,event_id,site,observation_type,observation_id,variable,window_utc,time_precision,spatial_extent,role,evidence_level,used_in,quality,restriction
+M008,E2_2026-07,ningming,SAR,none_2026_07,sar_water_mask,—,—,—,INVALID_OR_EXCLUDED,—,—,无 2026-07 同期 SAR,无观测；不得用 2024 S1 或 2026-08 GF3 代替
+M011,E1_2026-08,ningming,SAR,sar_gf3_ningming_20260806_water,sar_water_mask,2026-08-06 (date only),date_only,GF-3 宁明 8/6,SPATIAL_DIAGNOSTIC,DIAGNOSTIC,E1 GF-3 时间窗诊断,threshold sensitivity 10/20/40; 无元数据,日期级 ±6h 假设；非总水体
+M012,E1_2026-08,ningming,SAR,sar_gf3_ningming_20260824_water,sar_water_mask,2026-08-24 (date only),date_only,GF-3 宁明 8/24,SPATIAL_DIAGNOSTIC,DIAGNOSTIC,E1 GF-3 时间窗诊断,"新增淹没语义 (new water 65.21 km2 primary), valid_common 2758.27 km2",不是总水体；日期级 ±6h；不得当独立验证
+M017,GUIGANG_2024-09,guigang,SAR,sar_s1_guigang_20240912,sar_water_mask,2024-09-12T10:42:22Z,second (SAFE manifest),S1 足迹 ∩ 模型 AOI：510.95 km2 (20.6% 域),SPATIAL_DIAGNOSTIC,DIAGNOSTIC,Guigang S1 诊断,valid_footprint 51095 cells; obs_water 11.29 km2; -17 dB; G17 漏提,只在 footprint 内算；阈值 −19..−15 敏感；不得选最优阈值
+M018,GUIGANG_2024-09,guigang,SAR,sar_s1_guigang_20240905,sar_water_mask,2024-09-05T10:50:22Z,second (SAFE manifest),S1 视野 AOI coverage 0.578,BACKGROUND,BACKGROUND,事件前常水参照,—,参照景，不用于评分
+M021,JIULONG_2024-09,jiulong,SAR,sar_s1_jiulong_20240917,sar_water_mask,2024-09-17T10:50:23Z,second (SAFE manifest),S1 久隆 AOI coverage 1.0,SPATIAL_DIAGNOSTIC,DIAGNOSTIC,退水方向/结构诊断,—,弱退水诊断，不称洪峰验证
+M022,JIULONG_2024-09,jiulong,SAR,sar_s1_jiulong_20240905,sar_water_mask,2024-09-05T10:50:22Z,second (SAFE manifest),S1 久隆 AOI coverage 1.0,BACKGROUND,BACKGROUND,事件前常水参照,—,—

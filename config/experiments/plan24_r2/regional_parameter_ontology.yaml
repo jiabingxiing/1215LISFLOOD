@@ -1,0 +1,86 @@
+schema_version: "1.0"
+wp: "WP20"
+status: "CLASSIFICATION_PRIOR_AND_DATA_AVAILABILITY_REVIEW_ONLY__NO_CALIBRATION"
+created_utc: "2026-12-21T14:20:00+00:00"
+diagnostic_only: true
+principle: >
+  不采用全南方五省完全相同的局地参数场，也不允许宁明、贵港、久隆各自自由率定互不约束的参数集。
+  候选分层：theta(region, reach, event) = f(global_coefficients, hydrogeomorphic_features)
+             + regional_effect + event_forcing
+  区域偏差采用收缩/部分汇聚；数据不足时回归区域类型先验，而不是自由搜索。
+current_scope: "只做分类、先验与数据可用性审查，不训练最终区域参数，不优化最终水动力模型"
+
+parameter_layers:
+  - layer_id: solver_global
+    description: "数值离散、时间推进、干湿处理、共享面通量、质量记账；全域统一"
+    example_params: [fpfric_scheme, dt, CFL, wet_dry_threshold, mass_accounting]
+    cross_region_pooling: "global_fixed_no_calibration"
+    status: "FROZEN_BY_SOLVER_DESIGN"
+  - layer_id: channel_class
+    description: "主槽糙率先验、河宽、断面、岸顶、河床；按河道类型/河段描述"
+    example_params: [n_channel, width, cross_section_shape, bankfull_depth, bed_slope]
+    cross_region_pooling: "partial_pooling_by_channel_class"
+    status: "PRIOR_ONLY"
+  - layer_id: floodplain_landcover
+    description: "洪泛区土地覆盖、植被/建筑/粗糙地表参数"
+    example_params: [n_floodplain, landcover_fraction, vegetation_density]
+    cross_region_pooling: "partial_pooling_by_landcover_class"
+    status: "PRIOR_ONLY"
+  - layer_id: soil_geology_runoff
+    description: "土壤、岩性、喀斯特、前期湿润状态和产流参数"
+    example_params: [cn_scs, k_nash, soil_depth, karst_flag, antecedent_wetness]
+    cross_region_pooling: "regional_type_prior"
+    status: "PRIOR_ONLY"
+  - layer_id: urban_drainage
+    description: "雨水管网、暗渠、泵站、闸门、涵洞和排水结构"
+    example_params: [drainage_density, culvert_flag, pump_capacity]
+    cross_region_pooling: "regional_type_prior"
+    status: "DATA_MISSING_NO_CALIBRATION"
+  - layer_id: event_forcing
+    description: "降雨、上游Q(t)、下游水位/潮位、初始状态、运行工况"
+    example_params: [rain_multiplier, upstream_q, downstream_stage, initial_depth]
+    cross_region_pooling: "not_a_static_parameter__never_compensated_by_n"
+    status: "FORCING"
+  - layer_id: observation_operator
+    description: "站点映射、SAR mask、成像时间和垂向基准"
+    example_params: [station_probe, sar_mask, imaging_time, datum_offset]
+    cross_region_pooling: "not_a_parameter"
+    status: "FREEZE_REQUIRED"
+
+event_driven_is_not_a_static_parameter: true
+
+candidate_features:
+  - feature: river_width_to_grid_ratio
+  - feature: channel_slope
+  - feature: stream_order
+  - feature: curvature_sinuosity
+  - feature: cross_section_uncertainty
+  - feature: floodplain_landcover_fraction
+  - feature: terrain_relief
+  - feature: soil_lithology_karst
+  - feature: urban_impervious_fraction
+  - feature: drainage_structure_density
+  - feature: tidal_backwater_flag
+administrative_boundary_rule: "行政区划只作管理标签，不替代水文地貌分区"
+
+zoning_layers:
+  - zone_id: Z1
+    zone_name: "ningming_mingjiang_corridor"
+    basis: "明江河段 / 109 固定断面 / 2026 两事件"
+    status: "CANDIDATE_ZONE__DATA_LIMITED"
+  - zone_id: Z2
+    zone_name: "guigang_yujiang"
+    basis: "郁江贵港段 / 100 m 情景"
+    status: "CANDIDATE_ZONE__DATA_LIMITED"
+  - zone_id: Z3
+    zone_name: "jiulong_qinjiang"
+    basis: "钦江久隆段 / 沿海平原"
+    status: "CANDIDATE_ZONE__DATA_LIMITED"
+
+limits:
+  - "当前不训练最终区域参数；不优化最终水动力模型"
+  - "特征值/先验表未填真实数值（data availability registry only）"
+  - "无跨区数据检验前不得宣称区域化泛化"
+
+outputs: ["regional_parameter_ontology.yaml", "WP20_REGIONAL_PARAMETER_ONTOLOGY.md",
+          "WP20_FEATURE_TABLE.csv", "WP20_PARAMETER_PRIOR_TABLE.csv", "WP20_ZONING_LAYER.csv"]

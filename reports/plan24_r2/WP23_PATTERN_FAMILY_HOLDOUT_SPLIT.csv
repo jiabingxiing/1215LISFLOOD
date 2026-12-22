@@ -1,0 +1,20 @@
+﻿family,scenario,n_rows,n_pass,best_variant,leakage_rule,holdout_gap
+holdout,ANGLE_A45,2,0,none,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+holdout,MOSAIC,3,1,arithmetic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+holdout,SER,3,0,none,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,OFFSET,1,1,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,PAR,3,3,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,ROT90,1,1,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,SLOPE_S001,2,1,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,SLOPE_S005,2,2,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,UNI_HIGH,3,3,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+train,UNI_LOW,3,3,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,ANGLE_A00,2,0,none,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,ANGLE_A15,2,0,none,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,ANGLE_A30,2,0,none,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,ANGLE_A60,2,1,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,ANGLE_A75,2,1,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,ANGLE_A90,2,2,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,PARTIAL_WET_Qhigh,3,3,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,PARTIAL_WET_Qlow,3,0,none,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass
+validation,PARTIAL_WET_Qmid,3,3,harmonic,same pattern-family rotations/parameter variants must not appear in both train and test,holdout only 3 scenarios (n_pass=1/8); SER/A45 have 0 pass

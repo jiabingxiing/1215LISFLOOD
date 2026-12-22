@@ -1,0 +1,42 @@
+{
+  "wp": "WP32_WP41",
+  "created_utc": "2026-12-22T11:23:27+00:00",
+  "status": "FINALIZED",
+  "wp_manifests": {
+    "wp32": "manifests/plan24_r2/wp32_manifest.json",
+    "wp33": "manifests/plan24_r2/wp33_manifest.json",
+    "wp34": "manifests/plan24_r2/wp34_manifest.json",
+    "wp35": "manifests/plan24_r2/wp35_manifest.json",
+    "wp36": "manifests/plan24_r2/wp36_manifest.json",
+    "wp37": "manifests/plan24_r2/wp37_manifest.json",
+    "wp38": "manifests/plan24_r2/wp38_manifest.json",
+    "wp39": "manifests/plan24_r2/wp39_manifest.json",
+    "wp40": "manifests/plan24_r2/wp40_manifest.json",
+    "wp41": "manifests/plan24_r2/wp41_manifest.json"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP32_WP41_EXECUTION_STATUS.md",
+    "reports/plan24_r2/WP32_WP41_DECISION_LOG.md",
+    "reports/plan24_r2/WP32_WP41_GATE_INVARIANT.json",
+    "reports/plan24_r2/WP32_WP41_WORKTREE_HASHES.csv",
+    "reports/plan24_r2/WP32_WP41_RUN_TERMINAL_TABLE.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP32_WP41_EXECUTION_STATUS.md": "a05f98bce5b3c3a070f1d29ae72efb805a30a3aa1740a75e5492e8e12ab7fa68",
+    "reports/plan24_r2/WP32_WP41_DECISION_LOG.md": "9a7d5fd5d499a20fe9a9cd488785601ec2f717ef251529e195d43b080a20b3c3",
+    "reports/plan24_r2/WP32_WP41_GATE_INVARIANT.json": "25ac3f4dfb30bd326ebbc17d4e5e45758ce3a34a42080aca8e48a2af9a1102c6",
+    "reports/plan24_r2/WP32_WP41_WORKTREE_HASHES.csv": "912edf5b3b64145c8439a7bd4616e8df09f03db20bc88d3a21584782b51552e0",
+    "reports/plan24_r2/WP32_WP41_RUN_TERMINAL_TABLE.csv": "58b1fe4ac00eb437eebc46aa937e258ecd292208a09e4a3f664b30b78678e1b2"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp32_wp41_finalize.py"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2 -q",
+    "result": "see WP32_WP41_EXECUTION_STATUS.md §5"
+  },
+  "n_runs_terminal": 370,
+  "n_worktree_files": 235,
+  "git_status_count": 273,
+  "commit": "NONE"
+}

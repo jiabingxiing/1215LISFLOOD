@@ -1,0 +1,16 @@
+{
+ "run_dir": "runs/plan24_r2/P24R2-WP40-nscan/SLOPE_S001_n0.0338",
+ "binary": "models/lisflood-fp-8.3/build/lisflood",
+ "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+ "returncode": 0,
+ "wall_s": 114.75,
+ "started": "2026-12-22T18:58:07",
+ "gpu": 2,
+ "inputs": {
+  "dem.dem": "dc4b5e00ee9b8e63e824686d3ec17202eaac63aaa5e8f483ccc1966a1f88f4e4",
+  "manning.asc": "0213ebb5c456f7e5bce0527ca4419b3377e27ff173d39e44724dda44754bfd8e",
+  "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+  "model.bdy": "991ff4a6c3e2b9821c0a1b45cd12b8ed772ceebb7ac1bd10d98d28d0b184493f",
+  "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+ }
+}

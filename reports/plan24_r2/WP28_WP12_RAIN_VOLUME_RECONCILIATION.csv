@@ -1,0 +1,7 @@
+﻿quantity,value,note
+imerg_catch_0_240_corrected_mm,246.4292,WP12 _rain(): imerg_catch_hourly.npy[:288]/2.0 -> mean of two half-hour rates
+imerg_catch_0_240_old_sum_mm,492.8583,old sum = 2x
+rain_volume_corrected_Mm3,313.56,0-240 h x 1272.4 km2
+rain_volume_old_Mm3,627.11,old sum (discarded)
+wp12_rain_cum_Mm3_all20,496.0,"所有 20 成员 WP12 模型域 net_rain.rain (C0 原文件, OLD, UNCORRECTED) 的 rain volume"
+imerg_catch_288_corrected_mm,251.0891,WP17/WP11 corrected 251.0891 (288h); WP12 uses 0-240 246.4292

@@ -1,0 +1,39 @@
+{
+  "wp": "WP17",
+  "created_utc": "2026-12-21T14:13:41+00:00",
+  "status": "PROPAGATED_TO_OFFICIAL_E2__READONLY_RECOMPUTE_COMPLETE",
+  "conclusion": "IMERG mm/hr 两片求和错误已进入正式 E2 C0 降雨输入；E1 同错(shadow)；WP12 已 /2 修正；预热/贵港/久隆不受影响",
+  "outputs": {
+    "reports/plan24_r2/WP17_IMERG_SEMANTICS_PROPAGATION_AUDIT.md": "82512630a90c479419c6ff255859c74b6daf0305edb13fff2794d71ac5c34f1f",
+    "reports/plan24_r2/WP17_IMERG_PROPAGATION_MATRIX.csv": "e7b7f6cbb0c57a388f729cae6cd37ad7e1b464af1b25ee343f9614b21da9a88c",
+    "reports/plan24_r2/WP17_IMERG_RECOMPUTE.csv": "54e81bd0ff31dbd134e1c0b416349652bddfbe06844594369784d0ed4ed0dcd4",
+    "reports/plan24_r2/WP17_RAIN_VOLUME_CONTROL.csv": "7b89d75b335823bc7971fce599c68b858e8941b1e9bc350bebc62b9a37c9ee5f",
+    "config/experiments/plan24_r2/e2_rain_semantics_diagnostic.yaml": "ae23d0f1e0435cd2f0b5e33c40a518465fb95309a54996037e8c6eacf118cc14",
+    "scripts/plan24_r2/24r2_wp17_imerg_semantics.py": "e4dce09d8de74acee306163adb3be94cb436b30c89941ea9e87822cc7ef71a58"
+  },
+  "inputs": {
+    "data/interim/imerg/E2_aoi_halfhour.npy": "ae331f462d335d576aeb82c65419f7f0ffaf37c23c052a56104f6966ff4e354e",
+    "data/interim/imerg/E2_aoi_meta.json": "18ede2dba417769d22c2dfd1dd2a2902dde5a888fb688f312db05f1b00ff3c5b",
+    "data/interim/imerg/E1_aoi_halfhour.npy": "550ffa1defe0d3408545c2de6a4f91cb612eacb2823780496d749e95b8104930",
+    "data/interim/imerg/E1_aoi_meta.json": "96b5dd9a9f8f3cd0071103ced4ea872e83619d6368ab7466326c73e84b719f23",
+    "data/processed/forcing/E2_imerg.rain": "84f1d8cae6dce48282c971077628b9ffb474476ef6a647a87efe25085c4f3cb1",
+    "data/processed/forcing/E1_imerg.rain": "9413cb94dc3929e03ac4b0bf6e1ee78072392ba9765a647666c1fa11ab947a10",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "runs/plan24_r2/P24R2-C0-E2-BASE/manifest.json": "2a948a06825783acf3d162a00a6dfc4f52b4e46bfbfefcf2664d9fc2965a1cd9",
+    "runs/plan24_r2/P24R2-WP07-CACHE/imerg_catch_hourly.npy": "aa86850fdabacbca943207c2e77f7f71e4b3d79646b647bb35862063f7a2a558",
+    "runs/E1/50m-base-imerg/net_rain.rain": "c1b77918bddf55d03c5918e816761fdd7d77d430746bc8f9f0281241c6f875be"
+  },
+  "formal_guard": {
+    "diagnostic_only": true,
+    "s11": "FAIL (unchanged)",
+    "s12": "LOCKED (unchanged)",
+    "allow_e1_execution": false,
+    "e1": "shadow only (unchanged)",
+    "wp06": "GATE_NOT_PASSED (unchanged)",
+    "e3": "NOT_OPEN",
+    "tracked_modified": 0
+  },
+  "notes": [
+    "只读复算，未改旧输入/历史评分"
+  ]
+}

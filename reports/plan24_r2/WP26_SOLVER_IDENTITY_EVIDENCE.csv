@@ -1,0 +1,18 @@
+﻿item,value,source
+b0_manifest_lisflood_exe_path,2d_hydro_project/models/lisflood-fp-8.1/LISFLOOD-FP-trunk/lisflood.exe,B0 run_manifest.json input_hashes.lisflood_exe.path
+b0_manifest_lisflood_exe_sha256,651306080e20529dc6a72c8113037a4333c943c7d6adad712457d41f4d321ee8,B0 run_manifest.json input_hashes.lisflood_exe.sha256
+b0_manifest_lisflood_exe_bytes,1336106,B0 run_manifest.json
+b0_exe_exists_now,True,/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/models/lisflood-fp-8.1/LISFLOOD-FP-trunk/lisflood.exe
+b0_exe_sha256_now,651306080e20529dc6a72c8113037a4333c943c7d6adad712457d41f4d321ee8,/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/models/lisflood-fp-8.1/LISFLOOD-FP-trunk/lisflood.exe
+b0_exe_filetype,"PE32+ executable (console) x86-64, for MS Windows, 17 sections",file
+b0_exe_mode,0o664,stat
+dup_baseline_20261030_sha256,651306080e20529dc6a72c8113037a4333c943c7d6adad712457d41f4d321ee8,_baseline_20261030/lisflood_baseline.exe
+wine_available,False,which
+qemu_x86_64_available,False,which
+mono_available,False,which
+host_platform,Linux-7.0.0-31-generic-x86_64-with-glibc2.39,platform.platform()
+b0_runlog_loop_time_s,5258.0,B0 run.log 'loop time 5258.000000'
+b0_manifest_cpu_count,16,B0 run_manifest.json threads.cpu_count
+b0_dem_source_path_is_windows,D:\NWKYYSJZX\2026年工作\0731 五省区DEM\广西\广西.tif,B0 run_manifest.json input_hashes.dem_source_guangxi.path
+cpu_full_double_reference_sha256,067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674,/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/gpu/bin/lisflood-fp-8.1-cpu-full-double-reference
+cpu_full_double_reference_bytes,590744,stat

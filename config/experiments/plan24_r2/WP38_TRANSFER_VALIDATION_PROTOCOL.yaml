@@ -1,0 +1,66 @@
+# WP38 — 区域参数迁移验证协议（DESIGN_ONLY）
+protocol_version: 1.0
+created_utc: "2026-12-22T10:10:33+00:00"
+status: PREREGISTERED_DESIGN__NOT_EXECUTED
+basis: WP21 calibration_validation_split.yaml; WP23 holdout protocol; WP31 framework; E3 NOT_OPEN
+
+available_events:
+  E2_2026_08: calibration (only)
+  GUIGANG_2024_09: conditional_diagnostic (Q boundary constraint + same-station Z conditional; SAR diagnostic)
+  JIULONG_2024_09: conditional_diagnostic (weak recession; no peak validation)
+  E1_2026_08: shadow only
+  E3_blind: NOT_OPEN (must not be read/used for selection)
+
+splits:
+  - name: leave_one_event_out
+    unit: event
+    n_events_available: 1 (only E2 is calibration); NOT_IDENTIFIABLE_NOW
+    rule: "必须至少 3 个可校准事件才可做留一事件；当前不得执行"
+  - name: leave_one_basin_out
+    unit: basin / region
+    regions_available: 3 (E2, guigang, jiulong)
+    rule: "留一区域：用 2 区先验预测第 3 区，禁止用第 3 区任何观测选择 beta/u_r 或特征变换"
+    current_feasibility: "DESIGN_ONLY：只有范围先验，且 3 区中有 2 区属 conditional_diagnostic；在 E3 未开、无独立观测前不得称为泛化验证"
+  - name: leave_one_hydrogeomorphic_class_out
+    unit: class
+    classes_candidate: [karst_mountain, bedrock_mountain, alluvial_valley,
+                        low_relief_plain_floodplain, urban_drainage, tidal_reach]
+    rule: "留一水文地貌类：测试区类必须在训练中完全缺席"
+    current_feasibility: "NO：soil/lithology/karst、drainage、tidal 三个特征 MISSING，类别标签只有启发式候选，不能作为严格类别切分"
+  - name: cross_province_transfer
+    unit: province/basin
+    current_feasibility: "NO：样本与独立观测不足；当前不评估跨省迁移"
+
+leakage_guards:
+  - "SAR 若参与阈值/参数/情景选择，则其验证角色降级为 CALIBRATION / SPATIAL_DIAGNOSTIC"
+  - "贵港 Q 与同站 Z 不得作为两个独立观测"
+  - "GloFAS/ERA5 是再分析先验，不是实测验证"
+  - "E2 内任何用于选择的观测不得进入 holdout"
+  - "同一模式族的旋转/平移版本不得拆到 train/test（WP30 教训）"
+  - "不得用事件最大化 CSI/NSE 来选阈值/时刻"
+
+minimum_requirements_before_any_fit:
+  - "≥3 个可校准事件或 ≥3 个独立流域，且每类≥2 个样本"
+  - "至少一处实测河道断面/测深，而非全为遥测宽度+DEM 河床"
+  - "soil/lithology/karst 至少一项区域数据源"
+  - "drainage/tidal 数据或缺测的显式 UNKNOWN 状态"
+  - "独立验证角色：必须有一个未参与任何选择的新事件（E3 或新事件），否则不得称 independent"
+  - "观测算子冻结（含 SAR 成像时间与掩膜）"
+
+metrics:
+  direction: "留一预测的误差改进行为必须先改善，才允许估计 beta；不得只报集合最优值"
+  primary: [NSE, RMSE, peak_timing, water_volume_balance]
+  secondary: [E_mass, SAR CSI (diagnostic only), stage_rise]
+  reporting: "所有成员/所有类别区间并列；不得只报最好成员"
+
+failure_criteria:
+  - "任一留一组比区域中位先验无改善 → 不采用 beta"
+  - "类别不可辨识 → 合并类别并记录，不许硬分"
+  - "跨越标签泄漏 → 本次结果作废，重做切分"
+  - "若 holdout 仍失败 → 保留失败结论，不得继续调参直至通过"
+
+forbidden_now:
+  - "拟合 beta"
+  - "把 conditional_diagnostic 当 independent_validation"
+  - "将区域参数迁移结果称为 E2 改善或正式验证"
+  - "修改 C0/正式 E2/评分/CUDA/门禁"

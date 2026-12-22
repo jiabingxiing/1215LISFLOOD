@@ -1,0 +1,19 @@
+schema_version: "1.0"
+wp: "WP24"
+status: "PREREGISTRATION_ONLY__E3_NOT_OPEN"
+created_utc: "2026-12-21T14:45:00+00:00"
+diagnostic_only: true
+e3_open: false
+allow_e3_execution: false
+e3_observations_sealed: true
+no_e3_details_in_this_file: true
+rules:
+  - "E3 原始观测和事件细节在算法/参数冻结前不得向校准 Agent 开放"
+  - "预先锁定降雨、边界、SAR 场景、站点角色、时间窗、垂向基准、mask、metric contract"
+  - "冻结代码版本、区域参数本体、架构、参数先验、事件输入处理规则"
+  - "不改变参数进行完整事件重放；只允许预注册的事件驱动输入更新"
+  - "同时报告水位过程、洪峰时刻、SAR 空间范围、质量守恒、不确定性区间"
+  - "E3 结果一旦用于调整算法，即不再该版本盲验证；调整后须等另一个留出事件"
+locked_items_status: "SEALED__TO_BE_FROZEN_BEFORE_E3_OPEN"
+frozen_contracts_pointer: ["WP16-B observation_role_ledger.yaml", "WP18_SAR_METRIC_CONTRACT.csv", "WP20 regional_parameter_ontology.yaml", "WP21 calibration_validation_split.yaml", "WP22 local prototype matrix.yaml", "WP23 holdout protocol.yaml"]
+e1_note: "E1 已暴露，仅 shadow diagnostic，不是盲验证"

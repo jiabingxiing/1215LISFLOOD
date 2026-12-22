@@ -1,0 +1,11 @@
+{
+  "path_a": {
+    "status": "BLOCKED_SOLVER_IDENTITY",
+    "reason": "B0 历史二进制为 Windows PE32+（sha 651306…），本 Linux 主机无 wine/qemu/mono，无法以同一二进制重跑 B0 → 严格单因素 B1 不成立；不做跨二进制比较",
+    "no_cross_binary_b1": true
+  },
+  "path_b": {
+    "status": "READY",
+    "cpu_binary_sha256": "067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674"
+  }
+}

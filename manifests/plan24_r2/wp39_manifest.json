@@ -1,0 +1,41 @@
+{
+  "wp": "WP39",
+  "status": "PASS_LOCAL_DIAGNOSTIC_REUSE",
+  "created_utc": "2026-12-22T10:16:10+00:00",
+  "branch_status": {
+    "new_model_runs": "NONE_REUSED_WP13_84_CPU",
+    "architecture_feasibility": "VERIFIED_CPU_PROTOTYPE",
+    "real_parameters": "NOT_IDENTIFIED",
+    "field_sections": "0/109 NOT_FIELD_SURVEYED",
+    "burn_in_conflict": "REQUIRES_NO_BURN_PLAIN_DEM_PER_REACH",
+    "exchange_mass_closure": "NOT_PROVEN_NO_CONN_Q_OUTPUT",
+    "gpu_cuda": "NOT_MODIFIED_NOT_USED"
+  },
+  "inputs": {
+    "reports/plan24_r2/WP13_LOCAL_ARCH_RESULTS.csv": "f61ccac8d26abdb53fbfbff5495bbf4854325417ad5fd0d375e96e0ebf6bff4b",
+    "reports/plan24_r2/WP13_STATIC_SECTION_METRICS.csv": "06c7c3fb2aca8f22dc1ac665d426694de980983e33dc4f98538129599882ae19",
+    "reports/plan24_r2/WP13_SECTION_STAGE_CURVES.csv": "853098f6062e8a2bd312835a0bd4bee03450057585f7662e2cd9911234766590",
+    "data_catalog/plan24_r2/channel_section_parameter_ranges.csv": "2096361c0811ce5f2a13907377b572170b1a0e128077401fead24069ad77c37a",
+    "reports/plan24_r2/WP13_CHANNEL_REPRESENTATION_AUDIT.md": "4018936075485e4c2b4b68f2cc0f5e17ad65c1d85963286cac53c55fbbe5f262"
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP39_LOCAL_1D2D_CHANNEL_BENCHMARK.md",
+    "reports/plan24_r2/WP39_STAGE_AREA_CONVEYANCE_CURVES.csv",
+    "reports/plan24_r2/WP39_EXCHANGE_MASS_LEDGER.csv",
+    "reports/plan24_r2/WP39_ARCHITECTURE_UNCERTAINTY.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP39_LOCAL_1D2D_CHANNEL_BENCHMARK.md": "44e19664a34c8220c570f1e987377e3bcbaad7b75edca4d2293f0c1265809ae6",
+    "reports/plan24_r2/WP39_STAGE_AREA_CONVEYANCE_CURVES.csv": "65240485c33b6f1d22abd4ab086a4f4b8ea734572a590a51407177989753bec8",
+    "reports/plan24_r2/WP39_EXCHANGE_MASS_LEDGER.csv": "81296801302ca12f0599d507b6dd639179bf1692373a2589c14d62e849e84692",
+    "reports/plan24_r2/WP39_ARCHITECTURE_UNCERTAINTY.csv": "9a5e8879bb832b11256f0a8a40828227cf13f73cebe20eda549f514300e15a8d"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp39_local_1d2d_benchmark.py"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp39_local_1d2d.py -q",
+    "result": "3 passed",
+    "exit_code": 0
+  }
+}

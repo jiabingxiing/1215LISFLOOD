@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-21T14:47:09+00:00",
+  "wp": "WP29",
+  "status": "DIAGNOSTIC_ONLY",
+  "t_image_local": "2024-09-12 18:42:22 +08:00",
+  "t_image_from_start_h": 234.706,
+  "lead_to_peak": "34h17m38s (peak 2024-09-14 05:00 CST)",
+  "legacy_t_h": 228.0,
+  "correct_nearest_snapshots_h": [
+    234.0,
+    240.0
+  ],
+  "n_valid_footprint_cells": 51095,
+  "n_obs_water_cells": 1129,
+  "threshold_range_CSI": [
+    0.0507,
+    0.0931
+  ],
+  "time_window_CSI": [
+    0.0746,
+    0.0735
+  ]
+}

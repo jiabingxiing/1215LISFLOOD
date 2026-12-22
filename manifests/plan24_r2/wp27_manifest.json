@@ -1,0 +1,23 @@
+{
+  "wp": "WP27",
+  "created_utc": "2026-12-21T14:44:06+00:00",
+  "status": "READONLY_REVIEW_COMPLETE",
+  "diagnostic_only": true,
+  "outputs": {
+    "reports/plan24_r2/WP27_B1_OBSERVATION_CONSTRAINT_REVIEW.md": "e29aea7d69be93536517a205a81a7caf2a9f68a152e76466fe0f15d3c0bf5262",
+    "reports/plan24_r2/WP27_Q_ANCHOR_PROVENANCE.csv": "26f15f5f1b29b894c4e6a5a37d90120b1c8b3137d8f80150eca020124bc3f35e",
+    "reports/plan24_r2/WP27_AVAILABLE_Q_ANCHORS.csv": "4b81582e8a0ba3c96e02bdb75378a7ac85956435f5f72eeb9d4241ffb8b7a5f0",
+    "reports/plan24_r2/WP27_B0_TRIANGLE_PRIOR.csv": "1b743509a27ba00745f8d599fe07ba8058ee59cb677cceadb2129f385e6c320e",
+    "reports/plan24_r2/WP27_B2_IDENTIFIABILITY_GATE.csv": "5c4e5866f5b1ff1b07f56039ddf26b3c13de890961b0a08ae67fa29e226c9042",
+    "manifests/plan24_r2/wp27_observation_constraint_review.json": "6ad3817a185375264d05cf8dd1ee239640e46c01f88c7e0e8f5f4518f3db0c13",
+    "scripts/plan24_r2/24r2_wp27_b1_obs_constraint_review.py": "e42c026b642065d47c5e6f45b7e709c0a61abf10f86cb60776b73616e9610f4b"
+  },
+  "formal_guard": {
+    "S11": "FAIL (unchanged)",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false
+  }
+}

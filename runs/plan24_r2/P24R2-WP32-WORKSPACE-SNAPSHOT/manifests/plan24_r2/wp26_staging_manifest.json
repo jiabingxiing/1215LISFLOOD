@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-21T14:42:43+00:00",
+  "b0_historical_inputs": {
+    "dem.asc": "71fe4f81aad57d5750756b0a84688e36c66651afb238d8edd608a3c3a5ec9986",
+    "bci.bci": "a9ce18897da529ed7e6bf3a5ea654815b1dd852a14fc12487c702bb07f8a3447",
+    "rain.rain": "7a3ecb5792ffdef4be04afd5d781c0a423518596db8abe1b87b4665d789824cb",
+    "run.par": "8e8b6200cf7686f4d59ab8e93e1651ce5a0f72481ac71e1948413410f75bae6a",
+    "yujiang.bdy": "51fc15d35d613c49b0a5e85b4cd44f3f730eaa599166cd5b7d3afb01fd3f2e4f"
+  },
+  "cpu_binary": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/gpu/bin/lisflood-fp-8.1-cpu-full-double-reference",
+  "cpu_binary_sha256": "067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674",
+  "runs": {
+    "P24R2-WP26-B0_CPU_CONTROL": {
+      "run_id": "P24R2-WP26-B0_CPU_CONTROL",
+      "files": {
+        "dem.asc": "71fe4f81aad57d5750756b0a84688e36c66651afb238d8edd608a3c3a5ec9986",
+        "bci.bci": "a9ce18897da529ed7e6bf3a5ea654815b1dd852a14fc12487c702bb07f8a3447",
+        "rain.rain": "7a3ecb5792ffdef4be04afd5d781c0a423518596db8abe1b87b4665d789824cb",
+        "run.par": "8e8b6200cf7686f4d59ab8e93e1651ce5a0f72481ac71e1948413410f75bae6a",
+        "yujiang.bdy": "51fc15d35d613c49b0a5e85b4cd44f3f730eaa599166cd5b7d3afb01fd3f2e4f"
+      },
+      "changed_vs_b0": null
+    },
+    "P24R2-WP26-B1_CPU": {
+      "run_id": "P24R2-WP26-B1_CPU",
+      "files": {
+        "dem.asc": "71fe4f81aad57d5750756b0a84688e36c66651afb238d8edd608a3c3a5ec9986",
+        "bci.bci": "a9ce18897da529ed7e6bf3a5ea654815b1dd852a14fc12487c702bb07f8a3447",
+        "rain.rain": "7a3ecb5792ffdef4be04afd5d781c0a423518596db8abe1b87b4665d789824cb",
+        "run.par": "8e8b6200cf7686f4d59ab8e93e1651ce5a0f72481ac71e1948413410f75bae6a",
+        "yujiang.bdy": "42f9c7787f4334c7a75ec2003751d80983b797633cf261a54f0c37feaacef0ab"
+      },
+      "changed_vs_b0": [
+        "yujiang.bdy"
+      ]
+    }
+  },
+  "gate_pass": true,
+  "note": "B1_CPU 与 B0_CPU_CONTROL 仅 yujiang.bdy 不同；B0_CPU_CONTROL 输入与历史 B0 逐位相同。"
+}

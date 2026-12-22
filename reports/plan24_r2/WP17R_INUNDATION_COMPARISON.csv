@@ -1,0 +1,4 @@
+﻿threshold,area_km2_baseline,area_km2_diagnostic,area_delta_km2,n_cells_baseline,n_cells_diagnostic,arrival_median_h_baseline,arrival_median_h_diagnostic,duration_median_h_baseline,duration_median_h_diagnostic
+h_gt_0.1,370.452,256.065,-114.387,148181,102426,51.0,60.5,141.49,132.49
+h_gt_0.3,329.798,203.63,-126.168,131919,81452,57.5,70.0,135.49,122.49
+h_gt_0.5,293.548,158.735,-134.813,117419,63494,60.0,72.0,132.99,120.99

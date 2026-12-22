@@ -1,0 +1,55 @@
+{
+  "created_utc": "2026-12-21T13:57:36+00:00",
+  "branch": "plan24-r2",
+  "head": "bfc4435537a9442bf0367732ae083a2bb51fff00",
+  "origin_plan24_r2": "bfc4435537a9442bf0367732ae083a2bb51fff00",
+  "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "origin_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "merge_base_master_head": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "status_short": [
+    "?? .workbuddy/",
+    "?? PLAN24_R2_INTEGRATED_WP16_WP24_agent_plan.md",
+    "?? PLAN24_R2_WP10_WP16_next_algorithm_tasks.md",
+    "?? scripts/plan24_r2/24r2_wp16_observation_audit.py"
+  ],
+  "log_oneline_15": [
+    "bfc4435 (HEAD -> plan24-r2, origin/plan24-r2) PLAN24 R2 WP10–WP15: 第1批只读审计 + 第2批 WP12/WP13/WP14 交付（全部 DIAGNOSTIC_ONLY，门禁未变）",
+    "a8fa475 PLAN24 R2 WP06+: WP05R/WP06/WP07/WP08/WP09 五个工作包交付（WP06 门禁未通过）",
+    "e3bd8eb PLAN24 R2: 入库路线图与 P24R2 原计划文档（用户输入）、P24R2-03 正式派生 run 输入副本（C2_R1frozen/C2a_dem 50m ASC）、landcover 面积分数栅格 ×4、6h 验证 run manifest ×2；审计更正：两 ASC 系未跟踪而非被 .gitignore 覆盖，经负责人指示随分支入库（C 类 482 文件 84.3 MB）；预备版 C2a_bed 维持不入库",
+    "e1f2668 PLAN24 R2 冻结链保护: 恢复 runner 幂等重跑刷新的 P24R2_04 manifest/reach 定义/6 run reach_manifest 至 24170a2 冻结版本（geometry_freeze 审计链 21d7b9a… 保持有效，内容逐字段一致仅去时间戳刷新），回归 215 passed",
+    "4d11c44 PLAN24 R2: STATUS 登记 WP05（本轮全部 WP 完成）",
+    "613ebe2 PLAN24 R2 新路线图 WP05: C0 vs C2a 正式单因素对照裁定——前置 WP01-WP04 全 PASS、官方 runner 幂等复用 6 全事件 run（rc=0）+ 6h C2a 现场验证（GPU2 rc=0）、裁定 KEEP_BOTH_NO_DISTINCTION（指标变化≤0.002 ≪ 包络 0.499-0.575 m 与观测不确定性）、保留 C0 为预注册参考几何、S11 FAIL 不变、R1/R2 本轮不启动",
+    "912f419 PLAN24 R2: STATUS 登记 WP04",
+    "053baa0 PLAN24 R2 新路线图 WP04: 边界/支流/测站观测算子审计——5 分量强迫档案（明江上游 1270 km² 无实测站为 UNKNOWN 主导项、外推未启用）、HOO 40 候选并列且 R1 冻结哈希重核一致（宁明坐标距河槽 460 m）、E_mass 对账（外部 0.002465 主归因记账口径+时钟漂移 0.443%、内部恒等式 1e-7）、E2_BOUNDARY_UNCERTAINTY.yaml 预注册",
+    "e4dedbe PLAN24 R2: STATUS 登记 WP03",
+    "6a205b2 PLAN24 R2 新路线图 WP03: 河宽/断面/河槽几何审计——109 固定 chainage 断面（108 有效）、河宽中位 147.5 m≈3 格、22.2% 断面 <3 格触发 SGC 评估建议、纵剖面 38 逆坡与 P24R2-03 一致、C2a 95 格全抬升且 thalweg 0 差异、bankfull 储水 Δ −0.22 Mm³（−0.012%）、无洪泛区意外改动",
+    "24170a2 PLAN24 R2: STATUS 登记 WP02",
+    "1082197 PLAN24 R2 新路线图 WP02: ACC 适用性诊断——109 断面 Fr 剖面（走廊 p95 0.28 亚临界、洪泛区 ≤0.12）、全域 Fr>1 普查分层（深水 12/17 归属 zuojiang 入流射流与北侧出口跌水、薄水膜 12/90 为干湿前锋）、风险分区 OK 32/FRONT 76/CAUTION_LOCAL 1、P23-07 ACC vs FV1 证据重核（哈希一致）、DG2 不可用如实记录、正式对照轴沿用 ACC",
+    "8154f9b PLAN24 R2 新路线图 WP01: C0/C2a 实验契约与基线复现——单因素门禁闭合（8 输入仅 dem.asc 不同，现场重算核验）、run.par/二进制/评分/HOO 算子锁定、C2a 派生谱系 4 文件哈希闭合（预备版 C2a_bed UNKNOWN）、6h 重复性当前 GPU 环境逐位一致（REP6H 13/13 vs 历史锚点）、全事件重复性引用 P24R2-02（1443/1443）",
+    "567c710 PLAN24 R2 WP00: 分支审查——master...plan24-r2 完整 diff 审计（624 文件/44.4 万行）、四类资产分类（A 36/B 112/C 476/D 0）、215 项测试复测、42+6+2+1 哈希重建核验、S11 FAIL/S12 LOCKED/E1 锁未变、凭据/路径/体积/许可扫描；裁定不整体合并（CLCD/Esri 派生许可 UNKNOWN + S11 FAIL + 路线图接力）；PR 拆分 A 类 P24R2-ENG 可整理、B 类待矩阵冻结、C 类不推公开 GitHub",
+    "6263759 PLAN24 R2: STATUS 最终测试计数 83 passed（10 个测试文件）"
+  ],
+  "ls_remote_heads": [
+    "a61a24481f05c34ae127a74b35a90b5cf007b054\trefs/heads/master",
+    "bfc4435537a9442bf0367732ae083a2bb51fff00\trefs/heads/plan24-r2"
+  ],
+  "n_commits_master_to_head": 36,
+  "n_files_master_to_head": 1072,
+  "a8fa475_is_ancestor_of_head": true,
+  "master_is_ancestor_of_head": true,
+  "n_tracked_files": 2405,
+  "n_status_lines": 4,
+  "head_commit_date": "2026-12-21 18:07:28 +0800",
+  "head_commit_subject": "PLAN24 R2 WP10–WP15: 第1批只读审计 + 第2批 WP12/WP13/WP14 交付（全部 DIAGNOSTIC_ONLY，门禁未变）",
+  "a8fa475_short": "a8fa475",
+  "head_short": "bfc4435",
+  "n_files_in_head_commit": 262,
+  "untracked_paths": [
+    "?? .workbuddy/",
+    "?? PLAN24_R2_INTEGRATED_WP16_WP24_agent_plan.md",
+    "?? PLAN24_R2_WP10_WP16_next_algorithm_tasks.md",
+    "?? scripts/plan24_r2/24r2_wp16_observation_audit.py"
+  ],
+  "modified_tracked": [],
+  "plan_files_untracked": true
+}

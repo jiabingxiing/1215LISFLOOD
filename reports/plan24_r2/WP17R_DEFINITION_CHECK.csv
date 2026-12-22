@@ -1,0 +1,7 @@
+﻿quantity,definition,old_value,new_value,note
+rain_total_240h_sum,cos(lat)面平均 6x9，t=0..239 共 240 个逐时值之和（不含 t=240 端点）,233.9031,116.9516,"WP17 '233.9031→116.9516' 即此；manifest rain.total_mm 取 round(,1)=233.9/117.0"
+rain_total_241row_sum,240 个逐时值 + 09_case 追加的 t=240 末点（=末值）,233.944,116.972,文件行数 241；末点=1h 的 0.0409(old)/0.0204(new) mm/h
+net_scs_240h_sum,"scs_net_rain(rain_total_240h, CN65) 的 240 个逐时值之和（解析式）",124.2654,35.4634,WP17 '35.4634' 即此（new）；old 对应值 124.2654（不是 124.2992）
+net_scs_241row_file_sum,写出的 net_rain.rain 文件 241 行之和（4 位小数，含端点重复）,124.2992,35.4763,WP17 的 124.2992 取自 241 行和；同一口径的 corrected 是 35.4763，与 35.4634 差 +0.0129（端点重复）
+net_scs_applied_integral,"0.5*v0 + v1..v238 + 1.5*v239（线性插值在 [0,240] 上积分，manifest applied_net_mm）",124.2826,35.4699,manifest rain.applied_net_mm=124.28 / 35.47
+eval_inflow_rain_m3,eval 的 rain_vol_T：rain[t<240.0000694] 241 行 (含端点) × 面积,496070338.5,141583696.0,正式 eval 用 T 的浮点边界计入 t=240 端点（WP15 已记）；new = 35.4763mm × 面积

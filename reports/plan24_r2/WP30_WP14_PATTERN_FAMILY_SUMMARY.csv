@@ -1,0 +1,4 @@
+﻿family,n_rows,n_pass,pass_rate
+holdout,8,1,0.125
+train,15,14,0.933
+validation,21,10,0.476

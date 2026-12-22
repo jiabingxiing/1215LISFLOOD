@@ -1,0 +1,96 @@
+schema_version: '2.0'
+wp: WP33
+status: ACTIVE_CONTRACT
+created_utc: '2026-12-22T07:54:29+00:00'
+source_products:
+  E2:
+    product: GPM_3IMERGHHL
+    algorithm_id: 3IMERGHH
+    processing_side_version: 07B
+    filename_version_tag: V07C
+    processing_system: PPS-NRT
+    time_interval: HALF_HOUR
+    doi: 10.5067/GPM/IMERG/3B-HH-L/07
+  E1:
+    product: GPM_3IMERGHHL
+    algorithm_id: 3IMERGHH
+    processing_side_version: 07B
+    filename_version_tag: V07C
+    processing_system: PPS-NRT
+    time_interval: HALF_HOUR
+    doi: 10.5067/GPM/IMERG/3B-HH-L/07
+time_support:
+  value: instantaneous representative RATE for [t, t+30min), mm/hr
+  grid_time: seconds since 1980-01-06 00:00:00 UTC; Grid/time = start of time_bnds
+  time_bnds_seconds: 1800
+  utc_day_rule: sum(rate_mm_h * 0.5 h) over the 48 slices of the UTC day
+  window:
+    E2:
+    - '2026-06-30T16:00:00Z'
+    - '2026-07-12T16:00:00Z'
+    E1:
+    - '2026-08-17T16:00:00Z'
+    - '2026-08-28T16:00:00Z'
+  hourly_rate_rule: R_hour = (R1+R2)/2; hourly depth = 0.5*R1 + 0.5*R2
+unit_contract:
+  imerg_precipitation_units: mm/hr
+  fill_value: -9999.9
+  scale_factor_offset: not present
+  rain_file_units: mm/hr (rate), time column in hours, first knot t=0, last knot >=
+    sim_time
+  model_internal: CPU /(1000*3600) m/s then *Tstep[s]; CUDA same conversion then *cuda::dt
+  mass_relation: V[m3] = sum(rate[mm/hr] * dt[h]) * area[m2] * 1e-3
+rain_file_format:
+  line1: 'comment starting with #'
+  line2: <count> hours
+  rows: rate_mm_h<TAB>time_h, strictly increasing time
+  first_knot_must_be_zero: true
+  last_knot_must_be_at_or_after_sim_time: true
+  c0_reference: runs/plan24_r2/P24R2-C0-E2-BASE/net_rain.rain (241 rows, last t=240
+    h)
+solver_paths:
+  cpu:
+    loadrain: input.cpp:2146
+    unit: input.cpp:2159
+    interpolate: boundary.cpp:1422
+    apply: infevap.cpp:91
+    rain_column_usable: true
+    verror_includes_rain: true
+  cuda:
+    parser: source/rain/Rainfall_uniform.h:25
+    apply: source/cuda/acc/cuda_acc_solver.cu:970
+    rain_column_usable: false
+    verror_includes_uniform_rain: false
+    parser_hazards:
+    - first knot must be 0 (no t<first clamp)
+    - last knot must be >= sim_time, else rain silently stops
+max_known_solution_relative_error_pct: 0.2
+loss_stack:
+  C0:
+    rain_input: net_rain.rain (SCS-CN65 already applied)
+    infiltration: 'OFF'
+    evaporation: 'OFF'
+    routing: 'OFF'
+    double_counting: false
+  rule: do not enable infiltration/evap/dist_inf/routing while feeding a loss-applied
+    net_rain
+branches:
+  LEGACY_E2:
+    status: ARCHIVED_READ_ONLY
+    note: old 2x rate sum; never overwritten
+  RATE_SEMANTICS_CORRECTED:
+    status: PASS_DIAGNOSTIC
+    input: data/processed/plan24_r2/rain_semantics/wp17r_net_rain_corrected.rain
+  CN65_RUNOFF_TRANSFORM:
+    status: BLOCKED_SEMANTICS
+    reason: CN=65 calibrated on 2x rain (old 135.5 vs 136.5); corrected CN65 net 35.46
+      mm << 136.5 mm; CN=100 gross 123.59 mm < obs; no soil/cover prior
+  LOSS_MODEL_ALTERNATIVE:
+    status: NOT_ESTABLISHED
+gate_for_WP34:
+  full_event_comparison: ALLOWED only as R0/R1 diagnostic after WP33 rate-semantics
+    PASS; R2 allowed only as unvalidated CN sensitivity; no formal E2/S11 change
+  forbidden:
+  - overwriting C0/E2
+  - changing C0 input hashes
+  - changing S11/S12/E1/E3

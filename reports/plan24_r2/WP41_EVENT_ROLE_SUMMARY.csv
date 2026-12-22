@@ -1,0 +1,6 @@
+﻿event,region,role,forcing,independent,status
+E2_2026-07,ningming,calibration,IMERG/ERA5 rain; 80703500/80702200 Q boundary,NO (calibration target),executed
+E1_2026-08,ningming,shadow,"rain (same IMERG error, shadow)",NO,shadow_only
+GUIGANG_2024-09,guigang,conditional_diagnostic,B0/B1 boundary triangle; ERA5,NO,B2 blocked
+JIULONG_2024-09,jiulong,conditional_diagnostic,"ERA5 rain, free boundaries",NO (no dynamic gauge),weak recession diagnostic
+E3_BLIND,—,independent_validation,NOT_OPEN,POTENTIAL_BUT_NOT_OPEN,NOT_OPEN

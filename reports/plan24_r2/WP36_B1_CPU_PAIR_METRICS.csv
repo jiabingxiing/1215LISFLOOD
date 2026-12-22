@@ -1,0 +1,13 @@
+﻿item,b0_cpu,b1_cpu,note
+solver_binary,models/lisflood-fp-8.1/.../lisflood-fp-8.1-cpu-full-double-reference,same,sha256 067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674；两者相同
+solver_binary_sha256,067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674,067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674,同一 Linux CPU 全双精度 8.1 二进制；不是历史 Windows PE (651306…)
+run_window_h,336.0,336.0,t0=2024-09-03 00:00 +08；57 快照
+returncode,0,0,均为 0
+wall_s,869.2,869.5,不受 GPU 影响（CPU 参考）
+input_hash_equality,dem.asc/rain.rain/run.par/bci.bci 相等；yujiang.bdy 不同,,严格单因素：只有 yujiang.bdy
+Q_boundary,B0 情景三角 1000→11500@228h→2500@324h→2000@336h,整体倍率 0.928177；Q(230h)=10500；峰 10674@228h,B1-H1 只改边界幅值比例；无逐时 Q 观测
+wse_peak_m,28.336,28.278,"config anchor (109.60,23.11) 5×5 湿网格相对水位；非绝对 WSE（G7 未闭合）"
+wse_peak_time_h,234.0,234.0,峰时相同
+v_in_m3,5378394899.0,4992101772.9,边界缩放 −7.18%
+e_mass,6.055e-05,7.972e-05,两 run 内部质量闭合差
+max_wet_cells,41.0,41.0,5×5 窗口湿格

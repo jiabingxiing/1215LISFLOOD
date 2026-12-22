@@ -1,0 +1,4 @@
+﻿zone_id,zone_name,basin,status,evidence
+Z1,ningming_mingjiang_corridor,明江,CANDIDATE_ZONE__DATA_LIMITED,109 fixed sections; 2026-07/08 events
+Z2,guigang_yujiang,郁江,CANDIDATE_ZONE__DATA_LIMITED,guigang 100 m scenario
+Z3,jiulong_qinjiang,钦江,CANDIDATE_ZONE__DATA_LIMITED,jiulong 100 m scenario
