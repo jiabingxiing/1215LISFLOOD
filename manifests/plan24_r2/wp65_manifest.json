@@ -1,0 +1,59 @@
+{
+  "wp": "WP65",
+  "title": "M3 face conductance / conveyance porosity closure",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "independent_validation": 0,
+  "validity_flags": [
+    "SYNTHETIC_NETWORK_REFERENCE",
+    "NO_UNIVERSAL_ESTIMATOR"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP66",
+    "WP67"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_rows": 35,
+  "deliverables": [
+    "reports/plan24_r2/WP65_FACE_CONDUCTANCE_MATRIX.csv",
+    "reports/plan24_r2/WP65_FACE_CONDUCTANCE_PIVOT.csv",
+    "reports/plan24_r2/WP65_M3_FACE_CONDUCTANCE.md",
+    "scripts/plan24_r2/24r2_wp65_m3_face_conductance.py",
+    "tests/plan24_r2/test_wp65_m3_face_conductance.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP65_FACE_CONDUCTANCE_MATRIX.csv": "73a53a4a80066f2cd2fdbb67a11e6e3c6169dc28a98ebff8db7266d32da5e73f",
+    "reports/plan24_r2/WP65_FACE_CONDUCTANCE_PIVOT.csv": "b3ba5c4178fee3b43af150a8b1a31f99ac79007e9046cac33cb4cbb67f18d23e",
+    "reports/plan24_r2/WP65_M3_FACE_CONDUCTANCE.md": "bc83432a3ef5f68af799666306d27d23d1895f3e7e4931a07711c2e8626ebdc3",
+    "scripts/plan24_r2/24r2_wp65_m3_face_conductance.py": "9d270a9739c257f90a8e74ae011cd8a298be5b9a3954e6399e0220fa69db5fcd",
+    "tests/plan24_r2/test_wp65_m3_face_conductance.py": "b13628b8e0c996dc6570ad64fd8cc2f5c094acf6b2a5d69c90197d536c81ea4c"
+  },
+  "created_utc": "2026-12-23T08:59:57+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

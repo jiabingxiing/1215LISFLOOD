@@ -1,0 +1,3 @@
+wp,tag,run_id,emass_official_v0,emass_rate_integral_v1,ratio_v0_over_v1,mismatch_flag,rain_trapz_rate_integral_m3,explanation
+WP44,F5_HALF_PIECEWISE_CN80,P24R2-WP44-F5_HALF_PIECEWISE_CN80,0.307597,0.0018473250180423956,166.50941063200648,True,258567248.5862323,sub-hour multipoint knot: 12_evaluate rain row-sum treats mm/h as mm; rate-integral trapezoid is the physical denominator
+WP44,__SUMMARY__,,,,,False,,"n_rows=51; n_mismatch=1; v0 range=[0.000833,0.307597]; v1 range=[0.000833344,0.00243063]"

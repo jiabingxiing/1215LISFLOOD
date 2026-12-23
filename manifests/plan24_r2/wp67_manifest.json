@@ -1,0 +1,64 @@
+{
+  "wp": "WP67",
+  "title": "M0-M4 roughness closure unified comparison and applicability domain",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "independent_validation": 0,
+  "validity_flags": [
+    "UNIFIED_152_ROW_MATRIX",
+    "REFERENCE_INVALID_8_ROWS",
+    "NO_HOLDOUT_PASS"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP68",
+    "WP69",
+    "WP70"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "reports/plan24_r2/WP67_UNIFIED_COMPARISON_MATRIX.csv",
+    "reports/plan24_r2/WP67_FAILURE_MODE_CLASSIFICATION.csv",
+    "reports/plan24_r2/WP67_EXTRAPOLATION_BY_FAMILY.csv",
+    "reports/plan24_r2/WP67_METHOD_SUMMARY.csv",
+    "reports/plan24_r2/WP67_M2_FIXED_SUPPLEMENT.csv",
+    "reports/plan24_r2/WP67_M0_M4_UNIFIED_COMPARISON.md",
+    "scripts/plan24_r2/24r2_wp67_unified_comparison.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP67_UNIFIED_COMPARISON_MATRIX.csv": "243cff0c97bd062848969c8b1dc9a19baffcd3c1cb3f6dc040e899ea89359f64",
+    "reports/plan24_r2/WP67_FAILURE_MODE_CLASSIFICATION.csv": "a57080733d31f4eed0b7e9a68d348a0b02ca17c18b5e2e1dda193c20c15c161d",
+    "reports/plan24_r2/WP67_EXTRAPOLATION_BY_FAMILY.csv": "432b3c831d7405df00712156a1b74724b29395d8cfb4bdcd9a7e529a10267963",
+    "reports/plan24_r2/WP67_METHOD_SUMMARY.csv": "c32fd58cefdc3188687bc2777fbad244beaa19dc2a2ee14768d04934a57c7d84",
+    "reports/plan24_r2/WP67_M2_FIXED_SUPPLEMENT.csv": "7690d2b69fd94b44e971af45e2e4d5f396926045a1fc0b7f3821c8be1421a497",
+    "reports/plan24_r2/WP67_M0_M4_UNIFIED_COMPARISON.md": "62ee453bc0b5e467f6f13fa11691f43f63b5a71ed29ce93aa84c264a2269f73d",
+    "scripts/plan24_r2/24r2_wp67_unified_comparison.py": "dc3b742089ac9a988c67235148f98d2808910b77c8c1dd673c83e58961b3f2e9"
+  },
+  "created_utc": "2026-12-23T08:59:48+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

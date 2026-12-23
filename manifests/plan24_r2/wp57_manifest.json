@@ -1,0 +1,79 @@
+{
+  "wp": "WP57",
+  "title": "Evidence lineage, metric contract and run/observation evidence review",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "HEAD_REBASELINED_TO_CB27440_OLD_WP56_HEAD_ASSERTION_STALE",
+    "HISTORICAL_VALUES_NOT_REWRITTEN",
+    "E3_NOT_OPEN_NOT_READ",
+    "NO_FORMAL_GATE_CHANGE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP58",
+    "WP61",
+    "WP62"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_evidence_lineage_rows": 14,
+  "n_completed_translation_rows": 15,
+  "n_subhour_mismatch_rows": 1,
+  "n_observation_rows": 35,
+  "n_observation_independent_validation": 0,
+  "git_head": "cb27440943b807a90f37177958b49a845f48695a",
+  "git_origin_plan24_r2": "e9f06857b274ed588c59bd625d946e3fea82f9e8",
+  "git_master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "deliverables": [
+    "reports/plan24_r2/WP57_EVIDENCE_LINEAGE.csv",
+    "reports/plan24_r2/WP57_METRIC_CONTRACT_AUDIT.md",
+    "reports/plan24_r2/WP57_COMPLETED_TRANSLATION.csv",
+    "reports/plan24_r2/WP57_SUBHOUR_KNOT_AUDIT.csv",
+    "reports/plan24_r2/WP57_OBSERVATION_ROLE_AUDIT.csv",
+    "reports/plan24_r2/WP57_GIT_LINEAGE.json",
+    "reports/plan24_r2/WP57_E3_COMMITMENT_VERIFY.json",
+    "config/experiments/plan24_r2/metric_contracts.yaml",
+    "scripts/plan24_r2/24r2_wp57_evidence_metric_contracts.py",
+    "tests/plan24_r2/test_wp57_evidence_contracts.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP57_EVIDENCE_LINEAGE.csv": "c98ea62f70866d3406521c63eaae0aa2f7ae85ac3461b19b0a0d8118ee862889",
+    "reports/plan24_r2/WP57_METRIC_CONTRACT_AUDIT.md": "82478d9032631f4dbe95071d367ec7ebc2673b74f034e83259a130d0ed7fd33d",
+    "reports/plan24_r2/WP57_COMPLETED_TRANSLATION.csv": "b323b6ac0316c7e623762a16a8d33ad35fe74e4d2e97052c5f23361f73d897a8",
+    "reports/plan24_r2/WP57_SUBHOUR_KNOT_AUDIT.csv": "20f0b5b75ab410d8f1b3b5fb89bbc42778106b683e4b81c445348403b3624f23",
+    "reports/plan24_r2/WP57_OBSERVATION_ROLE_AUDIT.csv": "abf238aad3aea60e2e6cce81ac691b311ce52bcee9f5760cdbc992041965daf5",
+    "reports/plan24_r2/WP57_GIT_LINEAGE.json": "97b3cddcd4217f2a503f70dacce9ede9889ebbf887f646ac18ef18d4e6b8b12e",
+    "reports/plan24_r2/WP57_E3_COMMITMENT_VERIFY.json": "9977ed689031fc583a2ef72201992722f9ac494dae290daf9e7920718cb05ba5",
+    "config/experiments/plan24_r2/metric_contracts.yaml": "c5e084c0eb3696e08090a45361de909d75b69f14cd2323682a9047a0bd46d101",
+    "scripts/plan24_r2/24r2_wp57_evidence_metric_contracts.py": "dd7436ac8449282f7e49346cb3b275ca94becc6c57f690af4041ca3f132dfaca",
+    "tests/plan24_r2/test_wp57_evidence_contracts.py": "87c1a4df2e0a09250f14caa1556f88dea905dd62b39d629da87b1a36a36ddff8"
+  },
+  "created_utc": "2026-12-23T09:03:48+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

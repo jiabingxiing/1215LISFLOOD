@@ -1,0 +1,73 @@
+schema_version: '1.0'
+wp: WP57
+status: ACTIVE_AUDIT_CONTRACT__HISTORICAL_VALUES_IMMUTABLE
+created_utc: '2026-12-23T09:03:48+00:00'
+purpose: 版本化记录历史官方 evaluator、时间积分诊断 evaluator、未来 E3 evaluator；禁止把不同语义的 E_mass 混用，禁止回写历史值。
+immutability:
+  historical_values_never_rewritten: true
+  scripts_12_evaluate_py_sha256: 23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36
+  src_lfp_metrics_py_sha256: fa718edf08f2df1a42186bcea53d80fa4378546233f87ddd007a56ac31a38b5c
+  edit_policy: 不得修改 12_evaluate.py / metrics.py；新口径只能新增 evaluator 版本与列。
+contracts:
+  E2_OFFICIAL_EVALUATOR_V0:
+    version: v0
+    name: S11 official historical evaluator
+    script: scripts/12_evaluate.py
+    script_sha256: 23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36
+    status: HISTORICAL_FROZEN_NOT_EDITABLE
+    applies_to:
+    - E2 C0 formal S11 result
+    - WP44/WP45/WP46/WP53 diagnostic E_mass
+    emass_formula: abs(dV - (Qin + Rain - Qout)) / (Qin + Rain)
+    rain_term: 'sum(rain[rain[:,1] < T/3600, 0]) * area * 1e-3  # hour-knot convention:
+      treats mm/h value as mm'
+    threshold_emass: 0.001
+    threshold_nse_rise: 0.7
+    threshold_rmse_rise_m: 0.3
+    threshold_peak_timing_h: 3.0
+    known_limitation: 亚小时多 knot 文件（例如 WP44 F5_HALF_PIECEWISE_CN80）下 row-sum 把 mm/h
+      当 mm 用，官方 E_mass=0.307597 是计价口径伪影；物理率积分口径 emass_rate_integral=0.001847。该列原值必须保留不可回写，比较时改用
+      TIME_INTEGRAL_DIAGNOSTIC_V1 列。
+    historical_values:
+      E2_C0_emass: 0.002465
+      E2_C0_s11: FAIL
+      WP17R_R1_emass: 0.001636
+      WP44_F5_HALF_PIECEWISE_CN80_emass_official: 0.307597
+  TIME_INTEGRAL_DIAGNOSTIC_V1:
+    version: v1
+    name: rate × interval diagnostic evaluator (常与 v0 并列，不替换 v0 门限)
+    added_by: WP44 (2026-12-23) / WP57 合同化
+    status: DIAGNOSTIC_ONLY_NOT_A_GATE
+    fields:
+    - emass_rate_integral
+    - rain_trapz_rate_integral_m3
+    - emass_official_convention_mismatch_flag
+    definition: rain_true_m3 = trapezoid(rate, time_h) * area_m2 * 1e-3 over [0, T];
+      emass_rate_integral = abs(dV - (Qin + rain_true_m3 - Qout)) / (Qin + rain_true_m3)
+    requires: for non-hourly knot grids (e.g. 0.5 h), rate integral must use actual
+      interval length; never sum a rate column as if it were depth
+    applied_to_wp44_rows: 51 (all rows have emass_rate_integral)
+    mismatch_rows:
+    - F5_HALF_PIECEWISE_CN80
+    gate_use: never replaces v0 gate; comparison only
+  E3_FUTURE_EVALUATOR_V2_PREREGISTERED:
+    version: v2-preregistered
+    name: future blind event E3 metric contract
+    contract_file: config/experiments/plan24_r2/future_event_metric_contract.yaml
+    status: PREREGISTERED_NOT_OPEN
+    e3_status: NOT_OPEN
+    commitment_sha256: cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625
+    opened: false
+cross_walk:
+  v0_is_default_for_all_historical_claims: true
+  v1_only_where_column_present:
+  - WP44_E2_FORCING_AND_WP12_ENSEMBLES_RESULTS.csv
+  - WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_RESULTS.csv
+  never_compare_v0_and_v1_as_same_metric: true
+audit_refs:
+- reports/plan24_r2/WP57_METRIC_CONTRACT_AUDIT.md
+- reports/plan24_r2/WP57_SUBHOUR_KNOT_AUDIT.csv
+git_baseline:
+  head: cb27440943b807a90f37177958b49a845f48695a
+  origin_plan24_r2: e9f06857b274ed588c59bd625d946e3fea82f9e8
+  master: a61a24481f05c34ae127a74b35a90b5cf007b054

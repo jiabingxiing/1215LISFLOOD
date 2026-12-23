@@ -108,3 +108,26 @@
 终态新 run（WP32–WP41 范围登记）= 370 个含 res.mass、rc=0（WP33 K8×2、WP34 R1+3 R2、WP35 19 新+3 smoke、WP40 342 n-scan）；WP33 K1–K7 已知解小算例在临时目录记录于 wp33_manifest（known_solution_dirs=19）。
 门禁不变：S11 FAIL、S12 LOCKED、E1 shadow、E3 NOT_OPEN、WP06 GATE_NOT_PASSED；CUDA/C0 未改；未 reset/clean/commit/push。
 详见 `WP32_WP41_EXECUTION_STATUS.md`、`WP32_WP41_DECISION_LOG.md`、`WP32_WP41_GATE_INVARIANT.json`。
+
+
+## 2026-12-23 / PLAN24_R2 WP57–WP70 第一性原理推进轮（CONTINUE_UNTIL_ALL_FEASIBLE_TASKS_COMPLETE；未提交）
+
+| WP | 状态 | 证据 / 备注 |
+|---|---|---|
+| WP57 | COMPLETED_VALID | 14 条结果血缘、metric_contracts.yaml v0/v1/v2、实际 HEAD 重核 cb27440（旧 WP56 HEAD 断言过期并已记录）、E3 承诺核验、COMPLETED 四轴转译 |
+| WP58 | COMPLETED_VALID | IMERG 率—深度—净雨闭环，10 条契约检查 + 9 合成序列 + 6 契约偏差归档 + time_integral_evaluator v1 |
+| WP59 | COMPLETED_VALID | 5 雨型 × 11 结构（CN event/SMA-CN/MCN-TVR/GA/XAJ/karst）= 55 行；无普适最优（NOT_SUPPORTED） |
+| WP60 | COMPLETED_VALID | 51 行 E2 因果响应矩阵、响应分解（两站反向 38/48）、两因素交互 |
+| WP61 | COMPLETED_VALID | 44 曲线统计、单锚点零空间（volume 2.13×, peak 10500–15000, tpeak 205–258 h）、1D 传递、函数族 |
+| WP62 | COMPLETED_VALID | 8 景时间线、67.1% 未观测 mask、44 hydrograph 阶段、阈值族、bootstrap、分层 |
+| WP63 | COMPLETED_VALID | 解析断面、C0 互斥控制体、7 场景守恒矩阵（max exch 3.5e-10）、单接口 720 步 ledger、几何不确定性 |
+| WP64 | COMPLETED_VALID | M2 缺陷 D1 平方根缩放（0.2236 vs 0.05）+ D2 offdiag=0；解析测试全过；M2_FIXED 8 场景 |
+| WP65 | COMPLETED_VALID | 7 pattern family × 5 estimator = 35 面导通矩阵；无跨 family 最优 |
+| WP66 | COMPLETED_VALID | 7 图连通 pattern 的 percolation/最短路径/瓶颈/规模账 |
+| WP67 | COMPLETED_VALID | WP50 152 行统一比较、失败模式分类、family 外推、M2_FIXED 补充 |
+| WP68 | COMPLETED_VALID | n–Q 可辨识矩阵（post_corr 0.999）、数据获取价值表 |
+| WP69 | COMPLETED_VALID | 7 层本体、部分池化证据、迁移协议（NOT_EXECUTABLE）、数据需求 |
+| WP70 | COMPLETED_VALID | 跨 WP 综合报告、证据矩阵、负面结果 N01–N12、外部阻塞 B01–B08、总 SHA-256 索引 |
+
+测试：新增 43 项 → 全量 `tests/plan24_r2/` **316 passed, 1 failed**（唯一失败 = WP56 旧测试硬编码 HEAD e9f0685，commit cb27440 后过期，已在 WP57 记录，旧测试未改）；日志 logs/wp70_full_pytest.log。
+门禁不变：S11 FAIL、S12 LOCKED、E1 shadow_only、E3 NOT_OPEN、WP06 GATE_NOT_PASSED；C0/CUDA/评分器零修改；未 commit/push。

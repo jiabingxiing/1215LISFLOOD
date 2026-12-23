@@ -1,0 +1,7 @@
+item,status,why
+soil_ksat_profiles,MISSING,Green-Ampt/产流参数无法实测取值
+karst_geology_map,MISSING,喀斯特双路径结构无岩性约束
+measured_cross_sections,MISSING (0/109),W/Bank/Bed 几何全为遥感+DEM 派生
+rain_gauge_E2,MISSING (rainfall.sqlite only 2026-12-07/08),WP45 BLOCKED_EXTERNAL_EVIDENCE
+independent_event_E3,NOT_OPEN,"WP54 封存, E3 不打开"
+drainage_network_jiulong,MISSING,城市排水/涵洞/潮位特征缺失

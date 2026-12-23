@@ -1,0 +1,4 @@
+architecture,representation,channel_geometry,exchange,double_counting_risk,requires_section_data,compute,status
+RASTER_2D,2D grid only (no 1D channel),"DEM cells only, 50m cannot resolve <3-cell channel",none,n/a,no,baseline CUDA ACC,CURRENT_FORMAL
+SUBGRID_CHANNEL_SGC,1D subgrid channel + 2D floodplain,"subgrid A(eta),P(eta) from DEM",subgrid face exchange,must exclude channel cells from 2D,width/depth from DEM (no measured),CPU-only in this audit,NOT_PROMOTED
+SUPERGRID_1D_CHANNEL_2D_FLOODPLAIN,independent 1D channel + 2D floodplain,cross-section along centerline with sections,single shared q_link per interface,strict mutually-exclusive control volumes (WP63 mask),109 sections (0 measured),CPU full-double prototype,PROTOTYPE_ONLY_NOT_PROMOTED

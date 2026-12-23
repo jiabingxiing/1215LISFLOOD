@@ -1,0 +1,5 @@
+mask_class,n_cells,frac_of_domain,note,frac_of_footprint
+M1_effective_footprint_cells,51082,0.20636690502161353,"S1 0912 water != 255, coverage>=0.5",
+M2_unobserved_no_change_map,34270,,67.1% footprint 无 change 覆盖 → UNOBSERVED，不得当作干地,0.6708821111154614
+M4_after_change_covered,16812,,有 change 覆盖的 footprint,0.3291178888845386
+domain_total_cells,247530,1.0,model grid 370x669x100m,

@@ -1,0 +1,61 @@
+{
+  "wp": "WP60",
+  "title": "E2 causal response matrix under corrected forcing",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "REUSES_WP44_RESULTS_NO_NEW_RUNS",
+    "TWO_STATION_OPPOSITE_RESPONSE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP68"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_matrix_rows": 51,
+  "same_sign_fraction": 0.20833333333333334,
+  "deliverables": [
+    "reports/plan24_r2/WP60_CAUSAL_RESPONSE_MATRIX.csv",
+    "reports/plan24_r2/WP60_RESPONSE_DECOMPOSITION.csv",
+    "reports/plan24_r2/WP60_TWO_FACTOR_INTERACTION.csv",
+    "reports/plan24_r2/WP60_E2_CAUSAL_RESPONSE_MATRIX.md",
+    "scripts/plan24_r2/24r2_wp60_causal_matrix.py",
+    "tests/plan24_r2/test_wp60_causal_matrix.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP60_CAUSAL_RESPONSE_MATRIX.csv": "56a48fb4d6e668551a9bc9bd285264c0e1f7ce865ff413e148b23245760afd68",
+    "reports/plan24_r2/WP60_RESPONSE_DECOMPOSITION.csv": "b6bbcee424ac350183704d074681021ba4541b87d78903d199bc7f002aa35926",
+    "reports/plan24_r2/WP60_TWO_FACTOR_INTERACTION.csv": "d1bdf0b8ac15535bdbc551de42f555f77f1f84114c6c3b478844a63e409dfd07",
+    "reports/plan24_r2/WP60_E2_CAUSAL_RESPONSE_MATRIX.md": "e9c8031d5ee9b260cae1eaa0187f53e9c23a66640c62acd8c94abf12fc02dfa2",
+    "scripts/plan24_r2/24r2_wp60_causal_matrix.py": "769bc972a4cc19fe79791354d2021204ab572f22ea65fdacc0402b95629fe56d",
+    "tests/plan24_r2/test_wp60_causal_matrix.py": "12db8408ecf139383f98cd823a8dd9f3cd45cb0dc39e75386db8b272a0b4f8c6"
+  },
+  "created_utc": "2026-12-23T09:01:09+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

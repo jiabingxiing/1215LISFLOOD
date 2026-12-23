@@ -1,0 +1,68 @@
+{
+  "wp": "WP64",
+  "title": "M2 tensor closure: implementation defect fix and validation",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "independent_validation": 0,
+  "validity_flags": [
+    "IMPLEMENTATION_DEFECT_HISTORY_PRESERVED",
+    "M2_FIXED_ANALYTIC_OK",
+    "NOT_A_THEORY_VERDICT"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP65",
+    "WP66",
+    "WP67"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_analytic_tests": 13,
+  "n_analytic_tests_ok": 13,
+  "deliverables": [
+    "reports/plan24_r2/WP64_M2_DEFECT_DIAGNOSIS.csv",
+    "reports/plan24_r2/WP64_TENSOR_ANALYTIC_TESTS.csv",
+    "reports/plan24_r2/WP64_ROTATION_COVARIANCE.csv",
+    "reports/plan24_r2/WP64_M2_FIXED_VALIDATION.csv",
+    "reports/plan24_r2/WP64_M2_IMPLEMENTATION_FIX.md",
+    "src/lfp/plan24_r2/m2_fixed.py",
+    "scripts/plan24_r2/24r2_wp64_m2_fix.py",
+    "tests/plan24_r2/test_wp64_m2_fix.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP64_M2_DEFECT_DIAGNOSIS.csv": "c49f233d4e702646a031285dc8f824142271f4f04d6be1a149a46f6028de4e28",
+    "reports/plan24_r2/WP64_TENSOR_ANALYTIC_TESTS.csv": "5e868f8aa1f1e3c6ffa2936773bb59e834d3327919f827173036406a466bf7d1",
+    "reports/plan24_r2/WP64_ROTATION_COVARIANCE.csv": "72d99885bb9cb8327be0c0e1ef40cf1c335954442862788bf8dbba50d2e6df22",
+    "reports/plan24_r2/WP64_M2_FIXED_VALIDATION.csv": "8cd24cbcca3da5f9a635309a19f54a9bc75cf59ed6f5c4fa80fb56a5dc1d04ff",
+    "reports/plan24_r2/WP64_M2_IMPLEMENTATION_FIX.md": "069161412a621af0ff0c7e11be17e05e02bd28a239856cf59499cd0357360da4",
+    "src/lfp/plan24_r2/m2_fixed.py": "2f867163144fac949aa9279d23f6600c0efe566a856902279ba1568473aaa9fa",
+    "scripts/plan24_r2/24r2_wp64_m2_fix.py": "cb6d55e3c0218e61cfed8834a1b1fb8566daf9d19e53036fe0f8da9dc4bac5e0",
+    "tests/plan24_r2/test_wp64_m2_fix.py": "115863d2a5e4d65174a7c09e2a88c9fc9f53c278fe1f3805877554c34a86d5f6"
+  },
+  "created_utc": "2026-12-23T08:58:32+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

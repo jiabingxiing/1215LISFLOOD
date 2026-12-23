@@ -1,0 +1,4 @@
+label,path,n_rows,net_sum_mm_241row,net_sum_0_240h,t_last_h
+E2_C0_hISTORICAL_V0,runs/E2/50m-s11best-imerg/net_rain.rain,241,124.29919999999998,124.2648,240.0
+E2_WP17R_CORRECTED_V1,runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG/net_rain.rain,241,35.4763,35.463300000000004,240.0
+CN65_analytic_from_P,,0,35.46346437363986,35.46346437363986,240.0

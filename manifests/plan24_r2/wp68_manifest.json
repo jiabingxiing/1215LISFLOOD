@@ -1,0 +1,58 @@
+{
+  "wp": "WP68",
+  "title": "Multi-observation parameter identifiability and experimental design",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "CONDITIONAL_DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "DEMONSTRATES_N_Q_COMPENSATION",
+    "SYNTHETIC_KEYS_NOT_REAL_CASE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP69",
+    "WP70"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "reports/plan24_r2/WP68_IDENTIFIABILITY_MATRIX.csv",
+    "reports/plan24_r2/WP68_DATA_ACQUISITION_VALUE.csv",
+    "reports/plan24_r2/WP68_PARAMETER_IDENTIFIABILITY_DESIGN.md",
+    "scripts/plan24_r2/24r2_wp68_identifiability_design.py",
+    "tests/plan24_r2/test_wp68_identifiability_design.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP68_IDENTIFIABILITY_MATRIX.csv": "35e8d29081ac3168b6f8c4e7ae71436f8a33a14cd7383cba7d7f8907e0931371",
+    "reports/plan24_r2/WP68_DATA_ACQUISITION_VALUE.csv": "3e98e2853e5d54156d2233dc39ba172ea6f3a987b30ce922486c97b36ee4ca25",
+    "reports/plan24_r2/WP68_PARAMETER_IDENTIFIABILITY_DESIGN.md": "8b1b0f1933bf7eed2fc10fe124a52fdc726f9b10d8c8dd9a072177babf6704ad",
+    "scripts/plan24_r2/24r2_wp68_identifiability_design.py": "afd3a8879e897eff291c6a70d9129ecd6ed241cb98b6b395f167d9c43537570b",
+    "tests/plan24_r2/test_wp68_identifiability_design.py": "8e858c05c59ffaba8f1e20553ffa0a39015accee53a32b5bcf5293c24aba68c3"
+  },
+  "created_utc": "2026-12-23T09:01:10+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

@@ -246,3 +246,19 @@
 - **WP39**：沿用 CPU 局部原型（SGC 与 1D 通道均为 CPU-only，不移植 CUDA）；强调 C0 烧槽 DEM 与独立 1D/SGC 通道的双计冲突；交换闭合因缺连接面 Q 输出而未证明。
 - **WP40**：19 场景 × 18 个正值 n 扫描（0.015–0.15，342 run）区分了“非稳态伪影”与“模型形式失败”：SER 最优均匀标量 n≈0.0762 时 Q 误差 0.014%，但 h_rmse=0.058 m>0.05 m 的 P2 失败；修正 family split 把全部 ANGLE 角度统一归入 validation，消除 WP14 的 A00/A45 跨 split 泄漏。M2 只有数学性质通过；M3/M4 未实现。不改 CUDA。
 - **WP41**：0 条 independent_validation；E3 保持 NOT_OPEN；裁定 `PARTIAL_PROGRESS_WITH_BLOCKERS`。下一轮 READY/BLOCKED/NOT_JUSTIFIED 见 `WP32_WP41_EXECUTION_STATUS.md`。
+
+
+## 2026-12-23 / WP57–WP70 第一性原理推进轮（全部 DIAGNOSTIC_ONLY；未提交）
+
+- **WP57**：实际 HEAD cb27440（origin e9f0685，ahead 1）；旧 WP56 报告的 e9f0685 HEAD 断言过期已撤回并按实际 HEAD 重核；14 条结果血缘；metric_contracts.yaml v0/v1/v2（v0 冻结、v1 仅诊断、v2 E3 NOT_OPEN）。
+- **WP58**：IMERG mm/hr→深度（Σrate·Δt）→净雨→LISFLOOD 输入闭环 10 检查/9 合成/6 偏差；time_integral_evaluator v1。
+- **WP59**：CN event / SMA-CN / MCN-TVR / Green-Ampt / XAJ / karst 55 行结构矩阵；无普适最优。
+- **WP60**：51 行 E2 因果矩阵；两站 NSE 反向 38/48；两因素交互。
+- **WP61**：单锚 Q(230)=10500 零空间 6 条曲线 volume 2.13×；station→inlet 1D 传递；B2 不解锁。
+- **WP62**：SAR 8 景时间线、67.1% UNOBSERVED、44 hydrograph phase、阈值/bootstrap/分层；CSI 0.05–0.07 如实保留。
+- **WP63**：1D–2D 第二轮：解析断面、互斥体、7 场景（3.5e-10 m³）、单接口 720 步 ledger；0/109 实测断面。
+- **WP64**：M2 缺陷 D1/D2＋修正 M2_FIXED；解析全过；旧 M2 结果 = IMPLEMENTATION_DEFECT。
+- **WP65–67**：M3 面导通 35 行、M4 图连通、M0–M4 152 行统一比较；holdout 无通过。
+- **WP68–69**：n–Q 可辨识（post_corr 0.999）+ 数据获取价值；区域 7 层本体与迁移 NOT_EXECUTABLE。
+- **WP70**：跨 WP 综合报告、证据矩阵、负面结果 N01–N12、外部阻塞 B01–B08、总 SHA 索引。
+- 总：全量测试 316 passed / 1 failed（WP56 旧 HEAD 断言过期，未改旧测试），门禁不变，未 commit/push。

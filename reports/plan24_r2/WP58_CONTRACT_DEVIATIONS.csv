@@ -1,0 +1,7 @@
+deviation_id,name,what,impact,status,scope,reason
+D01,IMERG half-hour rate summed as depth (2x),相邻两片 mm/hr 直接相加当作 1h 深度 → E2 AOI 247.18 mm vs 正确 116.9516 mm,约 2.11x 泥沙; 旧 E2 净雨 124.2992 → 35.4634 mm; E_mass 0.002465→0.001636,FIXED_IN_DIAGNOSTIC_CONTRACT,WP17R/WP43/WP44 全部 IMERG 派生强迫；历史 E2 原值未改,旧脚本把 rate 当 accumulation；新契约用 rate×dt
+D02,sub-hour knot official E_mass row-sum convention,12_evaluate.py rain row-sum 把 mm/h 当 mm；F5_HALF_PIECEWISE_CN80 官方 0.307597 vs 率积分 0.001847,仅亚小时多 knot 文件；不改变其它 50 行,ARCHIVED_NEW_EVALUATOR_ONLY,sub-hour knot files only; v0 原值保留不可回写,不得改 12_evaluate.py；新增 TIME_INTEGRAL_DIAGNOSTIC_V1 列
+D03,missing-slice naive reshape shifts time,"缺片数组 reshape(-1,2) 使之后所有小时整体错位",潜在全时段错位,FIXED,任何缺片/重复/乱序序列；E2/E1 实际窗 all_clean,改按绝对 UTC 时间网格 reindex + fill_mask
+D04,CPU clamp vs CUDA end-of-record divergence,CPU 首端 clamp 且末 knot 后继续 clamp；CUDA 首端外推、末 knot 后清零；K4 同文件 20 mm vs 10 mm,同一 .rain 文件 CPU/GPU 差一倍,FIXED_BY_CONTRACT,所有 .rain writer：first knot t=0，last knot >= sim_time,写 writer 强制首末 knot 契约
+D05,solver infiltration keyword unit m/s; infilfile silently ignored,pars.cpp infiltration 直接 m/s（不是 mm/h）；floodplain 路径 infilfile 静默忽略；CPU 勾 / GPU 不勾,同设置 CPU/GPU 产流完全不同（W5B: 2.00 vs 7.995 mm）,ARCHIVED_DO_NOT_USE,所有 E2/WP44 run 一律不开 solver infiltration；全部损失离线 runoff 层算,CPU/GPU 不一致且非物理入渗 → 合同禁止使用
+D06,initial_tstep first-order sampling rain depth bias,第一时步离散采样导致 0.001%–0.14% 雨深偏差（K1-K3/K7/K8）,≪1% 的数值容差带,ARCHIVED_TOLERANCE,所有已知解 K1-K8 的容差判定；不是契约违反,已量化并记录，不影响结论

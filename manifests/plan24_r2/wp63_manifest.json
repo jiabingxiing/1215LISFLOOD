@@ -1,0 +1,67 @@
+{
+  "wp": "WP63",
+  "title": "1D-2D channel-floodplain conservative coupling round 2",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "independent_validation": 0,
+  "validity_flags": [
+    "SYNTHETIC_PROTOTYPE_ONLY",
+    "PARAMETERS_UNIDENTIFIED",
+    "CPU_FULL_DOUBLE_ONLY"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP67"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "max_exch_mismatch_m3": 3.4924596548080444e-10,
+  "deliverables": [
+    "reports/plan24_r2/WP63_ANALYTIC_SECTION_TESTS.csv",
+    "reports/plan24_r2/WP63_CONTROL_VOLUME_ACCOUNTING.csv",
+    "reports/plan24_r2/WP63_SINGLE_LINK_EXCHANGE_LEDGER.csv",
+    "reports/plan24_r2/WP63_SCENARIO_MATRIX.csv",
+    "reports/plan24_r2/WP63_ARCHITECTURE_COMPARISON.csv",
+    "reports/plan24_r2/WP63_GEOMETRY_UNCERTAINTY.csv",
+    "reports/plan24_r2/WP63_1D2D_CONSERVATION_ROUND2.md",
+    "scripts/plan24_r2/24r2_wp63_1d2d_conservation_v2.py",
+    "tests/plan24_r2/test_wp63_1d2d_v2.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP63_ANALYTIC_SECTION_TESTS.csv": "b271943d2802eccfa48b0cb1fbf27c5680b00eb17a5fcdb4a2a9df4e685ef711",
+    "reports/plan24_r2/WP63_CONTROL_VOLUME_ACCOUNTING.csv": "482fc88c0d35ccad326a869d750276711df7ef6915170bf81ca18eb557cd1ed9",
+    "reports/plan24_r2/WP63_SINGLE_LINK_EXCHANGE_LEDGER.csv": "b35ca2ee03e5c55c95119f9799f5aac0b037c6030d314f06296176d3668f2cd0",
+    "reports/plan24_r2/WP63_SCENARIO_MATRIX.csv": "41b354da16d64ffa676c3a49c5b138ef64be4fd3a03db28a9b13ab981a8d4fe0",
+    "reports/plan24_r2/WP63_ARCHITECTURE_COMPARISON.csv": "441d10a9664ecf7b6a4a151337e2f158aa3cc91d5d3d736733e2111ea7812ceb",
+    "reports/plan24_r2/WP63_GEOMETRY_UNCERTAINTY.csv": "693a06e935a034bcc12d91d373cd95d7d8299e0a1404e23c64f1cdbdd86a44b1",
+    "reports/plan24_r2/WP63_1D2D_CONSERVATION_ROUND2.md": "aa80ba74ae460c1486628d734769018cd3e5a1922ba8697591fd5d25ca4d4c6c",
+    "scripts/plan24_r2/24r2_wp63_1d2d_conservation_v2.py": "8ba6d5c23030987c5da20e84d4986ddfc0039894707bc1c72cc9052a32a6df82",
+    "tests/plan24_r2/test_wp63_1d2d_v2.py": "4f78e5e4e444f24c78859f053e6ffabce96396515e8fc6f3253b62e0c7dc6e02"
+  },
+  "created_utc": "2026-12-23T08:55:50+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

@@ -1,0 +1,7 @@
+candidate_observation,constrains,not_constrains,evidence,value
+ADD_ONE_WATER_LEVEL_STATION (h_domain_mean),n_scale,Q_scale,"WP53: var_reduction_n=0.930, q=0.069, post_corr=0.999",n_scale 可约束到 93% 方差缩减；Q 仅 6.9%
+ADD_ONE_DISCHARGE_TIME_SERIES (Q_end_only),Q_scale,n_scale,"WP53: var_reduction_n=0.995, q=0.0015, post_corr=-0.540",Q 约束强，n 仍弱
+JOINT h + Q_end + Q_3600,n_scale and Q_scale,residual corr 0.96 remains,"WP53: var_reduction_n=0.9989, q=0.9846, post95 area=0.000449",联合后两参数方差缩减 99.9%/98.5%（但仍高相关 0.96）
+MEASURED_CROSS_SECTION (109 sections 0 measured),n_eff geometry (W/Bank/Bed),,WP63: 0/109 实测断面；WP08 W_m_band 区间,几何不确定性主通道
+RAIN_GAUGE_E2_2026_07,rain forcing magnitude,,WP45: BLOCKED_EXTERNAL_EVIDENCE (rainfall.sqlite only 2026-12-07/08),无法计算信息增益：数据缺失
+ADD_ONE_SAR_DATE,spatial water footprint,,"WP48/WP62: CSI 0.05-0.07, FAR 0.92; 67.1% unobserved",当前观测算子有效信息有限

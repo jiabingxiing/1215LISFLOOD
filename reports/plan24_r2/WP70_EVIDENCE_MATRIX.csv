@@ -1,0 +1,14 @@
+wp,title,completion_status,hypothesis_status,evidence_role,independent_validation,n_deliverables
+WP57,"Evidence lineage, metric contract and run/observation evidence review",COMPLETED_VALID,SUPPORTED_WITHIN_TESTED_DOMAIN,DIAGNOSTIC,0,10
+WP58,IMERG rate-accumulation-net rain-LISFLOOD input closure,COMPLETED_VALID,SUPPORTED_WITHIN_TESTED_DOMAIN,DIAGNOSTIC,0,10
+WP59,Runoff structure comparison CN-SMA/MCN-TVR/Green-Ampt/XAJ,COMPLETED_VALID,NOT_SUPPORTED_WITHIN_TESTED_DOMAIN,SYNTHETIC_REFERENCE,0,6
+WP60,E2 causal response matrix under corrected forcing,COMPLETED_VALID,NOT_SUPPORTED_WITHIN_TESTED_DOMAIN,DIAGNOSTIC,0,6
+WP61,Boundary Q(t) identifiability and station-to-inlet transfer,COMPLETED_VALID,SUPPORTED_WITHIN_TESTED_DOMAIN,CONDITIONAL_DIAGNOSTIC,0,9
+WP62,SAR multi-temporal and spatial uncertainty observation operator,COMPLETED_VALID,SUPPORTED_WITHIN_TESTED_DOMAIN,DIAGNOSTIC,0,9
+WP63,1D-2D channel-floodplain conservative coupling round 2,COMPLETED_VALID,SUPPORTED_WITHIN_TESTED_DOMAIN,SYNTHETIC_REFERENCE,0,9
+WP64,M2 tensor closure: implementation defect fix and validation,COMPLETED_VALID,NOT_SUPPORTED_WITHIN_TESTED_DOMAIN,SYNTHETIC_REFERENCE,0,8
+WP65,M3 face conductance / conveyance porosity closure,COMPLETED_VALID,NOT_SUPPORTED_WITHIN_TESTED_DOMAIN,SYNTHETIC_REFERENCE,0,5
+WP66,M4 multichannel / graph connectivity closure,COMPLETED_VALID,NOT_SUPPORTED_WITHIN_TESTED_DOMAIN,SYNTHETIC_REFERENCE,0,4
+WP67,M0-M4 roughness closure unified comparison and applicability domain,COMPLETED_VALID,NOT_SUPPORTED_WITHIN_TESTED_DOMAIN,SYNTHETIC_REFERENCE,0,7
+WP68,Multi-observation parameter identifiability and experimental design,COMPLETED_VALID,SUPPORTED_WITHIN_TESTED_DOMAIN,CONDITIONAL_DIAGNOSTIC,0,5
+WP69,Regional parameterization and cross-region transfer protocol,COMPLETED_VALID,UNDERDETERMINED,SYNTHETIC_REFERENCE,0,7

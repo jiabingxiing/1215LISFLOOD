@@ -1,0 +1,9 @@
+scene_id,site,sensor,processing_level,utc_start,local_start,orbit_direction,polarisation,incidence_angle_mid_deg,registration_error,valid_footprint_km2,valid_footprint_cells,dt_to_guigang_peak_h
+sar_s1_guigang_20240905,guigang,Sentinel-1A,L1 GRD,2024-09-05T10:50:22.737237,2024-09-05T18:50:22+08:00,ASCENDING,VV+VH (1SDV),,UNKNOWN,,,
+sar_s1_guigang_20240912,guigang,Sentinel-1A,L1 GRD,2024-09-12T10:42:22.387643,2024-09-12T18:42:22+08:00,ASCENDING,VV+VH (1SDV),,UNKNOWN,510.95,51095.0,-34.29
+sar_s1_jiulong_20240905,jiulong,Sentinel-1A,L1 GRD,2024-09-05T10:50:22.737237,2024-09-05T18:50:22+08:00,ASCENDING,VV+VH (1SDV),,UNKNOWN,,,
+sar_s1_jiulong_20240917,jiulong,Sentinel-1A,L1 GRD,2024-09-17T10:50:23.432017,2024-09-17T18:50:23+08:00,ASCENDING,VV+VH (1SDV),,UNKNOWN,,,
+sar_s1_ningming_20240910,ningming,Sentinel-1A,L1 GRD,2024-09-10T10:58:33.605435,2024-09-10T18:58:33+08:00,ASCENDING,VV+VH (1SDV),,UNKNOWN,,,
+sar_s1_ningming_20240912,ningming,Sentinel-1A,L1 GRD,2024-09-12T22:50:45.667128,2024-09-13T06:50:45+08:00,DESCENDING,VV+VH (1SDV),,UNKNOWN,,,
+gf3_ningming_20260806,ningming,GF-3,NOT_RECORDED,,,NOT_RECORDED,NOT_RECORDED,,UNKNOWN,,,
+gf3_ningming_20260824,ningming,GF-3,NOT_RECORDED,,,NOT_RECORDED,NOT_RECORDED,,UNKNOWN,,,

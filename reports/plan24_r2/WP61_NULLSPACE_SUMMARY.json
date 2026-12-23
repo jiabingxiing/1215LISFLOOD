@@ -1,0 +1,117 @@
+{
+ "nullspace": {
+  "n_curves": 6,
+  "anchor_all_equal": 10500.0,
+  "q_peak_min": 10500.0,
+  "q_peak_max": 15000.0,
+  "t_peak_min_h": 205.0,
+  "t_peak_max_h": 250.0,
+  "volume_min_m3": 3008700000.0,
+  "volume_max_m3": 6412500000.0,
+  "volume_ratio_max_min": 2.1313191743942568,
+  "wse_peak_span_m": 0.2740000000000009,
+  "wse_peak_t_min_h": 212.0,
+  "wse_peak_t_max_h": 281.0
+ },
+ "families": {
+  "GAMMA_t00_k230_n2": {
+   "n": 1,
+   "volume_min": 10138253073.87843,
+   "volume_max": 10138253073.87843,
+   "qpeak_min": 10500.0,
+   "qpeak_max": 10500.0,
+   "tpeak_min": 230.0,
+   "tpeak_max": 230.0
+  },
+  "GAMMA_t00_k115_n3": {
+   "n": 1,
+   "volume_min": 8978392956.544395,
+   "volume_max": 8978392956.544395,
+   "qpeak_min": 10500.0,
+   "qpeak_max": 10500.0,
+   "tpeak_min": 230.0,
+   "tpeak_max": 230.0
+  },
+  "GAMMA_t00_k76.7_n4": {
+   "n": 1,
+   "volume_min": 8245534506.527209,
+   "volume_max": 8245534506.527209,
+   "qpeak_min": 10500.0,
+   "qpeak_max": 10500.0,
+   "tpeak_min": 230.0,
+   "tpeak_max": 230.0
+  },
+  "GAMMA_t00_k60_n5": {
+   "n": 1,
+   "volume_min": 7664250119.392655,
+   "volume_max": 7664250119.392655,
+   "qpeak_min": 10537.570863282142,
+   "qpeak_max": 10537.570863282142,
+   "tpeak_min": 240.0,
+   "tpeak_max": 240.0
+  },
+  "TRIANGLE_tp228_w120": {
+   "n": 1,
+   "volume_min": 2346206896.551724,
+   "volume_max": 2346206896.551724,
+   "qpeak_min": 10862.068965517241,
+   "qpeak_max": 10862.068965517241,
+   "tpeak_min": 228.0,
+   "tpeak_max": 228.0
+  },
+  "TRIANGLE_tp228_w200": {
+   "n": 1,
+   "volume_min": 3857142857.142857,
+   "volume_max": 3857142857.142857,
+   "qpeak_min": 10714.285714285714,
+   "qpeak_max": 10714.285714285714,
+   "tpeak_min": 228.0,
+   "tpeak_max": 228.0
+  },
+  "TRIANGLE_tp240_w160": {
+   "n": 1,
+   "volume_min": 3456000000.0,
+   "volume_max": 3456000000.0,
+   "qpeak_min": 12000.0,
+   "qpeak_max": 12000.0,
+   "tpeak_min": 240.0,
+   "tpeak_max": 240.0
+  },
+  "TRIANGLE_tp210_w120": {
+   "n": 1,
+   "volume_min": 3402000000.0,
+   "volume_max": 3402000000.0,
+   "qpeak_min": 15749.999999999998,
+   "qpeak_max": 15749.999999999998,
+   "tpeak_min": 210.0,
+   "tpeak_max": 210.0
+  },
+  "PIECEWISE_tp228_a2.0_b0.05": {
+   "n": 1,
+   "volume_min": 4006874391.160818,
+   "volume_max": 4006874391.160818,
+   "qpeak_min": 11604.294639794301,
+   "qpeak_max": 11604.294639794301,
+   "tpeak_min": 228.0,
+   "tpeak_max": 228.0
+  },
+  "PIECEWISE_tp230_a3.0_b0.08": {
+   "n": 1,
+   "volume_min": 2646194926.839329,
+   "volume_max": 2646194926.839329,
+   "qpeak_min": 10500.0,
+   "qpeak_max": 10500.0,
+   "tpeak_min": 230.0,
+   "tpeak_max": 230.0
+  },
+  "PIECEWISE_tp220_a1.2_b0.03": {
+   "n": 1,
+   "volume_min": 6751032966.941532,
+   "volume_max": 6751032966.941532,
+   "qpeak_min": 14173.517479548032,
+   "qpeak_max": 14173.517479548032,
+   "tpeak_min": 220.0,
+   "tpeak_max": 220.0
+  }
+ }
+}

@@ -1,0 +1,11 @@
+check_id,contract,expected,observed,ok
+C01,IMERG 变量单位 = mm/hr（不是 mm）,mm/hr,mm/hr,True
+C02,IMERG 时间支持 = 1800 s（半小时）,1800,1800,True
+C03,Grid/time 为 1980-01-06 UTC 起算秒（time_bnds 的 t 为区间起点）,seconds since 1980-01-06 00:00:00 UTC,seconds since 1980-01-06 00:00:00 UTC,True
+C04,"缺片必须按 UTC 绝对时间网格 reindex（不能 reshape(-1,2)）",reindex,reindex,True
+C05,.rain 第一 knot 必为 0、最后 knot >= sim_time、时间列小时,"first=0,last>=sim",checked in WP43/WP58 ledger,True
+C06,量纲换算：CPU/GPU mm/h ÷ 3.6e6 -> m/s，乘 Tstep -> m,rate/3.6e6*Tstep,与源码一致,True
+C07,累计深度 = Σ rate·Δt (h)，不得对两片 mm/hr 直接相加当作 1h 深度,Σ rate·0.5,116.9516 mm (C0 6×9),True
+C08,CN 累计增量：ΔQ≥0 单调，ΣΔQ = Q_cum(P_end),nonneg & sum=Q,checked,True
+C09,raw rain → effective rain → runoff excess 三层独立记账（不得二次扣损）,raw=net+loss,116.9516=35.4634+81.4882,True
+C10,亚小时 knot 用时间积分 evaluator v1，不改 12_evaluate.py v0,v1 exists,src/lfp/plan24_r2/time_integral_evaluator.py,True

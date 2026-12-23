@@ -1,0 +1,12 @@
+{
+  "e3_status": "NOT_OPEN",
+  "e3_open": false,
+  "commitment_sha256_recorded": "cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625",
+  "commitment_sha256_recomputed": "cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625",
+  "commitment_match": true,
+  "bound_files_checked": 17,
+  "bound_file_mismatch": [],
+  "e3_observation_data_read": false,
+  "verdict": "SEAL_VALID__E3_NOT_OPEN",
+  "checked_utc": "2026-12-23T09:03:48+00:00"
+}

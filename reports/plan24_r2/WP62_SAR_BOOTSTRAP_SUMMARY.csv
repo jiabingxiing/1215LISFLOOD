@@ -1,0 +1,35 @@
+scene_id,model_run_label,obs_semantic,sim_model_mode,mask_policy,CSI,CSI_boot1km_ci_low,CSI_boot1km_ci_high,CSI_boot1km_sd,CSI_boot2km_ci_low,CSI_boot2km_ci_high,CSI_boot2km_sd
+S1_GG_20240912,WP47_B0_SAMEGRID_1h_snapshots,total_water_0912 (-17dB),total,KEEP_M3_IN_DENOMINATOR,0.05254,0.0,0.46,0.1078,0.0,0.3504,0.0866
+S1_GG_20240912,WP47_B0_SAMEGRID_1h_snapshots,total_water_0912 (-17dB),total,EXCLUDE_M3_UNCERTAIN,0.04751,0.0,0.4667,0.1105,0.0,0.3669,0.0879
+S1_GG_20240912,Historical_B0_GPU_lisflood_exe (choff_realdem),total_water_0912 (-17dB),total,KEEP_M3_IN_DENOMINATOR,0.07128,0.0,0.463,0.107,0.0,0.3819,0.0896
+S1_GG_20240912,Historical_B0_GPU_lisflood_exe (choff_realdem),total_water_0912 (-17dB),total,EXCLUDE_M3_UNCERTAIN,0.06524,0.0,0.4681,0.1122,0.0,0.3824,0.0908
+S1_GG_20240912,WP26_B0_CPU_CONTROL (same CPU binary),total_water_0912 (-17dB),total,KEEP_M3_IN_DENOMINATOR,0.07128,0.0,0.463,0.107,0.0,0.3819,0.0896
+S1_GG_20240912,WP26_B0_CPU_CONTROL (same CPU binary),total_water_0912 (-17dB),total,EXCLUDE_M3_UNCERTAIN,0.06524,0.0,0.4681,0.1122,0.0,0.3824,0.0908
+S1_GG_20240912,WP26_B1_CPU (same CPU binary),total_water_0912 (-17dB),total,KEEP_M3_IN_DENOMINATOR,0.07359,0.0,0.4615,0.1079,0.0,0.3846,0.0904
+S1_GG_20240912,WP26_B1_CPU (same CPU binary),total_water_0912 (-17dB),total,EXCLUDE_M3_UNCERTAIN,0.06767,0.0,0.4783,0.1136,0.0,0.3852,0.0921
+S1_JL_20240905_PREEVENT,jiulong_100m_realdem (saveint 6h),S1_20240905_permanent_water (-17dB),total,EXCLUDE_M3_UNCERTAIN,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+S1_JL_20240905_PREEVENT,jiulong_200m_R3_SGC (main active scenario),S1_20240905_permanent_water (-17dB),total,EXCLUDE_M3_UNCERTAIN,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+GF3_NM_20260824,NM_2026_scen_q6000_n100 (external),GF3_0824_total_water_primary,total,EXCLUDE_M3_UNCERTAIN,0.47625,0.0,0.9459,0.2958,0.0,0.8677,0.2734
+GF3_NM_20260824,NM_2026_scen_q6000_n100 (external),GF3_0824_total_water_primary,total,KEEP_M3_IN_DENOMINATOR,0.34613,0.0,0.9167,0.265,0.0,0.8681,0.25
+GF3_NM_20260824,NM_2026_scen_q6000_n100 (external),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,EXCLUDE_M3_UNCERTAIN,0.34117,0.0,0.7349,0.2289,0.0,0.6667,0.194
+GF3_NM_20260824,NM_2026_scen_q6000_n100 (external),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,KEEP_M3_IN_DENOMINATOR,0.24169,0.0,0.6522,0.1922,0.0,0.6139,0.1765
+GF3_NM_20260824,NM_2026_choff_eclosed (external),GF3_0824_total_water_primary,total,EXCLUDE_M3_UNCERTAIN,0.55977,0.0,0.99,0.3338,0.0,0.9229,0.3155
+GF3_NM_20260824,NM_2026_choff_eclosed (external),GF3_0824_total_water_primary,total,KEEP_M3_IN_DENOMINATOR,0.40655,0.0,0.97,0.2984,0.0,0.8997,0.2814
+GF3_NM_20260824,NM_2026_choff_eclosed (external),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,EXCLUDE_M3_UNCERTAIN,0.40727,0.0,0.7586,0.2534,0.0,0.6957,0.2231
+GF3_NM_20260824,NM_2026_choff_eclosed (external),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,KEEP_M3_IN_DENOMINATOR,0.29002,0.0,0.6979,0.2158,0.0,0.6555,0.2004
+GF3_NM_20260824,NM_2026_Q2500 (lower inflow scenario),GF3_0824_total_water_primary,total,EXCLUDE_M3_UNCERTAIN,0.40235,0.0,0.8687,0.2618,0.0,0.8019,0.2362
+GF3_NM_20260824,NM_2026_Q2500 (lower inflow scenario),GF3_0824_total_water_primary,total,KEEP_M3_IN_DENOMINATOR,0.29564,0.0,0.8191,0.2316,0.0,0.7918,0.2162
+GF3_NM_20260824,NM_2026_Q2500 (lower inflow scenario),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,EXCLUDE_M3_UNCERTAIN,0.28716,0.0,0.7263,0.2066,0.0,0.6075,0.1699
+GF3_NM_20260824,NM_2026_Q2500 (lower inflow scenario),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,KEEP_M3_IN_DENOMINATOR,0.20495,0.0,0.5824,0.169,0.0,0.5683,0.153
+GF3_NM_20260824,NM_2026_Q6000 (high inflow scenario),GF3_0824_total_water_primary,total,EXCLUDE_M3_UNCERTAIN,0.47625,0.0,0.9459,0.2958,0.0,0.8677,0.2734
+GF3_NM_20260824,NM_2026_Q6000 (high inflow scenario),GF3_0824_total_water_primary,total,KEEP_M3_IN_DENOMINATOR,0.34613,0.0,0.9167,0.265,0.0,0.8681,0.25
+GF3_NM_20260824,NM_2026_Q6000 (high inflow scenario),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,EXCLUDE_M3_UNCERTAIN,0.34117,0.0,0.7349,0.2289,0.0,0.6667,0.194
+GF3_NM_20260824,NM_2026_Q6000 (high inflow scenario),GF3_0824_NEW_water_primary (model minus 0806),new_since_reference,KEEP_M3_IN_DENOMINATOR,0.24169,0.0,0.6522,0.1922,0.0,0.6139,0.1765
+GF3_NM_20260824,E1_SHADOW_BASELINE (spinup 48h),GF3_0824_water_primary (semantics A: total water),total,EXCLUDE_M3_UNCERTAIN,0.34448,0.0,0.8299,0.2299,0.0,0.7732,0.2271
+GF3_NM_20260824,E1_SHADOW_BASELINE (spinup 48h),GF3_0824_water_primary (semantics A: total water),total,KEEP_M3_IN_DENOMINATOR,0.27646,0.0,0.8182,0.2202,0.0,0.7438,0.2163
+GF3_NM_20260824,E1_SHADOW_BASELINE (spinup 48h),"GF3_new_water_primary (semantics B: NEW water, sim minus 0806)",new_since_reference,EXCLUDE_M3_UNCERTAIN,0.27487,0.0,0.6889,0.186,0.0,0.6328,0.1817
+GF3_NM_20260824,E1_SHADOW_BASELINE (spinup 48h),"GF3_new_water_primary (semantics B: NEW water, sim minus 0806)",new_since_reference,KEEP_M3_IN_DENOMINATOR,0.21822,0.0,0.6746,0.1749,0.0,0.6185,0.172
+GF3_NM_20260824,E1_SHADOW_FULL_BASE (no steady spinup),GF3_0824_water_primary (semantics A: total water),total,EXCLUDE_M3_UNCERTAIN,0.34014,0.0,0.8342,0.225,0.0,0.7559,0.2208
+GF3_NM_20260824,E1_SHADOW_FULL_BASE (no steady spinup),GF3_0824_water_primary (semantics A: total water),total,KEEP_M3_IN_DENOMINATOR,0.274,0.0,0.8235,0.2148,0.0,0.7288,0.2092
+GF3_NM_20260824,E1_SHADOW_FULL_BASE (no steady spinup),"GF3_new_water_primary (semantics B: NEW water, sim minus 0806)",new_since_reference,EXCLUDE_M3_UNCERTAIN,0.27222,0.0,0.6822,0.1825,0.0,0.6218,0.1774
+GF3_NM_20260824,E1_SHADOW_FULL_BASE (no steady spinup),"GF3_new_water_primary (semantics B: NEW water, sim minus 0806)",new_since_reference,KEEP_M3_IN_DENOMINATOR,0.21718,0.0,0.6609,0.1713,0.0,0.6007,0.1673

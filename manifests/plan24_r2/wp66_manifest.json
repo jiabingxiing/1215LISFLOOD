@@ -1,0 +1,55 @@
+{
+  "wp": "WP66",
+  "title": "M4 multichannel / graph connectivity closure",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "independent_validation": 0,
+  "validity_flags": [
+    "SYNTHETIC_GRAPH_ONLY",
+    "NO_UNIVERSAL_CLOSURE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP67"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "reports/plan24_r2/WP66_M4_GRAPH_CONNECTIVITY_MATRIX.csv",
+    "reports/plan24_r2/WP66_M4_MULTICHANNEL_GRAPH.md",
+    "scripts/plan24_r2/24r2_wp66_m4_graph.py",
+    "tests/plan24_r2/test_wp66_m4_graph.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP66_M4_GRAPH_CONNECTIVITY_MATRIX.csv": "d03990d160e6d9efb54da09619ab3cffa8ac628f289fb083d3e62f8114fb4b2b",
+    "reports/plan24_r2/WP66_M4_MULTICHANNEL_GRAPH.md": "efe804696e8bbcfad6495705686a3037c469314f3af0071dc96309051f9b1359",
+    "scripts/plan24_r2/24r2_wp66_m4_graph.py": "0fa7e94b89f0786ba479a8de7b902d885e3fee7fd556c0ed451cffa148e402bb",
+    "tests/plan24_r2/test_wp66_m4_graph.py": "a7548f3cb0675f68325fe4983af606b38f969c648068c4fc3ad3381e16b6ad91"
+  },
+  "created_utc": "2026-12-23T08:59:48+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

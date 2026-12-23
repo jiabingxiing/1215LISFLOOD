@@ -1,0 +1,72 @@
+{
+  "wp": "WP58",
+  "title": "IMERG rate-accumulation-net rain-LISFLOOD input closure",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "DIAGNOSTIC_ONLY",
+    "HISTORICAL_E2_UNCHANGED",
+    "NO_FORMAL_GATE_CHANGE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP59",
+    "WP60"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_contract_checks": 10,
+  "n_contract_deviations": 6,
+  "n_synthetic_sequences": 9,
+  "deliverables": [
+    "reports/plan24_r2/WP58_CONTRACT_MATRIX.csv",
+    "reports/plan24_r2/WP58_RAIN_SEQUENCE_SYNTHETIC.csv",
+    "reports/plan24_r2/WP58_SCALE_ACCUMULATION.csv",
+    "reports/plan24_r2/WP58_CONTRACT_DEVIATIONS.csv",
+    "reports/plan24_r2/WP58_RAIN_CHAIN_LEDGER.csv",
+    "reports/plan24_r2/WP58_GRANULE_PARSE.json",
+    "reports/plan24_r2/WP58_RAIN_NET_RAIN_CLOSURE.md",
+    "src/lfp/plan24_r2/time_integral_evaluator.py",
+    "scripts/plan24_r2/24r2_wp58_rain_closure.py",
+    "tests/plan24_r2/test_wp58_rain_closure.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP58_CONTRACT_MATRIX.csv": "3305883767f82262c011f0496b7a6edf009d06e14580c66a67ecdab9c0cb9a66",
+    "reports/plan24_r2/WP58_RAIN_SEQUENCE_SYNTHETIC.csv": "237c9775d34a5eeb75b8f30b4c84544bfe2bfe79f67f437100fc8c261a7f11fc",
+    "reports/plan24_r2/WP58_SCALE_ACCUMULATION.csv": "14e1200363338126b75f7c1d95e2cd868ee6a5caa8f06aa5f717c69238ab77c9",
+    "reports/plan24_r2/WP58_CONTRACT_DEVIATIONS.csv": "d44779db451040f6f578eff7f17cd0971ba7640b469f612e178f7050a41768c1",
+    "reports/plan24_r2/WP58_RAIN_CHAIN_LEDGER.csv": "1ca9ea132ee2fbd540f1dc5df49ace03a30acd27fb60f14633345af6fc67be30",
+    "reports/plan24_r2/WP58_GRANULE_PARSE.json": "8a993606e2eb7af1406e4d65b479ff5b0bd2b5868ba921abe161f8beb818b464",
+    "reports/plan24_r2/WP58_RAIN_NET_RAIN_CLOSURE.md": "75a3a30395b431d5abe2582dde7c7568caffba65f0e7cb51c3fab17077ce430d",
+    "src/lfp/plan24_r2/time_integral_evaluator.py": "037d2e5a81323ff622f3728021faeffa5837bb9d5aa6b21a959e204824f6b8ca",
+    "scripts/plan24_r2/24r2_wp58_rain_closure.py": "f82a23b4441f6ddfebc478f6efcf0ea497a9b2d34dc1e7ca22b6a522917f854c",
+    "tests/plan24_r2/test_wp58_rain_closure.py": "6c0d1f0477d7b56b21b4a36d7f7d59c973be360e5d47b97780f7d29e98ad4942"
+  },
+  "created_utc": "2026-12-23T08:46:17+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

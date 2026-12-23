@@ -1,0 +1,72 @@
+{
+  "wp": "WP62",
+  "title": "SAR multi-temporal and spatial uncertainty observation operator",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "OBSERVATION_OPERATOR_DIAGNOSTIC_ONLY",
+    "NO_INDEPENDENT_VALIDATION",
+    "UNOBSERVED_67PCT_NOT_DRY"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [
+    "WP68"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "phase_counts": {
+    "RISING": 15,
+    "NEAR_PEAK": 13,
+    "RECESSION": 13,
+    "PRE_PEAK": 3
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP62_SAR_SCENE_TIMELINE.csv",
+    "reports/plan24_r2/WP62_SAR_MASK_ACCOUNTING.csv",
+    "reports/plan24_r2/WP62_SAR_PHASE_BY_HYDROGRAPH.csv",
+    "reports/plan24_r2/WP62_SAR_THRESHOLD_FAMILY.csv",
+    "reports/plan24_r2/WP62_SAR_BOOTSTRAP_SUMMARY.csv",
+    "reports/plan24_r2/WP62_SAR_STRATIFIED_METRICS.csv",
+    "reports/plan24_r2/WP62_SAR_SPATIOTEMPORAL_UNCERTAINTY_OPERATOR.md",
+    "scripts/plan24_r2/24r2_wp62_sar_operator.py",
+    "tests/plan24_r2/test_wp62_sar_operator.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP62_SAR_SCENE_TIMELINE.csv": "c1680d777c832abbd02784daa9d2000a489a9c9864cda5f58616d37fe3d8b4a9",
+    "reports/plan24_r2/WP62_SAR_MASK_ACCOUNTING.csv": "7c78069ad11b5564af65f642849f81145c1d7d117eb9ceb768f611c2746d7615",
+    "reports/plan24_r2/WP62_SAR_PHASE_BY_HYDROGRAPH.csv": "6993b8b1944a574b7ec9c376608e5e06ad62f61fee4a8caf5a804ba39198c157",
+    "reports/plan24_r2/WP62_SAR_THRESHOLD_FAMILY.csv": "0c01a410bb282c3846d26e8b0c936f0899f9135c91f375f851b9d99553bec631",
+    "reports/plan24_r2/WP62_SAR_BOOTSTRAP_SUMMARY.csv": "42710eca371a8cfa5745b2474537bf0159092ba436c0cb99a747f84789d8c3e7",
+    "reports/plan24_r2/WP62_SAR_STRATIFIED_METRICS.csv": "2bba7ea279df76f5e8f183a1b4d99c11fcdb5947ff4a180e928bc47484830655",
+    "reports/plan24_r2/WP62_SAR_SPATIOTEMPORAL_UNCERTAINTY_OPERATOR.md": "d693971d6ae741562e69892cbbddbdc8f1a6479ee3bbf3cc05934b2cd3f61cb7",
+    "scripts/plan24_r2/24r2_wp62_sar_operator.py": "e95c70978f355e50d4bf05184b60d7fb4bedd8a5cd01f9f13e9f278299d63dfc",
+    "tests/plan24_r2/test_wp62_sar_operator.py": "fba608a5dab64b09aed3eda99157a1d921ef082c1979e1e11f6ce5df542fbc4d"
+  },
+  "created_utc": "2026-12-23T08:52:12+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 316,
+    "failed": 1,
+    "rc": 1,
+    "note": "full suite: 316 passed, 1 failed = stale hard-coded HEAD assertion in tests/plan24_r2/test_wp56_production_assessment.py after commit cb27440 (documented in WP57; old test unmodified); all new WP57-WP70 tests pass; log logs/wp70_full_pytest.log"
+  }
+}

@@ -1,0 +1,22 @@
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+.........................................................F.............. [ 90%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+________________ test_formal_git_cuda_c0_invariants_still_hold _________________
+
+    def test_formal_git_cuda_c0_invariants_still_hold():
+        git_master = subprocess.check_output(["git", "rev-parse", "master"], cwd=ROOT, text=True).strip()
+        git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        assert git_master == "a61a24481f05c34ae127a74b35a90b5cf007b054"
+>       assert git_head == "e9f06857b274ed588c59bd625d946e3fea82f9e8"
+E       AssertionError: assert 'cb27440943b8...49a845f48695a' == 'e9f06857b274...46e3fea82f9e8'
+E         
+E         - e9f06857b274ed588c59bd625d946e3fea82f9e8
+E         + cb27440943b807a90f37177958b49a845f48695a
+
+tests/plan24_r2/test_wp56_production_assessment.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/plan24_r2/test_wp56_production_assessment.py::test_formal_git_cuda_c0_invariants_still_hold
+1 failed, 316 passed in 6.43s

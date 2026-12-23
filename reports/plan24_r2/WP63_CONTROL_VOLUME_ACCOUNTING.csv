@@ -1,0 +1,11 @@
+record,value,note
+domain_total_cells,1596375.0,C0 50m domain 1485x1075
+channel_mask_cells,30758.0,channel_protection_mask_50m_C0.tif ==1
+channel_mask_share,0.019267402709263175,fraction
+channel_mask_area_km2,76.895,dx=50m
+n_sections_valid,108.0,WP08 section geometry
+area_bf_C0_mean_m2,174.8251306950607,bankfull area mean
+depth_bf_C0_mean_m,2.251707694966673,bankfull depth mean
+measured_sections,0.0,0/109 实测断面；全部为遥感+DEM 派生
+mutual_exclusion_rule,,2D 更新只在 channel_mask==0 的滩地格；1D 账本用 A(eta)*dx；通道格 wd 恒 0
+double_count_exposure_if_naive,0.019267402709263175,若同时按 2D Σwd·dx² 计通道格 = 重复体积（须排除）

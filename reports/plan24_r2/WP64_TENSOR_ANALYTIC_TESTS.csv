@@ -1,0 +1,14 @@
+test,ok,detail
+isotropic_degenerate,True,n_face mean=0.05 (expect 0.05)
+spd,True,min eig=20
+rotation_covariance_0deg,True,"|q|=3.000 expect |q|=3.0; q=(3.000,0.000)"
+rotation_covariance_15deg,True,"|q|=3.000 expect |q|=3.0; q=(2.898,0.776)"
+rotation_covariance_30deg,True,"|q|=3.000 expect |q|=3.0; q=(2.598,1.500)"
+rotation_covariance_45deg,True,"|q|=3.000 expect |q|=3.0; q=(2.121,2.121)"
+rotation_covariance_90deg,True,"|q|=3.000 expect |q|=3.0; q=(0.000,3.000)"
+nonneg_dissipation_1_0,True,q·g=2.500
+nonneg_dissipation_0_1,True,q·g=1.500
+nonneg_dissipation_1_1,True,q·g=5.732
+nonneg_dissipation_-1_2,True,q·g=5.036
+zero_slope_zero_flux,True,q=0
+wet_dry_limit,True,"q(h)=[2.5, 0.05386086725079709, 0.0011603972084031943, 2.499999999999997e-10]"

@@ -1,0 +1,9 @@
+id,item,type,need,unlock,source
+B01,E2 2026-07 实测雨量计档案,BLOCKED_EXTERNAL_EVIDENCE,带元数据 E2 时段雨量站档案,气象/水文部门提供,WP45/WP58
+B02,实测河道断面（0/109）,BLOCKED_EXTERNAL_EVIDENCE,断面高程/河床/岸顶实测,实测断面联测,WP63/WP39/WP08
+B03,贵港 10500 m³/s Q 来源/评级曲线,BLOCKED_DATA_PROVENANCE,原始测验与 rating curve,水文部门原始资料,WP61/WP27/WP36
+B04,贵港 G7 垂直基准,BLOCKED_EXTERNAL_EVIDENCE,统一 1985 高程基准联测,实测水准联测,WP47/WP52
+B05,实测土壤/岩性/喀斯特地质,BLOCKED_EXTERNAL_EVIDENCE,Ksat、孔隙度、岩性图,外部土壤/地质调查,WP59/WP69
+B06,E3 独立盲事件,GOVERNANCE_NOT_OPEN,WP54 承诺哈希在离线保存 + 人工审批,E3 NOT_OPEN 保持,WP54/WP70
+B07,久隆 城市排水/涵洞/潮位,BLOCKED_EXTERNAL_EVIDENCE,排水管网、涵洞、泵站、潮位,外部资料,WP69
+B08,SAR 独立验证样本,BLOCKED_EXTERNAL_EVIDENCE,独立标注洪水范围,外部标注,WP62/WP48

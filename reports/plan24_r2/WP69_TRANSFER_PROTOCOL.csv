@@ -1,0 +1,5 @@
+protocol,requirement,current_status,reason,unlock
+leave_one_event_out,≥2 独立事件同一流域,NOT_EXECUTABLE,只有 E2 单事件有完整强迫；E1 shadow、E3 NOT_OPEN → 无法留一事件,获得至少 2 个独立事件；E3 NOT_OPEN 不得用于选择
+leave_one_basin_out,≥3 流域有独立参数真值,NOT_EXECUTABLE,宁明/贵港/久隆皆无实测参数；区域真值未知,实测断面/土壤/岩性 + 独立验证事件
+synthetic_partial_pooling,合成已知真值,EXECUTED_WP51,WP51 400 组合成（R=200×2）：先验正确时部分池化优于局部；先验错配时更差,n/a
+real_region_fit,独立验证数据,BLOCKED_EXTERNAL_EVIDENCE,无实测参数/独立事件 → 不拟合真实区域 β,外部实测数据

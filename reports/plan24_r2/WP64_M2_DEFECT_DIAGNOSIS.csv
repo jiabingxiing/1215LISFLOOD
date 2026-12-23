@@ -1,0 +1,4 @@
+defect_id,name,evidence,mechanism,impact,fix,ok
+D1,conductance square-root scaling,uniform n=0.05: original n_face=0.223607 vs correct n_eff=0.05; ratio=4.472 (= sqrt(1/n)+...),n_cell = n_scale / sqrt(T) 但 T=1/n 是导率量纲→应为 n_scale/T,均匀极限 flus 只到 22.36%（q∝1/n），非均匀张量同样被扭曲,n_eff = n_scale / T; 验证：uniform→n0 精确,True
+D2,off-diagonal term zeroed,cf.off_x = face_arith(rho)[0] * 0.0 → 永远 0；cross_scale 默认 0 → 张量非对角从未生效,"Txy=(K_n−K_t) cosα sinα 被丢弃（乘 0）且求解器 cross 路径索引错误：Qyn[min(j+1,ny−1),i]+=q_cross 只加到单侧、无反号回补",M2 退化成对角模型（与 M1 同类）→ 不能把它当作张量理论失败,保留 Txy 并以共享面通量成对加减（本 WP 只给算子解析，不改 solver）,True
+D3,WP50 M2 results = IMPLEMENTATION_DEFECT,WP50 152 行中 M2_TENSOR 有效参考行 0/18 PASS；在修正前不得当理论否定,D1+D2,明确归档：旧结果永远保留（不回写）,修正后重新验证见 WP64_M2_FIXED_VALIDATION.csv,True
