@@ -1,0 +1,30 @@
+wp: WP56
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T05:43:00+00:00'
+dependencies:
+- WP55
+production_candidate: false
+auto_promoted: false
+user_production_authorization_received: false
+production_review_approved: false
+independent_validation: 0
+e3_open: false
+E3: NOT_OPEN
+allow_e1_execution: false
+eight_review_axes:
+- domain: 代码审查、依赖和许可证审查
+  verdict: NOT_APPROVED
+- domain: GPU/CPU 一致性和求解器身份
+  verdict: NOT_APPROVED
+- domain: 数值稳定性、守恒、干湿处理和共享面通量
+  verdict: NOT_APPROVED
+- domain: 正式质量门限（S11 E_mass ≤ 0.001 等）
+  verdict: NOT_APPROVED
+- domain: 多事件、跨区域独立验证
+  verdict: NOT_APPROVED
+- domain: SAR 观测误差和水文观测角色审查
+  verdict: NOT_APPROVED
+- domain: 性能、内存和运行可靠性
+  verdict: NOT_APPROVED
+- domain: 可回滚、版本锁和数据追踪
+  verdict: NOT_APPROVED_AS_CANDIDATE_AUDITABILITY_PARTIAL

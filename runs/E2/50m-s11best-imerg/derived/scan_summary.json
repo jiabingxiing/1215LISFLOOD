@@ -1,0 +1,47 @@
+{
+  "n_wd_nan": 0,
+  "n_wd_negative": 0,
+  "wd_max": 37.518,
+  "wd_max_t_h": 160.5002951388889,
+  "inundation": {
+    "h_gt_0.1": {
+      "n_cells": 148181,
+      "area_km2": 370.452,
+      "arrival_event_h_median": 51.0,
+      "arrival_event_h_p10": -48.0,
+      "arrival_event_h_p90": 137.5,
+      "n_wet_before_event": 21209,
+      "duration_h_median": 141.49,
+      "duration_h_max": 240.47
+    },
+    "h_gt_0.3": {
+      "n_cells": 131919,
+      "area_km2": 329.798,
+      "arrival_event_h_median": 57.5,
+      "arrival_event_h_p10": -48.0,
+      "arrival_event_h_p90": 150.0,
+      "n_wet_before_event": 20327,
+      "duration_h_median": 135.49,
+      "duration_h_max": 240.47
+    },
+    "h_gt_0.5": {
+      "n_cells": 117419,
+      "area_km2": 293.548,
+      "arrival_event_h_median": 60.0,
+      "arrival_event_h_p10": -48.0,
+      "arrival_event_h_p90": 157.5,
+      "n_wet_before_event": 18939,
+      "duration_h_median": 132.99,
+      "duration_h_max": 240.47
+    }
+  },
+  "vol_first_m3": 212527419.99999997,
+  "vol_last_m3": 695799285.0,
+  "vol_max_m3": 888598610.0,
+  "n_snapshots": 481,
+  "rain_trapz_0_240_mm": 124.28171333333432,
+  "rain_trapz_0_240_m3": 496000550.30625397,
+  "internal_mass_verror_end_m3": 88845.0,
+  "external_resid_end_m3": -4920535.335603714,
+  "external_emass_end": 0.002467471463570603
+}

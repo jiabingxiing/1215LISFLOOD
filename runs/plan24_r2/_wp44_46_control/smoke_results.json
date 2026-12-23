@@ -1,0 +1,23 @@
+[
+  {
+    "run_id": "P24R2-WP44-F1_CN65-SMOKE24H",
+    "status": "TERMINAL_SUCCESS",
+    "rc": 0,
+    "gpu": 3,
+    "wall_s": 19.8
+  },
+  {
+    "run_id": "P24R2-WP44-F1_CN65_EXACT-SMOKE24H",
+    "status": "TERMINAL_SUCCESS",
+    "rc": 0,
+    "gpu": 3,
+    "wall_s": 19.28
+  },
+  {
+    "run_id": "P24R2-WP44-F2_CN_EVENT_K6-SMOKE24H",
+    "status": "TERMINAL_SUCCESS",
+    "rc": 0,
+    "gpu": 3,
+    "wall_s": 17.92
+  }
+]

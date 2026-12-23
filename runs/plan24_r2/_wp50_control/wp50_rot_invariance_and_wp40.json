@@ -1,0 +1,84 @@
+{
+  "rotation": {
+    "note": "WP06 ROT90 域宽 Lx=1200m、Ly=600m，PAR 为 Lx=1200m, Ly=600m（ROT90 Q_in=600 因 q_unit=0.5 m²/s 作用于 1200m 北边长，WP06/WP40 固有设置；此处比较水深均值与 h_rmse 差异而非绝对 Q_out）",
+    "PAR_h_mean": 0.7629003879976725,
+    "ROT90_h_mean": 1.2563205194999567,
+    "PAR_vs_ROT90_h_mean_rel_diff": 0.646768751550025,
+    "PAR_h_rmse": 0.13780428916730453,
+    "ROT90_h_rmse": 0.6373257535814695,
+    "method_by_method": [
+      {
+        "method": "M0_HARMONIC",
+        "PAR_h_mean": 0.7629003879976725,
+        "ROT90_h_mean": 1.2563205194999567,
+        "rel_diff_h_mean": 0.646768751550025,
+        "PAR_Qrel": 0.010527744742625803,
+        "ROT90_Qrel": 0.2706690476625787
+      },
+      {
+        "method": "M0_RMS",
+        "PAR_h_mean": 1.5832132624089814,
+        "ROT90_h_mean": 2.912738860611141,
+        "rel_diff_h_mean": 0.8397640607047364,
+        "PAR_Qrel": 0.7935766969442305,
+        "ROT90_Qrel": 0.5962418588558535
+      },
+      {
+        "method": "M0_ARITHMETIC",
+        "PAR_h_mean": 1.2347591122244577,
+        "ROT90_h_mean": 2.51363718898609,
+        "rel_diff_h_mean": 1.0357308272523642,
+        "PAR_Qrel": 0.5667834985066633,
+        "ROT90_Qrel": 0.5512658363463736
+      },
+      {
+        "method": "M0_ORACLE",
+        "PAR_h_mean": 0.7972239133357562,
+        "ROT90_h_mean": 1.5068508343806117,
+        "rel_diff_h_mean": 0.8901224727136245,
+        "PAR_Qrel": 0.029162528703665563,
+        "ROT90_Qrel": 0.3752453362527754
+      },
+      {
+        "method": "M1_DIAGONAL",
+        "PAR_h_mean": 0.7629003879976725,
+        "ROT90_h_mean": 1.2563205194999567,
+        "rel_diff_h_mean": 0.646768751550025,
+        "PAR_Qrel": 0.010527744742625803,
+        "ROT90_Qrel": 0.2706690476625787
+      },
+      {
+        "method": "M2_TENSOR",
+        "PAR_h_mean": 1.7533083612260851,
+        "ROT90_h_mean": 1.8661967230899836,
+        "rel_diff_h_mean": 0.0643859142866095,
+        "PAR_Qrel": 0.0662342343036947,
+        "ROT90_Qrel": 0.021270947006529005
+      },
+      {
+        "method": "M3_POROSITY",
+        "PAR_h_mean": 2.4515657839349276,
+        "ROT90_h_mean": 4.394708973913765,
+        "rel_diff_h_mean": 0.7926131139177356,
+        "PAR_Qrel": 0.8667047378002374,
+        "ROT90_Qrel": 0.7503143315614302
+      },
+      {
+        "method": "M4_MULTICHANNEL",
+        "PAR_h_mean": 1.4987382906018127,
+        "ROT90_h_mean": 2.951562598210444,
+        "rel_diff_h_mean": 0.9693649096169118,
+        "PAR_Qrel": 0.7528046255697828,
+        "ROT90_Qrel": 0.6041569596235461
+      }
+    ]
+  },
+  "wp40_cross_reference": {
+    "n_rows": 342,
+    "n_pass_rows": 16,
+    "n_scenarios_pass_any": 10,
+    "invalid_reference_scenarios": [
+      "PARTIAL_WET_Qlow"
+    ]
+  }
+}

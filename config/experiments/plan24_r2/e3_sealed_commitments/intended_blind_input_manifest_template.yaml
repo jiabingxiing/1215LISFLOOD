@@ -1,0 +1,41 @@
+status: TEMPLATE_ONLY_E3_OBSERVATIONS_DO_NOT_EXIST_IN_WORKSPACE_AND_MUST_NOT_BE_OPENED_BY_AGENT
+e3_observation_files_present_in_workspace: false
+e3_file_hashes_filled: false
+future_fill_rule: 未来经人工审批开启 E3 时，外部管理员在不泄露给校准 Agent 的前提下填写 blind_observation_sha256
+  并验证与承诺 payload 中的 schema_hash 一致；Agent 永远拿不到未脱敏原始观测路径
+required_blind_roles:
+  blind_event_window_utc:
+    format: '[start_utc_iso, end_utc_iso]'
+    sealed: true
+    value: null
+  blind_rain_forcing_sha256:
+    sha256_hex: null
+    unit: mm/hr with exact half-hour mean semantics
+    sealed: true
+  blind_upstream_boundary_Q_t_sha256:
+    sha256_hex: null
+    unit: m3/s or m2/s explicitly documented before integration
+    sealed: true
+  blind_downstream_stage_or_datum_sha256:
+    sha256_hex: null
+    vertical_datum_must_be_closed: true
+    sealed: true
+  blind_station_Z_or_Q_roles:
+    allowed_roles:
+    - INDEPENDENT_VALIDATION_ONLY_NOT_FOR_CALIBRATION_OR_SCENARIO_SELECTION
+    sealed: true
+  blind_SAR_scene_specs:
+    threshold_db: -17.0
+    mask_contract: WP18_SAR_METRIC_CONTRACT.csv
+    footprint_rule: WP18 fixed footprint, time from SAFE manifest to second
+    sealed: true
+  blind_station_time_window_sha256:
+    sha256_hex: null
+    sealed: true
+metric_thresholds_fixed_by_contract:
+  E_mass_max: 0.001
+  nse_rise_min_reference: 0.7
+  rmse_rise_m_max_reference: 0.3
+  peak_timing_h_max_reference: 3.0
+  note: 阈值照抄 config/plan22.yaml / P22_10_S11_gate.json 与 future_event_metric_contract.yaml；S11
+    历史 FAIL 绝不追溯改写

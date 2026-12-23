@@ -1,0 +1,35 @@
+wp: WP48
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T01:25:19+00:00'
+threshold_db_sensitivity:
+- -19
+- -18
+- -17
+- -16
+- -15
+fss_window_sizes_cells:
+- 3
+- 5
+- 7
+- 11
+- 17
+block_bootstrap:
+  block_km:
+  - 1.0
+  - 2.0
+  B: 200
+  seed:
+  - 48
+  - 49
+mask_classes:
+  M1: effective footprint (water != 255 / GF3 common valid)
+  M2: unobserved outside footprint (excluded from TP/FP/FN/TN)
+  M3: uncertain/unreadable (slope>25deg, 5x5 relief>80m, WorldCover built-up 50, or
+    sigma in (-17,-14] dB); sensitivity KEEP vs EXCLUDE
+  M4: true dry (valid_used & ~obs)
+hard_time_rules:
+- NO cross-year pairing (2024-09 SAR never scores 2026-08 runs)
+- NO outside-model-time-window pairing (t_h<6h or t_h>sim_time marked non-validation)
+- GF-3 date_only ±6h is an assumed window, never measured time
+- E1 remains shadow_only diagnostic; allow_e1_execution unchanged
+n_main_evaluated_rows: 38

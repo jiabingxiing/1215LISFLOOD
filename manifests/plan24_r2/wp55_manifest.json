@@ -1,0 +1,82 @@
+{
+  "wp": "WP55",
+  "title": "Cross-WP synthesis adjudication and production candidate isolation",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "ALL_COMPLETION_VALID_MANIFESTS_NOT_ALL_POSITIVE_HYPOTHESES",
+    "WP45_RAIN_GAUGE_EXTERNAL_BLOCK_SUBITEM_DOCUMENTED",
+    "WP50_REFERENCE_INVALID_AND_NEGATIVE_ROWS_RETAINED",
+    "ZERO_INDEPENDENT_VALIDATION",
+    "NO_PRODUCTION_CANDIDATE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Obtain unconditioned independent validation via WP54 sealed protocol when human-authorized",
+    "Address coupled rain-upstreamQ trade-off and vertical datum before attempting S11 promotion"
+  ],
+  "next_independent_tasks": [
+    "WP56"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "included_wps": [
+    "WP42",
+    "WP43",
+    "WP44",
+    "WP45",
+    "WP46",
+    "WP47",
+    "WP48",
+    "WP49",
+    "WP50",
+    "WP51",
+    "WP52",
+    "WP53",
+    "WP54"
+  ],
+  "production_candidate": false,
+  "auto_promoted": false,
+  "deliverables": [
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_AND_PRODUCTION_ISOLATION.md",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_RESULTS.csv",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp55_matrix.yaml",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_MATRIX.csv",
+    "reports/plan24_r2/WP55_PRODUCTION_CANDIDATE_ISOLATION_AUDIT.csv",
+    "reports/plan24_r2/WP55_DEPENDENCY_DAG_TERMINAL_AUDIT.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_AND_PRODUCTION_ISOLATION.md": "7d110eb6ff587e9377e57ea5ab6530c09e10c8286a2da3d26af5be968d8c9888",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_RESULTS.csv": "ee60a5a2ba9aa73be94e49f830b3576e0a5960519e84296d8b1d36ecaa063676",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_DIAGNOSTICS.csv": "895300609f4abc78ad81b3f937507a0a176650cd1c9bfae030c28db23525eb67",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_RUN_TERMINALS.csv": "0c636b83c9edcca5b3da7cb78d2d13cde88fb186de1c52ddab3174321b348917",
+    "config/experiments/plan24_r2/wp55_matrix.yaml": "d713ac1beb29838b7afb45555cff15382ce5ee9d804aa2109262b6c8a0097a45",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_MATRIX.csv": "7b93b37ab6da0668f25003d72b10f09c2736c6f5fbf6a0b12346798771b3901e",
+    "reports/plan24_r2/WP55_PRODUCTION_CANDIDATE_ISOLATION_AUDIT.csv": "87912b44b14ba07ec384f056c112654b36ef2296762d62db6d5421cffc56aeac",
+    "reports/plan24_r2/WP55_DEPENDENCY_DAG_TERMINAL_AUDIT.csv": "bbef43946a482b33ad6c9a4a0e982e54c15132af629af122c18f85eba86eb5c5",
+    "tests/plan24_r2/test_wp55_synthesis.py": "5e8c6c8138b847cea90a401dc53d7ca506d0445b0fd317a6c0cd59ac7229226b",
+    "scripts/plan24_r2/24r2_wp55_cross_wp_synthesis.py": "ac124535551c716a54e8f81e5102e3349357c2a8d57789e3d98c832c626002b5"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp55_cross_wp_synthesis.py"
+  ],
+  "created_utc": "2026-12-23T05:40:15+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp55_synthesis.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

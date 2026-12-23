@@ -1,0 +1,10 @@
+section,item,v1,v2,extra
+GUIGANG_HESSIAN_EIG_AND_PROFILE,H_wse_eigenvalues,-0.44337867287238053,3.058460202056699e-06,cond=1.450e+05
+GUIGANG_HESSIAN_EIG_AND_PROFILE,H_csi_eigenvalues,-0.007379579591496436,1.0969929260051095e-06,"Hessian at (ps=1, sh=0)"
+GUIGANG_HESSIAN_EIG_AND_PROFILE,profile_wse_ps_range,0.988,1.012,WSE_ref=28.3380±0.01m (allow other param free)
+GUIGANG_HESSIAN_EIG_AND_PROFILE,profile_wse_sh_range,-18.0,18.0,profile range of shift_h under WSE tolerance
+GUIGANG_HESSIAN_EIG_AND_PROFILE,area_fraction_single_wse_vs_joint_wse_csi,0.04452860077720849,0.030048761169277988,fraction of 2D prior box consistent with obs(s)
+GUIGANG_HESSIAN_EIG_AND_PROFILE,single_anchor_10500_wp47_nonuniqueness,69.0,2.1313191743942568,from WP47 6 anchor-locked runs: peak time spread h and input volume ratio
+HIGH_CORRELATION_PAIRS_ABS_R_GT_0P95,wse_peak_t_h vs wse_at_S1_t234p706h,-0.9896010431858618,0.95,Guigang 6 anchor-equivalent family
+HIGH_CORRELATION_PAIRS_ABS_R_GT_0P95,E2 none above 0.95 in input coords,0.0,0.95,max |r| among E2 inputs = 0.4280
+E2_INPUT_DESIGN_SVD_AND_SURROGATE_FIT,SVD_singular_values_normalized_X,8.648957801532596,4.8679418894772795,"cond=1.78; n_dedup=43; R2 nse80704100=0.9962, nse80704000=0.9880, inund=0.9105"

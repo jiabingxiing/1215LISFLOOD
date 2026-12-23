@@ -1,0 +1,67 @@
+{
+  "wp": "WP48",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "validity_flags": [
+    "S1_CROSS_ORBIT_CHANGE_CAVEAT_GG_157_TO_84_NM_55_TO_91",
+    "GF3_DATE_ONLY_TIME_PRECISION_ASSUMED_UTC08_OFFSET_IS_NOT_MEASURED",
+    "GF3_NEW_WATER_VS_TOTAL_WATER_SEMANTICS_SEPARATED",
+    "NINGMING_2024_S1_NOT_PAIRED_WITH_2026_RUNS",
+    "GF3_0806_PREEVENT_NOT_PAIRED_WITH_MODEL_INITIAL_STATE",
+    "E1_SHADOW_ONLY_ALLOW_E1_EXECUTION_FALSE",
+    "INDEPENDENT_VALIDATION_0",
+    "M2_OUTSIDE_FOOTPRINT_EXCLUDED_FROM_CONFUSION",
+    "GG_S1_LOW_CSI_0P05_TO_0P07_FP_DOMINATED_CONSISTENT_WITH_WP37_CONVENTION",
+    "JL_0917_BEYOND_120H_SIM_TIME_UNSCORED_AND_JL_0905_PREEVENT_CSI_ZERO",
+    "BLOCK_BOOTSTRAP_WIDE_CI_DUE_TO_SPATIAL_SPARSITY_NOT_AN_ERROR",
+    "E1_ROWS_SHADOW_ONLY_INDEPENDENT_VALIDATION_ZERO"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Acquire co-orbital S1 near peak",
+    "Obtain exact SAR UTC metadata for GF-3",
+    "Close G7 vertical datum before absolute depth thresholding"
+  ],
+  "next_independent_tasks": [
+    "WP53",
+    "WP55"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_main_rows": 38,
+  "n_main_evaluated": 32,
+  "n_forbidden_event_mismatch": 4,
+  "independent_validation": 0,
+  "allow_e1_execution": false,
+  "deliverables": [
+    "reports/plan24_r2/WP48_SAR_MULTITEMPORAL_SPATIAL.md",
+    "reports/plan24_r2/WP48_SAR_SPATIOTEMPORAL_RESULTS.csv",
+    "reports/plan24_r2/WP48_SAR_SPATIOTEMPORAL_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP48_SAR_SPATIOTEMPORAL_RUN_TERMINALS.csv",
+    "reports/plan24_r2/WP48_SAR_EVENT_TIME_COMPATIBILITY_MATRIX.csv",
+    "reports/plan24_r2/WP48_SAR_LANDCOVER_ERROR_STRATIFICATION.csv",
+    "config/experiments/plan24_r2/wp48_matrix.yaml"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP48_SAR_MULTITEMPORAL_SPATIAL.md": "6c03c9934e2cf3065e67af4fcaffcbdd518f20fc154cb08476c1ce4d7e9d04f1",
+    "reports/plan24_r2/WP48_SAR_SPATIOTEMPORAL_RESULTS.csv": "e0e1fa8762dfff977d908fda30ca07f2d1e58b06185a2f44fe7e1f751d53e943",
+    "reports/plan24_r2/WP48_SAR_SPATIOTEMPORAL_DIAGNOSTICS.csv": "c9c2343eb9bee5873e89730c47a664abcba8e26c73a7416a585483f34c4f3a77",
+    "reports/plan24_r2/WP48_SAR_SPATIOTEMPORAL_RUN_TERMINALS.csv": "8c496038ae3d60c293cdcf33c31c4dcb6930b485daa91f916af7b0e8b59540a9",
+    "reports/plan24_r2/WP48_SAR_EVENT_TIME_COMPATIBILITY_MATRIX.csv": "855de60f8274d20b05e58094569362174cdf58ecfaca9c07cb3065d43c4b44d4",
+    "reports/plan24_r2/WP48_SAR_LANDCOVER_ERROR_STRATIFICATION.csv": "b42f2099187886def637d6aa840022266e05cb6c987a9394e708e23cd505eb46",
+    "config/experiments/plan24_r2/wp48_matrix.yaml": "49d436ac27f034d10d42ce82da37efa96c9cfefe7d3d59ddb120703e8fe15c19",
+    "tests/plan24_r2/test_wp48_sar.py": "0f21618ec5501a49efe2500814cc199ee154cdd44deae2f0200d705b8cd53178",
+    "reports/plan24_r2/WP48_WP37_CONVENTION_CROSSCHECK.csv": "66f99f9445feb35e6d5c30011778918e5e3e2b9e98350c843088328da9cd9662"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp48_sar_spatiotemporal.py"
+  ],
+  "created_utc": "2026-12-23T01:25:21+00:00",
+  "convention_crosscheck_file": "reports/plan24_r2/WP48_WP37_CONVENTION_CROSSCHECK.csv",
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp48_sar.py -q",
+    "passed": 4,
+    "rc": 0
+  }
+}

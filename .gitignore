@@ -174,3 +174,21 @@ runs/plan24_r2/**
 !runs/plan24_r2/P24R2_01_DRYWET/*/input/model.bci
 !runs/plan24_r2/P24R2_01_DRYWET/*/input/model.bdy
 !runs/plan24_r2/P24R2_01_DRYWET/*/*/res.mass
+
+# PLAN24-R2 Experiment Completion-Based (WP42–WP56) 复现控制文件（轻量 JSON/CSV 元数据）
+!runs/plan24_r2/_wp44_46_control/**/specs.json
+!runs/plan24_r2/_wp44_46_control/**/*.json
+!runs/plan24_r2/_wp44_46_control/**/*.csv
+!runs/plan24_r2/_wp47_control/**/progress.json
+!runs/plan24_r2/_wp47_control/**/run_all_done.json
+!runs/plan24_r2/_wp50_control/**/*.json
+!runs/plan24_r2/_wp50_control/**/*.csv
+!runs/plan24_r2/_wp51_control/**/*.csv
+!runs/plan24_r2/_wp53_control/**/*.csv
+
+# WP47 外置数据表与 C++ 读取器源码（本地编译生成 .so，不入二进制库）
+!data/processed/plan24_r2/wp47_wse_timeseries.parquet
+!data/processed/plan24_r2/wp47_results_summary.parquet
+!data/wp48_jiulong_simtime_audit.csv
+!data/wp52_observation_matrix_full.csv
+!scripts/plan24_r2/_helpers/*.cpp

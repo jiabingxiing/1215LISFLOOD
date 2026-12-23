@@ -1,0 +1,39 @@
+observation_id,event_group,station_id,variable,roles,wp21_leakage_flag,used_to_construct_boundary,used_to_select_parameters,used_to_select_scenario,independent_validation_claimed_in_wp16,wp52_independent_validation,wp52_leakage_class,independence_reason
+guigang_80701600_q_20240912_1400,2024-09_YAGI,80701600,discharge,BOUNDARY_CONSTRAINT,CLEAN,True,False,False,False,0,BOUNDARY_INPUT_NEVER_INDEPENDENT,Q conditions boundary; same-event Z is conditional diagnostic
+guigang_80701600_z_20240912_1400,2024-09_YAGI,80701600,water_level,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,CLEAN,False,False,False,False,0,CONDITIONAL_SAME_STATION_QZ_DEPENDENCE,same-station Z after boundary constrained by same-station Q: conditional diagnostic only
+guigang_80701600_z_20240914_0500,2024-09_YAGI,80701600,water_level,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,CLEAN,False,False,False,False,0,CONDITIONAL_SAME_STATION_QZ_DEPENDENCE,same-station peak water level: conditional diagnostic only
+guigang_80700200_z_20240912_1930,2024-09_YAGI,80700200,water_level,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,upstream_reference only; in_model_domain=false; exclude_from_validation=true
+guigang_80700200_q_20240912_1930,2024-09_YAGI,80700200,discharge,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,upstream_reference only; in_model_domain=false; exclude_from_validation=true
+sar_s1_guigang_20240912,2024-09_YAGI,nan,sar_water_mask,SPATIAL_DIAGNOSTIC,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,spatial diagnostic only; not used for selection; threshold fixed -17 dB
+sar_s1_guigang_20240905,2024-09_YAGI,nan,sar_water_mask,BACKGROUND,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,spatial diagnostic only; not used for selection; threshold fixed -17 dB
+e2_80703500_d_20260703_20260710,2026-07_E2,80703500,discharge,BOUNDARY_CONSTRAINT,CLEAN,True,False,False,False,0,BOUNDARY_INPUT_NEVER_INDEPENDENT,boundary forcing: boundary station
+e2_80702200_d_20260703_20260710,2026-07_E2,80702200,discharge,BOUNDARY_CONSTRAINT,CLEAN,True,False,False,False,0,BOUNDARY_INPUT_NEVER_INDEPENDENT,boundary forcing: boundary station
+e2_80704100_w_20260703_20260710,2026-07_E2,80704100,water_level,CALIBRATION_TARGET,CLEAN,False,False,False,False,0,CALIBRATION_TARGET_NOT_INDEPENDENT,E2 用于率定/过程验证 → 不能作为独立验证
+e2_80704000_w_20260703_20260710,2026-07_E2,80704000,water_level,CALIBRATION_TARGET,CLEAN,False,False,False,False,0,CALIBRATION_TARGET_NOT_INDEPENDENT,E2 用于率定/过程验证 → 不能作为独立验证
+e2_80703400_z_20260703_20260710,2026-07_E2,80703400,water_level,BACKGROUND,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,reference only (excluded from scoring)
+e2_80702400_z_20260703_20260710,2026-07_E2,80702400,water_level,BACKGROUND,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,reference only (excluded from scoring)
+e2_80702600_z_20260703_20260710,2026-07_E2,80702600,water_level,BACKGROUND,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,reference only (excluded from scoring)
+e2_807F6505_z_20260703_20260710,2026-07_E2,807F6505,water_level,BACKGROUND,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,reference only (excluded from scoring)
+e2_80703300_q_20260703_20260710,2026-07_E2,80703300,discharge,INVALID_OR_EXCLUDED,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,Q 全缺 → INVALID_OR_EXCLUDED
+e2_80704400_q_20260703_20260710,2026-07_E2,80704400,discharge,INVALID_OR_EXCLUDED,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,Q 全缺 → INVALID_OR_EXCLUDED
+e2_80702800_q_20260703_20260710,2026-07_E2,80702800,discharge,INVALID_OR_EXCLUDED,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,Q 恒值 352（constant）→ INVALID_OR_EXCLUDED
+e1_80704000_d_20260820_20260827,2026-08_E1,80704000,discharge,BOUNDARY_CONSTRAINT,CLEAN,True,False,False,False,0,BOUNDARY_INPUT_NEVER_INDEPENDENT,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+e1_80704100_w_20260820_20260827,2026-08_E1,80704100,water_level,CONDITIONAL_HYDRODYNAMIC_DIAGNOSTIC,CLEAN,False,False,False,False,0,SHADOW_OR_ASSUMPTION_ONLY,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+e1_80702400_w_20260820_20260827,2026-08_E1,80702400,water_level,BACKGROUND,CLEAN,False,False,False,False,0,SHADOW_OR_ASSUMPTION_ONLY,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+e1_80702200_w_20260820_20260827,2026-08_E1,80702200,water_level,BACKGROUND,CLEAN,False,False,False,False,0,SHADOW_OR_ASSUMPTION_ONLY,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+e1_80702600_w_20260820_20260827,2026-08_E1,80702600,water_level,BACKGROUND,CLEAN,False,False,False,False,0,SHADOW_OR_ASSUMPTION_ONLY,E1 仅 shadow diagnostic (allow_e1_execution=false)；不得称独立验证
+sar_gf3_ningming_20260806_water,UNSPECIFIED,nan,sar_water_mask,SPATIAL_DIAGNOSTIC,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,GF-3 已用于 E1 诊断对比（非独立）；日期级时间窗；不是总水体
+sar_gf3_ningming_20260824_water,UNSPECIFIED,nan,sar_water_mask,SPATIAL_DIAGNOSTIC,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,GF-3 已用于 E1 诊断对比（非独立）；日期级时间窗；不是总水体
+sar_s1_ningming_20240910T105833_water,2024-09_YAGI,nan,sar_water_mask,INVALID_OR_EXCLUDED,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,2024-09 历史景；与 2026-08 事件不同期 → 不能用于 2026-08 验证
+sar_s1_ningming_20240912T225045_water,2024-09_YAGI,nan,sar_water_mask,INVALID_OR_EXCLUDED,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,2024-09 历史景；与 2026-08 事件不同期 → 不能用于 2026-08 验证
+sar_s1_ningming_2026_09_absent,UNSPECIFIED,nan,sar_water_mask,INVALID_OR_EXCLUDED,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,无 2026-09 S1 数据；不得把跨期 S1 当 2026-08 观测
+forcing_E2_imerg_rain,2026-07_E2,nan,rainfall,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,forcing only; not a validation target
+forcing_E2_era5_rain,2026-07_E2,nan,rainfall,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,forcing only; not a validation target
+forcing_E1_imerg_rain,UNSPECIFIED,nan,rainfall,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,forcing only; not a validation target
+forcing_E1_era5_rain,UNSPECIFIED,nan,rainfall,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,forcing only; not a validation target
+forcing_guigang_era5_rain,UNSPECIFIED,nan,rainfall,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,forcing only
+forcing_jiulong_era5_rain,UNSPECIFIED,nan,rainfall,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,forcing only
+e2_initial_field_spinup,2026-07_E2,nan,initial_water_depth,FORCING,CLEAN,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,model-derived initial condition
+OP_S1_0912_orbit84_cross_orbit_vs_0905_orbit157,2024-09_YAGI,S1_AOI,sar_cross_orbit_composite,SPATIAL_DIAGNOSTIC_OPERATOR_CAVEAT,NEW_WP52_ITEM,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,跨相对轨道（157→84）视角差异污染差分新增水，只能作条件空间诊断
+OP_GF3_date_only_assumed_0800_cst,2026-08_E1,GF3_AOI,sar_date_only_time_assumption,OBSERVATION_OPERATOR_ASSUMPTION,NEW_WP52_ITEM,False,False,False,False,0,SHADOW_OR_ASSUMPTION_ONLY,GF-3 仅日期标签（evidence_grade=C），08:00±6h 是假设非实测过境时刻；E1 shadow_only
+OP_G7_vertical_datum_unclosed_guigang,2024-09_YAGI,80701600,vertical_datum_offset,VALIDITY_CONSTRAINT,NEW_WP52_ITEM,False,False,False,False,0,NO_INDEPENDENT_CLAIM_MADE,G7 垂直基准未闭合（站水位 43–44 m vs 模型 WSE ~28 m），禁止绝对水位残差直接当验证误差

@@ -1,0 +1,15 @@
+{
+  "run_id": "W4_CROSS_RAIN_BOUNDARY_CPU",
+  "solver": "CPU",
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build-cpu/lisflood",
+  "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+  "returncode": 0,
+  "wall_s": 0.07,
+  "terminal": "RC_0",
+  "input_sha256": {
+    "dem.dem": "f4093b675508edbd0685b0bfbf8d62dfa0db77b1c1518e0e6deabf9233cce80a",
+    "rain.rain": "06433341864f01ae177888fb98f3f301825cf33e77a4f448b557d37411f9132f",
+    "run.par": "87138c41c94fe82443a9268ebd8578faa688e73c09b31e9fa244f0da1508ed2a"
+  },
+  "finished_utc": "2026-12-22T14:16:08+00:00"
+}

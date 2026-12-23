@@ -1,0 +1,34 @@
+wp: WP54
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T05:37:01+00:00'
+dependencies:
+- WP52
+- WP53
+status: SEALED_COMMITMENT_RECORDED__E3_NOT_OPEN
+commitment_sha256: cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625
+intended_blind_input_schema_sha256: a87ab09f904ef02b6d8b37dc584bf9efcb750929232f552f025782dc29be0737
+e3_open: false
+allow_e3_execution: false
+E3: NOT_OPEN
+independent_validation: 0
+bound_files:
+- config/experiments/plan24_r2/calibration_validation_split.yaml
+- config/experiments/plan24_r2/future_event_metric_contract.yaml
+- config/experiments/plan24_r2/wp24_e3_blind_preregistration.yaml
+- config/plan23.yaml
+- models/lisflood-fp-8.3/build/lisflood
+- reports/plan24_r2/WP16_OBSERVATION_ROLE_LEDGER.csv
+- reports/plan24_r2/WP18_SAR_METRIC_CONTRACT.csv
+- reports/plan24_r2/WP24_E3_BLIND_VALIDATION_PREREGISTRATION.md
+- reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_AND_LEAKAGE.md
+- reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ.md
+- reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_RESULTS.csv
+- runs/plan24_r2/_wp50_control/frozen_closure_parameters.json
+- scripts/12_evaluate.py
+- src/lfp/metrics.py
+- src/lfp/plan24_r2/completion.py
+- src/lfp/plan24_r2/forcing_ops.py
+- src/lfp/runoff.py
+e3_time_knot_recommendation: Use standard integer-hour knots for E3 formal E_mass
+  or pre-register explicit rate-trapezoid ledger BEFORE E3 scoring to avoid sub-hour
+  knot rate-sum convention mismatch

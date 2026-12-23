@@ -1,0 +1,51 @@
+{
+  "wp": "WP42",
+  "title": "Research Completion Governance policy, schema, state machine and tests",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "POLICY_DOES_NOT_RELAX_VALIDITY_OR_PRODUCTION_GATES",
+    "JSONSCHEMA_PACKAGE_ABSENT_RUNTIME_VALIDATOR_IN_COMPLETION_PY"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Standard validate_manifest_fields used across all manifests and tested in pytest"
+  ],
+  "next_independent_tasks": [
+    "WP43"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "RESEARCH_COMPLETION_POLICY.md",
+    "config/experiments/plan24_r2/experiment_status.schema.json",
+    "src/lfp/plan24_r2/completion.py",
+    "reports/plan24_r2/WP42_RESEARCH_COMPLETION_GOVERNANCE.md"
+  ],
+  "deliverable_sha256": {
+    "RESEARCH_COMPLETION_POLICY.md": "265f4f79a53aeb1f134b28c21b55a37079f535ba73a6ce05fc75e6deb9a5e139",
+    "config/experiments/plan24_r2/experiment_status.schema.json": "36f93fb73f3810476e738b74e74179fda0fdde1a3863597952e50a208d6bb4bb",
+    "src/lfp/plan24_r2/completion.py": "c29e7a82907f6c0058d5b7d3eadfe339998ae884ef843076ab29b84bdac8b386",
+    "reports/plan24_r2/WP42_RESEARCH_COMPLETION_GOVERNANCE.md": "701ea90d3d5e9993f0d4ef7cc32d86d9520eddfe94ab7d6b487db55a35181ec7",
+    "tests/plan24_r2/test_wp42_completion_policy.py": "600d0e14f7116f4f76c32e25aa5eed4c31429a5a22fae5e28edeafcac77897d1"
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp42_completion_policy.py -q",
+    "passed": 11,
+    "rc": 0
+  },
+  "scripts": [
+    "src/lfp/plan24_r2/completion.py"
+  ],
+  "created_utc": "2026-12-23T05:39:40+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  }
+}

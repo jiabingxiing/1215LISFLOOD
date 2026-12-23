@@ -1,0 +1,103 @@
+{
+  "wp": "WP50",
+  "title": "M0-M4 subgrid closures full matrix under train-only frozen calibration",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "hypothesis_breakdown": {
+    "universal_closure_generalizes_to_holdout_PASS_all_WP06": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "M3_M4_outperform_M0_on_specific_MOSAIC_and_SER_Q": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "M1_diagonal_distinct_from_M0_harmonic_under_frozen_w0": "NO_IDENTIFIABLE_DIFFERENCE",
+    "M2_tensor_rotation_sensitivity_in_this_run": "NO_IDENTIFIABLE_DIFFERENCE"
+  },
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "independent_validation": 0,
+  "validity_flags": [
+    "PARTIAL_WET_QLOW_REFERENCE_MASS_CLOSURE_INVALID_EXCLUDED_FROM_PASS_DENOMINATORS",
+    "FROZEN_PARAMS_COLLAPSED_TO_ENDPOINTS_W0_M3H0_M4KAPPA0",
+    "M2_N_SCALE_USED_SQRT_CONDUCTANCE_AND_OFF_X_ZEROED_STRUCTURED_LIMITATION",
+    "ROT90_QIN_600_VS_PAR_QIN_300_GEOMETRIC_BOUNDARY_LENGTH_DIFFERENCE",
+    "CLOSURE_SOLVER_IS_INTERNAL_NUMBA_NOT_PRODUCTION_CUDA_KERNEL"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Calibrate closures on full time-series of depth and discharge rather than final-frame Q under non-steady ponding",
+    "Fix M2 conductivity-to-n mapping (1/n linear not sqrt) and non-diagonal coupling stability, then re-evaluate on held-out angles",
+    "Keep full-resolution n maps or adaptive non-uniform grids in complex conveyance corridors"
+  ],
+  "next_independent_tasks": [
+    "WP55",
+    "WP56"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_main_rows": 152,
+  "n_total_rows_incl_m2_variants": 162,
+  "n_valid_ref_main": 144,
+  "n_pass_by_method": {
+    "M0_ARITHMETIC": 2,
+    "M0_HARMONIC": 2,
+    "M0_ORACLE": 2,
+    "M0_RMS": 2,
+    "M1_DIAGONAL": 2,
+    "M2_TENSOR": 0,
+    "M3_POROSITY": 3,
+    "M4_MULTICHANNEL": 3
+  },
+  "frozen_parameters": {
+    "M0_ORACLE": {
+      "p_exponent": -0.5
+    },
+    "M1_DIAGONAL": {
+      "tensor_series_weight": 0.0
+    },
+    "M2_TENSOR": {
+      "tensor_series_weight": 0.0
+    },
+    "M3_POROSITY": {
+      "m3_h_weight": 0.0,
+      "m3_th_c_power": 1.0
+    },
+    "M4_MULTICHANNEL": {
+      "m4_exchange_kappa": 0.0
+    }
+  },
+  "train_only_fit": true,
+  "deliverables": [
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES.md",
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES_RESULTS.csv",
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp50_matrix.yaml"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES.md": "67c6a14f5a4711881aa54ff4fdd63d8f6446f4d2f7489619f1977f3f358093c4",
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES_RESULTS.csv": "a9b6a518a185d53ca4027fd85c4cef3f625abee511acac342b9e2d634ba29335",
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES_DIAGNOSTICS.csv": "9e99de1fe36409a1d5072c0f2f6956ad9fe8e59c5e45b023d839d30e3ecaff90",
+    "reports/plan24_r2/WP50_M0_M4_CLOSURES_RUN_TERMINALS.csv": "cffce26ddd781c08c23f292d974c52c354506215209dc38f8db7f055e8717707",
+    "config/experiments/plan24_r2/wp50_matrix.yaml": "73f153d26ce972e6a4e998ec35c12d69436014285060483545b14733839eed7f",
+    "tests/plan24_r2/test_wp50_closures.py": "d4375d3fadb058bb1744168f77247d42f7904f47b3eac947fcccab5e3de65b5f",
+    "scripts/plan24_r2/24r2_wp50_m0_m4_matrix.py": "ca7b1a1ff4ccacc2445982886523aedb1122197dc75c2881718e57f1823ece8d",
+    "scripts/plan24_r2/24r2_wp50_post_and_report.py": "0e7e1a3886ae0d5b07720317eb6a40f7a4bf85677dbc7754e5802072ccd69e89",
+    "src/lfp/closures.py": "b357ad3a1f672b23ce900390abb2f2d53159c8ff101f451c8512e36c9ee17ff4"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp50_m0_m4_matrix.py",
+    "scripts/plan24_r2/24r2_wp50_post_and_report.py",
+    "src/lfp/closures.py"
+  ],
+  "created_utc": "2026-12-23T05:29:56+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp50_closures.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

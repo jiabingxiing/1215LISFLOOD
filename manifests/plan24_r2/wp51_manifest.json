@@ -1,0 +1,88 @@
+{
+  "wp": "WP51",
+  "title": "Regional parameterization hierarchical partial pooling EXECUTED",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "hypothesis_breakdown": {
+    "well_specified_prior_class_partial_pooling_improves_recovery": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "misspecified_class_prior_uniform_shrinkage_safe": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN"
+  },
+  "evidence_role": "CONDITIONAL_DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "NO_FIELD_MEASURED_N_OR_KSAT_ON_ANY_REGION",
+    "PRIOR_AND_FEATURE_PROPAGATION_NOT_MEASURED_PARAMETER_CALIBRATION",
+    "NINGMING_2024_LABEL_BORROWS_2026_SCENARIO_DEM_GEOMETRY",
+    "FEATURE_PRIOR_COEFFICIENTS_ARE_EXPLICIT_HYPOTHESES_NOT_FITTED_TO_FLOW",
+    "POSTERIOR_INTERVALS_ONLY_COVER_PRIOR_PROPAGATION_NOT_MODEL_STRUCTURE_ERROR"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Field surveyed n / soil Ks and cross sections before real parameter identification",
+    "Event-specific hydrograph calibration with strict leakage separation (WP52/WP53)"
+  ],
+  "next_independent_tasks": [
+    "WP52",
+    "WP53"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "designed_vs_executed": {
+    "DESIGNED": "WP31/WP38 design documents only",
+    "EXECUTED": "WP51 empirical-Bayes MC + 4-region hierarchical MAP"
+  },
+  "monte_carlo_aggregate": {
+    "misspecified_prior_1region": {
+      "hier_beats_local_fraction_of_reps": 1.0,
+      "prior_only_beats_hier_fraction_of_reps": 0.045,
+      "mean_hier_to_local_rmse_ratio": 0.055175099628408206,
+      "mean_post95_coverage": 0.9478125,
+      "misspec_hier_worse_than_local_fraction": 0.005,
+      "mean_misspec_region_hier_vs_local_ratio": 0.07214823269853458
+    },
+    "well_specified_class": {
+      "hier_beats_local_fraction_of_reps": 1.0,
+      "prior_only_beats_hier_fraction_of_reps": 0.01,
+      "mean_hier_to_local_rmse_ratio": 0.05001261021260342,
+      "mean_post95_coverage": 0.955625,
+      "misspec_hier_worse_than_local_fraction": 0.0,
+      "mean_misspec_region_hier_vs_local_ratio": 0.05604381069643263
+    }
+  },
+  "n_monte_carlo_datasets": 400,
+  "n_regions": 4,
+  "deliverables": [
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_EXECUTED.md",
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_RESULTS.csv",
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp51_matrix.yaml",
+    "scripts/plan24_r2/24r2_wp51_regional_parameterization.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_EXECUTED.md": "b033a4bb9be193ec74520bab8ef894bfb57c58523f246116c479564a2bf20f46",
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_RESULTS.csv": "1cb6c0b2070470ce3fcc01ddf9facee6a92996b2d937a3a2a1516721faaf3a93",
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_DIAGNOSTICS.csv": "c2ac7ce6157f3862180e7dbb55fd94d5047b220781c09d2d0a1248b399b944db",
+    "reports/plan24_r2/WP51_REGIONAL_PARAMETERIZATION_RUN_TERMINALS.csv": "cab80928b20f703c85c711502b512fbfe36b9a39552a6c3a6549fdc0f7c9c6a5",
+    "config/experiments/plan24_r2/wp51_matrix.yaml": "f9474d0600ff8edd37e08df85cb96ce572863da37a93a56f1e55fd94119d7bd6",
+    "scripts/plan24_r2/24r2_wp51_regional_parameterization.py": "8ca30d18f847f2f468f67cb4c33d06b6d3d82235df99c021a455ec678fe11a48",
+    "tests/plan24_r2/test_wp51_regional.py": "1c885140bca9b468e1fead1dbce7ab79762464b412a3f3847e5e0a777cfa6ce2"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp51_regional_parameterization.py"
+  ],
+  "created_utc": "2026-12-23T04:58:39+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp51_regional.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

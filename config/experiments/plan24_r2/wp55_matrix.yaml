@@ -1,0 +1,38 @@
+wp: WP55
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T05:40:15+00:00'
+dependencies:
+- WP43
+- WP44
+- WP45
+- WP46
+- WP47
+- WP48
+- WP49
+- WP50
+- WP51
+- WP52
+- WP53
+- WP54
+all_dependencies_terminal: true
+included_wps:
+- WP42
+- WP43
+- WP44
+- WP45
+- WP46
+- WP47
+- WP48
+- WP49
+- WP50
+- WP51
+- WP52
+- WP53
+- WP54
+synthesis_principles:
+- 完成实验 ≠ 假设成立：COMPLETED_VALID 也可以伴随 NOT_SUPPORTED_WITHIN_TESTED_DOMAIN
+- 负结果、无区分结果、无效参考与外部证据阻塞全部进入主矩阵，绝不隐藏
+- 任何候选不得由研究指标自动晋升生产（derive_production_candidate 双重验证）
+- E1 shadow、E2 率定目标、贵港 Q 边界/SAR 条件诊断均不算独立验证，independent_validation=0
+production_candidate: false
+independent_validation: 0

@@ -1,0 +1,3 @@
+task_id,n_repeats,n_scenarios,completion_status,solver_launched,wall_s,n_regions,independent_validation
+WP51_SYNTHETIC_MONTE_CARLO,200.0,2.0,COMPLETED_VALID,False,100.6,,
+WP51_REAL_4REGION_HIERARCHICAL_MAP,,,COMPLETED_VALID,False,,4.0,0.0

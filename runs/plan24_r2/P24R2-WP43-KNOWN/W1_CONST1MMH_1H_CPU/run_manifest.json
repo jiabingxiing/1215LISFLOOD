@@ -1,0 +1,15 @@
+{
+  "run_id": "W1_CONST1MMH_1H_CPU",
+  "solver": "CPU",
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build-cpu/lisflood",
+  "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+  "returncode": 0,
+  "wall_s": 0.033,
+  "terminal": "RC_0",
+  "input_sha256": {
+    "dem.dem": "f4093b675508edbd0685b0bfbf8d62dfa0db77b1c1518e0e6deabf9233cce80a",
+    "rain.rain": "961030faadeb75e91d78c5aa8b5f1750f206c9eab1bd2bac265848e8bf346955",
+    "run.par": "eeb5a896454559def1d84e07f34f5ac660d9a17628fa83e080821bcb995d3396"
+  },
+  "finished_utc": "2026-12-22T14:15:58+00:00"
+}

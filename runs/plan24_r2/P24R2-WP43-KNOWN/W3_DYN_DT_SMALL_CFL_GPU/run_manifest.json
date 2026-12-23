@@ -1,0 +1,15 @@
+{
+  "run_id": "W3_DYN_DT_SMALL_CFL_GPU",
+  "solver": "GPU",
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "returncode": 0,
+  "wall_s": 3.735,
+  "terminal": "RC_0",
+  "input_sha256": {
+    "dem.dem": "f4093b675508edbd0685b0bfbf8d62dfa0db77b1c1518e0e6deabf9233cce80a",
+    "rain.rain": "9262f54de13dd818a93741231212e78ae3868ad3538f0d1da9d6e0f2b926267b",
+    "run.par": "32d6d88e1dc2612442133086d87a1c61602048d4f851fc1fced1947d29a25715"
+  },
+  "finished_utc": "2026-12-22T14:16:08+00:00"
+}

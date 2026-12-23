@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-23T05:45:46+00:00",
+  "final_report": "PLAN24_R2_COMPLETION_BASED_FINAL_REPORT.md",
+  "final_report_sha256": "ef65d708bd90d80105675f377c6ef8c9a5253bb6040c6b4b0dcb31f544559dd3",
+  "wp_manifests_all_valid": true,
+  "n_wp_manifests": 15,
+  "full_pytest": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 274,
+    "rc": 0
+  },
+  "production_candidate": false,
+  "auto_promoted": false,
+  "independent_validation": 0,
+  "e3_commitment_sha256": "cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625",
+  "e3_status": "NOT_OPEN",
+  "deliverables_sha256": {
+    "PLAN24_R2_COMPLETION_BASED_FINAL_REPORT.md": "ef65d708bd90d80105675f377c6ef8c9a5253bb6040c6b4b0dcb31f544559dd3",
+    "reports/plan24_r2/WP56_FINAL_DELIVERABLE_MANIFEST_INDEX.csv": "67410b24452ea26ac2790f2e346be787bce91a070feab94a1f5fa0c1b34c280b",
+    "reports/plan24_r2/WP55_CROSS_WP_SYNTHESIS_MATRIX.csv": "7b93b37ab6da0668f25003d72b10f09c2736c6f5fbf6a0b12346798771b3901e",
+    "manifests/plan24_r2/e3_sealed_commitment_record.json": "8c5f93ca5c9e7574be5495842e5a437c702ff5711703d572149c57d2f0fb668f"
+  }
+}

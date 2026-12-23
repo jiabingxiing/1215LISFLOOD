@@ -1,0 +1,383 @@
+wp: WP47
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T01:14:08+00:00'
+solver_binary: /data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/gpu/bin/lisflood-fp-8.1-cpu-full-double-reference
+solver_binary_sha256: 067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674
+solver_identity_rule: ALL WP47 scenarios and B0 control use this exact CPU full-double
+  binary; NO single-factor comparison to Windows lisflood.exe 65130608 or CUDA e076598c
+sim_time_s: 1209600
+saveint_s: 3600
+massint_s: 3600
+expected_wd_snapshots: 337
+reference_anchors:
+  Q_10500_t_h: 230.0
+  Q_10500_value_m3s: 10500.0
+  Q_provenance_status: Q_PROVENANCE_INSUFFICIENT (public reprint, 09-12 vs 09-14 config
+    conflict unresolved)
+  S1_exact_t_h: 234.7061111111111
+  peak_44m_t_h: 269.0
+  peak_44m_note: 09-14T05:00 CST is t=269.0h from t0=09-03T00:00; external verify.json
+    reported t=270h due to 6h grid snapping
+scenarios:
+- tag: B0_SAMEGRID_CONTROL
+  family: CONTROL
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: B0 原三角线，saveint=1h，同 CPU 二进制
+- tag: SURF_ps0.70_sh-18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.7
+  shift_h: -18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.7 × 峰时平移 -18 h（基流 1000 保持）
+- tag: SURF_ps0.70_sh-09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.7
+  shift_h: -9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.7 × 峰时平移 -9 h（基流 1000 保持）
+- tag: SURF_ps0.70_sh+00
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.7
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.7 × 峰时平移 +0 h（基流 1000 保持）
+- tag: SURF_ps0.70_sh+09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.7
+  shift_h: 9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.7 × 峰时平移 +9 h（基流 1000 保持）
+- tag: SURF_ps0.70_sh+18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.7
+  shift_h: 18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.7 × 峰时平移 +18 h（基流 1000 保持）
+- tag: SURF_ps0.85_sh-18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.85
+  shift_h: -18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.85 × 峰时平移 -18 h（基流 1000 保持）
+- tag: SURF_ps0.85_sh-09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.85
+  shift_h: -9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.85 × 峰时平移 -9 h（基流 1000 保持）
+- tag: SURF_ps0.85_sh+00
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.85
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.85 × 峰时平移 +0 h（基流 1000 保持）
+- tag: SURF_ps0.85_sh+09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.85
+  shift_h: 9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.85 × 峰时平移 +9 h（基流 1000 保持）
+- tag: SURF_ps0.85_sh+18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 0.85
+  shift_h: 18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 0.85 × 峰时平移 +18 h（基流 1000 保持）
+- tag: SURF_ps1.00_sh-18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.0
+  shift_h: -18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.0 × 峰时平移 -18 h（基流 1000 保持）
+- tag: SURF_ps1.00_sh-09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.0
+  shift_h: -9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.0 × 峰时平移 -9 h（基流 1000 保持）
+- tag: SURF_ps1.00_sh+09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.0
+  shift_h: 9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.0 × 峰时平移 +9 h（基流 1000 保持）
+- tag: SURF_ps1.00_sh+18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.0
+  shift_h: 18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.0 × 峰时平移 +18 h（基流 1000 保持）
+- tag: SURF_ps1.15_sh-18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.15
+  shift_h: -18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.15 × 峰时平移 -18 h（基流 1000 保持）
+- tag: SURF_ps1.15_sh-09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.15
+  shift_h: -9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.15 × 峰时平移 -9 h（基流 1000 保持）
+- tag: SURF_ps1.15_sh+00
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.15
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.15 × 峰时平移 +0 h（基流 1000 保持）
+- tag: SURF_ps1.15_sh+09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.15
+  shift_h: 9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.15 × 峰时平移 +9 h（基流 1000 保持）
+- tag: SURF_ps1.15_sh+18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.15
+  shift_h: 18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.15 × 峰时平移 +18 h（基流 1000 保持）
+- tag: SURF_ps1.30_sh-18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.3
+  shift_h: -18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.3 × 峰时平移 -18 h（基流 1000 保持）
+- tag: SURF_ps1.30_sh-09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.3
+  shift_h: -9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.3 × 峰时平移 -9 h（基流 1000 保持）
+- tag: SURF_ps1.30_sh+00
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.3
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.3 × 峰时平移 +0 h（基流 1000 保持）
+- tag: SURF_ps1.30_sh+09
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.3
+  shift_h: 9.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.3 × 峰时平移 +9 h（基流 1000 保持）
+- tag: SURF_ps1.30_sh+18
+  family: 2D_RESPONSE_SURFACE
+  peak_scale: 1.3
+  shift_h: 18.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 响应面：峰值缩放 1.3 × 峰时平移 +18 h（基流 1000 保持）
+- tag: WIDTH_w0.60
+  family: WIDTH
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 0.6
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 峰宽拉伸系数 w=0.6（t' = 228 + (t−228)/w）
+- tag: WIDTH_w0.80
+  family: WIDTH
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 0.8
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 峰宽拉伸系数 w=0.8（t' = 228 + (t−228)/w）
+- tag: WIDTH_w1.25
+  family: WIDTH
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.25
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 峰宽拉伸系数 w=1.25（t' = 228 + (t−228)/w）
+- tag: WIDTH_w1.60
+  family: WIDTH
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.6
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 峰宽拉伸系数 w=1.6（t' = 228 + (t−228)/w）
+- tag: SHAPE_GAUSSIAN_PEAK228
+  family: SHAPE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: GAUSSIAN
+  anchor_locked: false
+  desc: 高斯洪峰：峰 10500 @228 h，σ=30 h
+- tag: SHAPE_SKEW_EARLY_PEAK220
+  family: SHAPE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: SKEW_EARLY
+  anchor_locked: false
+  desc: 左偏（前陡后缓）Gamma 型过程，峰 ~220 h，峰值 ~10500
+- tag: SHAPE_SKEW_LATE_PEAK236
+  family: SHAPE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: SKEW_LATE
+  anchor_locked: false
+  desc: 右偏（前缓后陡）过程，峰 ~236 h，峰值 ~10500
+- tag: SHAPE_FLATTOP_24H
+  family: SHAPE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: FLAT_TOP
+  anchor_locked: false
+  desc: 平顶梯形洪峰：216–240 h 持续 11000 m³/s
+- tag: SHAPE_RECT_PULSE
+  family: SHAPE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: RECT
+  anchor_locked: false
+  desc: 矩形脉冲：192–264 h 恒定 10000 m³/s
+- tag: ANCHOR_EQ_P1_LATE_PEAK14000
+  family: SINGLE_ANCHOR_EQUIVALENCE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: LATE
+  anchor_locked: true
+  desc: t=230h 恰为 10500，但主峰 14000 在 t=250h（晚于锚点 20 h）
+- tag: ANCHOR_EQ_P2_EARLY_PEAK15000
+  family: SINGLE_ANCHOR_EQUIVALENCE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: EARLY
+  anchor_locked: true
+  desc: t=230h 为 10500（退水中），但主峰 15000 早在 t=205 h
+- tag: ANCHOR_EQ_P3_SHARP_EARLY
+  family: SINGLE_ANCHOR_EQUIVALENCE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: SHARP
+  anchor_locked: true
+  desc: 尖峰 12500 @225 h，230 h 恰回落到 10500
+- tag: ANCHOR_EQ_P4_BROAD_PLATEAU
+  family: SINGLE_ANCHOR_EQUIVALENCE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: BROAD
+  anchor_locked: true
+  desc: 宽平台过程，230 h 为 10500，峰仅 ~11000
+- tag: ANCHOR_EQ_P5_DOUBLE_PEAK
+  family: SINGLE_ANCHOR_EQUIVALENCE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: DOUBLE
+  anchor_locked: true
+  desc: 双峰过程（12000@210h 与 11800@245h），230 h 恰在谷后回升段 10500
+- tag: ANCHOR_EQ_P6_SLOW_RISE_LONG_TAIL
+  family: SINGLE_ANCHOR_EQUIVALENCE
+  peak_scale: 1.0
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: SLOW
+  anchor_locked: true
+  desc: 缓慢上涨至 10500@230h，长尾不衰减 → 锚点相同但输入体积远大于 B0
+- tag: AMP_ext_ps0.55
+  family: AMPLITUDE_EXT
+  peak_scale: 0.55
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 幅值外推对照 ps=0.55（不期望拟合观测，检验单调响应）
+- tag: AMP_ext_ps1.45
+  family: AMPLITUDE_EXT
+  peak_scale: 1.45
+  shift_h: 0.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 幅值外推对照 ps=1.45（不期望拟合观测，检验单调响应）
+- tag: SHIFT_ext_sh-24
+  family: SHIFT_EXT
+  peak_scale: 1.0
+  shift_h: -24.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 峰时外推平移 -24 h
+- tag: SHIFT_ext_sh+24
+  family: SHIFT_EXT
+  peak_scale: 1.0
+  shift_h: 24.0
+  width_scale: 1.0
+  shape: TRIANGLE_B0
+  anchor_locked: false
+  desc: 峰时外推平移 +24 h
+cpu_sets:
+- 0-7
+- 8-15
+- 16-23
+- 24-31
+- 32-39
+- 40-47
+n_scenarios: 44
+stopping_rule: Every scenario runs to 336h regardless of CSI or WSE outcome; failures
+  recorded with rc and logs

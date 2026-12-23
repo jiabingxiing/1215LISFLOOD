@@ -1,0 +1,21 @@
+{
+  "run_id": "SHAPE_RECT_PULSE",
+  "run_dir": "runs/plan24_r2/P24R2-WP47-SURFACE/SHAPE_RECT_PULSE",
+  "solver_binary": "/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟/2d_hydro_project/gpu/bin/lisflood-fp-8.1-cpu-full-double-reference",
+  "binary_sha256": "067376a68e5992ab788bff343074d0ff1f0a5a6c716c26ff5054fa9061778674",
+  "returncode": 0,
+  "wall_s": 1431.7,
+  "cpu_set": "40-47",
+  "n_wd_snapshots": 337,
+  "expected_n_wd_snapshots": 337,
+  "terminal_state": "TERMINAL_SUCCESS",
+  "solver_input_sha256": {
+    "dem.asc": "71fe4f81aad57d5750756b0a84688e36c66651afb238d8edd608a3c3a5ec9986",
+    "bci.bci": "a9ce18897da529ed7e6bf3a5ea654815b1dd852a14fc12487c702bb07f8a3447",
+    "rain.rain": "7a3ecb5792ffdef4be04afd5d781c0a423518596db8abe1b87b4665d789824cb",
+    "yujiang.bdy": "11f7d344be952493018c04dae40591e2b8d12c32fd427763c12612d42a70267f",
+    "run.par": "7854ba2ac80d5a5831ad448facb8bb2b680da307a148adb33404bca7beb4def2"
+  },
+  "family": "SHAPE",
+  "finished_utc": "2026-12-23T03:33:40+00:00"
+}

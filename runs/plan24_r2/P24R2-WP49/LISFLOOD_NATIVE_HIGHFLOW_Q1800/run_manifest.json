@@ -1,0 +1,14 @@
+{
+  "run_id": "LISFLOOD_NATIVE_HIGHFLOW_Q1800",
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build-cpu/lisflood",
+  "binary_sha256": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+  "returncode": 0,
+  "wall_s": 2.27,
+  "solver_input_sha256": {
+    "dem.asc": "9b3b782324063527395b58eb7026c0d55b9e0487c15b3d993dba85a6beab8373",
+    "n.asc": "e0325b11ad41a2dcacfafa2b9e959fd83b061a0e4c9a83e3a228963caa002fb9",
+    "q.bdy": "adb3d9a169adadbd2ade5b617ffdc507564a83d3a6ec449a20c8e0f9ab8336ce",
+    "channel.river": "c12149dfa2aabe8174f503e5f990ffed278ec36c6ee4cbe003d9cb17cc3b7b03",
+    "run.par": "2ac7aedf0171a9543689e3f3a68ba5183760864202941f303dae476923d6a6f0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "W4_CROSS_RAIN_BOUNDARY_GPU",
+  "solver": "GPU",
+  "binary": "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "returncode": 0,
+  "wall_s": 2.393,
+  "terminal": "RC_0",
+  "input_sha256": {
+    "dem.dem": "f4093b675508edbd0685b0bfbf8d62dfa0db77b1c1518e0e6deabf9233cce80a",
+    "rain.rain": "0da39fee651b41b22d89c15c16a8264635bb916cac14e3ac61854d8ee73edfdb",
+    "run.par": "a47ae7982845a1d617e95fd47d03da65936347fd3452fc36d8bdeea9662c7897"
+  },
+  "finished_utc": "2026-12-22T14:16:11+00:00"
+}

@@ -1,0 +1,10 @@
+﻿case_id,solver,rc,wall_s,gross_mm,infiltration_input_mm_h,expected_net_depth_mm,observed_vol_depth_mm,rain_minus_inf_col_mm,note
+W5B_FLAT_GROSS10_INF2,CPU,0,1.39,10.0,2.0,8.0,4.00781,4.3994284,CPU FPInfiltration applies InfilRate (m/s) per step to h>DepthThresh
+W5B_FLAT_DIST2_GROSS10,CPU,0,2.34,10.0,2.0_in_file,10.0,9.9974764,9.994974800000001,dist_infilfile loaded but never applied in conventional FloodplainQ path (FPInfiltration ignores dist_infiltration)
+W5B_FLAT_DOUBLE_LOSS,CPU,0,2.25,8.0,2.0,6.0,1.9956484,2.3999604,CPU FPInfiltration applies InfilRate (m/s) per step to h>DepthThresh
+W5B_FLAT_GROSS10_INF2_GPU,GPU,0,21.84,10.0,2.0,8.0,9.997200000000001,0.0,GPU ACC path does not call FPInfiltration -> infiltration ignored on GPU
+W5B_FLAT_DOUBLE_LOSS_GPU,GPU,0,19.9,8.0,2.0,6.0,7.9948,0.0,GPU ACC path does not call FPInfiltration -> infiltration ignored on GPU
+W5_CONST_INF_ONLY_GROSS_CPU,CPU,0,,,see run.par (converted from mm/h),,0.45833319999999994,0.465754,early probe on sloped DEM=50m ponding/drain-threshold sensitive; superseded by flat W5B controls
+W5_DIST_INF_ONLY_GROSS_CPU,CPU,0,,,see run.par (converted from mm/h),,40.000258,40.0004608,early probe on sloped DEM=50m ponding/drain-threshold sensitive; superseded by flat W5B controls
+W5_DOUBLE_LOSS_PRENET_PLUS_INF_CPU,CPU,0,,,see run.par (converted from mm/h),,1.0000008,0.9927324,early probe on sloped DEM=50m ponding/drain-threshold sensitive; superseded by flat W5B controls
+W5_CONST_INF_ONLY_GROSS_GPU,GPU,0,,,see run.par (converted from mm/h),,40.0,0.0,early probe on sloped DEM=50m ponding/drain-threshold sensitive; superseded by flat W5B controls

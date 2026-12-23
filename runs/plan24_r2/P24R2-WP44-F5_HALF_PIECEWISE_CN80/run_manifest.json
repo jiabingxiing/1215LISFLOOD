@@ -1,0 +1,44 @@
+{
+  "run_dir": "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80",
+  "binary": "models/lisflood-fp-8.3/build/lisflood",
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "argv": [
+    "/data/xiongjiabing/Projects/1215LISFLOOD/models/lisflood-fp-8.3/build/lisflood",
+    "-v",
+    "run.par"
+  ],
+  "cwd": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80",
+  "CUDA_VISIBLE_DEVICES": "2",
+  "env_extra": {
+    "OMP_NUM_THREADS": "2"
+  },
+  "gpu_index": 2,
+  "gpu_snapshot": [
+    {
+      "index": 2,
+      "uuid": "GPU-7c76b7eb-8038-e42a-663c-b02aef943f86",
+      "name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+      "mem_used_mib": 74,
+      "mem_total_mib": 73415,
+      "util_pct": 0,
+      "driver": "620.73.04"
+    }
+  ],
+  "returncode": 0,
+  "wall_s": 226.85,
+  "started": "2026-12-22T22:58:58",
+  "finished": "2026-12-22T23:02:45",
+  "solver_input_sha256": {
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/net_rain.rain": "3ae679d3f273b05b518de66ccf40e681713e8af1a5fcd60756145b8668c95056",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80/stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+  },
+  "group": "E2_FORCING",
+  "tag": "F5_HALF_PIECEWISE_CN80",
+  "terminal_state": "TERMINAL_SUCCESS"
+}

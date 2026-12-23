@@ -1,0 +1,78 @@
+{
+  "frozen_parameters": {
+    "M0_ORACLE": {
+      "p_exponent": -0.5
+    },
+    "M1_DIAGONAL": {
+      "tensor_series_weight": 0.0
+    },
+    "M2_TENSOR": {
+      "tensor_series_weight": 0.0
+    },
+    "M3_POROSITY": {
+      "m3_h_weight": 0.0,
+      "m3_th_c_power": 1.0
+    },
+    "M4_MULTICHANNEL": {
+      "m4_exchange_kappa": 0.0
+    }
+  },
+  "train_scenarios": [
+    "UNI_LOW",
+    "UNI_HIGH",
+    "PAR",
+    "OFFSET",
+    "ROT90",
+    "SLOPE_S001",
+    "SLOPE_S005"
+  ],
+  "train_only_fit": true,
+  "calibration_details": [
+    {
+      "method": "M0_ORACLE",
+      "chosen_params_json": "{\"p_exponent\": -0.5}",
+      "train_objective": 1.0848165175526132,
+      "train_mean_Q_rel_err": 0.1728147204958869,
+      "train_mean_h_rmse_m": 0.3590500855604694,
+      "n_candidates": 7,
+      "n_train_scenarios": 7
+    },
+    {
+      "method": "M1_DIAGONAL",
+      "chosen_params_json": "{\"tensor_series_weight\": 0.0}",
+      "train_objective": 1.1003069999563946,
+      "train_mean_Q_rel_err": 0.19248600400321328,
+      "train_mean_h_rmse_m": 0.3458358419434438,
+      "n_candidates": 5,
+      "n_train_scenarios": 7
+    },
+    {
+      "method": "M2_TENSOR",
+      "chosen_params_json": "{\"tensor_series_weight\": 0.0}",
+      "train_objective": 2.827126419371992,
+      "train_mean_Q_rel_err": 0.06870877818990238,
+      "train_mean_h_rmse_m": 1.0326644495825323,
+      "n_candidates": 5,
+      "n_train_scenarios": 7
+    },
+    {
+      "method": "M3_POROSITY",
+      "chosen_params_json": "{\"m3_h_weight\": 0.0, \"m3_th_c_power\": 1.0}",
+      "train_objective": 3.7273275458172983,
+      "train_mean_Q_rel_err": 0.48048519526852596,
+      "train_mean_h_rmse_m": 1.352475978578391,
+      "n_candidates": 9,
+      "n_train_scenarios": 7
+    },
+    {
+      "method": "M4_MULTICHANNEL",
+      "chosen_params_json": "{\"m4_exchange_kappa\": 0.0}",
+      "train_objective": 2.609977713056375,
+      "train_mean_Q_rel_err": 0.41861348691313444,
+      "train_mean_h_rmse_m": 0.8626191400646844,
+      "n_candidates": 5,
+      "n_train_scenarios": 7
+    }
+  ],
+  "fitted_utc": "2026-12-23T04:24:36+00:00"
+}

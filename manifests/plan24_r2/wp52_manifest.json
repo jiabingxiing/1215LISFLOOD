@@ -1,0 +1,78 @@
+{
+  "wp": "WP52",
+  "title": "Multi-region observation matrix, dependency graph and leakage update (EXECUTED)",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "ZERO_INDEPENDENT_VALIDATION_ACROSS_ALL_EVENTS",
+    "E1_SHADOW_ONLY",
+    "G7_VERTICAL_DATUM_UNCLOSED_GUIGANG",
+    "GF3_DATE_ONLY_ASSUMED_TIME",
+    "SAME_STATION_QZ_CONDITIONAL_DEPENDENCE",
+    "RATING_CURVE_PROVENANCE_UNESTABLISHED_QZ"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Obtain truly unconditioned independent validation stations/events with sealed protocol (WP54)"
+  ],
+  "next_independent_tasks": [
+    "WP54",
+    "WP53"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_observation_and_operator_items": 38,
+  "n_graph_nodes": 59,
+  "n_graph_edges": 45,
+  "exclusivity_violations": 0,
+  "leakage_class_counts": {
+    "NO_INDEPENDENT_CLAIM_MADE": 25,
+    "SHADOW_OR_ASSUMPTION_ONLY": 5,
+    "BOUNDARY_INPUT_NEVER_INDEPENDENT": 4,
+    "CONDITIONAL_SAME_STATION_QZ_DEPENDENCE": 2,
+    "CALIBRATION_TARGET_NOT_INDEPENDENT": 2
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_AND_LEAKAGE.md",
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_RESULTS.csv",
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp52_matrix.yaml",
+    "reports/plan24_r2/WP52_STATION_BOUNDARY_VALIDATION_EXCLUSIVITY.csv",
+    "reports/plan24_r2/WP52_DEPENDENCY_GRAPH_NODES.csv",
+    "reports/plan24_r2/WP52_DEPENDENCY_GRAPH_EDGES.csv",
+    "reports/plan24_r2/WP52_LEAKAGE_DEPENDENCY_UPDATED.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_AND_LEAKAGE.md": "52c69d77aabcab9180bc77c021cea983165055245bac3c1163cf858af7fc78d3",
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_RESULTS.csv": "bfbfefc3dfa29e3714592dd628848035d25fe8acb3efe9383c87fc202269af21",
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_DIAGNOSTICS.csv": "b9b1bbceefb637e403f06e64d267bb168dbca82c1197bcbeab4246600fdba577",
+    "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_RUN_TERMINALS.csv": "1a06d1e32e12b68d175363022e01640122c20a93be7ad1ea2ec4a059aa0f6a47",
+    "config/experiments/plan24_r2/wp52_matrix.yaml": "e9fb40f79004aa1230edcd0075bdfbfacb0cb1ffe668775f92e0a1e2d7dc478f",
+    "reports/plan24_r2/WP52_STATION_BOUNDARY_VALIDATION_EXCLUSIVITY.csv": "579a3093d9b57f1420fc963cc1be1895e55ea1e2f68ff625258569a39b92d264",
+    "reports/plan24_r2/WP52_DEPENDENCY_GRAPH_NODES.csv": "622a78c135ab1c23e5f7a6b9775d306bae4591fd679eac5a06b16e50681d77f3",
+    "reports/plan24_r2/WP52_DEPENDENCY_GRAPH_EDGES.csv": "b6513c0a5f0b876606435dfe6b9e2b1506d2c911cb8f8b5b1d07b58270402365",
+    "reports/plan24_r2/WP52_LEAKAGE_DEPENDENCY_UPDATED.csv": "290e4a5c758d00c45749eae1a2462b7e173e682fbe30e9a0085adcfc72fbce6b",
+    "scripts/plan24_r2/24r2_wp52_observation_matrix.py": "54514cbd24e3a285f8d436cfb737c079216c2d4877fe1e04c22eec17ab210f59",
+    "tests/plan24_r2/test_wp52_observation_matrix.py": "8acdf9ae1091db75c060f9b758b5e9447dc22c36fe8fcfc21c88373c091cc525"
+  },
+  "created_utc": "2026-12-23T05:24:47+00:00",
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp52_observation_matrix.py"
+  ],
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp52_observation_matrix.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

@@ -1,0 +1,12 @@
+diag,value
+total_observation_and_operator_items,38
+wp16_rows,35
+wp52_operator_addendum_rows,3
+boundary_vs_validation_exclusivity_violations,0
+same_station_QZ_conditional_dependence_rows_flagged,2
+dependency_graph_nodes,59
+dependency_graph_edges,45
+leakage_edges_boundary_direct,4
+wp48_forbidden_event_mismatch_pairs,4
+wp48_e1_shadow_independent_validation_rows,0
+all_independent_validation_forced_zero,0

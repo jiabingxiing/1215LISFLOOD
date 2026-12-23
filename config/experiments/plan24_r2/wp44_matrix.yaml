@@ -1,0 +1,135 @@
+plan: PLAN24-R2 WP44–WP46
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-22T14:32:00+00:00'
+solver_binary: models/lisflood-fp-8.3/build/lisflood
+solver_binary_sha256: e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16
+window:
+  sim_time_s: 864000
+  hours: 240
+  saveint_s: 1800
+  massint_s: 60
+  expected_snapshots: 481
+groups:
+  E2_FORCING:
+  - F0_LEGACY_E2
+  - F1_WP17R_R1_REF
+  - F1_CN65
+  - F1_CN65_EXACT
+  - F2_CN_EVENT_K6
+  - F2_CN_EVENT_K12
+  - F2_CN_EVENT_CN80
+  - F2_CN_EVENT_CN95
+  - F3_CN_INC_CN65
+  - F3_CN_INC_CN75
+  - F3_CN_INC_CN85
+  - F3_CN_INC_CN95
+  - F3_CN_INC_CN100
+  - F3_CN_INC_CN80_EVONLY
+  - F4_GA_CLAY
+  - F4_GA_COMPACTED
+  - F4_GA_SILTLOAM
+  - F5_ERA5_CN80
+  - F5_IMERG_U05
+  - F5_IMERG_P15
+  - F5_HALF_PIECEWISE_CN80
+  - ATTR_QUP_X090_R1
+  - ATTR_QUP_X110_R1
+  WP12_MEMBER:
+  - A_CN60_k5
+  - A_CN60_k9
+  - A_CN60_k14
+  - A_CN65_k5
+  - A_CN65_k9
+  - A_CN65_k14
+  - A_CN75_k5
+  - A_CN75_k9
+  - A_CN75_k14
+  - A_ERA5_CN65_k9
+  - B_alpha1.0
+  - B_alpha0.7
+  - P_PEAK_PLUS20
+  - P_VOL_MINUS20
+  - P_WIDTH_X1P5
+  - P_EARLY4
+  - P_LATE4
+  - C1_IMERG_CN65_PEAK20_WIDTH150
+  - C2_ERA5_CN65_PEAK20
+  - C3_IMERG_CN75_EARLY4
+  COUPLED_Q_RAIN:
+  - A_CN65_k9__F2_CN_EVENT_CN80
+  - B_alpha1.0__F2_CN_EVENT_CN80
+  - A_CN65_k9__F4_GA_CLAY
+  - B_alpha1.0__F4_GA_CLAY
+n_total_specs: 49
+n_new_runs_to_execute: 47
+n_reused: 2
+stopping_rules: Performance (NSE/CSI/RMSE/E_mass/holdout) never stops any member;
+  only rc/NaN/hard crash terminates a run and is recorded as terminal
+metrics_preregistered:
+- emass_official_external_Qin_Rain_Qout_and_residual_m3
+- res.mass_Verror_and_V_series_internal_ledger
+- station_80704000_80704100_NSE_R2_RMSE_MAE_peak_stage_peak_time_peak_timing_err_rise_m
+- all_HOO_candidates_NSE_R2_RMSE_peak_bias_pareto_80704000_vs_80704100
+- reach_storage_section_normal_flux_inundation_0p1_0p3_0p5km2_max_wd_NaN_negative_wd
+- runtime_wall_s_gpu_binary_sha256_comparability_flags
+forcing_catalog:
+  F0_LEGACY_E2:
+    forcing_version: F0_LEGACY_E2
+    description: 历史 E2 C0（2× 雨量错误）只读基线
+  F1_CN65:
+    forcing_version: F1_IMERG_RATE_CORRECTED
+    description: F1 修正率 + 累计 CN65（=WP17R R1 口径）
+  F1_CN65_EXACT:
+    forcing_version: F1_IMERG_RATE_CORRECTED
+    description: F1 未做 4 位小数截断的精确 CN65（检验与 WP17R 舍入差）
+  F2_CN_EVENT_K6:
+    forcing_version: F2_RUNOFF_CN_EVENT
+    description: F2 F1 + 事件 CN65 总量 Nash(k=6,n=2) 路由
+  F2_CN_EVENT_K12:
+    forcing_version: F2_RUNOFF_CN_EVENT
+    description: F2 事件 CN65 + Nash(k=12,n=2)
+  F2_CN_EVENT_CN80:
+    forcing_version: F2_RUNOFF_CN_EVENT
+    description: F2 事件 CN80 + Nash(k=6,n=2)
+  F2_CN_EVENT_CN95:
+    forcing_version: F2_RUNOFF_CN_EVENT
+    description: F2 事件 CN95 + Nash(k=6,n=2)
+  F3_CN_INC_CN65:
+    forcing_version: F3_RUNOFF_CN_INCREMENTAL
+    description: F3 F1 + 累计 CN 增量 CN65（与 F1_CN65 等价，作跨版本命名一致性对照）
+  F3_CN_INC_CN75:
+    forcing_version: F3_RUNOFF_CN_INCREMENTAL
+    description: F3 累计 CN75 增量
+  F3_CN_INC_CN85:
+    forcing_version: F3_RUNOFF_CN_INCREMENTAL
+    description: F3 累计 CN85 增量
+  F3_CN_INC_CN95:
+    forcing_version: F3_RUNOFF_CN_INCREMENTAL
+    description: F3 累计 CN95 增量
+  F3_CN_INC_CN100:
+    forcing_version: F3_RUNOFF_CN_INCREMENTAL
+    description: F3 无损失上界对照 CN100（含预热期产流）
+  F3_CN_INC_CN80_EVONLY:
+    forcing_version: F3_RUNOFF_CN_INCREMENTAL
+    description: F3 CN80 预热期(0–48h)不计入事件 P
+  F4_GA_CLAY:
+    forcing_version: F4_GREEN_AMPT_ENSEMBLE
+    description: F4 Green-Ampt 黏土低渗透情景 (Ksat=0.5 mm/h)
+  F4_GA_COMPACTED:
+    forcing_version: F4_GREEN_AMPT_ENSEMBLE
+    description: F4 Green-Ampt 压实土壤情景 (Ksat=1.0 mm/h)
+  F4_GA_SILTLOAM:
+    forcing_version: F4_GREEN_AMPT_ENSEMBLE
+    description: F4 Green-Ampt 粉壤土中央情景 (Ksat=2.0 mm/h，极端低净雨负面样本)
+  F5_ERA5_CN80:
+    forcing_version: F5_RAIN_PRODUCT_ENSEMBLE
+    description: F5 产品集合：Open-Meteo ERA5 再分析（同窗对齐 12 点均值）+ CN80，不与 IMERG 求平均
+  F5_IMERG_ENSEMBLE_U05:
+    forcing_version: F5_RAIN_PRODUCT_ENSEMBLE
+    description: F5 IMERG 误差集合下界 -10%（乘 0.9 后 CN80）
+  F5_IMERG_ENSEMBLE_P15:
+    forcing_version: F5_RAIN_PRODUCT_ENSEMBLE
+    description: F5 IMERG 误差集合上界 +20%（乘 1.2 后 CN80）
+  F5_HALF_RESAMPLE_PIECEWISE:
+    forcing_version: F5_RAIN_PRODUCT_ENSEMBLE
+    description: F5 半小时步长 CN80 净雨直接用 piecewise-constant 双 knot 写入（免 1h 峰值平滑）

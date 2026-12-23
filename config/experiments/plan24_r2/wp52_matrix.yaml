@@ -1,0 +1,19 @@
+wp: WP52
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T05:24:47+00:00'
+inputs:
+- WP16_OBSERVATION_ROLE_LEDGER.csv
+- WP16_QZ_DEPENDENCY.csv
+- WP16_SITE_BOUNDARY_RELATION.csv
+- WP18_SAR_SCENE_CATALOG.csv
+- WP19_EVENT_SITE_VALIDATION_MATRIX.md
+- WP21_LEAKAGE_DEPENDENCY_REPORT.csv
+- WP31_REGION_FOCUS_ACTIONS.csv
+- WP48 results
+exclusivity_rules:
+- 同一站点若构造边界 Q（used_to_construct_boundary=True），则该站所有观测均不得标为独立验证
+- CALIBRATION_TARGET（如 E2 80704000/80704100）永非独立验证
+- 同一站点 Q 边界下的 Z 观测存在条件统计依赖（条件水动力诊断，非独立验证）
+- 事件年月不匹配（如 2024 S1 vs 2026 模型）严禁跨事件验证（WP48 4 组 FORBIDDEN_EVENT_MISMATCH 零分输出）
+- 观测算子假设（GF-3 date-only 时刻、跨轨道差分、G7 垂直基准）登记为非独立假设，不得率定后回称独立验证
+independent_validation: 0

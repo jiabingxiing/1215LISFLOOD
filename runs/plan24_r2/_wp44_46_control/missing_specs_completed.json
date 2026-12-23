@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-12-23T03:21:34+00:00",
+  "audit_finding": "build_all_specs 对 A_ERA5_CN65_k9 和 C2_ERA5_CN65_PEAK20 未走 elif 分支，导致第二次落入 else 分支时复用同名 run_id；stage() 因目录已存在跳过第二次写入，run_all() 因已完成跳过第二次运行，因此这 2 个原始设计分支（A_CN75_k9 配域内 IMERG CN75 净雨、C2_ERA5_CN65_PEAK20 配域内 IMERG CN65 净雨）此前未真正运行。现用独立新目录补跑，并对原 specs 作显式勘误记录。",
+  "runs": [
+    {
+      "run_id": "P24R2-WP44M-A_CN75_k9_IMERG_CN75",
+      "returncode": 0,
+      "wall_s": 171.09,
+      "post": "CACHED"
+    },
+    {
+      "run_id": "P24R2-WP44M-C2_ERA5_CN65_PEAK20_IMERG_CN65",
+      "returncode": 0,
+      "wall_s": 137.83,
+      "post": "DONE in 40.1s"
+    }
+  ]
+}

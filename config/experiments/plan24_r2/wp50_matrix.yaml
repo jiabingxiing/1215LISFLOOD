@@ -1,0 +1,99 @@
+wp: WP50
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-23T05:29:56+00:00'
+coarse_factor: 5
+fine_dx_m: 10.0
+coarse_dx_m: 50.0
+sim_time_s: 7200
+snapshot_interval_s: 300
+solver: src/lfp/closures.py run_local_inertial_2d (CPU Numba local-inertial + LISFLOOD-equivalent
+  friction/free boundary)
+solver_verification_reference: 'LISFLOOD-FP 8.3 CUDA (e076598c…) & CPU full-double:
+  UNI_LOW hmean error 0.00008 m, PAR_fine hmean diff <0.001 m, ANGLE_A45 RMSE 0.0025
+  m'
+split_source: config/experiments/plan24_r2/WP40_FAMILY_SPLIT.yaml (train/validation/holdout)
+scenarios_19:
+- ANGLE_A00
+- ANGLE_A15
+- ANGLE_A30
+- ANGLE_A45
+- ANGLE_A60
+- ANGLE_A75
+- ANGLE_A90
+- MOSAIC
+- OFFSET
+- PAR
+- PARTIAL_WET_Qhigh
+- PARTIAL_WET_Qlow
+- PARTIAL_WET_Qmid
+- ROT90
+- SER
+- SLOPE_S001
+- SLOPE_S005
+- UNI_HIGH
+- UNI_LOW
+split_map:
+  UNI_HIGH: train
+  UNI_LOW: train
+  PAR: train
+  SER: holdout
+  MOSAIC: holdout
+  ROT90: train
+  OFFSET: train
+  PARTIAL_WET_Qlow: validation
+  PARTIAL_WET_Qmid: validation
+  SLOPE_S001: train
+  SLOPE_S005: train
+  ANGLE_A00: validation
+  PARTIAL_WET_Qhigh: validation
+  ANGLE_A15: validation
+  ANGLE_A30: validation
+  ANGLE_A60: validation
+  ANGLE_A45: validation
+  ANGLE_A75: validation
+  ANGLE_A90: validation
+train_scenarios:
+- UNI_LOW
+- UNI_HIGH
+- PAR
+- OFFSET
+- ROT90
+- SLOPE_S001
+- SLOPE_S005
+frozen_parameters:
+  M0_ORACLE:
+    p_exponent: -0.5
+  M1_DIAGONAL:
+    tensor_series_weight: 0.0
+  M2_TENSOR:
+    tensor_series_weight: 0.0
+  M3_POROSITY:
+    m3_h_weight: 0.0
+    m3_th_c_power: 1.0
+  M4_MULTICHANNEL:
+    m4_exchange_kappa: 0.0
+frozen_at_utc: '2026-12-23T04:24:36+00:00'
+train_only_fit: true
+methods_main:
+- M0_HARMONIC
+- M0_RMS
+- M0_ARITHMETIC
+- M0_ORACLE
+- M1_DIAGONAL
+- M2_TENSOR
+- M3_POROSITY
+- M4_MULTICHANNEL
+m2_diagnostic_variants:
+  theta_forced_45_deg: M2_TENSOR_THETA_SENS
+  cross_scale_0p02: M2_TENSOR_CROSS
+criteria_wp06:
+  P1_Q_rel_err_le: 0.05
+  P2_h_rmse_m_le: 0.05
+  P3_Q_imbalance_le: 0.001
+  P4_t50_rel_le: 0.1
+  P4_h_out_peak_rel_le: 0.1
+  P5_uniform_Q_rel_err_le: 0.01
+  ref_valid_requires: steady_fine=True and fine_mass_closure<=1e-3
+invalid_reference_scenario: PARTIAL_WET_Qlow (fine_mass_closure > 1e-3)
+independent_validation: 0
+evidence_role: SYNTHETIC_REFERENCE

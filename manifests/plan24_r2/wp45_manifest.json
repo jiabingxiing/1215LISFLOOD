@@ -1,0 +1,75 @@
+{
+  "wp": "WP45",
+  "title": "Rainfall product and runoff uncertainty; gauge leave-one-out evidence boundary",
+  "mode": "EXPERIMENT_COMPLETION_BASED",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "validity_flags": [
+    "ERA5_IS_PRODUCT_COMPARISON_NOT_INDEPENDENT_OBSERVATION",
+    "NO_PRODUCT_AVERAGING",
+    "RAIN_GAUGE_LEAVE_ONE_OUT_BLOCKED_EXTERNAL_EVIDENCE_FOR_2026_07"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Use product/error-envelope ensemble (executed)",
+    "Obtain July 2026 gauge archive to unblock gauge leave-one-out"
+  ],
+  "next_independent_tasks": [
+    "WP46",
+    "WP53"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "independent_validation": 0,
+  "deliverables": [
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY.md",
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_RESULTS.csv",
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp45_matrix.yaml",
+    "reports/plan24_r2/WP45_PRODUCT_UNCERTAINTY_TORNADO.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY.md": "3ac864a50c9d86b2c9f55f298687a1056a48a78060ec16fb377aac176dc927db",
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_RESULTS.csv": "c804709ef23bdeffab00e5fd98d04d08ed76fb78df063d4e3817a2ab2b578d73",
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_DIAGNOSTICS.csv": "55c5c449b8db9296ebf262cd0a7cc6a4a1fd5ca5854794ca8f120775460c4b4c",
+    "reports/plan24_r2/WP45_RAIN_PRODUCT_AND_RUNOFF_UNCERTAINTY_RUN_TERMINALS.csv": "52a27f77dc2e019a829a54c1892a5878555b5ccaaeb3f44df56e42e3af824c91",
+    "config/experiments/plan24_r2/wp45_matrix.yaml": "d797f01c2fe8e9ccf359d8b241b2957fecb4501156dd1c6a326f9b9887e93db8",
+    "reports/plan24_r2/WP45_PRODUCT_UNCERTAINTY_TORNADO.csv": "680ac0c8254690321d509c517c4a7ffae2797dd2655e743b0ccee29a237dff02",
+    "tests/plan24_r2/test_wp44_46.py": "94f205f5445b8b2eb6de87381653c92771b3ff2c31cfca54377995f5871d8158",
+    "scripts/plan24_r2/24r2_wp44_46_report.py": "882088101a91087b0f394acf96f67891beea495dad00d8881e211d878c4208ee"
+  },
+  "created_utc": "2026-12-23T05:45:08+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "n_results_rows": 19,
+  "n_diag_rows": 19,
+  "n_terminal_rows": 19,
+  "blocked_subitems": [
+    {
+      "subitem": "rain_gauge_leave_station_out",
+      "completion_status": "BLOCKED_EXTERNAL_EVIDENCE",
+      "blocked_reason": "No E2-period (2026-07) gauge rainfall archive on server; external rainfall.sqlite only covers 2026-12-07..2026-12-08; FY-4A/radar QPE absent locally.",
+      "minimal_repro": {},
+      "alternative_paths": [
+        "Product-to-product difference and error multiplier envelope (executed)",
+        "Acquire 2026-07 gauge archive from hydrology bureau and run IDW leave-one-out via src/lfp/rainfall.py"
+      ]
+    }
+  ],
+  "gauge_evidence_minimal_repro": {},
+  "era5_over_imerg_gross_ratio": 1.3680877013317565,
+  "tornado_table": "reports/plan24_r2/WP45_PRODUCT_UNCERTAINTY_TORNADO.csv",
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp44_46.py -q",
+    "passed": 5,
+    "rc": 0
+  }
+}

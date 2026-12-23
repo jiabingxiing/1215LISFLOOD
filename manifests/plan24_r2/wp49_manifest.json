@@ -1,0 +1,82 @@
+{
+  "wp": "WP49",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "validity_flags": [
+    "SYNTHETIC_CROSS_SECTIONS_AND_TERRAIN_ONLY",
+    "ZERO_FIELD_SURVEYED_SECTIONS",
+    "DEM_NAIVE_WD_SUM_DOUBLE_COUNTS_CHANNEL_WIDTH_IF_CHANMASK_IGNORED"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Field surveyed sections + measured bathymetry",
+    "Pre-registered independent event coupling validation"
+  ],
+  "next_independent_tasks": [
+    "WP53",
+    "WP55"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_prototype_cases": 18,
+  "n_lisflood_native_runs": 4,
+  "n_native_rc0": 4,
+  "max_exchange_mismatch_m3": 7.275957614183426e-11,
+  "max_step_mass_residual_m3": 5.820766091346741e-11,
+  "binary_sha256_cpu": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+  "source_audit": [
+    {
+      "location": "util.cpp:120",
+      "behavior": "DomainVol 只累加 ChanMask == -1 的格（非通道滩地）体积 H*dA",
+      "implication": "通道格不由 2D 域体积重复累加"
+    },
+    {
+      "location": "util.cpp:125-142",
+      "behavior": "ChannelPresent==ON 时遍历 ChannelSegments 加回 H*ChanWidth*Chandx（及超滩 NCFS 附加宽）",
+      "implication": "通道体积归 ChannelSegment 几何权重，非满格 dA"
+    },
+    {
+      "location": "iterateq.cpp:526-541",
+      "behavior": "UpdateH 仅对 *mptr == -1（非通道格）更新 H += dV/dA",
+      "implication": "2D 面通量不散射到通道格，交换由 ChannelQ 的侧向 BankQ 与下节交换承担"
+    },
+    {
+      "location": "ch_flow.cpp:505-525 BankQ",
+      "behavior": "用通道格 4 邻面 Qx/Qy 净流量计算越岸交换（MaskTest 已在 fp_acc 中控制通道面）",
+      "implication": "通道—滩地交换通量耦合在面通量层面闭合"
+    },
+    {
+      "location": "外部脚本误区（WP13/WP39）",
+      "behavior": "若直接把 res-*.wd 全网格 Σ(wd*dx²) 当总体积，会把通道格按 dx² 而非 ChanWidth*Chandx 计体积",
+      "implication": "实测见 native 表 naive_vs_internal_volume_ratio ≠ 1"
+    }
+  ],
+  "deliverables": [
+    "reports/plan24_r2/WP49_1D2D_CONSERVATIVE_COUPLING.md",
+    "reports/plan24_r2/WP49_CONSERVATIVE_COUPLING_RESULTS.csv",
+    "reports/plan24_r2/WP49_CONSERVATIVE_COUPLING_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP49_CONSERVATIVE_COUPLING_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp49_matrix.yaml"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP49_1D2D_CONSERVATIVE_COUPLING.md": "4ce1957ec18fa9af85daa88a87b75e25720917db524558057613daa6bbbc07de",
+    "reports/plan24_r2/WP49_CONSERVATIVE_COUPLING_RESULTS.csv": "e4523f9bd6f91eed09a3ed0121944c51bed0983266d72d43b53aca0ddb9d4b05",
+    "reports/plan24_r2/WP49_CONSERVATIVE_COUPLING_DIAGNOSTICS.csv": "e21b8ed0587c0f67df334085a6a671fff9a0a79673fa545e755a3b76c8e92917",
+    "reports/plan24_r2/WP49_CONSERVATIVE_COUPLING_RUN_TERMINALS.csv": "aecf166c4c00583b93cbc54319f07b3aa2d54a0ad54f4dda6ad9b53f580b00a7",
+    "config/experiments/plan24_r2/wp49_matrix.yaml": "85536c1f9b1b4173cd9d82b701125b965de8268cca60ec234b7bcf21948625c9",
+    "tests/plan24_r2/test_wp49_coupling.py": "13eb1a51e79db8be192f126018c88e2627e6f65d5378c77849fd6d19550bc438",
+    "scripts/plan24_r2/24r2_wp49_1d2d_conservation.py": "d862d926f66d1ec4e799c3f65d76422108fa3ded8257434b053e4f5868d70058"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp49_1d2d_conservation.py"
+  ],
+  "created_utc": "2026-12-23T01:10:16+00:00",
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp49_coupling.py -q",
+    "passed": 2,
+    "rc": 0
+  },
+  "note_fix": "Updated prototype count to actual 18 executed parameter combinations (3 dx × 3 W0 × 2 rain switches), all completed.",
+  "independent_validation": 0
+}

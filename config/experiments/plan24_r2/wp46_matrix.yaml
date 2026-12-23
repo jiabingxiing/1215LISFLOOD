@@ -1,0 +1,23 @@
+parent: wp44_matrix.yaml
+focus: E2 rainfall impact attribution R1 & opposite station response
+baseline: F0_LEGACY_E2 (C0) vs F1_IMERG_RATE_CORRECTED
+attribution_factors:
+- 2D rain semantic fix (F0->F1)
+- runoff model structure (CN event vs CN incremental vs GA vs NO_LOSS)
+- upstream boundary Q scale +-10% (ATTR_QUP_X090_R1 / X110_R1)
+- rain product source (ERA5 vs IMERG) and error envelope (-10%/+20%)
+- temporal discretization (hourly linear knots vs half-hour piecewise knots)
+station_pair:
+- '80704000'
+- '80704100'
+joint_pareto_metrics:
+- NSE_rise (maximize both)
+- RMSE_rise_m (minimize both)
+- peak_timing_abs_h (minimize both)
+spatial_analysis:
+- inundation extent 0.1/0.3/0.5m
+- reach storage S(t)
+- section normal flux Qn(t)
+- along-channel peak & lag (k0..kmax)
+sar_note: 'E2 has NO SAR acquisition (WP18/WP19 verified: S1/GF-3 only exist for 2024-09
+  and 2026-08 E1); no E2 SAR score computed, no E1/E2 cross-event mismatch.'

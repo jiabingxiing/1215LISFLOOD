@@ -1,0 +1,72 @@
+{
+  "wp": "WP56",
+  "title": "Production candidate assessment and formal invariants/master run audit",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "production_candidate": false,
+  "production_candidate_auto_generated": false,
+  "auto_promoted": false,
+  "validity_flags": [
+    "NO_USER_PRODUCTION_AUTHORIZATION_NO_INDEPENDENT_REVIEW_APPROVED",
+    "ALL_8_REVIEW_AXES_NOT_APPROVED",
+    "ZERO_INDEPENDENT_VALIDATION_E3_NOT_OPEN",
+    "NONZERO_RC_MANIFESTS_INVENTORIED_AS_HISTORICAL_OR_TEST_DIAGNOSTICS"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Continue research on coupled Q/rain and S11 E_mass residual under completion-based policy without touching production"
+  ],
+  "next_independent_tasks": [],
+  "performance_gate_is_stop_condition": false,
+  "disk_run_manifests_indexed": 712,
+  "solver_runs_indexed": 712,
+  "solver_runs_rc0": 712,
+  "active_our_solver_processes": 0,
+  "deliverables": [
+    "reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md",
+    "reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT_RESULTS.csv",
+    "reports/plan24_r2/WP56_FORMAL_INVARIANTS_AND_GATES_AUDIT.csv",
+    "reports/plan24_r2/WP56_MASTER_RUN_TERMINALS_INVENTORY.csv",
+    "config/experiments/plan24_r2/wp56_matrix.yaml",
+    "reports/plan24_r2/WP56_NONZERO_RC_RUN_DETAILS.csv",
+    "reports/plan24_r2/WP56_ALL_WP42_55_MANIFEST_AUDIT.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md": "64a48f72cf34b8ed49dd4ca852b9dfd2a59dbc01f512ab94a81031546316f449",
+    "reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT_RESULTS.csv": "9c6144d681d460184d463a5e594573162fdb3a57c734900af05c9f14ccf09b49",
+    "reports/plan24_r2/WP56_FORMAL_INVARIANTS_AND_GATES_AUDIT.csv": "e9506327356e35c42a745916451e0e4952d5bc3b7ff5ca37ec140ce92ed4916d",
+    "reports/plan24_r2/WP56_MASTER_RUN_TERMINALS_INVENTORY.csv": "a61524fcdcf7a35de5d0af2b215625cc12c399a183cb9e4718bb87049af0127b",
+    "config/experiments/plan24_r2/wp56_matrix.yaml": "e5e7e2df90d557b563043fd517cdb68799705a614d322c8a8ea11d97c5e18e38",
+    "reports/plan24_r2/WP56_NONZERO_RC_RUN_DETAILS.csv": "75881460be50c8af38fb82df57c5c8ac5dd1c3239f670c0ebf73be680ec535f6",
+    "reports/plan24_r2/WP56_ALL_WP42_55_MANIFEST_AUDIT.csv": "41d5c77fe36143dfa6e51e66180ce3823dcd79c7975c56d5b07749730035beac",
+    "tests/plan24_r2/test_wp56_production_assessment.py": "d3ef6bcc217702dcafdf01f288eb4ab3eb756c049beaee1ac61f4a49853ceeaa",
+    "scripts/plan24_r2/24r2_wp56_production_assessment_and_audit.py": "b3623cbfe7fbc4d4d0619479ef22276486c0891ff23042a71109173cf7e7acfc"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp56_production_assessment_and_audit.py"
+  ],
+  "created_utc": "2026-12-23T05:43:00+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 274,
+    "rc": 0,
+    "note": "Full unfiltered tests/plan24_r2 suite (274 tests including all WP42–WP56 tests) passed with exit code 0; log logs/wp56_full_pytest_final.log"
+  },
+  "full_suite_test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "passed": 274,
+    "rc": 0,
+    "note": "Full unfiltered tests/plan24_r2 suite (274 tests including all WP42–WP56 tests) passed with exit code 0; log logs/wp56_full_pytest_final.log"
+  }
+}

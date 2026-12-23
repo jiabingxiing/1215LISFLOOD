@@ -1,0 +1,35 @@
+{
+  "run_id": "P24R2-WP44-F3_CN_INC_CN75",
+  "group": "E2_FORCING",
+  "tag": "F3_CN_INC_CN75",
+  "note": "F3 累计 CN75 增量",
+  "changed_solver_inputs_vs_C0": [
+    "net_rain.rain"
+  ],
+  "allow_change": [
+    "net_rain.rain"
+  ],
+  "passed": true,
+  "c0_input_sha256": {
+    "dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+    "run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+  },
+  "run_input_sha256": {
+    "dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+    "manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+    "start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+    "model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+    "model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+    "net_rain.rain": "ca127adaac0d9a402bd20a8e2f7638759f7258e7dee3ed6c0c278738dcda7911",
+    "run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+    "stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+  },
+  "created_utc": "2026-12-22T14:31:55+00:00",
+  "status": "DIAGNOSTIC_ONLY"
+}

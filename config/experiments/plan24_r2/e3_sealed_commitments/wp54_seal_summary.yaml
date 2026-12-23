@@ -1,0 +1,13 @@
+wp: WP54
+status: SEALED_COMMITMENT_RECORDED__E3_REMAINS_NOT_OPEN
+commitment_sha256: cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625
+commitment_payload_sha256_formula: sha256(utf8(json.dumps(commitment_payload, ensure_ascii=False,
+  sort_keys=True, separators=(',',':'))))
+record_file: manifests/plan24_r2/e3_sealed_commitment_record.json
+intended_blind_input_schema_sha256: a87ab09f904ef02b6d8b37dc584bf9efcb750929232f552f025782dc29be0737
+n_bound_files: 17
+e3_open: false
+allow_e3_execution: false
+E3: NOT_OPEN
+independent_validation: 0
+tamper_test_verified: true

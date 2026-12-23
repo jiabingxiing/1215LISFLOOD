@@ -1,0 +1,42 @@
+wp: WP43
+mode: EXPERIMENT_COMPLETION_BASED
+created_utc: '2026-12-22T14:16:27+00:00'
+variables:
+  gross_rate_mm_h: IMERG precipitation mean over hour = (R1+R2)/2
+  depth_mm: rate × Δt_h
+  dt_hours:
+  - 0.5
+  - 1.0
+runoff_methods:
+- CN_EVENT_TOTAL_ROUTED
+- CN_CUMULATIVE_INCREMENTAL
+- GREEN_AMPT
+- NO_LOSS_RUNOFF_CONTROL
+cn_values:
+- 50
+- 60
+- 65
+- 70
+- 75
+- 80
+- 90
+- 100
+ia_ratios:
+- 0.05
+- 0.1
+- 0.2
+- 0.3
+green_ampt_soils:
+- clay_low_perm
+- silt_loam_central
+- loam_sandy_high_perm
+- karst_fractured_scenario
+- compacted_urban_like
+reset_rules:
+- null
+- dry_reset_h=6
+- dry_reset_h=12
+- dry_reset_h=24
+- exclude_spinup_before_48h
+known_solution_tolerance_pct: 0.2
+stop_rule: performance thresholds never stop research

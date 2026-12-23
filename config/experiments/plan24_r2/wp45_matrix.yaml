@@ -1,0 +1,17 @@
+parent: wp44_matrix.yaml
+focus: Rainfall product & runoff structure uncertainty
+products:
+- IMERG_Late_V07C (corrected)
+- Open-Meteo ERA5 reanalysis (local window aligned)
+- IMERG error multipliers -10%/+20%
+rain_gauge_leave_station_out:
+  status: BLOCKED_EXTERNAL_EVIDENCE
+  reason: No E2-period (2026-07) gauge rainfall archive on server; external rainfall.sqlite
+    only covers 2026-12-07..2026-12-08 (24h in December). FY-4A / radar rain mosaic
+    not present locally.
+  minimal_repro: 'data/catalog probe: sqlite water_level.sqlite/rainfall.sqlite min/max
+    obs_time; config/events.yaml notes Final IMERG unavailable for 2026 events'
+  alternative_path: Product-to-product difference, spatial centroid, basin-scale volume
+    envelope & error-multiplier ensemble (executed)
+not_reanalysis_as_observation: true
+no_product_averaging: true

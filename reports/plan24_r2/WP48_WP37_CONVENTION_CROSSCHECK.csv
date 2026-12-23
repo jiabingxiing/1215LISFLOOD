@@ -1,0 +1,7 @@
+model_label,mask_semantic,obs_area_km2,sim_area_km2,CSI,POD,FAR
+WP26_CPU_B0_CONTROL,WP37_nearest_water_eq_1_M1cover,6.46,93.03,0.03517,0.52322,0.96367
+WP26_CPU_B0_CONTROL,WP48_area_fraction_ge_0p5_M1cover,4.9,93.03,0.03204,0.62041,0.96732
+WP47_B0_SAMEGRID_CONTROL,WP37_nearest_water_eq_1_M1cover,6.46,92.45,0.03538,0.52322,0.96344
+WP47_B0_SAMEGRID_CONTROL,WP48_area_fraction_ge_0p5_M1cover,4.9,92.45,0.03223,0.62041,0.96712
+EXTERNAL_B0_historical,WP37_nearest_water_eq_1_M1cover,6.46,93.03,0.03517,0.52322,0.96367
+EXTERNAL_B0_historical,WP48_area_fraction_ge_0p5_M1cover,4.9,93.03,0.03204,0.62041,0.96732

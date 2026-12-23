@@ -1,0 +1,7 @@
+﻿test,all_clean,is_sorted_input,n_missing,n_duplicates,n_gaps,naive_reshape_would_shift_time,naive_unaligned_sum,expected_index_sum,aligned_grid_sum_after_zero_fill,aligned_expected_full_depth,info_n_missing_filled
+CLEAN_48,True,True,0,0,0,False,564.0,2256.0,1128.0,2256.0,0
+MISSING_2,False,True,2,0,1,True,517.5,2256.0,1117.0,2256.0,2
+DUPLICATE_2,False,False,0,2,0,True,612.5,2256.0,1128.0,2256.0,0
+SHUFFLED,False,False,0,0,0,True,564.0,2256.0,1128.0,2256.0,0
+GAP_1H_3H,False,True,6,0,1,True,430.5,2256.0,1065.0,2256.0,6
+FIRST_HOUR_ONLY_1_SLICE,False,True,1,0,1,True,540.5,2256.0,1127.0,2256.0,1

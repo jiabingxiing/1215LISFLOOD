@@ -1,0 +1,96 @@
+{
+  "wp": "WP43",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "hypothesis_breakdown": {
+    "rate_depth_unit_semantics": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "cn65_parameter_validity_on_corrected_rain": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "green_ampt_without_soil_prior": "UNDERDETERMINED"
+  },
+  "evidence_role": "DIAGNOSTIC",
+  "validity_flags": [
+    "CN65_PARAMETER_UNVALIDATED_LEGACY_2X_CALIBRATION",
+    "GREEN_AMPT_SOIL_PRIORS_LITERATURE_SCENARIOS_NOT_MEASURED",
+    "SPINUP_EVENT_RESET_AMBIGUITY_EXPLICITLY_BRACKETED"
+  ],
+  "blocked_reason": null,
+  "blocked_subitems": [],
+  "alternative_paths": [
+    "Offline exact Green-Ampt runoff layer",
+    "Pre-registered forcing ensemble F0-F5"
+  ],
+  "next_independent_tasks": [
+    "WP44",
+    "WP45",
+    "WP47",
+    "WP48",
+    "WP49",
+    "WP50"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_runoff_cases": 280,
+  "n_new_solver_runs": 15,
+  "forcing_library_dir": "data/processed/plan24_r2/wp43_rain/forcing_library",
+  "c0_rain_6x9_240_gross_mm": 116.95156666071114,
+  "cn65_incremental_net_mm": 35.46344320481212,
+  "discretization_halfhour_vs_hourly_max_diff_mm": 2.1316282072803006e-14,
+  "deliverables": [
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS.md",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_RESULTS.csv",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_KNOWN_SOLUTIONS.csv",
+    "reports/plan24_r2/WP43_IMERG_CONTRACT_AND_RESAMPLING.csv",
+    "reports/plan24_r2/WP43_SYNTHETIC_MISSING_DUP_ORDER_TESTS.csv",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp43_matrix.yaml",
+    "src/lfp/runoff.py",
+    "src/lfp/rainfall.py",
+    "reports/plan24_r2/WP43_SOLVER_INFILTRATION_PROBE.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS.md": "274c271e98ba63e386512b1defd241f3700679e8379ae1dc30fcbfa3a8c47866",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_RESULTS.csv": "8bd9d0f206e91da326930cbb38ca2fde60036c32923376a288120f5ba58a9be3",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_DIAGNOSTICS.csv": "798a51c6f6aff14f45fa22a08aebc4a4b56ed0040b8f5358294537d57471479a",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_KNOWN_SOLUTIONS.csv": "29b38e26000276b3eed1764f04146f0f0117d329cb2400d7e214aad38fdf18cc",
+    "reports/plan24_r2/WP43_IMERG_CONTRACT_AND_RESAMPLING.csv": "edc6fc494014c7929df23e9624104e0cafdaa11b7bd4127a3dc2a9c7126e7ffd",
+    "reports/plan24_r2/WP43_SYNTHETIC_MISSING_DUP_ORDER_TESTS.csv": "4b30e8e1e937cc48b78749c1495c850acfd0911aeadee43778c5a0ce3fb34cbe",
+    "reports/plan24_r2/WP43_RAINFALL_RUNOFF_SEMANTICS_RUN_TERMINALS.csv": "26d476358bf43bcfd560a83a5072b8eb87a43f0f252e447d566e951b6db4c58e",
+    "config/experiments/plan24_r2/wp43_matrix.yaml": "2deea47cbcc4701b6064c80be88eb095b633bac991fd1cf248086a52f6bade87",
+    "src/lfp/runoff.py": "923585e60af30ade66c361e0019347487dc77ae866460914d7c2e53cb45a48fd",
+    "src/lfp/rainfall.py": "3d0cf6d3d7307d3f000d1fa9649a7a0d548592f2b8ead5f080fcc93d5e8aa3d0",
+    "reports/plan24_r2/WP43_SOLVER_INFILTRATION_PROBE.csv": "1986658ed789b5ae1fc74c0bf49d2b7ddec9ae1613fc776714cf887963911499"
+  },
+  "code_sha256": {
+    "scripts/plan24_r2/24r2_wp43_rainfall_runoff_semantics.py": "2164b6fac2df1bb9eada21dabe3e3325016c7c10c8cd1d04440647986cbed093",
+    "src/lfp/runoff.py": "923585e60af30ade66c361e0019347487dc77ae866460914d7c2e53cb45a48fd",
+    "src/lfp/rainfall.py": "3d0cf6d3d7307d3f000d1fa9649a7a0d548592f2b8ead5f080fcc93d5e8aa3d0"
+  },
+  "binary_sha256": {
+    "cpu": "da32cda8e82a67268264f45e796aee14b169b957a1d21353657e42a9b7b6d3ab",
+    "gpu": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+  },
+  "created_utc": "2026-12-22T14:19:43+00:00",
+  "wall_s": 195.23,
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "solver_infiltration_findings": {
+    "constant_infiltration_unit": "m/s in InfilRate (not mm/h)",
+    "infilfile_status": "LOADED_AND_UNIT_CONVERTED_BUT_NEVER_APPLIED_IN_CONVENTIONAL_FPINFILTRATION",
+    "cpu_vs_gpu_mismatch": "CPU applies FPInfiltration constant-rate draw; GPU ACC ignores infiltration parameter",
+    "decision": "KEEP_RUN_PAR_INFILTRATION_OFF_FOR_ALL_E2_RUNS; do losses offline in net_rain.rain"
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest tests/plan24_r2/test_wp42_completion_policy.py tests/plan24_r2/test_wp43_runoff_models.py tests/plan24_r2/test_wp43_rainfall_contract.py -q",
+    "passed": 21,
+    "rc": 0
+  },
+  "updated_utc": "2026-12-22T14:21:42+00:00",
+  "independent_validation": 0
+}

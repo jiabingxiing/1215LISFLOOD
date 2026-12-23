@@ -1,0 +1,68 @@
+{
+  "wp": "WP44",
+  "title": "E2 forcing ensemble and WP12 full ensemble under corrected forcing",
+  "mode": "EXPERIMENT_COMPLETION_BASED",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "validity_flags": [
+    "STATIONS_USED_IN_PRIOR_CALIBRATION_HISTORY_NOT_INDEPENDENT_VALIDATION",
+    "WP12_NAME_COLLISION_TWO_BRANCHES_REPAIRED_IN_NEW_DIRS",
+    "B_FAMILY_Q_DERIVED_FROM_ZAIMIAO_GAUGE_NOT_LOCAL_RUNOFF"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "WP45 product/error-envelope ensemble",
+    "WP46 R1 attribution and joint Pareto analysis"
+  ],
+  "next_independent_tasks": [
+    "WP45",
+    "WP46",
+    "WP53"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "independent_validation": 0,
+  "deliverables": [
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES.md",
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES_RESULTS.csv",
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp44_matrix.yaml",
+    "reports/plan24_r2/WP44_HOO_ALL_CANDIDATES_METRICS.csv",
+    "src/lfp/plan24_r2/completion.py"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES.md": "671752e4742445e35a05ef7d0bc6be6661011a18a861dd483ca7993acb6a7aa4",
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES_RESULTS.csv": "2d48fa74aa0febeefb658e7fe53b1cef48a7fb893dba2e15619830d10ea2ee67",
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES_DIAGNOSTICS.csv": "930b2dd5b481c2ccdf30b553cf291bcbbc0ae63594b8f56bfef92dbc2d02729f",
+    "reports/plan24_r2/WP44_E2_FORCING_AND_WP12_ENSEMBLES_RUN_TERMINALS.csv": "2a0d46732e9c269bcdf1f126499aa5b8f955a5aa96addd0b2cfc8a3075279cef",
+    "config/experiments/plan24_r2/wp44_matrix.yaml": "6ece8c10051ef968797fa3836b9b5a4779bd9a1bf37f982f37b555262cc68a6a",
+    "reports/plan24_r2/WP44_HOO_ALL_CANDIDATES_METRICS.csv": "2187cc54ae46c284dc318f8e70f0669e50579c904382df30370077d629960549",
+    "src/lfp/plan24_r2/completion.py": "c29e7a82907f6c0058d5b7d3eadfe339998ae884ef843076ab29b84bdac8b386",
+    "tests/plan24_r2/test_wp44_46.py": "94f205f5445b8b2eb6de87381653c92771b3ff2c31cfca54377995f5871d8158",
+    "scripts/plan24_r2/24r2_wp44_46_report.py": "882088101a91087b0f394acf96f67891beea495dad00d8881e211d878c4208ee"
+  },
+  "created_utc": "2026-12-23T05:45:07+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "n_results_rows": 51,
+  "n_diag_rows": 51,
+  "n_terminal_rows": 51,
+  "n_spec_rows": 51,
+  "n_unique_executed_dirs": 49,
+  "n_wptests_passed_placeholder": null,
+  "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+  "collision_audit": "see markdown §1 and runs/plan24_r2/_wp44_46_control/missing_specs_completed.json",
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp44_46.py -q",
+    "passed": 5,
+    "rc": 0
+  }
+}

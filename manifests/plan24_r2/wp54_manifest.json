@@ -1,0 +1,67 @@
+{
+  "wp": "WP54",
+  "title": "E3 sealed blind validation preregistration with SHA-256 commitment record",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "E3_OBSERVATIONS_DO_NOT_EXIST_IN_WORKSPACE_AND_NONE_ACCESSED",
+    "SCHEMA_TEMPLATE_HASHED_NOT_FAKE_OBSERVATION_HASHES",
+    "COMMITMENT_PROTECTS_INTEGRITY_ONLY_IF_HASH_ANCHOR_KEPT_EXTERNALLY_BY_HUMAN",
+    "E3_KNOT_INTERVAL_CONVENTION_PREWARNING_FOR_EMASS"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Human project lead stores commitment_sha256 offline and opens E3 only under non-Agent isolation after datum and forcing contracts verified"
+  ],
+  "next_independent_tasks": [
+    "WP55",
+    "WP56"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "commitment_sha256": "cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625",
+  "intended_blind_input_schema_sha256": "a87ab09f904ef02b6d8b37dc584bf9efcb750929232f552f025782dc29be0737",
+  "deliverables": [
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION.md",
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION_RESULTS.csv",
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp54_matrix.yaml",
+    "manifests/plan24_r2/e3_sealed_commitment_record.json",
+    "config/experiments/plan24_r2/e3_sealed_commitments/wp54_seal_summary.yaml",
+    "config/experiments/plan24_r2/e3_sealed_commitments/intended_blind_input_manifest_template.yaml"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION.md": "6d0d7853de798a21c6cb82ad9373044a92e01b2c62afdde873b68184ab57b9d4",
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION_RESULTS.csv": "0252a5b1dcc5333fd2466623256cca7829fd12d41e410178cef84ea12449d069",
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION_DIAGNOSTICS.csv": "e693ab01cd76a92942b24ce4a42dd8741588885bd37b3836d52d762de6d73152",
+    "reports/plan24_r2/WP54_E3_SEALED_BLIND_PREREGISTRATION_RUN_TERMINALS.csv": "8793e9a8bd5206f8b3a5a950c4b08bfc0912a6e05668f691a4a3889282e239c7",
+    "config/experiments/plan24_r2/wp54_matrix.yaml": "bb58adbf59109b9f99cf8d849bed0775549a2a717e71a8b5af9c3eec9736fda1",
+    "manifests/plan24_r2/e3_sealed_commitment_record.json": "8c5f93ca5c9e7574be5495842e5a437c702ff5711703d572149c57d2f0fb668f",
+    "config/experiments/plan24_r2/e3_sealed_commitments/wp54_seal_summary.yaml": "ef2baa0cb6e354e85d75959f60a47ebee3c1280e49f02969285546f960e299dc",
+    "config/experiments/plan24_r2/e3_sealed_commitments/intended_blind_input_manifest_template.yaml": "14fa1adc00c04c8ec6b135c6679015bc58c91c22ca69e740cc9e0f0e451420c7",
+    "tests/plan24_r2/test_wp54_e3_preregistration.py": "5272d76a177084c7b186927c1193d58b021b307a85a633ccb7dd12a9dcc99b38",
+    "scripts/plan24_r2/24r2_wp54_e3_sealed_preregistration.py": "d524ed9d40a7249ea2d94bcbc01c889812aaaa9770ce2897ad3ba5697ddb1f6c"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp54_e3_sealed_preregistration.py"
+  ],
+  "created_utc": "2026-12-23T05:37:01+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "e3_open": false,
+    "allow_e3_execution": false,
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp54_e3_preregistration.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

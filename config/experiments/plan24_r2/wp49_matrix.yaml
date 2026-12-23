@@ -1,0 +1,17 @@
+wp: WP49
+created_utc: '2026-12-23T01:06:10+00:00'
+mode: EXPERIMENT_COMPLETION_BASED
+prototype_matrix_n: 18
+lisflood_native_cases:
+- base_n060_q800
+- rough_high_n012_q800
+- wet_lowflow_q300
+- narrow_bank_width_test
+pre_registered_metrics:
+- exchange_mass_closure_error_m3
+- total_mass_closure_residual_m3
+- nonoverlap_channel_vs_fp_volume_check
+- wet_dry_no_negative_depth
+- grid_convergence
+- LISFLOOD_native_channel_vs_wd_naive_volume
+formal_guard: No change to CUDA/formal C0; CPU binary da32cd read-only

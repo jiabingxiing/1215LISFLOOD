@@ -1,0 +1,71 @@
+{
+  "commitment_sha256": "cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625",
+  "commitment_payload": {
+    "schema_version": "1.0",
+    "wp": "WP54",
+    "commitment_type": "SHA256_CANONICAL_JSON_SEALED_BLIND_VALIDATION_PREREGISTRATION",
+    "created_utc": "2026-12-23T05:37:00+00:00",
+    "nonce": "60607f58c8bbb9db573b544a912715adcf6fa13e5d776e4b184aba31ea3197ad",
+    "e3_open": false,
+    "allow_e3_execution": false,
+    "E3": "NOT_OPEN",
+    "independent_validation": 0,
+    "intended_blind_input_schema_sha256": "a87ab09f904ef02b6d8b37dc584bf9efcb750929232f552f025782dc29be0737",
+    "bound_file_sha256": {
+      "config/experiments/plan24_r2/calibration_validation_split.yaml": "dcbb5e5e1d4ad3bfe22c9cfbf07205f7d16abaa0707601a3833d504f84040013",
+      "config/experiments/plan24_r2/future_event_metric_contract.yaml": "d8c4ce0e888cb8b0dbe28e9e74b162a71d62aa57234359196e0b83f012593a2c",
+      "config/experiments/plan24_r2/wp24_e3_blind_preregistration.yaml": "47e7b9325db3948da6423f24d923f802c1aef682db50e75024cce3f70bac673c",
+      "config/plan23.yaml": "21b57cef696ee95b07f393ebbedf5715e35df25f091ab1e4527544e7a3afcea5",
+      "models/lisflood-fp-8.3/build/lisflood": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+      "reports/plan24_r2/WP16_OBSERVATION_ROLE_LEDGER.csv": "35012ed9aa0c8eae91c6d8fc5adcdd047de22a9380cbc5794aad65d491f16f4d",
+      "reports/plan24_r2/WP18_SAR_METRIC_CONTRACT.csv": "8f26270364f29e20bac71bdf68c907bc1a3868ef4261758c8dd98d0674704001",
+      "reports/plan24_r2/WP24_E3_BLIND_VALIDATION_PREREGISTRATION.md": "6e3d67b0308b3b8d924f066d21a753e9cf3b08ec1a781c546f7af73bfb673013",
+      "reports/plan24_r2/WP52_MULTI_REGION_OBSERVATION_AND_LEAKAGE.md": "52c69d77aabcab9180bc77c021cea983165055245bac3c1163cf858af7fc78d3",
+      "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ.md": "219a3b11beea9b2143dee7e223b9422bf88396df2ac10bd1937d5629ae1cb792",
+      "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_RESULTS.csv": "b9677de7a81291c33deb1b86c35243cbf90b7750e7b1437a5d98ff7f26862c07",
+      "runs/plan24_r2/_wp50_control/frozen_closure_parameters.json": "17e0eb022c911b2dd4f7f5a4d72c18054d9ccb6cd10856dd76ba1b586b9c2a28",
+      "scripts/12_evaluate.py": "23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36",
+      "src/lfp/metrics.py": "fa718edf08f2df1a42186bcea53d80fa4378546233f87ddd007a56ac31a38b5c",
+      "src/lfp/plan24_r2/completion.py": "c29e7a82907f6c0058d5b7d3eadfe339998ae884ef843076ab29b84bdac8b386",
+      "src/lfp/plan24_r2/forcing_ops.py": "f4c247b7ca4d8cb7ae511cdce64533b9c6abe2312761ac8139efb620ec46eaa7",
+      "src/lfp/runoff.py": "923585e60af30ade66c361e0019347487dc77ae866460914d7c2e53cb45a48fd"
+    },
+    "frozen_parameters_and_rules": {
+      "regional_parameterization_source": "WP51 hierarchical partial pooling priors + WP38 priors (no free local overfit)",
+      "roughness_closure_note": "WP50 M0-M4 not promoted to production; formal C0 E2 Manning n and CUDA binary remain frozen for baseline; any E3 replay uses pre-registered frozen input set only",
+      "forbidden_actions": [
+        "E3 open 前向校准 Agent 暴露 E3 原始站点序列、洪峰水位数值或事件时间窗细节",
+        "看到 E3 评分后修改 Manning n、CN、边界 Q(t)、mask 或阈值并仍称同一版本盲验证",
+        "修改 scripts/12_evaluate.py、src/lfp/metrics.py、config/plan22.yaml 或 formal gates 以让 E3 通过",
+        "使用 E1（已暴露 shadow）或 E2（已率定）或贵港 SAR（已选过情景）冒充 E3 独立盲验证"
+      ],
+      "unsealing_conditions": [
+        "WP54 承诺哈希已由独立第三方或离线记录保存，且 verify_seal() 全部通过",
+        "S11/S12 历史状态不因 E3 承诺而改变；E3 仅验证算法泛化，不追溯洗白 C0 E2 S11 FAIL",
+        "人类项目负责人显式审批 E3_OPEN，并在非 Agent 隔离环境生成 blind_observation_sha256"
+      ],
+      "formal_c0_8_input_sha256": {
+        "dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+        "manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+        "start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+        "model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+        "model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+        "net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+        "run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+        "stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+      }
+    },
+    "guardrail_c0_8_file_sha256": {
+      "dem.asc": "38910793c9fd2a304be49549e1b7f08c9b63284f599bb9e965ad7c52785b7806",
+      "manning.asc": "0a95625adeb87c456de26621dbb60ddc7014962852a731ba4202833a8b5378fe",
+      "start.wd": "74543e4d8ab38344ee30c5bf679a59ea978739096f8f67ac94775042c2cf618a",
+      "model.bci": "d19c8f37254e2f334e6e940cc196d7af66e38499fe7a2d29812747ca44bd10c4",
+      "model.bdy": "a7eaa657f7e4a444f9a29a357a999cb49f87655b348f02cbd612308db00c85c0",
+      "net_rain.rain": "6e20d61d1a6f04b1615e2786b615745a71aa070a5f3465634094fafd665f9341",
+      "run.par": "b896fd2ca02741e148ff6c99dac1037e343440f12797db29012870c8d72fb131",
+      "stage.stage": "6208e7642fcf792823624bb8e8c4604c279eba8665a06ed301debc04a8a4e0b7"
+    }
+  },
+  "verify_instructions": "python -c \"from pathlib import Path; import sys; sys.path.insert(0,'scripts/plan24_r2'); import importlib; m=importlib.import_module('24r2_wp54_e3_sealed_preregistration'); print(m.verify_seal(Path('manifests/plan24_r2/e3_sealed_commitment_record.json')))\"",
+  "write_only_note": "本记录为封存承诺锚点；一经写出不得编辑。任何修改 payload 的行为都会使 verify_seal()['commit_match'] 变为 False。"
+}

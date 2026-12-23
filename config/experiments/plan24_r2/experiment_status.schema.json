@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lisflood.local/schemas/plan24_r2/experiment_status.schema.json",
+  "title": "PLAN24-R2 Experiment Completion-Based Status Manifest",
+  "type": "object",
+  "required": [
+    "wp", "completion_status", "hypothesis_status", "evidence_role",
+    "validity_flags", "blocked_reason", "next_independent_tasks"
+  ],
+  "properties": {
+    "wp": {"type": "string", "pattern": "^WP[0-9]+$"},
+    "completion_status": {
+      "type": "string",
+      "enum": [
+        "COMPLETED_VALID",
+        "COMPLETED_NEGATIVE",
+        "COMPLETED_NO_DISTINCTION",
+        "COMPLETED_INCONCLUSIVE",
+        "COMPLETED_REFERENCE_INVALID",
+        "COMPLETED_NUMERICAL_FAILURE",
+        "BLOCKED_TECHNICAL",
+        "BLOCKED_EXTERNAL_EVIDENCE",
+        "BLOCKED_SOLVER_IDENTITY",
+        "NOT_RUN",
+        "DEFERRED"
+      ]
+    },
+    "hypothesis_status": {
+      "type": "string",
+      "enum": [
+        "SUPPORTED_WITHIN_TESTED_DOMAIN",
+        "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+        "NO_IDENTIFIABLE_DIFFERENCE",
+        "UNDERDETERMINED",
+        "INVALID_REFERENCE",
+        "NOT_TESTED"
+      ]
+    },
+    "evidence_role": {
+      "type": "string",
+      "enum": [
+        "SYNTHETIC_REFERENCE", "DIAGNOSTIC", "CONDITIONAL_DIAGNOSTIC", "CALIBRATION",
+        "FORCING", "INDEPENDENT_VALIDATION", "PRODUCTION_CANDIDATE"
+      ]
+    },
+    "validity_flags": {"type": "array", "items": {"type": "string"}},
+    "blocked_reason": {"type": ["string", "null"]},
+    "alternative_paths": {"type": "array", "items": {"type": "string"}},
+    "next_independent_tasks": {"type": "array", "items": {"type": "string"}},
+    "performance_gate_is_stop_condition": {"type": "boolean", "const": false},
+    "production_candidate_auto_generated": {"type": "boolean", "const": false}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "completion_status": {
+            "enum": ["BLOCKED_TECHNICAL", "BLOCKED_EXTERNAL_EVIDENCE", "BLOCKED_SOLVER_IDENTITY"]
+          }
+        }
+      },
+      "then": {
+        "required": ["alternative_paths"],
+        "properties": {"blocked_reason": {"type": "string", "minLength": 1}}
+      }
+    }
+  ]
+}

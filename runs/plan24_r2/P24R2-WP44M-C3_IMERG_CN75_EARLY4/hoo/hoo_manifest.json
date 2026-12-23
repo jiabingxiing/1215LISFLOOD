@@ -1,0 +1,10 @@
+{
+  "extractor": "lfp/plan24_r2/hoo_extract.py (via fast_post_v2 exact rows)",
+  "extractor_sha256": "13ffe38f2f8f3ab0d05ab7d39c37a2a908cbb98c2ded8a186e378113a7f6c3cd",
+  "operator_gpkg_sha256": "4239f3c47dd2a2226ec8fb7b91c522642783ed8580e1e2bd1642dfacfa5688fa",
+  "time_base": "t_h = hours since simulation start",
+  "n_frames": 481,
+  "n_stage_rows": 19240,
+  "n_flux_rows": 5772,
+  "created_utc": "2026-12-23T02:48:32+00:00"
+}

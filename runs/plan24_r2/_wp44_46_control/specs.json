@@ -1,0 +1,1001 @@
+[
+  {
+    "run_id": "50m-s11best-imerg",
+    "dir": "runs/E2/50m-s11best-imerg",
+    "group": "E2_FORCING",
+    "tag": "F0_LEGACY_E2",
+    "action": "REUSE",
+    "reuse_source": "runs/E2/50m-s11best-imerg",
+    "allow_change": [],
+    "note": "历史基线只读复用（runs/plan24_r2/P24R2-C0-E2-BASE，与正式 50m-s11best-imerg 同哈希）",
+    "forcing_version": "F0_LEGACY_E2",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/E2/50m-s11best-imerg"
+  },
+  {
+    "run_id": "P24R2-WP17R-E2-RAIN-SEM-DIAG",
+    "dir": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+    "group": "E2_FORCING",
+    "tag": "F1_WP17R_R1_REF",
+    "action": "REUSE",
+    "reuse_source": "runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+    "allow_change": [],
+    "note": "WP17R/R1 只读复用（F1 CN65 4位小数版）",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG"
+  },
+  {
+    "run_id": "P24R2-WP44-F1_CN65",
+    "group": "E2_FORCING",
+    "tag": "F1_CN65",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F1_CN65",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F1 修正 IMERG 率 + 累计 CN65（与 WP17R 应逐字节相同 → 检验幂等/可重复性）",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F1_CN65",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F1_CN65"
+  },
+  {
+    "run_id": "P24R2-WP44-F1_CN65_EXACT",
+    "group": "E2_FORCING",
+    "tag": "F1_CN65_EXACT",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F1_CN65_EXACT",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F1 精确未舍入 CN65（检验 4 位小数舍入敏感性）",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F1_CN65_EXACT",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F1_CN65_EXACT"
+  },
+  {
+    "run_id": "P24R2-WP44-F2_CN_EVENT_K6",
+    "group": "E2_FORCING",
+    "tag": "F2_CN_EVENT_K6",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F2_CN_EVENT_K6",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F2 事件 CN65 总量 Nash k=6 n=2 路由",
+    "forcing_version": "F2_RUNOFF_CN_EVENT",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_K6",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_K6"
+  },
+  {
+    "run_id": "P24R2-WP44-F2_CN_EVENT_K12",
+    "group": "E2_FORCING",
+    "tag": "F2_CN_EVENT_K12",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F2_CN_EVENT_K12",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F2 事件 CN65 总量 Nash k=12 n=2 路由",
+    "forcing_version": "F2_RUNOFF_CN_EVENT",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_K12",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_K12"
+  },
+  {
+    "run_id": "P24R2-WP44-F2_CN_EVENT_CN80",
+    "group": "E2_FORCING",
+    "tag": "F2_CN_EVENT_CN80",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F2_CN_EVENT_CN80",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F2 事件 CN80 总量 Nash k=6 n=2 路由",
+    "forcing_version": "F2_RUNOFF_CN_EVENT",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_CN80",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_CN80"
+  },
+  {
+    "run_id": "P24R2-WP44-F2_CN_EVENT_CN95",
+    "group": "E2_FORCING",
+    "tag": "F2_CN_EVENT_CN95",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F2_CN_EVENT_CN95",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F2 事件 CN95 总量 Nash k=6 n=2 路由",
+    "forcing_version": "F2_RUNOFF_CN_EVENT",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_CN95",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_CN95"
+  },
+  {
+    "run_id": "P24R2-WP44-F3_CN_INC_CN65",
+    "group": "E2_FORCING",
+    "tag": "F3_CN_INC_CN65",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F3_CN_INC_CN65",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F3 累计 CN65 增量（无舍入）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN65",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN65"
+  },
+  {
+    "run_id": "P24R2-WP44-F3_CN_INC_CN75",
+    "group": "E2_FORCING",
+    "tag": "F3_CN_INC_CN75",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F3_CN_INC_CN75",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F3 累计 CN75 增量",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN75",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN75"
+  },
+  {
+    "run_id": "P24R2-WP44-F3_CN_INC_CN85",
+    "group": "E2_FORCING",
+    "tag": "F3_CN_INC_CN85",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F3_CN_INC_CN85",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F3 累计 CN85 增量",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN85",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN85"
+  },
+  {
+    "run_id": "P24R2-WP44-F3_CN_INC_CN95",
+    "group": "E2_FORCING",
+    "tag": "F3_CN_INC_CN95",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F3_CN_INC_CN95",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F3 累计 CN95 增量",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN95",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN95"
+  },
+  {
+    "run_id": "P24R2-WP44-F3_CN_INC_CN100",
+    "group": "E2_FORCING",
+    "tag": "F3_CN_INC_CN100",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F3_CN_INC_CN100",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F3 CN100 无损失上界（全预热+事件）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN100",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN100"
+  },
+  {
+    "run_id": "P24R2-WP44-F3_CN_INC_CN80_EVONLY",
+    "group": "E2_FORCING",
+    "tag": "F3_CN_INC_CN80_EVONLY",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F3_CN_INC_CN80_EVONLY",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F3 CN80 预热期不计入事件累计 P",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN80_EVONLY",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN80_EVONLY"
+  },
+  {
+    "run_id": "P24R2-WP44-F4_GA_CLAY",
+    "group": "E2_FORCING",
+    "tag": "F4_GA_CLAY",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F4_GA_CLAY",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F4 Green-Ampt 黏土情景",
+    "forcing_version": "F4_GREEN_AMPT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F4_GA_CLAY",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F4_GA_CLAY"
+  },
+  {
+    "run_id": "P24R2-WP44-F4_GA_COMPACTED",
+    "group": "E2_FORCING",
+    "tag": "F4_GA_COMPACTED",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F4_GA_COMPACTED",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F4 Green-Ampt 压实土壤情景",
+    "forcing_version": "F4_GREEN_AMPT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F4_GA_COMPACTED",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F4_GA_COMPACTED"
+  },
+  {
+    "run_id": "P24R2-WP44-F4_GA_SILTLOAM",
+    "group": "E2_FORCING",
+    "tag": "F4_GA_SILTLOAM",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F4_GA_SILTLOAM",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F4 Green-Ampt 粉壤土中央情景（极低净雨边界）",
+    "forcing_version": "F4_GREEN_AMPT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F4_GA_SILTLOAM",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F4_GA_SILTLOAM"
+  },
+  {
+    "run_id": "P24R2-WP44-F5_ERA5_CN80",
+    "group": "E2_FORCING",
+    "tag": "F5_ERA5_CN80",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F5_ERA5_CN80",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F5 ERA5 再分析（同窗对齐）+ CN80，不与 IMERG 平均",
+    "forcing_version": "F5_RAIN_PRODUCT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_ERA5_CN80",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F5_ERA5_CN80"
+  },
+  {
+    "run_id": "P24R2-WP44-F5_IMERG_U05",
+    "group": "E2_FORCING",
+    "tag": "F5_IMERG_U05",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F5_IMERG_ENSEMBLE_U05",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F5 IMERG −10% 误差成员 + CN80",
+    "forcing_version": "F5_RAIN_PRODUCT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_IMERG_U05",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F5_IMERG_U05"
+  },
+  {
+    "run_id": "P24R2-WP44-F5_IMERG_P15",
+    "group": "E2_FORCING",
+    "tag": "F5_IMERG_P15",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F5_IMERG_ENSEMBLE_P15",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F5 IMERG +20% 误差成员 + CN80",
+    "forcing_version": "F5_RAIN_PRODUCT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_IMERG_P15",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F5_IMERG_P15"
+  },
+  {
+    "run_id": "P24R2-WP44-F5_HALF_PIECEWISE_CN80",
+    "group": "E2_FORCING",
+    "tag": "F5_HALF_PIECEWISE_CN80",
+    "action": "RUN",
+    "kind": "rain",
+    "key": "F5_HALF_RESAMPLE_PIECEWISE",
+    "allow_change": [
+      "net_rain.rain"
+    ],
+    "note": "F5 半小时 piecewise-constant 净雨免 1h 峰值平滑",
+    "forcing_version": "F5_RAIN_PRODUCT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80"
+  },
+  {
+    "run_id": "P24R2-WP44-ATTR_QUP_X090_R1",
+    "group": "E2_FORCING",
+    "tag": "ATTR_QUP_X090_R1",
+    "action": "RUN",
+    "kind": "rain_and_qup_scale",
+    "key": [
+      "F1_CN65",
+      0.9
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "归因消融：F1 净雨 + 上游来水 −10%",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-ATTR_QUP_X090_R1",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-ATTR_QUP_X090_R1"
+  },
+  {
+    "run_id": "P24R2-WP44-ATTR_QUP_X110_R1",
+    "group": "E2_FORCING",
+    "tag": "ATTR_QUP_X110_R1",
+    "action": "RUN",
+    "kind": "rain_and_qup_scale",
+    "key": [
+      "F1_CN65",
+      1.1
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "归因消融：F1 净雨 + 上游来水 +10%",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-ATTR_QUP_X110_R1",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44-ATTR_QUP_X110_R1"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN60_k5",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN60_k5",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_CN60_k5",
+      60.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN60 成员 + 域内累计 CN60 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN60_k5",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN60_k5"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN60_k9",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN60_k9",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_CN60_k9",
+      60.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN60 成员 + 域内累计 CN60 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN60_k9",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN60_k9"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN60_k14",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN60_k14",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_CN60_k14",
+      60.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN60 成员 + 域内累计 CN60 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN60_k14",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN60_k14"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN65_k5",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN65_k5",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "A_CN65_k5",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN65_k5",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN65_k5"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN65_k9",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN65_k9",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "A_CN65_k9",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN65_k9",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN65_k9"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN65_k14",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN65_k14",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "A_CN65_k14",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN65_k14",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN65_k14"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN75_k5",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN75_k5",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_CN75_k5",
+      75.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN75 成员 + 域内累计 CN75 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN75_k5",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN75_k5"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN75_k9",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN75_k9",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_CN75_k9",
+      75.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN75 成员 + 域内累计 CN75 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN75_k9",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN75_k9"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_CN75_k14",
+    "group": "WP12_MEMBER",
+    "tag": "A_CN75_k14",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_CN75_k14",
+      75.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN75 成员 + 域内累计 CN75 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN75_k14",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_CN75_k14"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_ERA5_CN65_k9",
+    "group": "WP12_MEMBER",
+    "tag": "A_ERA5_CN65_k9",
+    "action": "RUN",
+    "kind": "rain_and_bdy_era5",
+    "key": [
+      "A_ERA5_CN65_k9",
+      65.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 成员 + 同源 ERA5（同窗对齐）域内 CN65 净雨（解决 WP35 ERA5 用旧 C0 非对齐序列问题）",
+    "forcing_version": "F5_RAIN_PRODUCT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_ERA5_CN65_k9",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_ERA5_CN65_k9"
+  },
+  {
+    "run_id": "P24R2-WP44M-A_ERA5_CN65_k9",
+    "group": "WP12_MEMBER",
+    "tag": "A_ERA5_CN65_k9",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "A_ERA5_CN65_k9",
+      75.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN75 成员 + 域内累计 CN75 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_ERA5_CN65_k9",
+    "dir": "runs/plan24_r2/P24R2-WP44M-A_ERA5_CN65_k9"
+  },
+  {
+    "run_id": "P24R2-WP44M-B_alpha1.0",
+    "group": "WP12_MEMBER",
+    "tag": "B_alpha1.0",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "B_alpha1.0",
+      "F1_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 B 族（在妙实测区域化 Q(t)）+ F1 修正 CN65 域内净雨（Q 非域内雨驱动，单独标注角色）",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-B_alpha1.0",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-B_alpha1.0"
+  },
+  {
+    "run_id": "P24R2-WP44M-B_alpha0.7",
+    "group": "WP12_MEMBER",
+    "tag": "B_alpha0.7",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "B_alpha0.7",
+      "F1_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 B 族（在妙实测区域化 Q(t)）+ F1 修正 CN65 域内净雨（Q 非域内雨驱动，单独标注角色）",
+    "forcing_version": "F1_IMERG_RATE_CORRECTED",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-B_alpha0.7",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-B_alpha0.7"
+  },
+  {
+    "run_id": "P24R2-WP44M-P_PEAK_PLUS20",
+    "group": "WP12_MEMBER",
+    "tag": "P_PEAK_PLUS20",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "P_PEAK_PLUS20",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_PEAK_PLUS20",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-P_PEAK_PLUS20"
+  },
+  {
+    "run_id": "P24R2-WP44M-P_VOL_MINUS20",
+    "group": "WP12_MEMBER",
+    "tag": "P_VOL_MINUS20",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "P_VOL_MINUS20",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_VOL_MINUS20",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-P_VOL_MINUS20"
+  },
+  {
+    "run_id": "P24R2-WP44M-P_WIDTH_X1P5",
+    "group": "WP12_MEMBER",
+    "tag": "P_WIDTH_X1P5",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "P_WIDTH_X1P5",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_WIDTH_X1P5",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-P_WIDTH_X1P5"
+  },
+  {
+    "run_id": "P24R2-WP44M-P_EARLY4",
+    "group": "WP12_MEMBER",
+    "tag": "P_EARLY4",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "P_EARLY4",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_EARLY4",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-P_EARLY4"
+  },
+  {
+    "run_id": "P24R2-WP44M-P_LATE4",
+    "group": "WP12_MEMBER",
+    "tag": "P_LATE4",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "P_LATE4",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_LATE4",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-P_LATE4"
+  },
+  {
+    "run_id": "P24R2-WP44M-C1_IMERG_CN65_PEAK20_WIDTH150",
+    "group": "WP12_MEMBER",
+    "tag": "C1_IMERG_CN65_PEAK20_WIDTH150",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12",
+    "key": [
+      "C1_IMERG_CN65_PEAK20_WIDTH150",
+      "F3_CN_INC_CN65"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG 成员（CN65）+ F3 精确累计 CN65 域内净雨（时间尺度 1h）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C1_IMERG_CN65_PEAK20_WIDTH150",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-C1_IMERG_CN65_PEAK20_WIDTH150"
+  },
+  {
+    "run_id": "P24R2-WP44M-C2_ERA5_CN65_PEAK20",
+    "group": "WP12_MEMBER",
+    "tag": "C2_ERA5_CN65_PEAK20",
+    "action": "RUN",
+    "kind": "rain_and_bdy_era5",
+    "key": [
+      "C2_ERA5_CN65_PEAK20",
+      65.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 成员 + 同源 ERA5（同窗对齐）域内 CN65 净雨（解决 WP35 ERA5 用旧 C0 非对齐序列问题）",
+    "forcing_version": "F5_RAIN_PRODUCT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C2_ERA5_CN65_PEAK20",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-C2_ERA5_CN65_PEAK20"
+  },
+  {
+    "run_id": "P24R2-WP44M-C2_ERA5_CN65_PEAK20",
+    "group": "WP12_MEMBER",
+    "tag": "C2_ERA5_CN65_PEAK20",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "C2_ERA5_CN65_PEAK20",
+      65.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN65 成员 + 域内累计 CN65 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C2_ERA5_CN65_PEAK20",
+    "dir": "runs/plan24_r2/P24R2-WP44M-C2_ERA5_CN65_PEAK20"
+  },
+  {
+    "run_id": "P24R2-WP44M-C3_IMERG_CN75_EARLY4",
+    "group": "WP12_MEMBER",
+    "tag": "C3_IMERG_CN75_EARLY4",
+    "action": "RUN",
+    "kind": "rain_and_bdy_wp12_cn",
+    "key": [
+      "C3_IMERG_CN75_EARLY4",
+      75.0
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "WP12 IMERG CN75 成员 + 域内累计 CN75 净雨（降雨/CN 语义配对）",
+    "forcing_version": "F3_RUNOFF_CN_INCREMENTAL",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C3_IMERG_CN75_EARLY4",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44M-C3_IMERG_CN75_EARLY4"
+  },
+  {
+    "run_id": "P24R2-WP44C-A_CN65_k9__F2_CN_EVENT_CN80",
+    "group": "COUPLED_Q_RAIN",
+    "tag": "A_CN65_k9__F2_CN_EVENT_CN80",
+    "action": "RUN",
+    "kind": "rain_and_bdy_fixedF",
+    "key": [
+      "A_CN65_k9",
+      "F2_CN_EVENT_CN80"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "耦合矩阵：WP12 A_CN65_k9 Q(t) × F2_CN_EVENT_CN80 域内净雨（两因子交叉，不作单因素归因）",
+    "forcing_version": "F2_RUNOFF_CN_EVENT",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-A_CN65_k9__F2_CN_EVENT_CN80",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44C-A_CN65_k9__F2_CN_EVENT_CN80"
+  },
+  {
+    "run_id": "P24R2-WP44C-B_alpha1.0__F2_CN_EVENT_CN80",
+    "group": "COUPLED_Q_RAIN",
+    "tag": "B_alpha1.0__F2_CN_EVENT_CN80",
+    "action": "RUN",
+    "kind": "rain_and_bdy_fixedF",
+    "key": [
+      "B_alpha1.0",
+      "F2_CN_EVENT_CN80"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "耦合矩阵：WP12 B_alpha1.0 Q(t) × F2_CN_EVENT_CN80 域内净雨（两因子交叉，不作单因素归因）",
+    "forcing_version": "F2_RUNOFF_CN_EVENT",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-B_alpha1.0__F2_CN_EVENT_CN80",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44C-B_alpha1.0__F2_CN_EVENT_CN80"
+  },
+  {
+    "run_id": "P24R2-WP44C-A_CN65_k9__F4_GA_CLAY",
+    "group": "COUPLED_Q_RAIN",
+    "tag": "A_CN65_k9__F4_GA_CLAY",
+    "action": "RUN",
+    "kind": "rain_and_bdy_fixedF",
+    "key": [
+      "A_CN65_k9",
+      "F4_GA_CLAY"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "耦合矩阵：WP12 A_CN65_k9 Q(t) × F4_GA_CLAY 域内净雨（两因子交叉，不作单因素归因）",
+    "forcing_version": "F4_GREEN_AMPT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-A_CN65_k9__F4_GA_CLAY",
+    "changed_solver_inputs_vs_C0": [
+      "model.bdy",
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44C-A_CN65_k9__F4_GA_CLAY"
+  },
+  {
+    "run_id": "P24R2-WP44C-B_alpha1.0__F4_GA_CLAY",
+    "group": "COUPLED_Q_RAIN",
+    "tag": "B_alpha1.0__F4_GA_CLAY",
+    "action": "RUN",
+    "kind": "rain_and_bdy_fixedF",
+    "key": [
+      "B_alpha1.0",
+      "F4_GA_CLAY"
+    ],
+    "allow_change": [
+      "net_rain.rain",
+      "model.bdy"
+    ],
+    "note": "耦合矩阵：WP12 B_alpha1.0 Q(t) × F4_GA_CLAY 域内净雨（两因子交叉，不作单因素归因）",
+    "forcing_version": "F4_GREEN_AMPT_ENSEMBLE",
+    "full_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-B_alpha1.0__F4_GA_CLAY",
+    "changed_solver_inputs_vs_C0": [
+      "net_rain.rain"
+    ],
+    "dir": "runs/plan24_r2/P24R2-WP44C-B_alpha1.0__F4_GA_CLAY"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "wp": "WP47",
+  "title": "Guigang boundary Q(t) response surface and single-anchor non-identifiability",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "hypothesis_breakdown": {
+    "monotonic_distinguishable_Q_to_stage_and_SAR_response": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "unique_boundary_Q_from_single_10500_anchor": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN"
+  },
+  "evidence_role": "CONDITIONAL_DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "SAME_CPU_FULL_DOUBLE_BINARY_ALL_44_RUNS_SHA067376A6",
+    "SAVEINT_1H_DIFFERS_FROM_WP26_6H_BUT_END_VOLUME_MATCHES_9P15E7",
+    "Q_PROVENANCE_INSUFFICIENT_PUBLIC_REPRINT_ANCHOR",
+    "G7_VERTICAL_DATUM_UNCLOSED_USE_RELATIVE_WSE_ONLY",
+    "S1_RETREAT_PHASE_18H42_LOW_CSI_FP_DOMINATED",
+    "BOUNDARY_WSE_R2_VS_CSI_DIFFERENT_SENSITIVITY_DIRECTIONS"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Continuous downstream/upstream water-level gauge and field cross sections to constrain full Q(t)",
+    "Inverting multi-temporal SAR or time-lapse water-level records instead of single water-level/Q point",
+    "Use stage-discharge curve only after establishing datum closure (G7) and curve version provenance"
+  ],
+  "next_independent_tasks": [
+    "WP53",
+    "WP55"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_scenarios": 44,
+  "n_runs_rc0": 44,
+  "all_n_wd_337": true,
+  "deliverables": [
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE.md",
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE_RESULTS.csv",
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp47_matrix.yaml",
+    "figures/plan24_r2/WP47_boundary_surface/WP47_RESPONSE_SURFACE_AND_ANCHOR_EQUIVALENCE.png"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE.md": "a7038e71f4813aa0547df1987bad870ca0bf15d0f4a43506bb061081e79de697",
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE_RESULTS.csv": "ec227e061f752ad451b6125d0a39b4fe6d0c8abd19ce618b5bda50ac44d83165",
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE_DIAGNOSTICS.csv": "042788de0d466327a158d0c05204abc5c423c1b2dedae72c800e0c99e17e2943",
+    "reports/plan24_r2/WP47_GUIGANG_BOUNDARY_SURFACE_RUN_TERMINALS.csv": "413fd52cdb1f1ee9c439bce0eee421b9ad9f78faa8cf3d5be72a4c730cbf7d22",
+    "config/experiments/plan24_r2/wp47_matrix.yaml": "c1390ee01b0b0145209ab5de821365ae9ac98bbbb6e5f5c9a7ba2a97c4980cd3",
+    "figures/plan24_r2/WP47_boundary_surface/WP47_RESPONSE_SURFACE_AND_ANCHOR_EQUIVALENCE.png": "894e2d3a4fa47bb8747a49aff3c2c240cb9fbf83e8f2128f58450d407ff074f0",
+    "tests/plan24_r2/test_wp47_boundary.py": "d119bc7c1742909d3aab048e210e559aad1c9b2bcde57bfb2775f211f6a5af9e",
+    "scripts/plan24_r2/24r2_wp47_guigang_boundary_surface.py": "e89f43e97b7e72a1c77adc07abb8adbefbf6c609e065614a87670113c3d2fef2",
+    "scripts/plan24_r2/24r2_wp47_post_safe.py": "802da884d2ef3edc86baed62049dcba27b56bed0b569b162f7f62edc76487123"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp47_guigang_boundary_surface.py",
+    "scripts/plan24_r2/24r2_wp47_post_safe.py"
+  ],
+  "created_utc": "2026-12-23T05:27:20+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp47_boundary.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

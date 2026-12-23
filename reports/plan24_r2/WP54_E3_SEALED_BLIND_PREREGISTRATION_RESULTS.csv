@@ -1,0 +1,9 @@
+item,value,flag,detail
+COMMITMENT_SHA256,cb85e7360e866374f7a5706d49c6d329c847c6110eb77c257754561b35d9d625,PASS,Canonical JSON SHA-256 written to one-time sealed record
+INTENDED_BLIND_INPUT_SCHEMA_SHA256,a87ab09f904ef02b6d8b37dc584bf9efcb750929232f552f025782dc29be0737,PASS,Schema template only; no E3 observation values or files exist or accessed
+VERIFY_SEAL_COMMIT_MATCH,True,PASS,Independent recomputation matched
+TAMPER_TEST_E3_OPEN_FLIP_DETECTED,True,PASS,Changing e3_open False->True changes commitment hash
+E3_OPEN,False,LOCKED_UNCHANGED,E3 remains NOT_OPEN
+ALLOW_E3_EXECUTION,False,LOCKED_UNCHANGED,allow_e3_execution=false
+INDEPENDENT_VALIDATION_CURRENT,0,LOCKED_UNCHANGED,0 independent validation in current workspace
+C0_8_INPUTS_UNCHANGED,True,PASS,All 8 formal C0 input SHA-256 match pre-registered hashes

@@ -1,0 +1,5 @@
+﻿category,grid,max_single_step_residual_m3,cumulative_external_m3,rel_to_cumulative_external,dx,note
+STEP_EXACT_CLOSURE,dx_100m,4.3655745685100555e-11,108000.0,4.042198674546348e-16,,
+STEP_EXACT_CLOSURE,dx_50m,5.820766091346741e-11,108000.0,5.389598232728464e-16,,
+STEP_EXACT_CLOSURE,dx_25m,5.820766091346741e-11,108000.0,5.389598232728464e-16,,
+EXACT_CLOSURE_LIST_SUMMARY,,5.820766091346741e-11,,,all,1D/2D 内面通量与交换通量均为共享单一流量、两侧严格反号有限体积更新；单步最大质量残差仅为 1D 反解二分 30 次迭代（<1e-8 m）截断量级

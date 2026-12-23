@@ -1,0 +1,68 @@
+{
+  "wp": "WP46",
+  "title": "E2 rainfall impact attribution R1, joint two-station Pareto, and spatial model-to-model change",
+  "mode": "EXPERIMENT_COMPLETION_BASED",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "validity_flags": [
+    "MODEL_TO_MODEL_CSI_IS_NOT_SAR_CSI",
+    "E2_HAS_NO_SAR_OBSERVATION",
+    "ATTRIBUTION_SINGLE_FACTOR_REFERENCES_EXPLICITLY_SPECIFIED_PER_ROW",
+    "NO_PRODUCTION_PROMOTION"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "WP53 identifiability/UQ quantification",
+    "More independent hydrological observations if externally supplied"
+  ],
+  "next_independent_tasks": [
+    "WP53",
+    "WP55"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "independent_validation": 0,
+  "deliverables": [
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO.md",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO_RESULTS.csv",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp46_matrix.yaml",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_FACTOR_TABLE.csv",
+    "reports/plan24_r2/WP46_SPATIAL_MODEL_TO_MODEL_CHANGES.csv"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO.md": "b8c7d203e4610525342e72d247019359299c557a108016ecf1e80ad2529e857f",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO_RESULTS.csv": "92326a2cc8c50e9bd65a0bb0b151f9260c6e42c9b1ce1b2cf6e95b09187ef836",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO_DIAGNOSTICS.csv": "f8be64edc956a834026a1b45dec5f44041d6586b30749cb403794cf24f8a3d3a",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_AND_SPATIAL_PARETO_RUN_TERMINALS.csv": "1a91e62acd7bd5124a7558f0d2c3713fd70ce912983b1b79406c196467287e1a",
+    "config/experiments/plan24_r2/wp46_matrix.yaml": "b1c57864cb6b15eba2cb5869ba12454365bd9521f8f6c487c9f5df8c500df3df",
+    "reports/plan24_r2/WP46_R1_ATTRIBUTION_FACTOR_TABLE.csv": "5e0177e2a18cce955fd21f75388401092164ef32edcd5f9372396d517706d0ef",
+    "reports/plan24_r2/WP46_SPATIAL_MODEL_TO_MODEL_CHANGES.csv": "d2c8f08b343ac7bfccbf4077122914aa85a0c9e00eea7642bb728d165f16677b",
+    "tests/plan24_r2/test_wp44_46.py": "94f205f5445b8b2eb6de87381653c92771b3ff2c31cfca54377995f5871d8158",
+    "scripts/plan24_r2/24r2_wp44_46_report.py": "882088101a91087b0f394acf96f67891beea495dad00d8881e211d878c4208ee"
+  },
+  "created_utc": "2026-12-23T05:45:09+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "n_results_rows": 49,
+  "n_diag_rows": 33,
+  "n_terminal_rows": 51,
+  "sar_for_e2_status": "NOT_AVAILABLE_NO_SAR_ACQUISITION_FOR_E2_NOT_COMPUTED",
+  "attribution_table": "reports/plan24_r2/WP46_R1_ATTRIBUTION_FACTOR_TABLE.csv",
+  "spatial_table": "reports/plan24_r2/WP46_SPATIAL_MODEL_TO_MODEL_CHANGES.csv",
+  "n_opposite_sign_attribution_pairs": 8,
+  "n_joint_pareto_nondominated": 17,
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp44_46.py -q",
+    "passed": 5,
+    "rc": 0
+  }
+}

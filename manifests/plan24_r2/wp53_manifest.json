@@ -1,0 +1,72 @@
+{
+  "wp": "WP53",
+  "title": "Parameter identifiability, Morris/Sobol sensitivity, profile likelihood and UQ",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "hypothesis_breakdown": {
+    "single_anchor_or_single_obs_identifies_unique_boundary_or_nQ": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "multi_physics_multi_time_observations_reduce_nQ_uncertainty": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+    "all_parameters_identifiable_from_any_station_metric": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN"
+  },
+  "evidence_role": "CONDITIONAL_DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "E2_NSE_TARGETS_ARE_CALIBRATION_TARGETS_NOT_INDEPENDENT_VALIDATION",
+    "WP44_E2_SOBOL_COMPUTED_ON_QUADRATIC_SURROGATE_OF_STRUCTURED_NON_SPACE_FILLING_DESIGN",
+    "N_Q_IDENTIFIABILITY_GRID_USES_INTERNAL_NUMBA_SOLVER_ON_PAR_ONLY",
+    "GUIGANG_Q_PROVENANCE_INSUFFICIENT_AND_G7_DATUM_UNCLOSED"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "Space-filling QMC sampling with direct GPU runs for higher-order Sobol indices if needed",
+    "Multi-temporal SAR and gauge network covering rising and recession limbs to constrain shape degrees of freedom"
+  ],
+  "next_independent_tasks": [
+    "WP54",
+    "WP55"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "n_nq_exact_solver_runs": 25,
+  "joint_nq_var_reduction": {
+    "n": 0.9988922024407253,
+    "q": 0.9846028696428917
+  },
+  "deliverables": [
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ.md",
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_RESULTS.csv",
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_RUN_TERMINALS.csv",
+    "config/experiments/plan24_r2/wp53_matrix.yaml",
+    "reports/plan24_r2/WP53_N_Q_COMPENSATION_25POINT_GRID.csv",
+    "figures/plan24_r2/WP53_identifiability_uq/WP53_RESPONSE_TORNADO_AND_NQ_COMPENSATION.png"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ.md": "219a3b11beea9b2143dee7e223b9422bf88396df2ac10bd1937d5629ae1cb792",
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_RESULTS.csv": "b9677de7a81291c33deb1b86c35243cbf90b7750e7b1437a5d98ff7f26862c07",
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_DIAGNOSTICS.csv": "bac9cfa7709483888c96de944e9f57ebd88e500759a057b014463e22b0aa6fd4",
+    "reports/plan24_r2/WP53_PARAMETER_IDENTIFIABILITY_UQ_RUN_TERMINALS.csv": "311728ca7ed2ed058bc7efe53242c440774a6e612593159af59909923eda65e8",
+    "config/experiments/plan24_r2/wp53_matrix.yaml": "a8fcf019502407cb7be49adc527c6ad075f43806e1bb4accca0598c2ba6c61ec",
+    "reports/plan24_r2/WP53_N_Q_COMPENSATION_25POINT_GRID.csv": "2eaf544b96d8e9faff2ded2c83f6a7016e428d716231383e93a1cde6938831c0",
+    "figures/plan24_r2/WP53_identifiability_uq/WP53_RESPONSE_TORNADO_AND_NQ_COMPENSATION.png": "9cbd51e59f5aad4f6febed65219b4790d2fb6014fc57069a7856f4bac4770310",
+    "tests/plan24_r2/test_wp53_identifiability_uq.py": "f4dd36217801ec947e2f73e34785a67933ae97ee3719341a1ffe953aee202328",
+    "scripts/plan24_r2/24r2_wp53_identifiability_uq.py": "8e230bd2c88b510903ab104535e66dd2559c1157e819f1e16fd03cedb8516448"
+  },
+  "scripts": [
+    "scripts/plan24_r2/24r2_wp53_identifiability_uq.py"
+  ],
+  "created_utc": "2026-12-23T05:35:23+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp53_identifiability_uq.py -q",
+    "passed": 3,
+    "rc": 0
+  }
+}

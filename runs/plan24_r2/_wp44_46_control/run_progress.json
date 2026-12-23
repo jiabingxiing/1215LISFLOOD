@@ -1,0 +1,224 @@
+{
+  "updated_utc": "2026-12-22T15:58:17+00:00",
+  "completed": 31,
+  "total": 47,
+  "results": {
+    "P24R2-WP44-F1_CN65": {
+      "run_id": "P24R2-WP44-F1_CN65",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 179.64
+    },
+    "P24R2-WP44-F1_CN65_EXACT": {
+      "run_id": "P24R2-WP44-F1_CN65_EXACT",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 156.12
+    },
+    "P24R2-WP44-F2_CN_EVENT_K6": {
+      "run_id": "P24R2-WP44-F2_CN_EVENT_K6",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 261.03
+    },
+    "P24R2-WP44-F2_CN_EVENT_K12": {
+      "run_id": "P24R2-WP44-F2_CN_EVENT_K12",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 266.77
+    },
+    "P24R2-WP44-F2_CN_EVENT_CN80": {
+      "run_id": "P24R2-WP44-F2_CN_EVENT_CN80",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 197.58
+    },
+    "P24R2-WP44-F2_CN_EVENT_CN95": {
+      "run_id": "P24R2-WP44-F2_CN_EVENT_CN95",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 253.57
+    },
+    "P24R2-WP44-F3_CN_INC_CN65": {
+      "run_id": "P24R2-WP44-F3_CN_INC_CN65",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 155.89
+    },
+    "P24R2-WP44-F3_CN_INC_CN75": {
+      "run_id": "P24R2-WP44-F3_CN_INC_CN75",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 267.13
+    },
+    "P24R2-WP44-F3_CN_INC_CN85": {
+      "run_id": "P24R2-WP44-F3_CN_INC_CN85",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 140.45
+    },
+    "P24R2-WP44-F3_CN_INC_CN95": {
+      "run_id": "P24R2-WP44-F3_CN_INC_CN95",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 219.4
+    },
+    "P24R2-WP44-F3_CN_INC_CN100": {
+      "run_id": "P24R2-WP44-F3_CN_INC_CN100",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 225.56
+    },
+    "P24R2-WP44-F3_CN_INC_CN80_EVONLY": {
+      "run_id": "P24R2-WP44-F3_CN_INC_CN80_EVONLY",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 197.17
+    },
+    "P24R2-WP44-F4_GA_CLAY": {
+      "run_id": "P24R2-WP44-F4_GA_CLAY",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 216.0
+    },
+    "P24R2-WP44-F4_GA_COMPACTED": {
+      "run_id": "P24R2-WP44-F4_GA_COMPACTED",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 234.34
+    },
+    "P24R2-WP44-F4_GA_SILTLOAM": {
+      "run_id": "P24R2-WP44-F4_GA_SILTLOAM",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 225.34
+    },
+    "P24R2-WP44-F5_ERA5_CN80": {
+      "run_id": "P24R2-WP44-F5_ERA5_CN80",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 195.46
+    },
+    "P24R2-WP44-F5_IMERG_U05": {
+      "run_id": "P24R2-WP44-F5_IMERG_U05",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 195.97
+    },
+    "P24R2-WP44-F5_IMERG_P15": {
+      "run_id": "P24R2-WP44-F5_IMERG_P15",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 222.76
+    },
+    "P24R2-WP44-F5_HALF_PIECEWISE_CN80": {
+      "run_id": "P24R2-WP44-F5_HALF_PIECEWISE_CN80",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 226.85
+    },
+    "P24R2-WP44-ATTR_QUP_X090_R1": {
+      "run_id": "P24R2-WP44-ATTR_QUP_X090_R1",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 238.86
+    },
+    "P24R2-WP44-ATTR_QUP_X110_R1": {
+      "run_id": "P24R2-WP44-ATTR_QUP_X110_R1",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 263.54
+    },
+    "P24R2-WP44M-A_CN60_k5": {
+      "run_id": "P24R2-WP44M-A_CN60_k5",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 271.95
+    },
+    "P24R2-WP44M-A_CN60_k9": {
+      "run_id": "P24R2-WP44M-A_CN60_k9",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 283.02
+    },
+    "P24R2-WP44M-A_CN60_k14": {
+      "run_id": "P24R2-WP44M-A_CN60_k14",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 262.93
+    },
+    "P24R2-WP44M-A_CN65_k5": {
+      "run_id": "P24R2-WP44M-A_CN65_k5",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 236.58
+    },
+    "P24R2-WP44M-A_CN65_k9": {
+      "run_id": "P24R2-WP44M-A_CN65_k9",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 283.89
+    },
+    "P24R2-WP44M-A_CN65_k14": {
+      "run_id": "P24R2-WP44M-A_CN65_k14",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 293.63
+    },
+    "P24R2-WP44M-A_CN75_k5": {
+      "run_id": "P24R2-WP44M-A_CN75_k5",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 260.73
+    },
+    "P24R2-WP44M-A_CN75_k9": {
+      "run_id": "P24R2-WP44M-A_CN75_k9",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 233.65
+    },
+    "P24R2-WP44M-A_CN75_k14": {
+      "run_id": "P24R2-WP44M-A_CN75_k14",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 2,
+      "wall_s": 248.17
+    },
+    "P24R2-WP44M-A_ERA5_CN65_k9": {
+      "run_id": "P24R2-WP44M-A_ERA5_CN65_k9",
+      "status": "TERMINAL_SUCCESS",
+      "rc": 0,
+      "gpu": 3,
+      "wall_s": 268.44
+    }
+  }
+}

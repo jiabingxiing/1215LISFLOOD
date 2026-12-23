@@ -1,0 +1,195 @@
+{
+  "done": 47,
+  "total": 47,
+  "results": [
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/E2/50m-s11best-imerg",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP17R-E2-RAIN-SEM-DIAG",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-ATTR_QUP_X090_R1",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-ATTR_QUP_X110_R1",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F1_CN65",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F1_CN65_EXACT",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_CN80",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_CN95",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_K12",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F2_CN_EVENT_K6",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN100",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN65",
+      "status": "CACHED"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN75",
+      "status": "DONE in 31.1s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN80_EVONLY",
+      "status": "DONE in 120.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN85",
+      "status": "DONE in 121.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F3_CN_INC_CN95",
+      "status": "DONE in 121.9s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F4_GA_CLAY",
+      "status": "DONE in 130.2s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F4_GA_COMPACTED",
+      "status": "DONE in 120.2s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F4_GA_SILTLOAM",
+      "status": "DONE in 124.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_ERA5_CN80",
+      "status": "DONE in 123.6s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_HALF_PIECEWISE_CN80",
+      "status": "DONE in 119.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_IMERG_P15",
+      "status": "DONE in 131.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44-F5_IMERG_U05",
+      "status": "DONE in 136.1s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-A_CN65_k9__F2_CN_EVENT_CN80",
+      "status": "DONE in 130.5s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-A_CN65_k9__F4_GA_CLAY",
+      "status": "DONE in 131.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-B_alpha1.0__F2_CN_EVENT_CN80",
+      "status": "DONE in 131.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44C-B_alpha1.0__F4_GA_CLAY",
+      "status": "DONE in 125.3s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN60_k14",
+      "status": "DONE in 123.9s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN60_k5",
+      "status": "DONE in 124.9s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN60_k9",
+      "status": "DONE in 121.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN65_k14",
+      "status": "DONE in 138.0s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN65_k5",
+      "status": "DONE in 134.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN65_k9",
+      "status": "DONE in 153.4s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN75_k14",
+      "status": "DONE in 139.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN75_k5",
+      "status": "DONE in 127.5s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_CN75_k9",
+      "status": "DONE in 124.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-A_ERA5_CN65_k9",
+      "status": "DONE in 125.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-B_alpha0.7",
+      "status": "DONE in 154.6s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-B_alpha1.0",
+      "status": "DONE in 157.4s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C1_IMERG_CN65_PEAK20_WIDTH150",
+      "status": "DONE in 148.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C2_ERA5_CN65_PEAK20",
+      "status": "DONE in 153.5s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-C3_IMERG_CN75_EARLY4",
+      "status": "DONE in 151.2s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_EARLY4",
+      "status": "DONE in 137.8s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_LATE4",
+      "status": "DONE in 130.6s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_PEAK_PLUS20",
+      "status": "DONE in 122.7s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_VOL_MINUS20",
+      "status": "DONE in 130.3s"
+    },
+    {
+      "run_dir": "/data/xiongjiabing/Projects/1215LISFLOOD/runs/plan24_r2/P24R2-WP44M-P_WIDTH_X1P5",
+      "status": "DONE in 131.0s"
+    }
+  ],
+  "updated_utc": "2026-12-23T02:59:25+00:00"
+}
