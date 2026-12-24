@@ -1,0 +1,10 @@
+parameter,observation,profile_allowed,prior_range,verdict,method
+peak_scale,wse_peak_ref ±0.01 m,"[0.988, 1.012]","[0.7, 1.3]",CONSTRAINED,WP53_PROFILE_LIKELIHOOD_REPORTED
+shift_h,wse_peak_ref ±0.01 m,"[-18, +18] h (=full prior)","[-18, +18]",NOT_CONSTRAINED,WP53_PROFILE_LIKELIHOOD_REPORTED
+n_scale,h_domain_mean_only σ=0.005 m,"[0.944, 1.056] (linearized 95% CI)","[0.8, 1.2]",WEAK__corr_0.999,WP77_LINEARIZED_CI
+q_scale,h_domain_mean_only σ=0.005 m,"[0.859, 1.141] (linearized 95% CI)","[0.85, 1.15]",WEAK__corr_0.999,WP77_LINEARIZED_CI
+n_scale,h_domain_mean_only σ=0.005 m (25pt grid),n=0.8 delta_chi2=3.9e+04 allowed=False,"[0.8,1.2]",GRID_PROFILE,WP77_DISCRETE_GRID_PROFILE
+n_scale,h_domain_mean_only σ=0.005 m (25pt grid),n=0.9 delta_chi2=2.26e+04 allowed=False,"[0.8,1.2]",GRID_PROFILE,WP77_DISCRETE_GRID_PROFILE
+n_scale,h_domain_mean_only σ=0.005 m (25pt grid),n=1.0 delta_chi2=0 allowed=True,"[0.8,1.2]",GRID_PROFILE,WP77_DISCRETE_GRID_PROFILE
+n_scale,h_domain_mean_only σ=0.005 m (25pt grid),n=1.1 delta_chi2=5.84e+03 allowed=False,"[0.8,1.2]",GRID_PROFILE,WP77_DISCRETE_GRID_PROFILE
+n_scale,h_domain_mean_only σ=0.005 m (25pt grid),n=1.2 delta_chi2=5.26e+03 allowed=False,"[0.8,1.2]",GRID_PROFILE,WP77_DISCRETE_GRID_PROFILE

@@ -1,0 +1,7 @@
+quantity,n,p05,median,p95,min,max,provenance,measured,n_measured_sections,interval_role,note
+W_grwl_m,109,84.6,117.0,152.0,80.0,170.0,REMOTE_SENSING_WIDTH__DEM_DERIVED_BED,False,0,PARAMETER_INTERVAL_NOT_MEASURED,WP08 109 sections: 0 field-surveyed; used as parameter interval only
+W_band_m_50m,108,425.0,475.0,535.0,422.5,617.5,REMOTE_SENSING_WIDTH__DEM_DERIVED_BED,False,0,PARAMETER_INTERVAL_NOT_MEASURED,WP08 109 sections: 0 field-surveyed; used as parameter interval only
+depth_bf_C0_m,108,2.842170943040401e-14,1.9352558217402915,5.436636686729645,1.4210854715202004e-14,10.7581342845575,REMOTE_SENSING_WIDTH__DEM_DERIVED_BED,False,0,PARAMETER_INTERVAL_NOT_MEASURED,WP08 109 sections: 0 field-surveyed; used as parameter interval only
+area_bf_C0_m2,108,7.478462293875055e-13,108.62344773525082,609.2398648059118,1.7763568394002505e-14,1169.7858765370393,REMOTE_SENSING_WIDTH__DEM_DERIVED_BED,False,0,PARAMETER_INTERVAL_NOT_MEASURED,WP08 109 sections: 0 field-surveyed; used as parameter interval only
+W_ratio_grid,108,1.95,2.95,4.0325,1.25,4.55,REMOTE_SENSING_WIDTH__DEM_DERIVED_BED,False,0,PARAMETER_INTERVAL_NOT_MEASURED,WP08 109 sections: 0 field-surveyed; used as parameter interval only
+n_cells_50m,108,2.0,3.0,5.0,1.0,6.0,REMOTE_SENSING_WIDTH__DEM_DERIVED_BED,False,0,PARAMETER_INTERVAL_NOT_MEASURED,WP08 109 sections: 0 field-surveyed; used as parameter interval only

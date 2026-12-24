@@ -1,0 +1,136 @@
+{
+  "wp": "WP73",
+  "title": "Multi-anchor boundary processes and n-Q boundary identifiability (WP73)",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "CONDITIONAL_DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "BOUNDARY_Q_NONIDENTIFIABLE",
+    "SINGLE_ANCHOR_NOT_UNIQUE",
+    "NO_UNIQUE_TRUE_Q_CLAIM",
+    "SAME_SOLVER_SAME_CONFIG_ONLY",
+    "SOLVER_IDENTITY_GROUPED",
+    "COMPOSITE_JACOBIAN_DIAGNOSTIC",
+    "N_Q_COMPENSATION",
+    "HYPOTHETICAL_CONSTRAINT_SCENARIOS",
+    "NO_INDEPENDENT_VALIDATION",
+    "CONDITIONAL_DIAGNOSTIC_ONLY"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "obtain >=2 independent Q anchors + original rating curve + measured cross-sections + travel-time constraint",
+    "measured bathymetry/cross-sections for width and bed",
+    "independent event observation (reserved) for any validation claim"
+  ],
+  "next_independent_tasks": [
+    "WP77",
+    "WP79",
+    "WP76"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "reports/plan24_r2/WP73_BOUNDARY_CURVE_DECOMPOSITION.csv",
+    "reports/plan24_r2/WP73_CURVE_PAIRWISE_DIFF.csv",
+    "reports/plan24_r2/WP73_ANCHOR_SCENARIO_SET.csv",
+    "reports/plan24_r2/WP73_ANCHOR_SCENARIO_SUMMARY.csv",
+    "reports/plan24_r2/WP73_CONSTRAINT_DEFINITIONS.csv",
+    "reports/plan24_r2/WP73_SOLVER_IDENTITY_GROUPS.csv",
+    "reports/plan24_r2/WP73_SAME_SOLVER_WINDOW_DIAGNOSTICS.csv",
+    "reports/plan24_r2/WP73_SENSITIVITY_MATRIX.csv",
+    "reports/plan24_r2/WP73_SENSITIVITY_GAPS.csv",
+    "reports/plan24_r2/WP73_JACOBIAN_MATRIX.csv",
+    "reports/plan24_r2/WP73_JACOBIAN_SVD.csv",
+    "reports/plan24_r2/WP73_JACOBIAN_SVD_SPECTRUM.csv",
+    "reports/plan24_r2/WP73_JACOBIAN_SVD_VECTORS.csv",
+    "reports/plan24_r2/WP73_PARAMETER_CORRELATION.csv",
+    "reports/plan24_r2/WP73_CONSTRAINED_VS_UNIDENTIFIABLE.csv",
+    "reports/plan24_r2/WP73_SUMMARY.json",
+    "reports/plan24_r2/WP73_BOUNDARY_IDENTIFIABILITY_MAP.md",
+    "scripts/plan24_r2/24r2_wp73_boundary_identifiability_v2.py",
+    "tests/plan24_r2/test_wp73_identifiability.py",
+    "logs/wp73_run.log"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP73_BOUNDARY_CURVE_DECOMPOSITION.csv": "3be717462f1f4530d4357e1f23005b7cd02605203ff614c88f9d5db13f2cc78c",
+    "reports/plan24_r2/WP73_CURVE_PAIRWISE_DIFF.csv": "22379d4f848c8c91911f3e2165ecaaeba5a46b1b689d7a47321b4fbd0984fa3b",
+    "reports/plan24_r2/WP73_ANCHOR_SCENARIO_SET.csv": "0e03441d273190cf39fd03c3a30cc5ce7d33cc814b722691b204a5d7b5b22e7f",
+    "reports/plan24_r2/WP73_ANCHOR_SCENARIO_SUMMARY.csv": "06cfb119db607020214786074a8221a081ec9ef32841e2e0be4b3b63d98ef103",
+    "reports/plan24_r2/WP73_CONSTRAINT_DEFINITIONS.csv": "0d8c3cdd9bb667d2038c3f344e16f9db3a2cf63b4d2b3e171738686616c3c5c9",
+    "reports/plan24_r2/WP73_SOLVER_IDENTITY_GROUPS.csv": "daf767a9f6a653ba45abff631a64fb730e016c91fdcd5f23d0158e3bb3874b3f",
+    "reports/plan24_r2/WP73_SAME_SOLVER_WINDOW_DIAGNOSTICS.csv": "80e8d6425ce3d4cc88fa2c252edf7b355265bdd43a108ad7d2b2e9b82685daaa",
+    "reports/plan24_r2/WP73_SENSITIVITY_MATRIX.csv": "4171f26e42b62e454b845f465aac520f148a21253cf11371eea0e41f2e36e2f8",
+    "reports/plan24_r2/WP73_SENSITIVITY_GAPS.csv": "5df4cc28d84c496af3549adf986d83eff6ed6ceff713b63cae0619785a3ff375",
+    "reports/plan24_r2/WP73_JACOBIAN_MATRIX.csv": "6e3d01012c50d868ecc804f91468b0f327d8fd9b091b7c719de385b445b7aebd",
+    "reports/plan24_r2/WP73_JACOBIAN_SVD.csv": "07deceebfb923abb9e3b3721702b12cae86060151457243bc0c11d633f0becca",
+    "reports/plan24_r2/WP73_JACOBIAN_SVD_SPECTRUM.csv": "189ce3d017bfd0ca1e17e897383654ca14f192605dd04dfb98faa090660458f1",
+    "reports/plan24_r2/WP73_JACOBIAN_SVD_VECTORS.csv": "f61534e5e8a42d59fd41ea52b290578014cbc80e41d5d0ca71f7e6e705922e71",
+    "reports/plan24_r2/WP73_PARAMETER_CORRELATION.csv": "da98723ea21f20ff92aea1634887d4f3b927f37f7a5c344e922e5e7dc89b635b",
+    "reports/plan24_r2/WP73_CONSTRAINED_VS_UNIDENTIFIABLE.csv": "3d9e78fb8ee697495eca4f23de4c0148886584e6995e16fa465c41443af43120",
+    "reports/plan24_r2/WP73_SUMMARY.json": "19c11faa7f4fc837ede32079d34041be0673dd97fefb196372d03b38f4b75f7a",
+    "reports/plan24_r2/WP73_BOUNDARY_IDENTIFIABILITY_MAP.md": "b67b714e49ee81d7216bf595b9ae13b2042521e71796d0ef6dc37cd7758d4824",
+    "scripts/plan24_r2/24r2_wp73_boundary_identifiability_v2.py": "901d7367f7e500b2c643cc0058ff177383c9c61755bbcda0f8958afbc94e80da",
+    "tests/plan24_r2/test_wp73_identifiability.py": "c044d3bb8f9ae8e82a4e56fdd12f50b9435b089dda3c033d774177d8ee21ef83",
+    "logs/wp73_run.log": "8201eac0273412081e16781f5ca01e35909c5e401a0a91ab90897eb9c2f02c6c"
+  },
+  "created_utc": "2026-12-23T13:16:11+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "execution_status": "COMPLETED_VALID",
+  "reference_validity": "VALID_WITHIN_TESTED_DOMAIN",
+  "generalization_status": "NOT_TESTED",
+  "external_evidence_status": "BLOCKED",
+  "independent_validation_status": "NONE",
+  "production_status": "NOT_CANDIDATE",
+  "summary_key_numbers": {
+    "n_anchor_equivalent_curves": 6,
+    "volume_ratio_max_min": 2.1313191743942568,
+    "q_peak_range": [
+      10500.0,
+      15000.0
+    ],
+    "t_peak_range_h": [
+      205.0,
+      250.0
+    ],
+    "scenario_counts": {
+      "ONE_ANCHOR": 6,
+      "MULTI_ANCHOR": 1,
+      "RATING_CURVE_INTERVAL": 4,
+      "TOTAL_RUNOFF_VOLUME_PRIOR": 2
+    },
+    "condition_numbers": {
+      "B1_WP47_3PARAM_SAME_SOLVER": 9.540934295077665,
+      "B2_WP53_NQ_SINGLE_HMEAN": "inf",
+      "B3_WP53_NQ_JOINT3OBS": 11.384550777333487,
+      "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": "inf"
+    },
+    "singular_values": {
+      "B1_WP47_3PARAM_SAME_SOLVER": "0.130029;0.0536174;0.0136285",
+      "B2_WP53_NQ_SINGLE_HMEAN": "1128.68;0",
+      "B3_WP53_NQ_JOINT3OBS": "1146.83;100.736",
+      "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": "0.519237;0.0414404;5.63194e-17;2.64283e-18;2.5607e-19"
+    },
+    "numeric_rank": {
+      "B1_WP47_3PARAM_SAME_SOLVER": 3,
+      "B2_WP53_NQ_SINGLE_HMEAN": 1,
+      "B3_WP53_NQ_JOINT3OBS": 2,
+      "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": 2
+    },
+    "near_null_space_dim": {
+      "B1_WP47_3PARAM_SAME_SOLVER": 0,
+      "B2_WP53_NQ_SINGLE_HMEAN": 1,
+      "B3_WP53_NQ_JOINT3OBS": 0,
+      "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": 3
+    },
+    "same_solver_group_n_runs": 44
+  }
+}

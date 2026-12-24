@@ -131,3 +131,22 @@
 
 测试：新增 43 项 → 全量 `tests/plan24_r2/` **316 passed, 1 failed**（唯一失败 = WP56 旧测试硬编码 HEAD e9f0685，commit cb27440 后过期，已在 WP57 记录，旧测试未改）；日志 logs/wp70_full_pytest.log。
 门禁不变：S11 FAIL、S12 LOCKED、E1 shadow_only、E3 NOT_OPEN、WP06 GATE_NOT_PASSED；C0/CUDA/评分器零修改；未 commit/push。
+
+
+## 2026-12-23 / PLAN24_R2 WP71–WP79 下一轮研究周期（Experiment Completion-Based；未提交）
+
+| WP | 状态 | 证据 / 备注 |
+|---|---|---|
+| WP71 | COMPLETED_VALID | 过期 HEAD 断言修复为稳定保护不变量（golden + 7 个正反模拟全对）；`WP71_TEST_GOVERNANCE_REPAIR.md`；修复后 325 passed / 0 failed |
+| WP72 | COMPLETED_VALID | 185 行产流闭合矩阵（35 场景×6 分支、11 scenario classes）、8 项审计、官方 vs 物理时间积分 166.5×；无普适结构 |
+| WP73 | COMPLETED_VALID | 6 条同锚 Q(t) 分解（volume 2.13×、peak 10500–15000、t_peak 205–250）、锚点情景集、尺度归一化 Jacobian/SVD（cond 9.54/11.38/inf；5 参 rank 2/5） |
+| WP74 | COMPLETED_VALID | 1D–2D 18 格原型（3 类型×6 场景）、max interface mismatch 4.63e-10 m³、收敛阶 1.59/2.06、0/109 实测断面 |
+| WP75 | COMPLETED_VALID | 72 格 M2_FIXED/M3/M4 复核、holdout 1/18 通过、泄漏检查 PASS、下一可证伪假设 H-WP75-1 |
+| WP76 | COMPLETED_VALID | 8 景 SAR 观测算子审计：8/8 场景合同、全部 used_for_selection → CONDITIONAL_DIAGNOSTIC、E3 NOT_OPEN |
+| WP77 | COMPLETED_VALID | n–Q–几何 可辨识性：h-only rank1 cond inf、joint 3obs cond 19.17（WP53 11.38）、Pareto E2 18/51、两站反向 38/48 |
+| WP78 | COMPLETED_VALID | 物理属性区域分型 10 类/9 classes、外部证据 12 项、114 行特征库、28 行本体、0 真实 β 拟合 |
+| WP79 | COMPLETED_VALID | 跨 WP 裁定 7 问、证据矩阵 8 行、N71-01…N78-01 负面清单、B01–B10 外部阻塞、H-WP75-1 下一假设、SHA 索引 121 文件、FINAL_STATUS/INVARIANTS |
+
+测试：新增 85 项（WP71 8 + WP72 10 + WP73 12 + WP74 11 + WP75 9 + WP76 14 + WP77 8 + WP78 8 + WP79 5）→ 全量 `tests/plan24_r2/` **402 passed**（`logs/wp79_full_pytest.log`）。
+改动：仅修改 `tests/plan24_r2/test_wp56_production_assessment.py`（过期 HEAD 断言）与 `tests/plan24_r2/test_wp16_wp24_governance.py`（允许该受控修改）；其余为新增交付。未改 C0/正式 CUDA/官方评分器/门禁。
+门禁不变：S11 FAIL、S12 LOCKED、E1 shadow_only、E3 NOT_OPEN、WP06 GATE_NOT_PASSED；未 commit/push。

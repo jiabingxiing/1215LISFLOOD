@@ -1,0 +1,7 @@
+parameter,parameter_baseline,evidence_status,reason,what_needed,consequence
+q_base_m3s,1000.0,NOT_ESTIMABLE,all 44 WP47 runs keep baseline 1000 m3/s; no controlled baseline sweep exists,dedicated baseline-flow perturbation 2D runs,baseline sensitivity unknown
+recession_tau_scale,1.0,NOT_ESTIMABLE,WP47 SHAPE family changes shape but is not a 1-D recession-timescale sweep,parametric recession-timescale sweep at fixed anchor,no local derivative
+rise_duration_scale (independent of hydrograph width),1.0,PARTIAL_PROXY_ONLY,WIDTH family scales the whole hydrograph around the peak (t'=228+(t-228)/w),rise-only / recession-only sweeps,only a width proxy reported
+river_width,147.5,NO_SOLVER_SWEEP,0/109 measured cross-sections; WP63 W_m_band p05-p95 97.5-201.6 m is remote-sensing prior; no controlled 2D width sweep,measured cross-sections + width-perturbation runs,width only appears in the composite analytic Jacobian block; cannot be bounded empirically
+riverbed_elevation,0.0,NO_SOLVER_SWEEP,bed from DEM inversion; WP08 vertical datum uncertainty +/-0.26 m; no controlled bed-shift sweep,measured bathymetry + bed-shift experiments,bed only appears in the composite analytic Jacobian block
+manning_n_scale,1.0,ONLY_WP53_NUMBA_BLOCK,no Guigang same-solver n sweep; WP53 25-point n_scale x q_scale Numba local-inertial grid (different solver) only,same-solver n sweep at Guigang,n sensitivity only from WP53 synthetic block; labelled different solver

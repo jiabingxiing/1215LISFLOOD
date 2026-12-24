@@ -1,0 +1,27 @@
+record_type,protocol,family,split,n_scenarios,scenarios,n_splits_for_family,family_leakage,check_id,check_name,check_value,check_expected,check_pass,note
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,UNIFORM,train,2.0,UNI_LOW|UNI_HIGH,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,PARALLEL_STRIPE,train,2.0,PAR|OFFSET,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,SLOPE_VARIANT,train,2.0,SLOPE_S001|SLOPE_S005,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,FLOW_ROTATION,train,1.0,ROT90,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,OBLIQUE_STRIPE,validation,7.0,ANGLE_A00|ANGLE_A15|ANGLE_A30|ANGLE_A45|ANGLE_A60|ANGLE_A75|ANGLE_A90,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,WET_DRY_FRONT,validation,3.0,PARTIAL_WET_Qlow|PARTIAL_WET_Qmid|PARTIAL_WET_Qhigh,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,SERIES_STRIPE,holdout,1.0,SER,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP40_FAMILY_LEVEL,CHECKERBOARD,holdout,1.0,MOSAIC,1.0,False,,,,,True,family-level split: all scenarios of one family in one split
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,CHANNEL_BREAK,holdout,1.0,CHANNEL_BREAK,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,CHECKERBOARD,validation,1.0,CHECKERBOARD,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,MULTISCALE,holdout,1.0,MULTISCALE,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,PARALLEL_STRIPE,train,1.0,PARALLEL_STRIPE,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,RANDOM_PATCH,validation,1.0,RANDOM_PATCH,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,SERIES_STRIPE,train,1.0,SERIES_STRIPE,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+FAMILY_SPLIT,WP65_SYNTHETIC_PATTERN_FAMILY,UNIFORM,train,1.0,UNIFORM,1.0,False,,,,,True,synthetic resistor-network pattern family (WP65/WP66)
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-01,families_spanning_multiple_splits,0.0,0.0,True,leaky families=[]
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-02,scenarios_assigned_to_multiple_families,0.0,0.0,True,
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-03,split_family_intersection_size,0.0,0.0,True,train/validation/holdout family sets are pairwise disjoint (by construction)
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-04,scenarios_covered_by_family_split,19.0,19.0,True,
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-05,wp50_matrix_vs_yaml_family_split_mismatch,0.0,0.0,True,
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-06,n_families_with_scenarios,8.0,8.0,True,MIXED_ORIENTATION is an empty key (NOT_AVAILABLE)
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-07,legacy_wp14_split_leaky_families,1.0,1.0,True,legacy WP14 split leaky family = ['OBLIQUE_STRIPE'] (OBLIQUE_STRIPE split across validation/holdout); WP40 strict split moves the entire OBLIQUE_STRIPE family to validation -> leak fixed
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-08,legacy_leak_leaked_scenarios,7.0,7.0,True,legacy WP14 split leaked 7 ANGLE scenarios; fixed is 0 families in >1 split
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-09,rotation_family_whole_train,1.0,1.0,True,
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-10,wetdry_family_whole_validation,1.0,1.0,True,
+LEAKAGE_CHECK,WP40_FAMILY_LEVEL,,,,,,False,LC-11,wp65_synthetic_family_multiple_splits,0.0,0.0,True,

@@ -1,0 +1,3 @@
+dataset,n_rows,n_wp44_reported_front,n_recomputed_front,reproduction_agreement,n_extended_front,flood_area_f0_baseline_km2,n_front
+WP44_E2_51RUNS,51,18.0,18.0,1.0,43.0,370.452,
+WP47_GUIGANG_44RUNS,44,,,,,,9.0

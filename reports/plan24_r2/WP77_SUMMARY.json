@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-23T13:28:18+00:00",
+  "n_parameter_groups": 6,
+  "n_parameters": 21,
+  "n_sensitivity_rows": 10,
+  "n_svd_blocks": 8,
+  "n_pareto_e2": 51,
+  "n_pareto_gg": 44,
+  "n_pareto_e2_front": 43,
+  "n_pareto_gg_front": 9,
+  "two_station": {
+    "n_rows": 48,
+    "n_inverse": 38,
+    "inverse_share": 0.7916666666666666,
+    "corr_d_nse": -0.7970788510122214,
+    "largest_inverse_tag": "C1_IMERG_CN65_PEAK20_WIDTH150",
+    "largest_inverse_gap": 0.2268
+  },
+  "pareto_e2": {
+    "n_rows": 51,
+    "n_wp44_reported_front": 18,
+    "n_recomputed_front": 18,
+    "reproduction_agreement": 1.0,
+    "n_extended_front": 43,
+    "flood_area_f0_baseline_km2": 370.452
+  },
+  "pareto_gg": {
+    "n_rows": 44,
+    "n_front": 9
+  },
+  "note": "all conditional diagnostics; no unique calibration claim"
+}

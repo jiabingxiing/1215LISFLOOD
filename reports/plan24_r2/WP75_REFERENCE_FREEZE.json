@@ -1,0 +1,198 @@
+{
+  "wp": "WP75",
+  "freeze_id": "WP75-REFERENCE-FREEZE-v1",
+  "created_utc": "2026-12-23T13:19:04+00:00",
+  "hash_algorithm": "sha256",
+  "purpose": "Freeze the fine reference model, convergence criteria, timestep and evaluator version for the WP75 M2/M3/M4 closure re-verification; frozen before any WP75 comparison is read.",
+  "fine_reference_model": {
+    "name": "WP14 5 m convergence suite (LISFLOOD-FP 8.3 CUDA binary, same as WP06)",
+    "run_root": "runs/plan24_r2/P24R2-WP14-convergence",
+    "scenarios": [
+      "ANGLE_A45",
+      "PAR",
+      "SER",
+      "UNI_LOW"
+    ],
+    "dx_m": 5.0,
+    "ncols": 240,
+    "nrows": 120,
+    "domain_m": [
+      1200.0,
+      600.0
+    ],
+    "binary": "models/lisflood-fp-8.3/build/lisflood",
+    "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+    "note": "5 m suites exist for 4 representative scenarios only; all other scenarios cannot claim 5 m convergence and use the WP06 10 m reference as the only available reference.",
+    "per_run_input_sha256": {
+      "ANGLE_A45": {
+        "inputs": {
+          "dem.dem": "5151aafab7e33556687a1a71eaa69fa21a1ca3f8449e2205638f58329d72a761",
+          "manning.asc": "82b44b960e755142ce6de280797b7bf324abb7d8a4a1a3bddfaf5c4fb1d0b94b",
+          "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+          "model.bdy": "991ff4a6c3e2b9821c0a1b45cd12b8ed772ceebb7ac1bd10d98d28d0b184493f",
+          "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+        },
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "res_0024_wd_sha256": "c99d577a080cf2b5e056b7a3270a5702f391170a1831d3754f0addf5e8a11277"
+      },
+      "PAR": {
+        "inputs": {
+          "dem.dem": "5151aafab7e33556687a1a71eaa69fa21a1ca3f8449e2205638f58329d72a761",
+          "manning.asc": "0cec14add3b69d65b4b11e7db2a8cbbd2fb63676aae395868418f4980f79edbe",
+          "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+          "model.bdy": "991ff4a6c3e2b9821c0a1b45cd12b8ed772ceebb7ac1bd10d98d28d0b184493f",
+          "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+        },
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "res_0024_wd_sha256": "23194127b1fe66bdb6fb7bd7221bae414ce7bf69eb85c9a5a2cb9d55112ddb0c"
+      },
+      "SER": {
+        "inputs": {
+          "dem.dem": "5151aafab7e33556687a1a71eaa69fa21a1ca3f8449e2205638f58329d72a761",
+          "manning.asc": "f3d5d93e99e8b499a457ea1cf894aa314dc53877e906df920f96616844bb7f03",
+          "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+          "model.bdy": "991ff4a6c3e2b9821c0a1b45cd12b8ed772ceebb7ac1bd10d98d28d0b184493f",
+          "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+        },
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "res_0024_wd_sha256": "f4674b94645c2b0f71f7f74c89aff09ff8fbda89cec73f6cc57f2f24dcdbb6db"
+      },
+      "UNI_LOW": {
+        "inputs": {
+          "dem.dem": "5151aafab7e33556687a1a71eaa69fa21a1ca3f8449e2205638f58329d72a761",
+          "manning.asc": "711602789a869f55e4d7388ade1b385237738847785036e4634d7814646a8488",
+          "model.bci": "de9aa5e905a8326ba65eb7e11d101285e0b6eed2699cceea677af09ec1539953",
+          "model.bdy": "991ff4a6c3e2b9821c0a1b45cd12b8ed772ceebb7ac1bd10d98d28d0b184493f",
+          "run.par": "eecacad2a332889f465e82395aaba6a649acdf345ea90cd2c987d5a402208d91"
+        },
+        "binary_sha256": "e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16",
+        "res_0024_wd_sha256": "20d7ffdc44a4617cad4941f671f994d42f40c91b5a5e1da479a0f7ac5c6b4948"
+      }
+    }
+  },
+  "fine_reference_10m": {
+    "name": "WP06 10 m fine reference matrix (19 scenarios)",
+    "run_root": "runs/plan24_r2/P24R2-WP06_roughness_benchmark",
+    "dx_m": 10.0,
+    "n_scenarios": 19,
+    "res0024_wd_bundle_sha256": "0c8c1bbe4fe51bd62e7e83cc742a92794af744bcb05bee727a093e758e67650b",
+    "note": "10 m is the evaluation reference for all 19 WP06 scenarios; where a 5 m check exists it is accepted as Q/WSE/steady surrogate (see convergence_conclusion)."
+  },
+  "timestep": {
+    "initial_tstep_s": 0.166667,
+    "cfl": 0.7,
+    "adaptive_formula": "dt = min(initial_tstep, cfl*dx/sqrt(g*Hmax)); capped by sim_time",
+    "sim_time_s": 7200.0,
+    "saveint_s": 300.0,
+    "n_snapshots": 25,
+    "massint_s": 10.0,
+    "depth_thresh_m": 0.001,
+    "measured_coarse_n_steps": 43200
+  },
+  "convergence_criterion": {
+    "criterion_id": "WP75-CONV-5M-v1",
+    "definition": "accept a 5 m check when |x5-x10|/|x10| <= threshold for all of Q, h, t50 and steady_5m is true",
+    "Q_rel_diff_max": 0.01,
+    "h_rel_diff_max": 0.05,
+    "t50_rel_diff_max": 0.05,
+    "require_steady_5m": true,
+    "conclusion": "Q/h/steady converge at 5 m for the 4 tested scenarios; t50 for UNI_LOW does NOT converge (30.1% > 5%) -> the UNI_LOW t50 reference is INVALID (see WP75_INVALID_REFERENCES.csv)."
+  },
+  "convergence_results": [
+    {
+      "scenario": "UNI_LOW",
+      "Q_rel_diff": 0.0002660675811653513,
+      "h_rel_diff": 8.563371962139214e-05,
+      "t50_rel_diff": 0.300656953016871,
+      "steady_5m": true,
+      "converged_Q": true,
+      "converged_h": true,
+      "converged_t50": false,
+      "converged_all": false,
+      "t50_reference_valid": false
+    },
+    {
+      "scenario": "PAR",
+      "Q_rel_diff": 7.86905099073746e-05,
+      "h_rel_diff": 0.021790419241797195,
+      "t50_rel_diff": 0.020084266032758074,
+      "steady_5m": true,
+      "converged_Q": true,
+      "converged_h": true,
+      "converged_t50": true,
+      "converged_all": true,
+      "t50_reference_valid": true
+    },
+    {
+      "scenario": "SER",
+      "Q_rel_diff": 0.0001700445516721182,
+      "h_rel_diff": 0.00883548945640304,
+      "t50_rel_diff": 0.00432566554324854,
+      "steady_5m": true,
+      "converged_Q": true,
+      "converged_h": true,
+      "converged_t50": true,
+      "converged_all": true,
+      "t50_reference_valid": true
+    },
+    {
+      "scenario": "ANGLE_A45",
+      "Q_rel_diff": 8.544271494317221e-05,
+      "h_rel_diff": 0.002425933326541744,
+      "t50_rel_diff": 0.0016553405938509078,
+      "steady_5m": true,
+      "converged_Q": true,
+      "converged_h": true,
+      "converged_t50": true,
+      "converged_all": true,
+      "t50_reference_valid": true
+    }
+  ],
+  "reference_validity_criterion": {
+    "fine_mass_closure_max": 0.001,
+    "steady_dv_rel_600s_max": 0.01,
+    "rule": "ref_valid = fine_mass_closure <= 1e-3 AND steady (|dV(600 s)|/V < 0.01); WP50 ref_valid",
+    "invalid_reference_scenarios_from_WP50": [
+      "PARTIAL_WET_Qlow"
+    ]
+  },
+  "criteria_wp06_frozen": {
+    "P1_Q_rel_err_le": 0.05,
+    "P2_h_rmse_m_le": 0.05,
+    "P3_Q_imbalance_le": 0.001,
+    "P4_t50_rel_le": 0.1,
+    "P4_h_out_peak_rel_le": 0.1,
+    "P5_uniform_Q_rel_err_le": 0.01,
+    "note": "P1-P5 thresholds are WP06 originals, unchanged by WP75."
+  },
+  "evaluation_script_version": {
+    "version": "WP50-evaluator-v1+WP75-reverification-v1",
+    "primary_script": "scripts/plan24_r2/24r2_wp50_m0_m4_matrix.py",
+    "metrics_definitions": "src/lfp/closures.py::simulate_coarse_closure (same definitions as WP06 final_metrics)",
+    "file_sha256": {
+      "reports/plan24_r2/WP14_FINE_CONVERGENCE.csv": "7597254045d7dcd8d3147fc0612246b741bb3b5af630318553c345c51ed375b8",
+      "manifests/plan24_r2/wp14_manifest.json": "db70839c0757cf993be14a349cc028d7f183cb982c7b1e3a81efe45a892427c6",
+      "manifests/plan24_r2/P24R2_WP06_roughness_benchmark.json": "c9aed2da45e8c93a7dab22e84e0a60b5a40a014ce6088580c73b9ba9ff47ba65",
+      "config/experiments/plan24_r2/wp14_closure_matrix.yaml": "643cb0daf9a963cd485b8143a2a094261249ddb5cc3cd90b942770cc11eb4c2a",
+      "config/experiments/plan24_r2/wp50_matrix.yaml": "73f153d26ce972e6a4e998ec35c12d69436014285060483545b14733839eed7f",
+      "config/experiments/plan24_r2/WP40_FAMILY_SPLIT.yaml": "52f23c6538fa13607e5431bedc75bf7ade21ad53c7bc10d6cd9eae2ce9ae57ce",
+      "scripts/plan24_r2/24r2_wp14_closure_audit.py": "9b94a8ee93ec65fc461e55c26ebe720b8b40a2209fccd5a32a98bc0c3c3c7607",
+      "scripts/plan24_r2/24r2_wp50_m0_m4_matrix.py": "ca7b1a1ff4ccacc2445982886523aedb1122197dc75c2881718e57f1823ece8d",
+      "scripts/plan24_r2/24r2_wp64_m2_fix.py": "cb6d55e3c0218e61cfed8834a1b1fb8566daf9d19e53036fe0f8da9dc4bac5e0",
+      "src/lfp/closures.py": "b357ad3a1f672b23ce900390abb2f2d53159c8ff101f451c8512e36c9ee17ff4",
+      "src/lfp/metrics.py": "fa718edf08f2df1a42186bcea53d80fa4378546233f87ddd007a56ac31a38b5c",
+      "scripts/12_evaluate.py": "23191f937000152b5f7641acd68a747233e7b3daa1958a28f24fa81b86f99b36",
+      "reports/plan24_r2/WP50_M0_M4_CLOSURES_RESULTS.csv": "a9b6a518a185d53ca4027fd85c4cef3f625abee511acac342b9e2d634ba29335"
+    },
+    "note": "evaluator bundle sha pinned; WP75 rerun re-implements the WP50 metrics and was verified bit-identical on all 152 WP50 rows (see WP75_RERUN_DIAGNOSTICS.csv / run log)."
+  },
+  "frozen_unchanged": {
+    "c0_modified": false,
+    "cuda_kernel_modified": false,
+    "s11": "FAIL",
+    "s12": "LOCKED",
+    "e1": "shadow_only",
+    "e3": "NOT_OPEN",
+    "wp06_gate": "GATE_NOT_PASSED"
+  }
+}

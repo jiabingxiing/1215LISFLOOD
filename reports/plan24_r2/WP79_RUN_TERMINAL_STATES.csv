@@ -1,0 +1,10 @@
+record_id,wp,record_type,status,detail,new_solver_runs
+RT-WP71,WP71,SCRIPT_AND_TEST,COMPLETED,7/7 protected-invariant simulations correct; full suite after fix 325 passed 0 failed,0
+RT-WP72,WP72,SCRIPT_AND_TEST,COMPLETED,matrix 185 rows; 8 audits; tests passed,0
+RT-WP73,WP73,SCRIPT_AND_TEST,COMPLETED,boundary decomposition + SVD blocks; tests passed,0
+RT-WP74,WP74,SCRIPT_AND_TEST,COMPLETED,matrix 18 cells; max interface mismatch 4.629e-10 m3; tests passed,0
+RT-WP75,WP75,SCRIPT_AND_TEST,COMPLETED,matrix 72 rows; holdout pass 1; leakage True; tests passed,0
+RT-WP76,WP76,SCRIPT_AND_TEST,COMPLETED,8 scenes; classification CONDITIONAL_DIAGNOSTIC; tests passed,0
+RT-WP77,WP77,SCRIPT_AND_TEST,COMPLETED,6 groups / 21 params; Pareto fronts 18/9; tests passed,0
+RT-WP78,WP78,SCRIPT_AND_TEST,COMPLETED,typology 10 rows; external evidence 12; 0 real beta,0
+RT-ALL,ALL,FULL_PYTEST,PASSED,PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q -> 402 passed; log logs/wp79_full_pytest.log,0

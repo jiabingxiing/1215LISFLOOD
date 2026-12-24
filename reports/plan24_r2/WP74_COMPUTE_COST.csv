@@ -1,0 +1,12 @@
+cost_id,item,n_units,n_steps_total,wall_s,cpu_threads,gpu_status,gpu_wall_s,note
+COST01,section_geometry_analytic,3,492,0.00528317503631115,2,NOT_AVAILABLE_IN_REPO,,"3 analytic sections x 164 eta samples, vectorised numpy"
+COST02,analytic_tests,34,0,1.5732471529627219,2,NOT_AVAILABLE_IN_REPO,,includes 1 RK4 reference integration (h=0.5 s) and weir/section exact tests
+COST03,prototype_matrix,18,77760,10.385241598938592,2,NOT_AVAILABLE_IN_REPO,,"18 cells = 3 prototype types x 6 scenarios; 6 h at dt=5 s, n_reach=12, n_fp_rows=2"
+COST04,convergence_time_step,6,68040,9.201271464000456,2,NOT_AVAILABLE_IN_REPO,,6 dt values incl 2 CFL-unstable points (recorded in failure modes)
+COST05,convergence_grid,5,0,34.134769057971425,2,NOT_AVAILABLE_IN_REPO,,dx 100->6.25 m at fixed W0=100 m and dt=5*dx/50; largest n_reach=96
+COST06,interface_exchange_ledger,1,2160,0.41496558603830636,2,NOT_AVAILABLE_IN_REPO,,TRANSITIONAL OVERBANK 8 reaches x 2 links x 2160 steps = 34560 records
+COST07,failure_probes,16,0,0.0026987609453499317,2,NOT_AVAILABLE_IN_REPO,,mostly closed-form probes; one small grid-CFL probe
+COST08,existing_cpu_wp49_reference,1,180,0.08617359399795532,2,NOT_AVAILABLE_IN_REPO,,"imported WP49 run_reference_exchange only; read-only, unchanged"
+COST09,TOTAL_WP74_CPU,18,0,59.88319941191003,2,NOT_AVAILABLE_IN_REPO,,"sum of timed blocks in this script run; single workstation CPU, OMP_NUM_THREADS=2"
+COST10,GPU_IMPLEMENTATION,0,0,,0,NOT_AVAILABLE_IN_REPO,,NOT_AVAILABLE_IN_REPO: no WP74 GPU/CUDA implementation exists in this repo; do not cite paper GPU numbers as repo capability
+COST11,control_volume_ledger,55,0,0.003781593986786902,2,NOT_AVAILABLE_IN_REPO,,build 18 scenarios x 3 ledgers + C0 mask audit

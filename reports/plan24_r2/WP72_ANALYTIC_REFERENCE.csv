@@ -1,0 +1,5 @@
+check_id,check,expected,observed,abs_error,pass_,note
+AR01,SCS-CN analytic Q(P_total) vs CN_EVENT cumulative,37.41383707494222,37.41383707494222,0.0,True,"S=25400/CN-254=136.7692 mm, Ia=0.2S=27.3538 mm, P=120.0000"
+AR02,Green-Ampt ledger unaccounted residual,0.0,0.0,0.0,True,P - cumulative_infiltration - initial_abstraction - net_rain = 0
+AR03,V_runoff <= P_total for every row,-12.0,0.0,0.0,True,no-loss bound; equality only when zero loss
+AR04,mass closure PASS rows |residual| <= 1e-6,0.0,2.1316282072803006e-14,2.1316282072803006e-14,True,154 of 185 rows; 31 flagged FAIL

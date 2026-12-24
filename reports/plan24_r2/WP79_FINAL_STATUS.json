@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-12-23T13:33:43+00:00",
+  "branch": "plan24-r2",
+  "head": "8ad5a66f946b099c108255853403839319840680",
+  "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "wp71_to_wp78_completion": "ALL_COMPLETED_VALID",
+  "n_wps": 8,
+  "independent_validation": 0,
+  "production_candidate": false,
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED"
+  },
+  "gates_modified": false,
+  "c0_modified": false,
+  "cuda_modified": false,
+  "committed": false,
+  "pushed": false,
+  "n_manifest_sha_indexed_files": 122
+}

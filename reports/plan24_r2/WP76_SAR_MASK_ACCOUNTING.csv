@@ -1,0 +1,44 @@
+﻿scene_id,site,accounting_basis,area_per_cell_km2,mask_class,n_cells,area_km2,frac_of_total_cells,partition_exclusive,counts_as_tn,note
+sar_s1_guigang_20240905,guigang,observation_native_20m,0.0004,unobservable_nodata,5799832,2319.93,0.42808,True,False,water==255 NoData -> UNOBSERVABLE; NEVER TN / never in metric denominator
+sar_s1_guigang_20240905,guigang,observation_native_20m,0.0004,observed_water_total,158737,63.49,0.011716,True,False,water==1 official -17 dB total-water observation; enters TP+FN side of scoring
+sar_s1_guigang_20240905,guigang,observation_native_20m,0.0004,observed_dry,7589901,3035.96,0.560204,True,True,water==0 inside valid footprint -> candidate TN only when also in valid domain
+sar_s1_guigang_20240905,guigang,observation_native_20m,0.0004,possibly_inundated,235924,94.37,0.017413,False,False,"sigma band -17<sigma<=-14 dB; uncertainty band, NOT counted as water main and NOT TN"
+sar_s1_guigang_20240912,guigang,observation_native_20m,0.0004,unobservable_nodata,3856121,1542.45,0.329612,True,False,water==255 NoData -> UNOBSERVABLE; NEVER TN / never in metric denominator
+sar_s1_guigang_20240912,guigang,observation_native_20m,0.0004,observed_water_total,139058,55.62,0.011886,True,False,water==1 official -17 dB total-water observation; enters TP+FN side of scoring
+sar_s1_guigang_20240912,guigang,observation_native_20m,0.0004,observed_dry,7703801,3081.52,0.658502,True,True,water==0 inside valid footprint -> candidate TN only when also in valid domain
+sar_s1_guigang_20240912,guigang,observation_native_20m,0.0004,possibly_inundated,188441,75.38,0.016107,False,False,"sigma band -17<sigma<=-14 dB; uncertainty band, NOT counted as water main and NOT TN"
+sar_s1_jiulong_20240905,jiulong,observation_native_20m,0.0004,unobservable_nodata,2693293,1077.32,0.25671,True,False,water==255 NoData -> UNOBSERVABLE; NEVER TN / never in metric denominator
+sar_s1_jiulong_20240905,jiulong,observation_native_20m,0.0004,observed_water_total,266177,106.47,0.025371,True,False,water==1 official -17 dB total-water observation; enters TP+FN side of scoring
+sar_s1_jiulong_20240905,jiulong,observation_native_20m,0.0004,observed_dry,7532112,3012.84,0.71792,True,True,water==0 inside valid footprint -> candidate TN only when also in valid domain
+sar_s1_jiulong_20240905,jiulong,observation_native_20m,0.0004,possibly_inundated,182162,72.86,0.017363,False,False,"sigma band -17<sigma<=-14 dB; uncertainty band, NOT counted as water main and NOT TN"
+sar_s1_jiulong_20240917,jiulong,observation_native_20m,0.0004,unobservable_nodata,2693279,1077.31,0.256709,True,False,water==255 NoData -> UNOBSERVABLE; NEVER TN / never in metric denominator
+sar_s1_jiulong_20240917,jiulong,observation_native_20m,0.0004,observed_water_total,139253,55.7,0.013273,True,False,water==1 official -17 dB total-water observation; enters TP+FN side of scoring
+sar_s1_jiulong_20240917,jiulong,observation_native_20m,0.0004,observed_dry,7659050,3063.62,0.730019,True,True,water==0 inside valid footprint -> candidate TN only when also in valid domain
+sar_s1_jiulong_20240917,jiulong,observation_native_20m,0.0004,possibly_inundated,295397,118.16,0.028156,False,False,"sigma band -17<sigma<=-14 dB; uncertainty band, NOT counted as water main and NOT TN"
+sar_s1_ningming_20240910,ningming,observation_native_20m,0.0004,unobservable_nodata,1548096,619.24,0.281376,True,False,water==255 NoData -> UNOBSERVABLE; NEVER TN / never in metric denominator
+sar_s1_ningming_20240910,ningming,observation_native_20m,0.0004,observed_water_total,189190,75.68,0.034387,True,False,water==1 official -17 dB total-water observation; enters TP+FN side of scoring
+sar_s1_ningming_20240910,ningming,observation_native_20m,0.0004,observed_dry,3764581,1505.83,0.684237,True,True,water==0 inside valid footprint -> candidate TN only when also in valid domain
+sar_s1_ningming_20240910,ningming,observation_native_20m,0.0004,possibly_inundated,172470,68.99,0.031348,False,False,"sigma band -17<sigma<=-14 dB; uncertainty band, NOT counted as water main and NOT TN"
+sar_s1_ningming_20240912,ningming,observation_native_20m,0.0004,unobservable_nodata,2838051,1135.22,0.268896,True,False,water==255 NoData -> UNOBSERVABLE; NEVER TN / never in metric denominator
+sar_s1_ningming_20240912,ningming,observation_native_20m,0.0004,observed_water_total,189399,75.76,0.017945,True,False,water==1 official -17 dB total-water observation; enters TP+FN side of scoring
+sar_s1_ningming_20240912,ningming,observation_native_20m,0.0004,observed_dry,7526997,3010.8,0.713159,True,True,water==0 inside valid footprint -> candidate TN only when also in valid domain
+sar_s1_ningming_20240912,ningming,observation_native_20m,0.0004,possibly_inundated,275548,110.22,0.026107,False,False,"sigma band -17<sigma<=-14 dB; uncertainty band, NOT counted as water main and NOT TN"
+gf3_ningming_20260806,ningming,observation_native_30m,0.0009,unobservable_nodata,4658944,4193.05,0.603061,True,False,~common_valid (DN==0 / invalid) -> UNOBSERVABLE; never TN
+gf3_ningming_20260806,ningming,observation_native_30m,0.0009,observed_water_total,53825,48.44,0.006967,True,False,GF-3 primary water mask (DN<=20) total water
+gf3_ningming_20260806,ningming,observation_native_30m,0.0009,observed_dry,3013300,2711.97,0.390047,True,True,common valid and not water
+gf3_ningming_20260806,ningming,observation_native_30m,0.0009,uncertain_terrain,256813,231.13,0.033242,False,False,union shadow/layover proxy | urban | vegetation candidate (GF-3 uncertainty mask)
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,unobservable_nodata,4658944,4193.05,0.603061,True,False,~common_valid (DN==0 / invalid) -> UNOBSERVABLE; never TN
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,observed_water_total,100221,90.2,0.012973,True,False,GF-3 primary water mask (DN<=20) total water
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,observed_dry,2981225,2683.1,0.385895,True,True,common valid and not water
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,uncertain_terrain,256813,231.13,0.033242,False,False,union shadow/layover proxy | urban | vegetation candidate (GF-3 uncertainty mask)
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,permanent_water,30039,27.04,0.003888,False,False,GF-3 permanent water mask (multi-temporal prior)
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,event_new_water,72500,65.25,0.009385,False,False,GF-3 new water = water_0824 & ~water_0806 & common_valid (NEW-water semantics)
+gf3_ningming_20260824,ningming,observation_native_30m,0.0009,lost_water,40425,36.38,0.005233,False,False,0806 water & ~0824 water
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,unobservable_nodata,196435,1964.35,0.793581,True,False,~valid -> UNOBSERVABLE; never TN (WP37 unobserved)
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,uncertain_terrain,895,8.95,0.003616,True,False,possible|layover union (895 = 715 + 182 - 2 overlap); excluded from metric
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,possibly_inundated,715,7.15,0.002889,False,False,"subset of uncertain_terrain: sigma -17<sigma<=-14 dB band; NOT water main, NOT TN"
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,permanent_water,188,1.88,0.00076,True,False,"0905&0912 water, exclusive after removing uncertain"
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,event_new_water,82,0.82,0.000331,True,False,"0905 dry -> 0912 water, exclusive after removing uncertain"
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,lost_water,60,0.6,0.000242,True,False,"0905 water -> 0912 dry, exclusive after removing uncertain"
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,true_dry,16270,162.7,0.065729,True,True,change class 0 land (exclusive); valid non-water -> TN
+sar_s1_guigang_20240912,guigang,wp37_reconciled_exclusive_100m,0.01,change_compare_unavailable,33600,336.0,0.135741,True,False,no change-map coverage; NOT land/dry and NOT TN

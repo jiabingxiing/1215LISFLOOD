@@ -1,0 +1,43 @@
+{
+  "n_anchor_equivalent_curves": 6,
+  "volume_ratio_max_min": 2.1313191743942568,
+  "q_peak_range": [
+    10500.0,
+    15000.0
+  ],
+  "t_peak_range_h": [
+    205.0,
+    250.0
+  ],
+  "scenario_counts": {
+    "ONE_ANCHOR": 6,
+    "MULTI_ANCHOR": 1,
+    "RATING_CURVE_INTERVAL": 4,
+    "TOTAL_RUNOFF_VOLUME_PRIOR": 2
+  },
+  "condition_numbers": {
+    "B1_WP47_3PARAM_SAME_SOLVER": 9.540934295077665,
+    "B2_WP53_NQ_SINGLE_HMEAN": "inf",
+    "B3_WP53_NQ_JOINT3OBS": 11.384550777333487,
+    "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": "inf"
+  },
+  "singular_values": {
+    "B1_WP47_3PARAM_SAME_SOLVER": "0.130029;0.0536174;0.0136285",
+    "B2_WP53_NQ_SINGLE_HMEAN": "1128.68;0",
+    "B3_WP53_NQ_JOINT3OBS": "1146.83;100.736",
+    "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": "0.519237;0.0414404;5.63194e-17;2.64283e-18;2.5607e-19"
+  },
+  "numeric_rank": {
+    "B1_WP47_3PARAM_SAME_SOLVER": 3,
+    "B2_WP53_NQ_SINGLE_HMEAN": 1,
+    "B3_WP53_NQ_JOINT3OBS": 2,
+    "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": 2
+  },
+  "near_null_space_dim": {
+    "B1_WP47_3PARAM_SAME_SOLVER": 0,
+    "B2_WP53_NQ_SINGLE_HMEAN": 1,
+    "B3_WP53_NQ_JOINT3OBS": 0,
+    "B4_FIVE_PARAM_COMPOSITE_SCALE_NORMALIZED": 3
+  },
+  "same_solver_group_n_runs": 44
+}

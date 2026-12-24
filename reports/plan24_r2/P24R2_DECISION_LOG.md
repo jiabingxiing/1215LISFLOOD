@@ -262,3 +262,17 @@
 - **WP68–69**：n–Q 可辨识（post_corr 0.999）+ 数据获取价值；区域 7 层本体与迁移 NOT_EXECUTABLE。
 - **WP70**：跨 WP 综合报告、证据矩阵、负面结果 N01–N12、外部阻塞 B01–B08、总 SHA 索引。
 - 总：全量测试 316 passed / 1 failed（WP56 旧 HEAD 断言过期，未改旧测试），门禁不变，未 commit/push。
+
+
+## 2026-12-23 / PLAN24_R2 WP71–WP79 下一轮研究周期（Experiment Completion-Based；全部 DIAGNOSTIC_ONLY；未提交）
+
+- **WP71**：过期 HEAD 断言（`test_wp56_production_assessment::test_formal_git_cuda_c0_invariants_still_hold` 硬编码 e9f0685）改为稳定保护不变量（master 基线/祖先链/C0 8 哈希/CUDA 二进制/评分器/门禁/受保护路径 diff），7 个正反模拟全对；修复后全量 325 passed。
+- **WP72**：185 行产流闭合矩阵（35 场景×6 分支、11 scenario classes）：8 项审计、G/A/XAJ/MCN-TVR/SMA-CN/karst 对照；closure PASS 154/185、FAIL 31；官方 vs 物理时间积分 166.5×；无普适产流结构。
+- **WP73**：6 条同锚 Q(t) 分解（volume 2.13×、peak 10500–15000、t_peak 205–250）、ONE/MULTI/RATING/VOLUME 情景集、同一求解器身份分组、尺度归一化 Jacobian/SVD（cond 9.54；n–Q 单 h rank1 inf；joint 11.38；5 参复合 rank 2/5）。
+- **WP74**：1D–2D 局部原型 18 格（SUBGRID/TRANSITIONAL/SUPERGRID × 6 场景），max interface mismatch 4.63e-10 m³、三本账 max closure_rel 2.28e-10、收敛阶 1.59/2.06、0/109 实测断面。
+- **WP75**：M2_FIXED/M3/M4 全复核 72 格，holdout 仅 1/18（M4 MOSAIC）、无方法 2/2、泄漏检查 PASS → 当前局部闭合均不足；下一可证伪假设 H-WP75-1（连通性感知 face conductance）。
+- **WP76**：8 景 SAR 观测算子审计：8/8 场景合同、四类掩膜（NoData 不算 TN）、acquisition-time 对齐、阈值敏感性、FSS/bootstrap；全部 used_for_selection → CONDITIONAL_DIAGNOSTIC；E3 NOT_OPEN。
+- **WP77**：n–Q–几何 可辨识性与多目标诊断：6 物理组/21 参数、单 h 观测 post_corr 0.9994、局部 SVD 秩 1 cond inf、联合 3 obs cond 11.38/19.17、Pareto E2 18/51、两站反向 38/48（r=−0.797）。
+- **WP78**：物理属性区域分型 10 行/9 class、外部证据优先级 12 项、区域特征数据库 114 行、参数本体 28 行；0 真实 β 拟合、外部证据 BLOCKED。
+- **WP79**：跨 WP 综合裁定 7 问、证据矩阵、负面结果 N71-01…N78-01、外部阻塞 B01–B10、下一假设表、121 文件 SHA 索引、FINAL_STATUS/FINAL_INVARIANTS。
+- 总：全量测试 402 passed（新增 85 项）；门禁不变（S11 FAIL / S12 LOCKED / E1 shadow_only / E3 NOT_OPEN / WP06 GATE_NOT_PASSED）；未 commit/push。

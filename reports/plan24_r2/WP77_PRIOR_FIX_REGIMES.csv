@@ -1,0 +1,8 @@
+regime_id,fixed_params,free_params,observation_set,status,condition_number,evidence
+R0_ALL_FREE_SINGLE_H,none,n_scale;q_scale,h_domain_mean_only,NONIDENTIFIABLE_N_Q_COMPENSATION,inf,WP53 post_corr=0.9994; WP73 B2 rank-1; WP77 SVD h_only rank1
+R1_FIX_N_FROM_FIELD_PRIOR,n_scale (independent prior),q_scale,h_domain_mean_only,Q_IDENTIFIABLE_IF_N_FIXED,1,analytic 1-parameter Jacobian; prior n main channel needs field measurement
+R2_FIX_Q_FROM_RATING_CURVE,q_scale (rating curve/measured Q),n_scale,h_domain_mean_only,N_IDENTIFIABLE_IF_Q_FIXED,1,analytic 1-parameter Jacobian; but rating curve is BLOCKED_EXTERNAL_EVIDENCE
+R3_JOINT_3OBS_BOTH_FREE,none,n_scale;q_scale,h_domain_mean + Q_end + Q_3600,BOTH_CONSTRAINED_BUT_RESIDUAL_CORR_0.96,11.38 (WP53); 19.17 (WP77 recompute),"WP53 variance_reduction 99.9%/98.5%, post_corr 0.9608; WP73 B3"
+R4_FIX_GEOMETRY_RTK_ADCP,width_m; bankfull_depth_m; bed_elevation_m,n_scale;q_scale,h_domain_mean_only,DOES_NOT_BREAK_N_Q_COMPENSATION,inf,WP73 B4 5-param composite rank 2/5; near-null n/Q/width/bed
+R5_ALL_EXTERNAL_FIXED_SINGLE_ANCHOR,n; width; bed; roughness,full boundary Q(t) shape,Q(230h)=10500 scalar only,BOUNDARY_Q_SHAPE_NONIDENTIFIABLE,inf,WP73 anchor scenario: 6 curves same anchor volume 2.13x
+R6_FIX_BOUNDARY_SHAPE_FROM_RATING_CURVE,full Q(t) from rating curve,n_scale,h_domain_mean_only,N_IDENTIFIABLE_IF_BOUNDARY_KNOWN,1 (per time),enabled only after external Q provenance is available (currently BLOCKED)

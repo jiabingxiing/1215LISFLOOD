@@ -1,0 +1,60 @@
+{
+  "wp": "WP71",
+  "title": "Repository and regression-test governance repair (stale HEAD assertion)",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "TEST_GOVERNANCE_REPAIR",
+    "NO_HEAD_EQUALITY_ASSERTION",
+    "PROTECTED_INVARIANTS_PRESERVED",
+    "NO_FORMAL_CHANGE"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [],
+  "next_independent_tasks": [],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "reports/plan24_r2/WP71_TEST_GOVERNANCE_REPAIR.md",
+    "reports/plan24_r2/WP71_PROTECTED_INVARIANTS.json",
+    "config/experiments/plan24_r2/wp71_protected_invariants.json",
+    "src/lfp/plan24_r2/governance_invariants.py",
+    "scripts/plan24_r2/24r2_wp71_test_governance_repair.py",
+    "tests/plan24_r2/test_wp71_test_governance_repair.py",
+    "logs/wp71_full_pytest.log"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP71_TEST_GOVERNANCE_REPAIR.md": "1b3b592035aead9d95ff0697af6d985ebf50225df99ad140ce7db12b97aad8d8",
+    "reports/plan24_r2/WP71_PROTECTED_INVARIANTS.json": "cf6566fa40e5df6401c05e57e4e934d119a6b3b83e8587f8e3871866d00ef08f",
+    "config/experiments/plan24_r2/wp71_protected_invariants.json": "bb4b80e985b6f2f67dd38808bb4504a40f1caefde36526455697b9ebb85c41d3",
+    "src/lfp/plan24_r2/governance_invariants.py": "1a2ac372524f819ca7aa702ef422a2795e235a5a6a67d3c7b31c8a7d20708bb3",
+    "scripts/plan24_r2/24r2_wp71_test_governance_repair.py": "2b06ab5309a90377c583c8eb4c14e8e1c98eb0bbee0c3a4bd516e3b9136fbd5c",
+    "tests/plan24_r2/test_wp71_test_governance_repair.py": "1ffd9cf685ff9c46946c057e04339ff16e4e2dfd48b1fb7f8b9f8f32d69e690f",
+    "logs/wp71_full_pytest.log": "6fdb376834567bc3aa9564c5184ad2ea6e31d0ce6594597f59afd732d751c797"
+  },
+  "created_utc": "2026-12-23T13:01:45+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/ -q",
+    "log": "logs/wp71_full_pytest.log",
+    "passed": 325,
+    "failed": 0,
+    "rc": 0
+  },
+  "execution_status": "EXECUTED_AS_PLANNED",
+  "reference_validity": "NOT_APPLICABLE_NO_REFERENCE_SOLUTION",
+  "generalization_status": "NOT_TESTED",
+  "external_evidence_status": "NOT_APPLICABLE",
+  "independent_validation_status": "NONE",
+  "production_status": "NOT_CANDIDATE"
+}

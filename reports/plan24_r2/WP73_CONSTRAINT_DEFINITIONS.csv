@@ -1,0 +1,5 @@
+constraint_definition_id,constraint_set,n_members_evaluated,n_satisfy,survivor_members,supports_unique_Q,definition,evidence_status,notes
+CD_ONE,ONE_ANCHOR,6,6,P1;P2;P3;P4;P5;P6,False,|Q(230h)-10500|<=1 m3/s,OBSERVED_BULLETIN_PROVENANCE_INSUFFICIENT,"evaluated on the six WP61 anchor-equivalent curves, which all satisfy single anchor by construction"
+CD_MULTI,MULTI_ANCHOR,6,1,P2,True,|Q(230h)-10500|<=1 and |Q(205h)-15000|<=1 m3/s (hypothetical 2nd anchor),HYPOTHETICAL,"evaluated on the six WP61 anchor-equivalent curves, which all satisfy single anchor by construction"
+CD_RC,RATING_CURVE_INTERVAL,6,4,P3;P4;P5;P6,False,"Q_peak in [9200,13800] m3/s (hypothetical rating band 0.8-1.2 x 11500)",HYPOTHETICAL,"evaluated on the six WP61 anchor-equivalent curves, which all satisfy single anchor by construction"
+CD_VOL,TOTAL_RUNOFF_VOLUME_PRIOR,6,2,P4;P6,False,4.5e9 <= V <= 6.0e9 m3 (hypothetical prior around B0 volume 5.3784e9),HYPOTHETICAL,"evaluated on the six WP61 anchor-equivalent curves, which all satisfy single anchor by construction"

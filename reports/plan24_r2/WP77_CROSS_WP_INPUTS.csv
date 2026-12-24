@@ -1,0 +1,8 @@
+source_wp,file,what,key_number
+WP73,WP73_JACOBIAN_SVD.csv,3-param same-solver boundary SVD (cond 9.54); B2 single h rank1 inf; B3 joint 3 obs cond 11.38; B4 5-param composite rank 2/5,9.54; inf; 11.38; inf
+WP73,WP73_CONSTRAINED_VS_UNIDENTIFIABLE.csv,constrained vs unidentifiable claims,28 claims
+WP74,WP74_SECTION_PARAMETER_INTERVALS.csv,geometry parameter intervals (0/109 measured),W_grwl 84.6-152.0 m; depth 0-5.44 m
+WP74,WP74_PROTOTYPE_MATRIX.csv,1D-2D local prototype conservation (18 cells),max interface mismatch 4.63e-10 m3
+WP75,WP75_CLOSURE_REVERIFICATION_MATRIX.csv,M2_FIXED/M3/M4 holdout (72 rows; 1/18 pass; no method passes 2/2),holdout pass 1/18
+WP76,WP76_SAR_METRICS.csv,"SAR observation operator conditional diagnostics (GG0912 main CSI .0475, FAR .952)","CSI .0475; FAR .952; bootstrap 1km [0,.467]"
+WP76,WP76_INDEPENDENCE_LEDGER.csv,all 8 scenes used_for_selection; 0 reserved; CONDITIONAL_DIAGNOSTIC; E3 NOT_OPEN,0 independent

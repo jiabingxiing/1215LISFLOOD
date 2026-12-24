@@ -1,0 +1,80 @@
+{
+  "wp": "WP72",
+  "title": "WP72 rainfall-net rain-runoff physical closure matrix and model comparison",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "NOT_SUPPORTED_WITHIN_TESTED_DOMAIN",
+  "evidence_role": "SYNTHETIC_REFERENCE",
+  "validity_flags": [
+    "SYNTHETIC_ONLY",
+    "NO_SITE_SOIL_DATA",
+    "NO_UNIVERSAL_MODEL",
+    "E2_CONDITIONAL_DIAGNOSTIC_ONLY",
+    "NO_INDEPENDENT_VALIDATION",
+    "OFFICIAL_EVALUATOR_UNCHANGED",
+    "KARST_SCENARIO_ONLY"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "acquire site soil profiles and antecedent moisture observations",
+    "acquire control-volume watershed partition and rain-gauge truth",
+    "run independent validation after external data are obtained"
+  ],
+  "next_independent_tasks": [
+    "WP73",
+    "WP78",
+    "WP79"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "independent_validation": 0,
+  "deliverables": [
+    "reports/plan24_r2/WP72_RUNOFF_CLOSURE_MATRIX.csv",
+    "reports/plan24_r2/WP72_TIME_SERIES.csv",
+    "reports/plan24_r2/WP72_AUDIT_CHECKLIST.csv",
+    "reports/plan24_r2/WP72_EXPERIMENT_DESIGN.csv",
+    "reports/plan24_r2/WP72_UNCERTAINTY.csv",
+    "reports/plan24_r2/WP72_OFFICIAL_VS_PHYSICAL_INTEGRATION.csv",
+    "reports/plan24_r2/WP72_FAILURE_ATTRIBUTION.csv",
+    "reports/plan24_r2/WP72_ANALYTIC_REFERENCE.csv",
+    "reports/plan24_r2/WP72_RUNOFF_CLOSURE_COMPARISON.md",
+    "scripts/plan24_r2/24r2_wp72_runoff_closure.py",
+    "tests/plan24_r2/test_wp72_runoff_closure.py",
+    "logs/wp72_run.log"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP72_RUNOFF_CLOSURE_MATRIX.csv": "894062e8291ed080fcc54bd051bed8ff8d8c99e2c6a6441e15f29da55d2f69d7",
+    "reports/plan24_r2/WP72_TIME_SERIES.csv": "02c21390b88d4a092b8d0b475a3cdeffa884d08fd43017f2a1ab8ae650fd8ed1",
+    "reports/plan24_r2/WP72_AUDIT_CHECKLIST.csv": "6c50289a88a5e4b189819ee5eb9d855d7104afef0e2bd30b30d9a032adc40c26",
+    "reports/plan24_r2/WP72_EXPERIMENT_DESIGN.csv": "d5cf0d3c587fbccca41820f69b5c60cd33b3fa9ca5dbcb39c303b735c75f1177",
+    "reports/plan24_r2/WP72_UNCERTAINTY.csv": "f5ff6e03bc09d63d457bddaa274b3c4ef30eb005f312cda7fce7ae28336865e8",
+    "reports/plan24_r2/WP72_OFFICIAL_VS_PHYSICAL_INTEGRATION.csv": "c61a428e3ab2267fa14536f426c43ffbc05abeb0423319c99bb72ca57cfc774c",
+    "reports/plan24_r2/WP72_FAILURE_ATTRIBUTION.csv": "78c24ad8d60b9115f327aadf6d3c8aecc4670251880c1f8e25c1bd0a8bf877cd",
+    "reports/plan24_r2/WP72_ANALYTIC_REFERENCE.csv": "6a7b5a971d7165d301b7babc62d18aad58a4359b9d2552d22731a009dd2ea849",
+    "reports/plan24_r2/WP72_RUNOFF_CLOSURE_COMPARISON.md": "850f024d75e5bad5ceeacff804df9aefc4fb5aa725177b5310bc0968e69ef909",
+    "scripts/plan24_r2/24r2_wp72_runoff_closure.py": "be5e6c2a20b900e07bdab16561b65d3860b6b6a42e2f32961103be1a96a33801",
+    "tests/plan24_r2/test_wp72_runoff_closure.py": "6767069774ef4e3c072b055f2be2504355a913e3121b0c7b6b0309d0a4ca13e1",
+    "logs/wp72_run.log": "cb394462ce7ebad5fc53b31af84a0f8784f1da4c61699dd40c1e868ebbe1c8fa"
+  },
+  "created_utc": "2026-12-23T13:11:19+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "execution_status": "EXECUTED",
+  "reference_validity": "SYNTHETIC_ANALYTIC_VALID",
+  "generalization_status": "NOT_TESTED",
+  "external_evidence_status": "BLOCKED",
+  "independent_validation_status": "NONE",
+  "production_status": "NOT_CANDIDATE",
+  "n_matrix_rows": 185,
+  "n_time_series_rows": 4980,
+  "n_scenarios": 35,
+  "n_design_classes": 11,
+  "n_audit_checks": 8,
+  "n_uncertainty_rows": 22
+}

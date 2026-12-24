@@ -30,12 +30,16 @@ def test_eight_review_axes_all_not_approved():
 
 
 def test_formal_git_cuda_c0_invariants_still_hold():
-    git_master = subprocess.check_output(["git", "rev-parse", "master"], cwd=ROOT, text=True).strip()
-    git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    assert git_master == "a61a24481f05c34ae127a74b35a90b5cf007b054"
-    assert git_head == "e9f06857b274ed588c59bd625d946e3fea82f9e8"
-    assert subprocess.check_output(["git", "diff", "--stat", "--", "models/lisflood-fp-8.3/source", "scripts/12_evaluate.py", "src/lfp/metrics.py", "config/plan22.yaml", "config/plan23.yaml"], cwd=ROOT, text=True).strip() == ""
-    cfg23 = yaml.safe_load((ROOT / "config/plan23.yaml").read_text())
-    assert cfg23["allow_e1_execution"] is False
-    gate = json.loads((ROOT / "reports/plan22/P22_10_S11_gate.json").read_text())
-    assert gate["e_mass_pass"] is False and abs(gate["e_mass"] - 0.002465) < 1e-9
+    """Stable protected invariants (WP71 repair).
+
+    The old version pinned the then-current HEAD to a fixed historical sha (e9f0685).
+    That HEAD-equality assertion expired after the next commits (cb27440, 8ad5a66).
+    WP71 replaces it with cross-commit invariants: master baseline, required ancestry,
+    C0 hashes, formal CUDA binary hash, official scorer hashes, gate state, protected
+    diff. HEAD is intentionally not pinned.
+    """
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from lfp.plan24_r2.governance_invariants import check_current_repo
+    res = check_current_repo()
+    assert res["ok"], res["violations"]

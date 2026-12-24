@@ -1,0 +1,83 @@
+{
+  "wp": "WP78",
+  "title": "Regional parameterization typology, parameter ontology priors and external-evidence acquisition plan",
+  "completion_status": "COMPLETED_VALID",
+  "hypothesis_status": "UNDERDETERMINED",
+  "evidence_role": "DIAGNOSTIC",
+  "independent_validation": 0,
+  "validity_flags": [
+    "DESIGN_ONLY_TYPOLOGY_NO_FIELD_GEOLOGY",
+    "NO_REAL_BETA_FIT",
+    "SYNTHETIC_TRANSFER_ONLY",
+    "EXTERNAL_EVIDENCE_BLOCKED",
+    "NO_TRANSFERABILITY_CLAIM",
+    "ADMINISTRATIVE_BOUNDARY_NOT_USED",
+    "INDEPENDENT_VALIDATION_ZERO"
+  ],
+  "blocked_reason": null,
+  "alternative_paths": [
+    "E2 same-period hourly rain-gauge archive (priority 1, WP70 B01)",
+    "Ningming/Guigang measured discharge + rating-curve raw data (priority 2, WP70 B03)",
+    "RTK/ADCP cross sections and gauge datum in 3-5 reaches (priority 3, WP70 B02/B04)",
+    "Guigang channel centerline, gates/levees/bridges (priority 4)",
+    "Jiulong drainage network, pumps, culverts, tide records (priority 5, WP70 B07)",
+    "at least one independent event + same-date SAR/high-res imagery (priority 6, WP70 B06/B08)"
+  ],
+  "next_independent_tasks": [
+    "WP79",
+    "WP78_EXTERNAL_DATA_ACQUISITION_TRACK"
+  ],
+  "performance_gate_is_stop_condition": false,
+  "production_candidate_auto_generated": false,
+  "deliverables": [
+    "reports/plan24_r2/WP78_REGIONAL_TYPOLOGY.csv",
+    "reports/plan24_r2/WP78_EXTERNAL_EVIDENCE_PRIORITY.csv",
+    "reports/plan24_r2/WP78_REGIONAL_FEATURE_DATABASE.csv",
+    "reports/plan24_r2/WP78_PARAMETER_ONTOLOGY_PRIORS.csv",
+    "reports/plan24_r2/WP78_SYNTHETIC_TRANSFER_MATRIX.csv",
+    "reports/plan24_r2/WP78_REGIONAL_PARAMETERIZATION_PLAN.md",
+    "scripts/plan24_r2/24r2_wp78_regional_external_evidence.py",
+    "tests/plan24_r2/test_wp78_regional_external_evidence.py",
+    "logs/wp78_run.log"
+  ],
+  "deliverable_sha256": {
+    "reports/plan24_r2/WP78_REGIONAL_TYPOLOGY.csv": "bb3b7f2c7bd5cf9a17c163cd0baf334ec3067716499191c4a828733af2b0e749",
+    "reports/plan24_r2/WP78_EXTERNAL_EVIDENCE_PRIORITY.csv": "5b2f9be1ca6b2ecddf3bb5283af5dea58d47927fd5645df7f782d0ce953237d6",
+    "reports/plan24_r2/WP78_REGIONAL_FEATURE_DATABASE.csv": "b8491948f3b90a5020086c9d32658bf91c61956d2e79684770411421c0fac83b",
+    "reports/plan24_r2/WP78_PARAMETER_ONTOLOGY_PRIORS.csv": "215fa48ad9de5161d0cdf6aab4a7b54d95256143fea5cf901848f34384d312d9",
+    "reports/plan24_r2/WP78_SYNTHETIC_TRANSFER_MATRIX.csv": "b6826211dac004c3592ee1788c5f9f69109d6b9d146d56c0bb591e5f7bbd5938",
+    "reports/plan24_r2/WP78_REGIONAL_PARAMETERIZATION_PLAN.md": "14954d1fba410d659e116a88fecd2ba48645ef9624da4b108a1db1c6f24fc3ce",
+    "scripts/plan24_r2/24r2_wp78_regional_external_evidence.py": "e0e94e7ab0ef7b205ccc4feea5e5f3d65c5141425e238dd797201049c2ac2b5a",
+    "tests/plan24_r2/test_wp78_regional_external_evidence.py": "5483121d348875a59f19dea65a765229234c4e4f2ddb14c0fce8646f6b415394",
+    "logs/wp78_run.log": "bdb22ab26f624bf31a1cd0587c0c4b6c4b75b08dbb8bc60852f03e454824574b"
+  },
+  "created_utc": "2026-12-23T13:10:19+00:00",
+  "formal_guard": {
+    "S11": "FAIL",
+    "S12": "LOCKED",
+    "E1": "shadow_only",
+    "E3": "NOT_OPEN",
+    "WP06": "GATE_NOT_PASSED",
+    "c0_modified": false,
+    "cuda_kernel_modified": false
+  },
+  "execution_status": "EXECUTED_AS_PLANNED",
+  "reference_validity": "NOT_APPLICABLE_NO_REFERENCE_SOLUTION",
+  "generalization_status": "NOT_TESTED",
+  "external_evidence_status": "BLOCKED",
+  "independent_validation_status": "NONE",
+  "production_status": "NOT_CANDIDATE",
+  "n_typology_rows": 10,
+  "n_typology_classes": 9,
+  "n_external_evidence_items": 12,
+  "n_synthetic_experiments": 10,
+  "n_real_beta_fitted": 0,
+  "synthetic_evidence_role": "SYNTHETIC_REFERENCE",
+  "test_result": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 .venv/bin/python -m pytest tests/plan24_r2/test_wp78_regional_external_evidence.py -q",
+    "passed": 8,
+    "failed": 0,
+    "rc": 0,
+    "note": "only the WP78 test file was run (not the whole suite)"
+  }
+}

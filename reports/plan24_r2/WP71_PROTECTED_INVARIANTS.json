@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-12-23T13:01:45+00:00",
+  "golden_path": "config/experiments/plan24_r2/wp71_protected_invariants.json",
+  "golden_sha256": "bb4b80e985b6f2f67dd38808bb4504a40f1caefde36526455697b9ebb85c41d3",
+  "branch": "plan24-r2",
+  "head": "8ad5a66f946b099c108255853403839319840680",
+  "master": "a61a24481f05c34ae127a74b35a90b5cf007b054",
+  "n_ancestors": 72,
+  "required_ancestors_present": true,
+  "evaluation": {
+    "ok": true,
+    "violations": [],
+    "checks": [
+      {
+        "name": "branch_is_plan24_r2",
+        "ok": true,
+        "detail": "branch=plan24-r2"
+      },
+      {
+        "name": "master_is_frozen_baseline",
+        "ok": true,
+        "detail": "master=a61a24481f05c34ae127a74b35a90b5cf007b054"
+      },
+      {
+        "name": "required_history_ancestors_present",
+        "ok": true,
+        "detail": "missing=[]"
+      },
+      {
+        "name": "c0_formal_input_sha256_unchanged",
+        "ok": true,
+        "detail": "mismatch=[]"
+      },
+      {
+        "name": "formal_cuda_binary_sha256_unchanged",
+        "ok": true,
+        "detail": "got=e076598c5120c963ac8e09087180bf556762e1d9b0ba433caabd0570ca60ab16"
+      },
+      {
+        "name": "official_scorer_sha256_unchanged",
+        "ok": true,
+        "detail": "mismatch=[]"
+      },
+      {
+        "name": "gate_state_unchanged",
+        "ok": true,
+        "detail": "mismatch=[]"
+      },
+      {
+        "name": "protected_paths_clean",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "n_checks": 8
+  },
+  "simulations": [
+    {
+      "name": "head_advance_should_pass",
+      "expected_ok": true,
+      "ok": true,
+      "violations": [],
+      "note": "head 换成任意新提交、祖先链不变 → 仍通过（不再固定 HEAD）",
+      "simulation_correct": true
+    },
+    {
+      "name": "c0_hash_tamper_should_fail",
+      "expected_ok": false,
+      "ok": false,
+      "violations": [
+        "c0_formal_input_sha256_unchanged"
+      ],
+      "simulation_correct": true
+    },
+    {
+      "name": "cuda_hash_tamper_should_fail",
+      "expected_ok": false,
+      "ok": false,
+      "violations": [
+        "formal_cuda_binary_sha256_unchanged"
+      ],
+      "simulation_correct": true
+    },
+    {
+      "name": "scorer_hash_tamper_should_fail",
+      "expected_ok": false,
+      "ok": false,
+      "violations": [
+        "official_scorer_sha256_unchanged"
+      ],
+      "simulation_correct": true
+    },
+    {
+      "name": "history_rewrite_should_fail",
+      "expected_ok": false,
+      "ok": false,
+      "violations": [
+        "required_history_ancestors_present"
+      ],
+      "simulation_correct": true
+    },
+    {
+      "name": "gate_tamper_should_fail",
+      "expected_ok": false,
+      "ok": false,
+      "violations": [
+        "gate_state_unchanged"
+      ],
+      "simulation_correct": true
+    },
+    {
+      "name": "protected_diff_should_fail",
+      "expected_ok": false,
+      "ok": false,
+      "violations": [
+        "protected_paths_clean"
+      ],
+      "simulation_correct": true
+    }
+  ],
+  "n_simulations_correct": 7,
+  "old_assertion": "assert git_head == 'e9f06857b274ed588c59bd625d946e3fea82f9e8'",
+  "old_assertion_location": "tests/plan24_r2/test_wp56_production_assessment.py:36",
+  "new_assertion": "evaluate(load_golden(), observe_current())['ok'] is True"
+}

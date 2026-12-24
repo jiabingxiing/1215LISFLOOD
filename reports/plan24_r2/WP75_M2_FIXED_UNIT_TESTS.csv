@@ -1,0 +1,19 @@
+test_id,category,test_name,formula,expected,observed,abs_err,rel_err,tol,pass,detail
+M2F-01,scale,uniform_isotropic_n_eff_equals_n,n_face = n_scale/T; T=1/n -> n_face=n,0.05,0.04999999999999999,1.3877787807814457e-17,2.7755575615628914e-16,1e-12,True,"Txx mean=20, n_face mean=0.05"
+M2F-02,scale,n_scale_linearity_x2,n_face(n_scale=2)/n_face(1) = 2,2.0,2.0,0.0,0.0,1e-12,True,n_scale is a linear multiplier on n_face
+M2F-03,scale,scale_enters_flux_linearly,q(K)/q(K/2) = 2,2.0,2.0,0.0,0.0,1e-12,True,halving conductance halves the flux (flux is linear in K)
+M2F-04,scale,depth_enters_flux_h_5_over_3,q(h=2)/q(h=1) = 2^(5/3),3.174802103936399,3.174802103936399,0.0,0.0,1e-12,True,q = h^{5/3} K grad(eta)
+M2F-05,scale,legacy_sqrt_scaling_defect_detected,legacy n=1/sqrt(T) vs 0.05 = 4.4721,4.47213595499958,4.472135954999579,8.881784197001252e-16,1.9860273225978183e-16,1e-12,True,WP64 D1: old M2 used 1/sqrt(T) and gave 0.2236 instead of n=0.05 -> q only 22.4%
+M2F-06,scale,n_scale_changes_solver_input_n_face,"mean(n_face_x, n_scale=2)/mean(n_scale=1)=2",2.0,2.0,0.0,0.0,1e-12,True,n_face_x is read by run_local_inertial_2d's friction denominator
+M2F-07,offdiag,Txy_nonzero_at_45deg,Txy(45 deg) = (Kt-Kn) cos sin = 1.0,1.0,1.0,0.0,0.0,1e-12,True,"Txx=2.0000, Tyy=2.0000, Txy=1.0000"
+M2F-08,offdiag,Txy_zero_on_axes,max(|Txy|) over 0/90 deg = 0,0.0,1.2246467991473532e-16,1.2246467991473532e-16,122464679914735.31,1e-12,True,no cross flux on the principal axes
+M2F-09,offdiag,cross_flux_qy_from_gx,"qy = Txy*gx = 1.0 for g=(1,0)",1.0,1.0,0.0,0.0,1e-12,True,off-diagonal generates a transverse flux from an x-gradient
+M2F-10,offdiag,cross_flux_qx_from_gy,"qx = Txy*gy = 1.0 for g=(0,1)",1.0,1.0,0.0,0.0,1e-12,True,symmetric cross term
+M2F-11,offdiag,flux_differs_if_Txy_dropped,|q_with - q_without| = 1.0,1.0,1.0,0.0,0.0,1e-12,True,dropping Txy removes the 1.0 transverse component (old D2 zeroed it)
+M2F-12,offdiag,operator_symmetric,|Txy - Tyx| = 0,0.0,0.0,0.0,0.0,1e-12,True,SPD tensor is symmetric
+M2F-13,offdiag,dissipation_nonneg_45deg,g^T T g = Txx = 2.0 >= 0,2.0,2.0,0.0,0.0,1e-12,True,T SPD => passive dissipation; q.g = h^{5/3} g^T T g >= 0
+M2F-14,offdiag,finite_difference_dqx_dgy_equals_Txy,d qx/d gy = Txy = 1.0,1.0,1.000000000139778,1.397779669787269e-10,1.397779669787269e-10,1e-06,True,derivative check: Txy appears in the qx flux formula
+M2F-15,rotation,rotation_covariance_residual_max,max |q(theta; R theta e_x) - Kt e_theta| = 0,0.0,2.220446049250313e-16,2.220446049250313e-16,222044604925031.28,1e-12,True,q = h^{5/3} T(theta) g(theta) rotates with the gradient
+M2F-16,rotation,tensor_conjugation_R_T_Rt_equals_T_phi,max|R T R^T - T(phi)| = 0,0.0,2.220446049250313e-16,2.220446049250313e-16,222044604925031.28,1e-12,True,rotate_tensor implements the covariance map
+M2F-17,rotation,rotation_angle_scales_tensor,"T(90 deg) swaps Kt and Kn (Txx=1, Tyy=3)",1.0,1.0,0.0,0.0,1e-12,True,90 deg rotation turns the tensor
+M2F-18,rotation,isotropic_tensor_is_rotation_invariant,max|T(phi) - K I| for Kt=Kn=2 = 0,0.0,0.0,0.0,0.0,1e-12,True,with Kt=Kn the tensor is scalar and invariant
