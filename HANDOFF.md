@@ -2,7 +2,7 @@
 
 > **给接管 Agent 的第一句话：** 你接手的是一个「研究执行、证据治理与候选诊断已经做得非常系统，但正式门禁仍未通过、没有任何生产候选、独立验证仍为 0」的洪水水动力项目。你的价值不在于马上再调一组参数，而在于读懂证据、帮 PI 判断下一步研究方向，并守住已有门禁和证据链。
 >
-> **交接基准（Asia/Shanghai）：** 2026-12-24。分支 `plan24-r2`；基于 `8ad5a66f946b099c108255853403839319840680` 追加本轮 WP71–WP79 与本 Handoff 的提交（提交号以 `git log -1` 为准）；`master` `a61a24481f05c34ae127a74b35a90b5cf007b054`。
+> **交接基准（Asia/Shanghai）：** 2026-12-24。分支 `plan24-r2`；本轮 WP71–WP79 与本 Handoff 的提交为 `cecc51c3653cbe557d25e94730d7fb4d8bcf417c`（基于 `8ad5a66f946b099c108255853403839319840680`）；`master` `a61a24481f05c34ae127a74b35a90b5cf007b054`。
 >
 > **关键状态：** WP71–WP79 的最新一轮研究成果和本 Handoff 已提交到 `plan24-r2` 并推送到公开 GitHub；网页端可直接访问。最新公开研究内容不再停留在 WP57–WP70。
 >
@@ -35,7 +35,7 @@
 
 **公开可读的关键报告**（均已核对 HTTP 200）：
 
-- [STATUS.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/STATUS.md)：主状态表，公开版本更新到 WP70。
+- [STATUS.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/STATUS.md)：主状态表，已更新到 WP71–WP79。
 - [WP70_CROSS_WP_SYNTHESIS_REPORT.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/WP70_CROSS_WP_SYNTHESIS_REPORT.md)：WP57–WP70 综合裁定，最推荐先读。
 - [WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md)：生产候选准入审查，解释为什么「无生产候选」。
 - [PLAN24_R2_COMPLETION_BASED_FINAL_REPORT.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/PLAN24_R2_COMPLETION_BASED_FINAL_REPORT.md)：WP42–WP56 完成制总结。
@@ -475,7 +475,7 @@ PY
 2. **WP79 SHA 索引计数**：`WP79_FINAL_STATUS.json` 写 `n_manifest_sha_indexed_files=122`，`STATUS.md`/部分报告写「121 文件」；以 CSV 实际行数（122 条数据行）为准。接手时如要引用，建议核对。
 3. **边界峰时范围**：WP70 综合中写「205–258 h」，WP73 对 6 条同锚曲线的复核写 `t_peak 205–250 h`；讨论时使用 WP73 的逐曲线表（205–250）并注明早期汇总口径有差异。
 4. **上游 1270 km² 的边界语义**：见 §5.2；WP07/WP11/WP78 的表述需 PI 统一。
-5. **测试失败**：公开 `8ad5a66` 的一个失败是过期 HEAD 断言；本地 WP71 已修复。不要把历史测试红灯当成水动力算法失败。
+5. **测试失败**：`8ad5a66` 时期的一个失败是过期 HEAD 断言；WP71 已修复。不要把历史测试红灯当成水动力算法失败。
 6. **日志**：WP71–79 的多个 manifest 引用 `logs/...`，但 `logs/` 被 `.gitignore` 排除；当前只有 `logs/wp70_full_pytest.log` 被跟踪。复现时以测试命令为准，不要伪造日志。
 7. **本文件状态**：已提交/推送；内容基于 2026-12-24 的仓库、测试和报告快照。若之后有新的 commit，请先核对 `STATUS.md`、`P24R2_DECISION_LOG.md`、WP79 状态和本文件 §1/§6。
 
