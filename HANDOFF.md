@@ -412,7 +412,7 @@ PY
 
 ## 12. 接管后头 30 分钟 checklist
 
-- [ ] 打开 `plan24-r2`，确认最新公开提交 `8ad5a66`；不要看 `master` 当最新。
+- [ ] 打开 `plan24-r2`，确认已包含 WP71–WP79 与 `HANDOFF.md` 的最新提交；不要看 `master` 当最新。
 - [ ] 读本文件 §0–§6；读 `STATUS.md`、WP70、WP56。
 - [ ] 熟悉三条主线：**降雨/产流 → 边界/河道 → 2D/闭合/观测算子**。
 - [ ] 记住「`COMPLETED_VALID` ≠ 假设成立」；所有结论看 `hypothesis_status` 和 `evidence_role`。
