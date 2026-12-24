@@ -2,9 +2,9 @@
 
 > **给接管 Agent 的第一句话：** 你接手的是一个「研究执行、证据治理与候选诊断已经做得非常系统，但正式门禁仍未通过、没有任何生产候选、独立验证仍为 0」的洪水水动力项目。你的价值不在于马上再调一组参数，而在于读懂证据、帮 PI 判断下一步研究方向，并守住已有门禁和证据链。
 >
-> **交接基准（Asia/Shanghai）：** 2026-12-24。分支 `plan24-r2` 已包含 WP71–WP79 与本 Handoff（以分支最新 HEAD 为准；本轮首个提交为 `cecc51c3653cbe557d25e94730d7fb4d8bcf417c`，基于 `8ad5a66f946b099c108255853403839319840680`）；`master` `a61a24481f05c34ae127a74b35a90b5cf007b054`。
+> **交接基准（Asia/Shanghai）：** 2026-12-24（最近核验 10:00）。分支 `plan24-r2` 已包含 WP71–WP79 与本 Handoff；核验时 HEAD = `origin/plan24-r2` = `eacff2713980ce4f13c2386343684977b6175df8`（在本文件本次更新 commit 之前；最新指针始终以分支为准）；`master` = `origin/master` = `a61a24481f05c34ae127a74b35a90b5cf007b054`。
 >
-> **关键状态：** WP71–WP79 的最新一轮研究成果和本 Handoff 已提交到 `plan24-r2` 并推送到公开 GitHub；网页端可直接访问。最新公开研究内容不再停留在 WP57–WP70。
+> **关键状态：** WP71–WP79 研究成果、本 Handoff 以及 2026-12-24 的 **GPU 2/3 可并行规则修订** 均已提交并推送到公开 `plan24-r2`，网页端可直接访问。默认分支 `master` 仍停在 R1 合并提交，落后 44+ 个提交。
 >
 > **本文件不是执行授权。** 不要据此自动跑模型、改正式输入、改门禁、commit/push/merge，或打开 E3。
 
@@ -28,9 +28,10 @@
 | 用途 | 链接 | 说明 |
 |---|---|---|
 | 仓库主页 | https://github.com/jiabingxiing/1215LISFLOOD | 公开仓库，无需登录 |
-| 研发分支 | https://github.com/jiabingxiing/1215LISFLOOD/tree/plan24-r2 | **看到最新公开研究的地方** |
-| 最新提交历史 | https://github.com/jiabingxiing/1215LISFLOOD/commits/plan24-r2 | 查看 `plan24-r2` 上最新的提交（含 WP71–WP79 与本 Handoff） |
-| 上一轮公开提交 | https://github.com/jiabingxiing/1215LISFLOOD/commit/8ad5a66f946b099c108255853403839319840680 | WP57–WP70；作为血缘基线保留 |
+| 研发分支 | https://github.com/jiabingxiing/1215LISFLOOD/tree/plan24-r2 | **看到最新公开研究的地方**（含 WP71–WP79、最新 Handoff、GPU 2/3 规则） |
+| 本 Handoff 在线版 | https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/HANDOFF.md | 网页端直接打开阅读，无需本地环境 |
+| 最新提交历史 | https://github.com/jiabingxiing/1215LISFLOOD/commits/plan24-r2 | 查看 `plan24-r2` 上最新的提交指针 |
+| 最近完整研究快照 | https://github.com/jiabingxiing/1215LISFLOOD/commit/eacff2713980ce4f13c2386343684977b6175df8 | 2026-12-24 交接核验时的公开 HEAD（含 GPU 2/3 规则） |
 | 默认分支 | https://github.com/jiabingxiing/1215LISFLOOD/tree/master | 仅到 `a61a244`（P24-R1 合并），**不是最新研究** |
 
 **公开可读的关键报告**（均已核对 HTTP 200）：
@@ -39,7 +40,9 @@
 - [WP70_CROSS_WP_SYNTHESIS_REPORT.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/WP70_CROSS_WP_SYNTHESIS_REPORT.md)：WP57–WP70 综合裁定，最推荐先读。
 - [WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md)：生产候选准入审查，解释为什么「无生产候选」。
 - [PLAN24_R2_COMPLETION_BASED_FINAL_REPORT.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/PLAN24_R2_COMPLETION_BASED_FINAL_REPORT.md)：WP42–WP56 完成制总结。
-- [plans/PLAN24_R2.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/plans/PLAN24_R2.md)：项目内冻结的执行约束摘要。
+- [plans/PLAN24_R2.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/plans/PLAN24_R2.md)：项目内执行约束摘要（已同步 GPU 2/3 并行规则）。
+- [WP79_CROSS_WP_ADJUDICATION.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/WP79_CROSS_WP_ADJUDICATION.md)：最新一轮 WP71–WP79 综合裁定。
+- [P24R2_DECISION_LOG.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/reports/plan24_r2/P24R2_DECISION_LOG.md)：决策日志（含 2026-12-24 GPU 规则变更与过程更正）。
 - [PLAN24-R2：河槽拓扑水动力验证与土地覆盖驱动的糙率重构.md](https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/PLAN24-R2%EF%BC%9A%E6%B2%B3%E6%A7%BD%E6%8B%93%E6%89%91%E6%B0%B4%E5%8A%A8%E5%8A%9B%E9%AA%8C%E8%AF%81%E4%B8%8E%E5%9C%9F%E5%9C%B0%E8%A6%86%E7%9B%96%E9%A9%B1%E5%8A%A8%E7%9A%84%E7%B3%99%E7%8E%87%E9%87%8D%E6%9E%84.md)：用户输入的 R2 原始计划。
 
 **重要：GitHub 上「看不到」什么**
@@ -98,7 +101,8 @@
 | WP32–WP41 | 12-22 | CN/SMA-CN/GA/XAJ/karst 降雨—产流语义、贵港 Q 溯源、SAR 精确时刻、区域层级、模式族泛化 | 0 独立验证；E3 NOT_OPEN；`PARTIAL_PROGRESS_WITH_BLOCKERS` |
 | WP42–WP56 | 12-23 | Experiment Completion-Based：完整矩阵、贵港 44 场景、1D–2D、M0–M4、区域参数、泄漏、E3 封装、生产审查 | 全部技术完成；`production_candidate=False`；无独立验证 |
 | WP57–WP70 | 12-23 | 第一性原理：事件血缘/指标契约、IMERG 率—深度、产流结构、边界可辨识、SAR 时空、1D–2D、M2 缺陷、M3/M4、n–Q 可辨识、区域迁移、综合 | 14 个 WP 全 `COMPLETED_VALID`；仍无生产候选；**提交 `8ad5a66`** |
-| WP71–WP79 | 12-23 | 测试治理修复、产流闭合、边界可辨识、1D–2D 原型、M2/M3/M4 复核、SAR 审计、n–Q–几何、区域外部证据、综合 | 9 个 WP 技术完成；**已提交/推送**；402 tests passed；仍无生产候选 |
+| WP71–WP79 | 12-23 | 测试治理修复、产流闭合、边界可辨识、1D–2D 原型、M2/M3/M4 复核、SAR 审计、n–Q–几何、区域外部证据、综合 | 9 个 WP 技术完成；**已提交/推送**（`cecc51c`）；402 tests passed；仍无生产候选 |
+| GPU 规则修订与交接同步 | 12-24 | 用户修订 GPU 使用限制为 GPU 2、GPU 3 且可并行；Handoff 同步提交与过程更正 | 文档层已生效并推送；代码调度 helper 未改（详见 §10.6） |
 
 > 更细的逐 WP 状态、证据文件名和数字：先看 `reports/plan24_r2/STATUS.md`（已含 WP71–79），再看本文件 §6 和 `reports/plan24_r2/WP79_CROSS_WP_ADJUDICATION.md`。
 
@@ -356,7 +360,9 @@ PY
 - 启动前用 `nvidia-smi` 记录设备状态即可；不再要求「只挑显存/利用率空闲卡」或「单次只跑一个重型任务」。
 - 仍必须：每个 run 唯一目录、完整命令/退出码/输入与二进制哈希/日志/终态记录；追踪后台任务至终态；不覆盖正式输入或历史 run；不改 S11/S12/E1/E3 门禁。
 - 历史计划（`PLAN22_S11_1.md`、`PLAN23.md`、`PLAN_24_R1.md`）中的「单卡串行/禁止并行大型 GPU 任务」是当时规则，已被本条取代；引用时以本条为准。
-- **当前代码尚未改造：** `pick_idle_gpu()` 仍按「显存 ≤ 2000 MiB 且利用率 ≤ 10%」挑选 GPU 2/3，源码 docstring 也仍保留旧的串行表述（为保护历史哈希血缘未改）。并行执行时请显式指定 `--gpu 2` / `--gpu 3`（或 `CUDA_VISIBLE_DEVICES`），或使用带锁的调度器（如 WP44 的 `GPU2Pool`）；不要在未指定设备的情况下同时启动多个脚本，以免竞态同时选中同一张卡。
+- **当前代码尚未改造（关键执行陷阱）：** `pick_idle_gpu()` 仍按「显存 ≤ 2000 MiB 且利用率 ≤ 10%」挑选 GPU 2/3 中的**单张**卡（遇到不空闲直接抛错，不排队、不杀进程）；源码 docstring 也仍保留旧的「串行/空闲设备」表述（为保护历史哈希血缘未改）。`common.run_solver` 默认 `gpu=2`，`pipeline.run_case` 在 `gpu=None` 时调 `pick_idle_gpu()`。
+- **并行执行的正确做法：** 并行跑独立任务时必须为每个任务**显式指定不同设备**（`--gpu 2` 与 `--gpu 3`，或 `CUDA_VISIBLE_DEVICES=2` / `3`），或使用已有的带锁池（WP44 `24r2_wp44_45_46_forcing_ensemble.py` 中的 `GPU2Pool` 只跑 GPU 2/3、有锁避免撞卡）。**不要在未指定 GPU 的情况下同时启动多个脚本**，否则它们可能竞态选中同一张卡。
+- **快照保护约束（接手易踩坑）：** 测试 `test_wp16_wp24_governance.py::test_10_wp17_old_new_reproducible_no_overwrite` 要求 `git status --porcelain` 中非 `??` 的已跟踪修改必须属于白名单（`STATUS.md`、`P24R2_DECISION_LOG.md`、`test_wp56_production_assessment.py`、`test_wp16_wp24_governance.py`）。因此**修改其他已跟踪文件后若不提交，全量测试会出现 1 failed**；提交后工作树干净即恢复全绿。这不是科学算法失败。
 - **未改的文件：** `PLAN24_R2_AGENT_EXECUTION_CONTROL_PROTOCOL.md` 保持原文（其中没有 GPU 2/3 或串行条款，本次不冲突）；该文件受 WP25 checkpoint 快照哈希约束。若将来要把新规则写入协议，应走单独、可追溯的版本化变更，不要静默改写这个快照文件。
 - 该修订只涉及资源调度说明，不改变正式结论、门禁、C0、CUDA 或评分器。
 
@@ -439,12 +445,12 @@ PY
 >
 > 1. GitHub 仓库：https://github.com/jiabingxiing/1215LISFLOOD  
 > 2. 分支：https://github.com/jiabingxiing/1215LISFLOOD/tree/plan24-r2  
-> 3. 最新提交历史：https://github.com/jiabingxiing/1215LISFLOOD/commits/plan24-r2 （从 `8ad5a66` 之后已包含 WP71–WP79 与 `HANDOFF.md`）  
+> 3. 本交接文档在线版：https://github.com/jiabingxiing/1215LISFLOOD/blob/plan24-r2/HANDOFF.md （分支最新提交历史：https://github.com/jiabingxiing/1215LISFLOOD/commits/plan24-r2 ）  
 > 4. 必读：`HANDOFF.md`、`reports/plan24_r2/STATUS.md`、`reports/plan24_r2/WP79_CROSS_WP_ADJUDICATION.md`、`reports/plan24_r2/WP70_CROSS_WP_SYNTHESIS_REPORT.md`、`reports/plan24_r2/WP56_PRODUCTION_CANDIDATE_ASSESSMENT.md`、`RESEARCH_COMPLETION_POLICY.md`。
 >
 > 当前硬状态：S11 FAIL（E_mass 0.002465）、S12 LOCKED、E1 shadow_only、E3 NOT_OPEN、WP06 GATE_NOT_PASSED；production_candidate=False、independent_validation=0。WP71–WP79 和 `HANDOFF.md` 已推送到 `plan24-r2`，可直接读取；`master` 落后，不要把它当最新。
 >
-> 你的定位是研究搭档而不是自动执行器：先复述你对项目来龙去脉的理解，列出 3 个关键未解问题（边界单锚不可辨识、0/109 实测断面、M0–M4 holdout 未过/独立验证为 0），再向 PI 提出 2–3 个可选下一步及代价；不要自动跑模型、改门禁、改 C0 或 commit/push/merge。除非 PI 明确授权，否则不打开 E3、不使用 E1 或现有 SAR 宣称独立验证。
+> 你的定位是研究搭档而不是自动执行器：先复述你对项目来龙去脉的理解，列出 3 个关键未解问题（边界单锚不可辨识、0/109 实测断面、M0–M4 holdout 未过/独立验证为 0），再向 PI 提出 2–3 个可选下一步及代价；不要自动跑模型、改门禁、改 C0 或 commit/push/merge。除非 PI 明确授权，否则不打开 E3、不使用 E1 或现有 SAR 宣称独立验证。若涉及 GPU，规则已改为使用 GPU 2、3 且可同时并行，但代码 helper 尚未改造，须显式分卡。
 >
 > 读完后再进入讨论；需要运行求解器或查看原始栅格时，请 PI 提供本地目录或授权。
 
@@ -483,7 +489,8 @@ PY
 4. **上游 1270 km² 的边界语义**：见 §5.2；WP07/WP11/WP78 的表述需 PI 统一。
 5. **测试失败**：`8ad5a66` 时期的一个失败是过期 HEAD 断言；WP71 已修复。不要把历史测试红灯当成水动力算法失败。
 6. **日志**：WP71–79 的多个 manifest 引用 `logs/...`，但 `logs/` 被 `.gitignore` 排除；当前只有 `logs/wp70_full_pytest.log` 被跟踪。复现时以测试命令为准，不要伪造日志。
-7. **本文件状态**：已提交/推送；内容基于 2026-12-24 的仓库、测试和报告快照。若之后有新的 commit，请先核对 `STATUS.md`、`P24R2_DECISION_LOG.md`、WP79 状态和本文件 §1/§6。
+7. **本文件状态**：已提交/推送；内容基于 2026-12-24 的最新核验快照（`pytest tests/plan24_r2/` 402 passed，`governance_invariants.check_current_repo()` 返回 `ok=True`，公开链接 HTTP 200）。若之后有新的 commit，请先核对 `STATUS.md`、`P24R2_DECISION_LOG.md`、WP79 状态和本文件 §1/§10.6。
+8. **GPU 规则与代码状态不一致**：新规则允许 GPU 2/3 并行，但 `pick_idle_gpu()` 仍是旧空闲选卡逻辑、部分脚本默认串行；`PLAN24_R2_AGENT_EXECUTION_CONTROL_PROTOCOL.md` 因 WP25 快照哈希未改（本身无冲突条款）。详见 §10.6。
 
 ---
 
