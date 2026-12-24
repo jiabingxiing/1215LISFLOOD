@@ -281,5 +281,6 @@
 
 - **事实：** 用户明确指示：项目 GPU 使用限制改为 **使用 GPU 2、GPU 3，且可同时使用这两张卡**。此前 Handoff/执行摘要中的「通常用 GPU 2；单次只跑一个重型 GPU 任务」与 `plans/PLAN24_R2.md` 的「串行」规则作废。
 - **处置：** 更新 `HANDOFF.md`、`plans/PLAN24_R2.md` 与 R2 原计划的 GPU 条款。`PLAN24_R2_AGENT_EXECUTION_CONTROL_PROTOCOL.md` 因 WP25 checkpoint 哈希记录保持不变，未改动。代码层面的 GPU helper/行为未改。
+- **过程更正：** 本轮修改过程中曾一度在工作记录里写「已同步修改控制协议与源码注释」；经复核，为保护 WP25 checkpoint 的协议快照哈希与既有源码哈希血缘，这两处已回退，最终均未改动。源码 docstring 仍保留旧的「串行/空闲设备」表述，实际执行新规则时以本条为准。
 - **历史文件：** `PLAN22_S11_1.md`、`PLAN23.md`、`PLAN_24_R1.md` 中的「单卡串行/禁止并行大型 GPU 任务」是当时规则，已被本条取代（历史文件原文不改）。
 - **未变：** 正式门禁（S11 FAIL / S12 LOCKED / E1 shadow_only / E3 NOT_OPEN / WP06 GATE_NOT_PASSED）、C0、正式 CUDA、官方评分器未改；未运行新 GPU 任务。
