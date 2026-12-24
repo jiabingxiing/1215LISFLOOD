@@ -306,14 +306,9 @@ C0 的 `E_mass=0.002465`。**注意**：NSE 已超过 0.70 门限，但 RMSE 和
 - 数据根（只读）：`/data/xiongjiabing/Datasets`
 - 参考旧工程（只读）：`/data/xiongjiabing/Projects/1023 久隆 贵港 宁明 二维水动力模拟`
 - Python：3.12.3；虚拟环境 `.venv`；numpy 2.5.5、pandas 3.1.2、scipy 1.18.1。
-- GPU：4× NVIDIA RTX PRO 5000 72GB；项目通常用 GPU 2；运行前必须读取 `nvidia-smi`，只使用「显存/利用率空闲」的设备，单次只跑一个重型 GPU 任务。GPU 0/1 经常被其他任务占用，不得触碰。
+- GPU：4× NVIDIA RTX PRO 5000 72GB；项目使用 GPU 2、GPU 3，并允许同时使用这两张卡并行运行任务；GPU 0/1 经常被其他任务占用，不得触碰。启动前仍用 `nvidia-smi` 记录设备状态，不终止他人进程。规则细节见 §10.6。
 - Git 身份是 `dsh-agent` 的本地配置；不要因此擅自改身份或代签提交。
-- 本机 `git status`（交接生成时）：4 modified + 126 untracked（含 `.workbuddy/`；排除它后为 125 untracked；其中 124 个为 WP71–WP79 相关交付（含 2 个根目录计划/报告），另 1 个是本 Handoff）。修改文件是：
-  - `reports/plan24_r2/STATUS.md`
-  - `reports/plan24_r2/P24R2_DECISION_LOG.md`
-  - `tests/plan24_r2/test_wp16_wp24_governance.py`
-  - `tests/plan24_r2/test_wp56_production_assessment.py`
-  - 其中后两项是 WP71 的受控测试治理修改。
+- 工作区应保持干净；`.workbuddy/` 是本地外部工具目录，不入库。
 
 ### 10.2 当前测试命令与结果
 
@@ -353,6 +348,14 @@ PY
 - 网页端不能做（除非 PI 另传数据/环境）：跑 CUDA 求解器、打开本地 `runs/`、调用本地数据、读取 `.workbuddy/` 或本机日志。
 
 ---
+
+### 10.6 GPU 使用规则（2026-12-24 用户修订）
+
+- 项目使用 **GPU 2、GPU 3**；允许**同时使用这两张卡**并行运行任务。
+- **GPU 0/1 不使用**（经常被其他任务占用，不得触碰或终止其进程）。
+- 启动前用 `nvidia-smi` 记录设备状态即可；不再要求「只挑显存/利用率空闲卡」或「单次只跑一个重型任务」。
+- 仍必须：每个 run 唯一目录、完整命令/退出码/输入与二进制哈希/日志/终态记录；追踪后台任务至终态；不覆盖正式输入或历史 run；不改 S11/S12/E1/E3 门禁。
+- 该修订只涉及资源调度说明，不改变正式结论、门禁、C0、CUDA 或评分器。
 
 ## 11. 文件地图与阅读顺序
 

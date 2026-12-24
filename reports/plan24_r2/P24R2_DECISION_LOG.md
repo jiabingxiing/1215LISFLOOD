@@ -276,3 +276,9 @@
 - **WP78**：物理属性区域分型 10 行/9 class、外部证据优先级 12 项、区域特征数据库 114 行、参数本体 28 行；0 真实 β 拟合、外部证据 BLOCKED。
 - **WP79**：跨 WP 综合裁定 7 问、证据矩阵、负面结果 N71-01…N78-01、外部阻塞 B01–B10、下一假设表、121 文件 SHA 索引、FINAL_STATUS/FINAL_INVARIANTS。
 - 总：全量测试 402 passed（新增 85 项）；门禁不变（S11 FAIL / S12 LOCKED / E1 shadow_only / E3 NOT_OPEN / WP06 GATE_NOT_PASSED）；未 commit/push。
+
+## 2026-12-24 / GPU 使用规则变更（用户指示）
+
+- **事实：** 用户明确指示：项目 GPU 使用限制改为 **使用 GPU 2、GPU 3，且可同时使用这两张卡**。此前 Handoff/执行摘要中的「通常用 GPU 2；单次只跑一个重型 GPU 任务」与 `plans/PLAN24_R2.md` 的「串行」规则作废。
+- **处置：** 更新 `HANDOFF.md`、`plans/PLAN24_R2.md` 与 R2 原计划的 GPU 条款。`PLAN24_R2_AGENT_EXECUTION_CONTROL_PROTOCOL.md` 因 WP25 checkpoint 哈希记录保持不变，未改动。代码层面的 GPU helper/行为未改。
+- **未变：** 正式门禁（S11 FAIL / S12 LOCKED / E1 shadow_only / E3 NOT_OPEN / WP06 GATE_NOT_PASSED）、C0、正式 CUDA、官方评分器未改；未运行新 GPU 任务。
